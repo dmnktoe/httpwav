@@ -17,7 +17,7 @@ struct AlbumPageView: View {
     @State private var showsTrackProgress = false
     @State private var selection = Set<TrackRow.ID>()
     @State private var artworkAccent = HeaderAccentState()
-    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = true
+    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
     @State private var missingTracks = MissingTracksLookup()
     @AppStorage(SettingsKey.usesMusicBrainz, store: AppProfile.defaults) private var usesMusicBrainz = true
     @AppStorage(SettingsKey.showMissingAlbumTracks, store: AppProfile.defaults) private var showMissingAlbumTracks = false
@@ -170,7 +170,7 @@ struct AlbumPageView: View {
                 } else {
                     CoverView(id: coverID, size: .large, covers: session.covers)
                         .clipShape(.rect(cornerRadius: Radius.artwork))
-                        .elevation(.artwork)
+                        .elevation(.tile)
                 }
             }
             .frame(width: HeaderMetrics.artworkSide, height: HeaderMetrics.artworkSide)
