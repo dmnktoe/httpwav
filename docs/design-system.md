@@ -110,9 +110,8 @@ Text uses the system styles (`.body`, `.callout`, `.caption`, …) and `CardFont
 | Token | Points | Used for |
 | --- | --- | --- |
 | `TextSize.figure` | 34 | numbers in the statistics and of a server, the welcome |
-| `TextSize.headline` | 38 | headlines of the large cards on Home and of albums, playlists and genres on the Mac |
+| `TextSize.headline` | 38 | headlines of the large cards on Home, names of albums, playlists and artists on the Mac, names of genres on all devices |
 | `TextSize.statementCompact` | 44 | the listening time in the statistics on the iPhone |
-| `TextSize.display` | 52 | the name on an artist page on the Mac and on a genre page on the iPhone and iPad |
 | `TextSize.statement` | 68 | the listening time in the statistics on the Mac and iPad |
 
 ## Elevation

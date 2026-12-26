@@ -7,7 +7,7 @@ public struct GenreHero: View {
     let isStill: Bool
     let showsStage: Bool
 
-    @ScaledMetric(relativeTo: .largeTitle) private var titleSize = TextSize.display
+    @ScaledMetric(relativeTo: .largeTitle) private var titleSize = TextSize.headline
 
     public init(genre: String, details: String, isStill: Bool, showsStage: Bool = true) {
         self.genre = genre

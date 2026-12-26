@@ -318,7 +318,7 @@ struct ArtistPageView: View {
                             .transition(.opacity)
                     }
                 }
-                .headlineText(size: TextSize.display)
+                .headlineText(size: TextSize.headline)
                 ZStack(alignment: .leading) {
                     if page.isReady {
                         Text(counts)

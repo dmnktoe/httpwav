@@ -38,7 +38,6 @@ public enum TextSize {
     public static let figure: CGFloat = 34
     public static let headline: CGFloat = 38
     public static let statementCompact: CGFloat = 44
-    public static let display: CGFloat = 52
     public static let statement: CGFloat = 68
 }
 
