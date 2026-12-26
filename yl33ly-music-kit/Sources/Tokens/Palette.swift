@@ -22,6 +22,8 @@ public enum Palette {
     public static let onAccent = Color(nsColor: .textBackgroundColor)
     #elseif os(iOS)
     public static let onAccent = Color(uiColor: .systemBackground)
+    #elseif os(tvOS)
+    public static let onAccent = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .black : .white })
     #elseif os(watchOS)
     public static let onAccent = Color.black
     #endif

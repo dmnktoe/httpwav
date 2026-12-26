@@ -135,7 +135,7 @@ public enum SettingsKey {
     public static let mobileFavoritesOrder = "mobileFavoritesOrder"
 
     public static let volume = "volume"
-    #if os(iOS)
+    #if os(iOS) || os(tvOS)
     public static let defaultVolume = 1.0
     #else
     public static let defaultVolume = 0.8

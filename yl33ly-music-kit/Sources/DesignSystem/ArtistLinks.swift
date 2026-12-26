@@ -35,7 +35,7 @@ private struct ArtistLink: View {
                 .underline(isHovered)
         }
         .buttonStyle(.plain)
-        .onHover { isHovered = $0 }
+        .onPointerHover { isHovered = $0 }
         #if os(macOS)
         .pointerStyle(.link)
         #endif

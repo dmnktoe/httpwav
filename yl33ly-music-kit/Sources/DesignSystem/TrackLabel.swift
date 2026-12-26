@@ -80,7 +80,7 @@ public struct TrackLabel<Accessory: View>: View {
                                         .contentShape(.rect)
                                 }
                                 .buttonStyle(.plain)
-                                .onHover { isHovering = $0 }
+                                .onPointerHover { isHovering = $0 }
                                 #if os(macOS)
                                 .pointerStyle(.link)
                                 #endif
@@ -204,7 +204,7 @@ public struct TrackAlbumLink: View {
                 Text(verbatim: track.album).underline(isHovered)
             }
             .buttonStyle(.plain)
-            .onHover { isHovered = $0 }
+            .onPointerHover { isHovered = $0 }
             #if os(macOS)
             .pointerStyle(.link)
             #endif

@@ -31,7 +31,7 @@ public actor CoverArtCache {
 
     private nonisolated(unsafe) let decoded = NSCache<NSString, CGImage>()
 
-    #if os(iOS)
+    #if os(iOS) || os(tvOS)
     public static let defaultMemoryLimit = 64 * 1024 * 1024
     #else
     public static let defaultMemoryLimit = 256 * 1024 * 1024

@@ -203,17 +203,5 @@ struct TrackListPlayButtons: View {
         )
     }
 }
-
-extension Playback {
-    func playInOrder(_ trackIDs: [String]) {
-        setShuffled(false)
-        play(trackIDs: trackIDs, startAt: 0)
-    }
-
-    func playShuffled(_ trackIDs: [String]) {
-        setShuffled(true)
-        play(trackIDs: trackIDs)
-    }
-}
 #endif
 

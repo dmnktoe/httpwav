@@ -356,13 +356,6 @@ private struct PlaylistRow: View {
     }
 }
 
-extension Playback {
-    func playShuffled(_ trackIDs: [String]) {
-        setShuffled(true)
-        play(trackIDs: trackIDs)
-    }
-}
-
 struct SidebarRow: View {
     let title: Text
     let systemImage: String

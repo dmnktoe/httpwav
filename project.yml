@@ -4,6 +4,7 @@ options:
     macOS: "27.0"
     iOS: "27.0"
     watchOS: "27.0"
+    tvOS: "27.0"
   createIntermediateGroups: true
   developmentLanguage: en
   fileTypes:
@@ -168,6 +169,43 @@ targets:
         CFBundleLocalizations: [en, de, es, fr]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  yl33ly-music-tv:
+    type: application
+    scheme: {}
+    platform: tvOS
+    sources:
+      - path: yl33ly-music-tv
+        excludes:
+          - Info.plist
+      - path: yl33ly-music/Assets.xcassets
+      - path: yl33ly-music/Localizable.xcstrings
+      - path: yl33ly-music/InfoPlist.xcstrings
+    dependencies:
+      - package: yl33ly-music-kit
+        product: yl33lyMusicCore
+      - package: yl33ly-music-kit
+        product: TVFeature
+    configFiles:
+      Debug: Config/TV.xcconfig
+      Release: Config/TV.xcconfig
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "3"
+    info:
+      path: yl33ly-music-tv/Info.plist
+      properties:
+        CFBundleDisplayName: yl33ly Music
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.music
+        NSLocalNetworkUsageDescription: yl33ly Music connects to your Navidrome server and to your other devices on your local network.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UIBackgroundModes: [audio]
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Automatic
+        ITSAppUsesNonExemptEncryption: false
 
   yl33ly-music-mac:
     type: application

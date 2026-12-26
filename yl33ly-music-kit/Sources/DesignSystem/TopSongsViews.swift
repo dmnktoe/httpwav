@@ -49,7 +49,9 @@ public struct RankedArtistRow: View {
                 .frame(width: Self.rankWidth, alignment: Self.rankAlignment)
             ArtistImage(id: coverID, size: .thumbnail, covers: covers)
                 .frame(width: Self.imageSide, height: Self.imageSide)
+                #if !os(tvOS)
                 .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
+                #endif
             Text(verbatim: name)
                 .font(.body)
                 .lineLimit(1)
