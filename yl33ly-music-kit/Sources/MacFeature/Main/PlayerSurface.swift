@@ -402,7 +402,7 @@ struct PlayerTimeline: View {
         .accessibilityLabel(showsRemaining ? String(localized: "Remaining time") : String(localized: "Total duration"))
     }
 
-    private static let timeFont = Font.system(size: 10, weight: .medium).monospacedDigit()
+    private static let timeFont = Font.caption2.monospacedDigit()
     private static let elapsedWidth: CGFloat = 28
     private static let trailingWidth: CGFloat = 32
 }

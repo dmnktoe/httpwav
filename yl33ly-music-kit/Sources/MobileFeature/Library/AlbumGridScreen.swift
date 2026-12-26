@@ -406,8 +406,7 @@ struct AlbumGridScreen: View {
             ArtistImage(id: session.content.artistCovers.coverArt(artistKey: key), size: .large, covers: session.covers)
                 .frame(width: CoverMetric.portrait, height: CoverMetric.portrait)
             Text(title.isEmpty ? String(localized: "Unknown Artist") : title)
-                .font(.title2.weight(.semibold))
-                .tracking(-0.4)
+                .sectionHeading()
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)

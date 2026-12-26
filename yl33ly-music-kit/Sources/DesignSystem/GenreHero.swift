@@ -7,7 +7,7 @@ public struct GenreHero: View {
     let isStill: Bool
     let showsStage: Bool
 
-    @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 56
+    @ScaledMetric(relativeTo: .largeTitle) private var titleSize = TextSize.display
 
     public init(genre: String, details: String, isStill: Bool, showsStage: Bool = true) {
         self.genre = genre
@@ -22,8 +22,7 @@ public struct GenreHero: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(verbatim: genre)
-                .font(.system(size: titleSize, weight: .heavy))
-                .tracking(Self.titleTracking)
+                .headlineText(size: titleSize)
                 .lineLimit(2)
                 .minimumScaleFactor(Self.titleMinimumScale)
                 .accessibilityAddTraits(.isHeader)
@@ -41,7 +40,6 @@ public struct GenreHero: View {
         }
     }
 
-    private static let titleTracking: CGFloat = -1.6
     private static let titleMinimumScale: CGFloat = 0.5
 }
 

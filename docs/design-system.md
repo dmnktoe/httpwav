@@ -103,6 +103,18 @@ The widgets cannot read the app's colour sets, so their brand gradient lives in 
 | `CoverMetric.tileMaximum` | 220 |
 | `CoverMetric.heroMaximum` | 340 |
 
+## Text sizes
+
+Text uses the system styles (`.body`, `.callout`, `.caption`, …) and `CardFont`. Only text larger than those has a token, set with `.headlineText(size:)`, which also tightens the letters.
+
+| Token | Points | Used for |
+| --- | --- | --- |
+| `TextSize.figure` | 34 | numbers in the statistics and of a server, the welcome |
+| `TextSize.headline` | 38 | headlines of the large cards on Home and of albums, playlists and genres on the Mac |
+| `TextSize.statementCompact` | 44 | the listening time in the statistics on the iPhone |
+| `TextSize.display` | 52 | the name on an artist page on the Mac and on a genre page on the iPhone and iPad |
+| `TextSize.statement` | 68 | the listening time in the statistics on the Mac and iPad |
+
 ## Elevation
 
 Applied with `.elevation(_:)`.

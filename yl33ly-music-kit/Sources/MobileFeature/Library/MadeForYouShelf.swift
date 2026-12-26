@@ -46,8 +46,7 @@ struct MadeForYouShelf: View {
     private func header(offersMore: Bool) -> some View {
         HStack(alignment: .firstTextBaseline) {
             Text("Made for You")
-                .font(.title2.weight(.semibold))
-                .tracking(-0.4)
+                .sectionHeading()
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: Spacing.m)
             if offersMore {

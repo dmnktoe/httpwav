@@ -573,8 +573,7 @@ struct LibraryHomeScreen: View {
     private func header(_ title: LocalizedStringKey, @ViewBuilder trailing: () -> some View) -> some View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
-                .font(.title2.weight(.semibold))
-                .tracking(-0.4)
+                .sectionHeading()
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: Spacing.m)
             trailing()
@@ -957,8 +956,7 @@ struct ContinueListeningCard: View {
                     .font(CardFont.title)
                     .foregroundStyle(.secondary)
                 Text(verbatim: title)
-                    .font(.title2.weight(.semibold))
-                    .tracking(Self.titleTracking)
+                    .sectionHeading()
                     .lineLimit(2)
                     .minimumScaleFactor(Self.titleMinimumScale)
                 Text(verbatim: artist)
@@ -980,7 +978,6 @@ struct ContinueListeningCard: View {
     static let playSide: CGFloat = 44
     private static let gap: CGFloat = Spacing.l
     private static let coverSide: CGFloat = 112
-    private static let titleTracking: CGFloat = -0.3
     private static let titleMinimumScale = 0.85
     private static let coverShadowOpacity = 0.22
     private static let coverShadowRadius: CGFloat = 15

@@ -163,16 +163,13 @@ struct BandHeadline: View {
                     .lineLimit(1)
             }
             Text(verbatim: title)
-                .font(Self.titleFont)
-                .tracking(Self.titleTracking)
+                .headlineText(size: TextSize.headline)
                 .lineLimit(2)
                 .minimumScaleFactor(Self.titleMinimumScale)
                 .accessibilityAddTraits(.isHeader)
         }
     }
 
-    static let titleFont = Font.system(size: 38, weight: .bold)
-    static let titleTracking: CGFloat = -1.2
     private static let titleMinimumScale: CGFloat = 0.6
 }
 

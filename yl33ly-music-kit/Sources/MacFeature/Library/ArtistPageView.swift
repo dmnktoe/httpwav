@@ -111,7 +111,6 @@ struct ArtistPageView: View {
         GridItem(.flexible(), spacing: Spacing.xl, alignment: .top),
     ]
     private static let heroHeight: CGFloat = 380
-    private static let nameSize: CGFloat = 52
     private static let buttonsWidth: CGFloat = 280
     private static let backdropBlur: CGFloat = 36
     private static let backdropOpacity = 0.85
@@ -319,7 +318,7 @@ struct ArtistPageView: View {
                             .transition(.opacity)
                     }
                 }
-                .font(.system(size: Self.nameSize, weight: .bold))
+                .headlineText(size: TextSize.display)
                 ZStack(alignment: .leading) {
                     if page.isReady {
                         Text(counts)

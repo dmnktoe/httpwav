@@ -66,7 +66,7 @@ private struct SidebarNowPlayingHeader: View {
 
     var body: some View {
         Text("Now Playing")
-            .font(.system(size: 11, weight: .semibold))
+            .font(.subheadline.weight(.semibold))
             .foregroundStyle(.secondary)
             .lineLimit(1)
             .padding(.horizontal, Self.side + Spacing.s)

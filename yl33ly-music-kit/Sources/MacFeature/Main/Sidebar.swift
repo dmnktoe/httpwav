@@ -548,10 +548,10 @@ private struct SidebarAccountBar: View {
                 .frame(width: 6, height: 6)
                 .frame(width: 12)
             Text(verbatim: serverName)
-                .font(.system(size: 11, weight: .semibold))
+                .font(.subheadline.weight(.semibold))
             if showsStatus, needsAttention {
                 Text(statusText)
-                    .font(.system(size: 11))
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
         }

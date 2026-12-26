@@ -273,8 +273,8 @@ public struct ListeningHero: View {
         .accessibilityHidden(true)
     }
 
-    public static let regularSize: CGFloat = 68
-    public static let compactSize: CGFloat = 44
+    public static let regularSize = TextSize.statement
+    public static let compactSize = TextSize.statementCompact
     private static let regularHeightScale: CGFloat = 5.2
     private static let compactHeightScale: CGFloat = 7.6
     private static let fadeStart: CGFloat = 0.78
@@ -376,8 +376,8 @@ public struct ListeningFigures: View {
             ForEach(figures) { figure in
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: figure.value.formatted())
-                        .font(.system(size: Self.numberSize, weight: .bold))
-                        .tracking(-Self.numberSize * Self.tightening)
+                        .font(.system(size: TextSize.figure, weight: .bold))
+                        .tracking(-TextSize.figure * Self.tightening)
                         .contentTransition(.numericText())
                         .minimumScaleFactor(Self.shrink)
                     Text(verbatim: figure.label)
@@ -395,7 +395,6 @@ public struct ListeningFigures: View {
         }
     }
 
-    private static let numberSize: CGFloat = 34
     private static let tightening: CGFloat = 0.02
     private static let shrink: CGFloat = 0.6
 }

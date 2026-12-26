@@ -48,8 +48,8 @@ struct CoverHeroCard: View {
                     .font(CardFont.title)
                     .foregroundStyle(.secondary)
                 link(title, open: openTitle)
-                    .font(isGlass ? BandHeadline.titleFont : .largeTitle.weight(.semibold))
-                    .tracking(isGlass ? BandHeadline.titleTracking : Self.titleTracking)
+                    .font(isGlass ? HeadlineText.font(size: TextSize.headline) : .largeTitle.weight(.semibold))
+                    .tracking(isGlass ? HeadlineText.tracking(size: TextSize.headline) : Self.titleTracking)
                     .lineLimit(2)
                 if !subtitle.isEmpty {
                     link(subtitle, open: openSubtitle)

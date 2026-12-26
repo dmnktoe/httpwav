@@ -8,14 +8,20 @@ struct SectionTitle: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
             Text(title)
-                .tracking(-0.4)
                 .accessibilityAddTraits(.isHeader)
             Image(systemName: "chevron.forward")
                 .imageScale(.small)
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
         }
-        .font(.title2.weight(.semibold))
+        .sectionHeading()
+    }
+}
+
+extension View {
+    func sectionHeading() -> some View {
+        font(.title2.weight(.semibold))
+            .tracking(-0.4)
     }
 }
 #endif
