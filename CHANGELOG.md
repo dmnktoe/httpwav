@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.24.3](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.24.2...v1.24.3) (2026-12-26)
+
+
+### Fixes
+
+* **macos:** keep the scroll bar in place while a playlist loads ([#558](https://github.com/dmnktoe/yl33ly-music-player/issues/558)) ([d39ea05](https://github.com/dmnktoe/yl33ly-music-player/commit/d39ea050d07fad5374c7ba68c90d7ceb5046e4f1))
+
 ## [1.24.2](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.24.1...v1.24.2) (2026-12-26)
 
 
