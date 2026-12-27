@@ -10,7 +10,6 @@ struct PlaylistHeader<Accessory: View>: View {
     let trackIDs: [String]
     let session: AppModel.Session
     var details: String?
-    var accent: Color?
     @ViewBuilder let accessory: Accessory
 
     @State private var artworkAccent = HeaderAccentState()
@@ -38,7 +37,7 @@ struct PlaylistHeader<Accessory: View>: View {
                 .clipShape(.rect(cornerRadius: Radius.artwork))
                 .elevation(.tile)
             PlaylistHeaderText(
-                title: title, details: details ?? summary, accent: accent ?? HeaderAccents.color(coverAccent),
+                title: title, details: details ?? summary, accent: HeaderAccents.color(coverAccent),
                 trackIDs: rows.map(\.id), playback: session.playback
             )
             .layoutPriority(1)
@@ -56,8 +55,8 @@ struct PlaylistHeader<Accessory: View>: View {
 }
 
 extension PlaylistHeader where Accessory == EmptyView {
-    init(title: String, trackIDs: [String], session: AppModel.Session, details: String? = nil, accent: Color? = nil) {
-        self.init(title: title, trackIDs: trackIDs, session: session, details: details, accent: accent) { EmptyView() }
+    init(title: String, trackIDs: [String], session: AppModel.Session, details: String? = nil) {
+        self.init(title: title, trackIDs: trackIDs, session: session, details: details) { EmptyView() }
     }
 }
 
