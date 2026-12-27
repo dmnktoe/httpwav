@@ -17,6 +17,12 @@ public final class HomeScreenAppDelegate: NSObject, UIApplicationDelegate {
         }
         return configuration
     }
+
+    public func application(
+        _ application: UIApplication, handleEventsForBackgroundURLSession identifier: String
+    ) async {
+        await BackgroundDownloads.handleEvents(for: identifier)
+    }
 }
 
 @MainActor
