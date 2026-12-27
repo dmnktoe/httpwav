@@ -36,6 +36,7 @@ public final class DownloadsModel {
     @ObservationIgnored private var tasks: [Task<Void, Never>] = []
     @ObservationIgnored private var waitingTask: Task<Void, Never>?
     @ObservationIgnored private var waiting: [DownloadStore.Request] = []
+    @ObservationIgnored private var listSongs: OfflineListSongs?
 
     @ObservationIgnored private let notices: NoticeCenter
 
@@ -106,11 +107,12 @@ public final class DownloadsModel {
         let ids = Set(trackIDs)
         guard !ids.isEmpty else { return }
         let albums = Set(content.rows(for: ids).compactMap(\.albumID))
-        let playlists = playlistTrackIDs()
+        let playlists = playlistTrackIDs() ?? [:]
         keptAlbumIDs.subtract(albums)
         keptPlaylistIDs = keptPlaylistIDs.filter { ids.isDisjoint(with: playlists[$0] ?? []) }
         keptSmartLists = keptSmartLists.filter { ids.isDisjoint(with: smartListTrackIDs(for: $0)) }
         keptSmartPlaylistIDs = keptSmartPlaylistIDs.filter { ids.isDisjoint(with: smartPlaylistTrackIDs(for: $0)) }
+        listSongs?.forget(ids)
         saveKept()
         waiting.removeAll { ids.contains($0.trackID) }
         send { await $0.remove(ids) }
@@ -121,6 +123,7 @@ public final class DownloadsModel {
         keptPlaylistIDs = []
         keptSmartLists = []
         keptSmartPlaylistIDs = []
+        listSongs = OfflineListSongs()
         saveKept()
         waitingTask?.cancel()
         waitingTask = nil
@@ -168,28 +171,28 @@ public final class DownloadsModel {
         if kept { keptAlbumIDs.insert(albumID) } else { keptAlbumIDs.remove(albumID) }
         saveKept()
         let ids = content.tracks.filter { $0.albumID == albumID }.map(\.id)
-        if kept { download(trackIDs: ids) } else { release(ids) }
+        if kept { keep(ids) } else { release(ids) }
     }
 
     public func setKept(_ kept: Bool, playlist playlistID: String) {
         if kept { keptPlaylistIDs.insert(playlistID) } else { keptPlaylistIDs.remove(playlistID) }
         saveKept()
-        let ids = playlistTrackIDs()[playlistID] ?? []
-        if kept { download(trackIDs: ids) } else { release(ids) }
+        let ids = playlistTrackIDs()?[playlistID] ?? []
+        if kept { keep(ids) } else { release(ids) }
     }
 
     public func setKept(_ kept: Bool, smartList list: SmartList) {
         if kept { keptSmartLists.insert(list) } else { keptSmartLists.remove(list) }
         saveKept()
         let ids = smartListTrackIDs(for: list)
-        if kept { download(trackIDs: ids) } else { release(ids) }
+        if kept { keep(ids) } else { release(ids) }
     }
 
     public func setKept(_ kept: Bool, smartPlaylist playlistID: String) {
         if kept { keptSmartPlaylistIDs.insert(playlistID) } else { keptSmartPlaylistIDs.remove(playlistID) }
         saveKept()
         let ids = smartPlaylistTrackIDs(for: playlistID)
-        if kept { download(trackIDs: ids) } else { release(ids) }
+        if kept { keep(ids) } else { release(ids) }
     }
 
     public func libraryDidSync() {
@@ -197,14 +200,16 @@ public final class DownloadsModel {
         let all = Set(content.tracks.map(\.id))
         send { await $0.prune(keeping: all) }
 
-        let playlists = playlistTrackIDs()
+        guard let playlists = playlistTrackIDs() else { return }
         let albums = Set(content.albums.map(\.id))
         keptAlbumIDs.formIntersection(albums)
         keptPlaylistIDs = keptPlaylistIDs.filter { playlists[$0] != nil }
         keptSmartPlaylistIDs = keptSmartPlaylistIDs.filter { smartPlaylists.definition($0) != nil }
+        let wanted = wantedTrackIDs(playlists: playlists)
+        removeSongsThatLeft(wanted: wanted)
         saveKept()
 
-        let missing = wantedTrackIDs(playlists: playlists).filter { !downloadedIDs.contains($0) && transfers[$0] == nil }
+        let missing = wanted.filter { !downloadedIDs.contains($0) && transfers[$0] == nil }
         guard !missing.isEmpty else { return }
         Self.log.info("Downloads: \(missing.count) songs added to albums, playlists and smart lists kept offline")
         waiting = requests(for: missing.sorted())
@@ -225,10 +230,35 @@ public final class DownloadsModel {
         content.rows(for: trackIDs).map { DownloadStore.Request($0) }
     }
 
+    private func removeSongsThatLeft(wanted: Set<String>) {
+        guard var songs = listSongs else {
+            listSongs = OfflineListSongs(ids: wanted)
+            return
+        }
+        let left = songs.update(wanted: wanted, downloaded: downloadedIDs)
+        listSongs = songs
+        guard !left.isEmpty else { return }
+        Self.log.info("Downloads: \(left.count) songs left the lists kept offline")
+        waiting.removeAll { left.contains($0.trackID) }
+        send { await $0.remove(left) }
+    }
+
+    private func keep(_ trackIDs: [String]) {
+        if var songs = listSongs {
+            _ = songs.update(wanted: songs.ids.union(trackIDs), downloaded: downloadedIDs)
+            listSongs = songs
+            saveKept()
+        }
+        download(trackIDs: trackIDs)
+    }
+
     private func release(_ trackIDs: [String]) {
-        let needed = wantedTrackIDs(playlists: playlistTrackIDs())
+        guard let playlists = playlistTrackIDs() else { return }
+        let needed = wantedTrackIDs(playlists: playlists)
         let ids = Set(trackIDs).subtracting(needed)
         guard !ids.isEmpty else { return }
+        listSongs?.forget(ids)
+        saveKept()
         waiting.removeAll { ids.contains($0.trackID) }
         send { await $0.remove(ids) }
     }
@@ -256,9 +286,9 @@ public final class DownloadsModel {
         smartPlaylists.definition(playlistID)?.trackIDs(in: content.tracks, now: Date()) ?? []
     }
 
-    private func playlistTrackIDs() -> [String: [String]] {
+    private func playlistTrackIDs() -> [String: [String]]? {
         let context = ModelContext(library.container)
-        let playlists = (try? context.fetch(FetchDescriptor<LibraryPlaylist>())) ?? []
+        guard let playlists = try? context.fetch(FetchDescriptor<LibraryPlaylist>()) else { return nil }
         return Dictionary(playlists.map { ($0.id, $0.trackIDs) }, uniquingKeysWith: { first, _ in first })
     }
 
@@ -351,11 +381,16 @@ public final class DownloadsModel {
         keptPlaylistIDs = Set(stored?["playlists"] as? [String] ?? [])
         keptSmartLists = Set((stored?["smartLists"] as? [String] ?? []).compactMap(SmartList.init(rawValue:)))
         keptSmartPlaylistIDs = Set(stored?["smartPlaylists"] as? [String] ?? [])
+        if let stored {
+            listSongs = (stored["songs"] as? [String]).map { OfflineListSongs(ids: Set($0)) }
+        } else {
+            listSongs = OfflineListSongs()
+        }
     }
 
     private func saveKept() {
         let key = Self.keptKey(library.location.serverID)
-        let kept = [
+        var kept = [
             "albums": keptAlbumIDs.sorted(),
             "playlists": keptPlaylistIDs.sorted(),
             "smartLists": keptSmartLists.map(\.rawValue).sorted(),
@@ -364,6 +399,7 @@ public final class DownloadsModel {
         if kept.values.allSatisfy(\.isEmpty) {
             defaults.removeObject(forKey: key)
         } else {
+            kept["songs"] = listSongs?.ids.sorted()
             defaults.set(kept, forKey: key)
         }
     }
