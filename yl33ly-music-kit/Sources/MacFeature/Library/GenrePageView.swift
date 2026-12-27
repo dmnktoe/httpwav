@@ -59,7 +59,7 @@ struct GenrePageView: View {
             Spacer(minLength: 0)
         }
         .modifier(DetailHeaderInsets())
-        .genreHeader(genre)
+        .coverHeader(.genre(genre), covers: session.covers)
     }
 
     private var counts: String {

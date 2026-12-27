@@ -12,12 +12,15 @@ static float speck(float2 cell) {
 }
 
 [[ stitchable ]] half4 coverGrain(
-    float2 position, half4 color, float2 size, float scale, float drift, float light, half4 near, half4 far
+    float2 position, half4 color, float2 size, float scale, float drift, float light, float fromTop, half4 near, half4 far
 ) {
     float2 pixel = floor(position * scale);
     float grain = speck(pixel) - 0.5;
-    float2 place = float2((position.x - size.x) / size.y, position.y / size.y);
-    float across = position.x / size.x;
+    float2 spot = fromTop > 0.5 ? float2(size.y - position.y, position.x) : position;
+    float2 extent = fromTop > 0.5 ? size.yx : size;
+    float unit = min(extent.x, extent.y);
+    float2 place = float2(spot.x - extent.x, spot.y) / unit;
+    float across = spot.x / extent.x;
 
     float bend = 0.34 * sin(place.y * 2.1 + place.x * 0.55 + drift) + 0.16 * sin(place.y * 3.4 - place.x * 1.1 + drift * 1.7);
     float flow = place.x + bend + grain * 0.22;

@@ -81,9 +81,13 @@ struct AlbumDetailScreen: View {
             }
     }
 
+    private var isSplit: Bool { sizeClass == .regular || verticalSizeClass == .compact }
+
+    private var backdrop: HeaderBackdrop.Source { .covers(album?.coverArt.map { [$0] } ?? []) }
+
     @ViewBuilder
     private var layout: some View {
-        if sizeClass == .regular || verticalSizeClass == .compact {
+        if isSplit {
             HStack(alignment: .top, spacing: 0) {
                 ScrollView {
                     header
@@ -91,6 +95,11 @@ struct AlbumDetailScreen: View {
                 }
                 .frame(width: coverMaximum + 2 * Spacing.xxl)
                 trackList(showsHeader: false)
+                    .scrollContentBackground(.hidden)
+            }
+            .background(alignment: .top) {
+                DetailHeroBackdrop(source: backdrop, covers: session.covers)
+                    .ignoresSafeArea(edges: .horizontal)
             }
         } else {
             trackList(showsHeader: true)
@@ -133,6 +142,7 @@ struct AlbumDetailScreen: View {
                 }
             }
             .listSectionSeparator(.hidden, edges: .bottom)
+            .listRowBackground(showsHeader ? nil : Color.clear)
         }
         .listStyle(.plain)
         .environment(\.defaultMinListRowHeight, 0)
@@ -207,7 +217,10 @@ struct AlbumDetailScreen: View {
     }
 
     private var header: some View {
-        DetailHero(title: album?.name ?? "", coverID: album?.coverArt, covers: session.covers) {
+        DetailHero(
+            title: album?.name ?? "", coverID: album?.coverArt,
+            backdrop: isSplit ? nil : backdrop, covers: session.covers
+        ) {
             Button { isShowingCover = true } label: {
                 CoverView(id: album?.coverArt, size: .large, covers: session.covers)
                     .clipShape(.rect(cornerRadius: Radius.artwork))
