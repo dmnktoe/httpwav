@@ -35,10 +35,10 @@ enum WatchCopy {
         String(localized: "Music plays on your iPhone. Bring it close to control it.", bundle: .module)
     }
     static var openOnPhone: String {
-        String(localized: "Open yl33ly Music on your iPhone to get started.", bundle: .module)
+        String(localized: "Open httpwav on your iPhone to get started.", bundle: .module)
     }
     static var signInOnPhone: String {
-        String(localized: "Sign in to your server in yl33ly Music on your iPhone.", bundle: .module)
+        String(localized: "Sign in to your server in httpwav on your iPhone.", bundle: .module)
     }
     static var emptyLibrary: String {
         String(localized: "Your library appears here after the first sync.", bundle: .module)

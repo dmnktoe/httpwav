@@ -82,12 +82,12 @@ jobs:
 
       - name: Package
         run: |
-          app="build/Build/Products/Release/yl33ly Music.app"
+          app="build/Build/Products/Release/httpwav.app"
           mkdir -p dist/updates dist/dmg
-          ditto -c -k --sequesterRsrc --keepParent "$app" "dist/updates/yl33ly-music-$VERSION.zip"
-          ditto "$app" "dist/dmg/yl33ly Music.app"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "dist/updates/httpwav-$VERSION.zip"
+          ditto "$app" "dist/dmg/httpwav.app"
           ln -s /Applications dist/dmg/Applications
-          hdiutil create -volname "yl33ly Music" -srcfolder dist/dmg -ov -format UDZO "dist/yl33ly-music-$VERSION.dmg"
+          hdiutil create -volname "httpwav" -srcfolder dist/dmg -ov -format UDZO "dist/httpwav-$VERSION.dmg"
 
       - name: Notarize
         if: env.DEVELOPER_ID_NAME != ''
@@ -96,15 +96,15 @@ jobs:
           NOTARY_TEAM_ID: ${{ secrets.NOTARY_TEAM_ID }}
           NOTARY_PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
         run: |
-          app="build/Build/Products/Release/yl33ly Music.app"
-          xcrun notarytool submit "dist/updates/yl33ly-music-$VERSION.zip" --wait \
+          app="build/Build/Products/Release/httpwav.app"
+          xcrun notarytool submit "dist/updates/httpwav-$VERSION.zip" --wait \
             --apple-id "$NOTARY_APPLE_ID" --team-id "$NOTARY_TEAM_ID" --password "$NOTARY_PASSWORD"
           xcrun stapler staple "$app"
-          rm "dist/updates/yl33ly-music-$VERSION.zip" "dist/yl33ly-music-$VERSION.dmg"
-          rm -rf "dist/dmg/yl33ly Music.app"
-          ditto -c -k --sequesterRsrc --keepParent "$app" "dist/updates/yl33ly-music-$VERSION.zip"
-          ditto "$app" "dist/dmg/yl33ly Music.app"
-          hdiutil create -volname "yl33ly Music" -srcfolder dist/dmg -ov -format UDZO "dist/yl33ly-music-$VERSION.dmg"
+          rm "dist/updates/httpwav-$VERSION.zip" "dist/httpwav-$VERSION.dmg"
+          rm -rf "dist/dmg/httpwav.app"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "dist/updates/httpwav-$VERSION.zip"
+          ditto "$app" "dist/dmg/httpwav.app"
+          hdiutil create -volname "httpwav" -srcfolder dist/dmg -ov -format UDZO "dist/httpwav-$VERSION.dmg"
 
       - name: Sign update and generate appcast
         if: env.SPARKLE == '1'
@@ -114,7 +114,7 @@ jobs:
           tools="build/SourcePackages/artifacts/sparkle/Sparkle/bin"
           notes="$(gh release view "$TAG" --json body --jq .body 2>/dev/null || true)"
           if [ -n "$notes" ]; then
-            gh api markdown -f text="$notes" -f mode=gfm > "dist/updates/yl33ly-music-$VERSION.html"
+            gh api markdown -f text="$notes" -f mode=gfm > "dist/updates/httpwav-$VERSION.html"
           fi
           printf '%s' "$SPARKLE_PRIVATE_KEY" | "$tools/generate_appcast" --ed-key-file - --embed-release-notes \
             --download-url-prefix "$DOWNLOAD_PREFIX" \
@@ -126,11 +126,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          assets=("dist/yl33ly-music-$VERSION.dmg" "dist/updates/yl33ly-music-$VERSION.zip")
+          assets=("dist/httpwav-$VERSION.dmg" "dist/updates/httpwav-$VERSION.zip")
           if [ -f dist/updates/appcast.xml ]; then assets+=(dist/updates/appcast.xml); fi
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" "${assets[@]}" --clobber
-            gh release edit "$TAG" --title "yl33ly Music for Mac $VERSION" --prerelease=false --latest
+            gh release edit "$TAG" --title "httpwav for Mac $VERSION" --prerelease=false --latest
           else
-            gh release create "$TAG" --title "yl33ly Music for Mac $VERSION" --generate-notes --latest "${assets[@]}"
+            gh release create "$TAG" --title "httpwav for Mac $VERSION" --generate-notes --latest "${assets[@]}"
           fi

@@ -23,28 +23,7 @@
         }
       }
     },
-    "yl33ly Music Song" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yl33ly-Music-Titel"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Canción de yl33ly Music"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Morceau yl33ly Music"
-          }
-        }
-      }
-    },
+    "httpwav Song" : {},
     "Search" : {
       "localizations" : {
         "de" : {

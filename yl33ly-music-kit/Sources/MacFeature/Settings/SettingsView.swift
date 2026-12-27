@@ -211,11 +211,11 @@ private struct LibrarySettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Check for Changes When Switching to yl33ly Music", isOn: $syncOnActivate)
+                Toggle("Check for Changes When Switching to httpwav", isOn: $syncOnActivate)
             } header: {
                 Text("Synchronization")
             } footer: {
-                Text("At most every five minutes. yl33ly Music always syncs at launch.")
+                Text("At most every five minutes. httpwav always syncs at launch.")
                     .fixedSize(horizontal: false, vertical: true)
             }
             Section {
@@ -247,7 +247,7 @@ private struct NotificationSettings: View {
                 Toggle("Notify Me About Problems in the Background", isOn: $backgroundNotifications)
                 Toggle("Show a Notification When the Song Changes", isOn: $songNotifications)
             } footer: {
-                Text("Only while yl33ly Music isn’t the active app. A failed sync or download shows a notification, and so does each new song, with a button for the next one.")
+                Text("Only while httpwav isn’t the active app. A failed sync or download shows a notification, and so does each new song, with a button for the next one.")
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -303,7 +303,7 @@ private struct PlaybackSettings: View {
             } header: {
                 Text("Remote Control")
             } footer: {
-                Text("yl33ly Music on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect.")
+                Text("httpwav on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect.")
                     .fixedSize(horizontal: false, vertical: true)
             }
             Section {
@@ -442,7 +442,7 @@ private struct StorageSettings: View {
             } header: {
                 Text("Covers")
             } footer: {
-                Text(app.coverPrefetchNote ?? String(localized: "After every sync, yl33ly Music downloads the artwork of all albums instead of waiting until you browse. The album grid and Cover Flow are complete right away, even without a connection."))
+                Text(app.coverPrefetchNote ?? String(localized: "After every sync, httpwav downloads the artwork of all albums instead of waiting until you browse. The album grid and Cover Flow are complete right away, even without a connection."))
                     .fixedSize(horizontal: false, vertical: true)
             }
             Section {

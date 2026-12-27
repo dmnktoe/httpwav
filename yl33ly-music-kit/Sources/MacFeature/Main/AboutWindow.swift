@@ -20,7 +20,7 @@ struct AboutWindow: View {
             emblem
                 .padding(.top, Spacing.xl)
             VStack(spacing: Spacing.xs) {
-                Text(verbatim: "yl33ly Music")
+                Text(verbatim: "httpwav")
                     .font(.title.weight(.bold))
                 Text("Version \(AppProfile.version) (\(build))")
                     .font(.callout)
@@ -130,7 +130,7 @@ struct AboutCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .appInfo) {
-            Button("About yl33ly Music") { openWindow(id: AboutWindow.id) }
+            Button("About httpwav") { openWindow(id: AboutWindow.id) }
             Button("Check for Updates…") { updater.checkForUpdates() }
                 .disabled(!updater.canCheck)
         }

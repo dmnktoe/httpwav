@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/icon-dark.png">
-  <img src="docs/icon.png" width="144" alt="yl33ly music icon">
+  <img src="docs/icon.png" width="144" alt="httpwav icon">
 </picture>
 
-# ⇝yl33ly music
+# ⇝httpwav
 
 ･ﾟ⋆ ♪ ♫ ･ﾟ⋆
 
@@ -29,7 +29,7 @@ your own library on the device: instant, offline, gapless.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/overview-dark.webp">
-  <img src="docs/overview-light.webp" alt="yl33ly music at a glance: cover flow, crossfade, the iphone remote, genres, statistics, synced lyrics, apple watch, widgets, the offline library, iphone, iphone duo, the equalizer, smart playlists and the miniplayer">
+  <img src="docs/overview-light.webp" alt="httpwav at a glance: cover flow, crossfade, the iphone remote, genres, statistics, synced lyrics, apple watch, widgets, the offline library, iphone, iphone duo, the equalizer, smart playlists and the miniplayer">
 </picture>
 
 ▰▰▰▱▱▱▰▰▰▱▱▱▰▰▰

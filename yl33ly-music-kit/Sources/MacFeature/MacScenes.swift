@@ -16,7 +16,7 @@ public struct MacScenes: Scene {
     }
 
     public var body: some Scene {
-        Window("yl33ly Music", id: "main") {
+        Window("httpwav", id: "main") {
             RootView()
                 .environment(app)
                 .environment(\.playButtonTint, playButtonTint)
@@ -108,7 +108,7 @@ public struct MacScenes: Scene {
         .defaultLaunchBehavior(.suppressed)
         .commandsRemoved()
 
-        Window("About yl33ly Music", id: AboutWindow.id) {
+        Window("About httpwav", id: AboutWindow.id) {
             AboutWindow()
                 .tint(Palette.accent)
         }

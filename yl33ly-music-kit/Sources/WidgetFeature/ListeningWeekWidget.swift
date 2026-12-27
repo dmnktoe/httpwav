@@ -35,7 +35,7 @@ struct ListeningWeekWidgetView: View {
     }
 
     private var empty: some View {
-        Text("Open yl33ly Music to see your listening time.", bundle: .module)
+        Text("Open httpwav to see your listening time.", bundle: .module)
             .font(.caption)
             .lineLimit(3)
     }

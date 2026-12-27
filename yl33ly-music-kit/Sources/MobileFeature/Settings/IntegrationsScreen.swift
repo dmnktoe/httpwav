@@ -33,7 +33,7 @@ struct IntegrationsScreen: View {
             } header: {
                 Text("Outside Services")
             } footer: {
-                Text("Everything else in yl33ly Music works without these services. Turning one off stops its requests right away.")
+                Text("Everything else in httpwav works without these services. Turning one off stops its requests right away.")
             }
             Section {
                 Toggle("Show New Releases on Home", isOn: $showsNewReleases)

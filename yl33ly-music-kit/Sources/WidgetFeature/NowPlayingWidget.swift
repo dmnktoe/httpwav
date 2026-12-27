@@ -11,7 +11,7 @@ public struct NowPlayingWidget: Widget {
             NowPlayingWidgetView(entry: entry)
         }
         .configurationDisplayName(String(localized: "Now Playing", bundle: .module))
-        .description(String(localized: "The song yl33ly Music is playing, with the albums you played last.", bundle: .module))
+        .description(String(localized: "The song httpwav is playing, with the albums you played last.", bundle: .module))
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }
