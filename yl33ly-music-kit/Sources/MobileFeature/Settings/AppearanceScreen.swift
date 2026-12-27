@@ -19,6 +19,7 @@ struct AppearanceScreen: View {
             appearanceSection
             headerSection
             playButtonSection
+            listSection
         }
         .navigationTitle("Appearance")
         .navigationBarTitleDisplayMode(.inline)
@@ -31,8 +32,6 @@ struct AppearanceScreen: View {
                 Text("Plain").tag(false)
             }
             Toggle("Compact Headers", isOn: $usesCompactHeaders)
-            Toggle("Podium in Most Played", isOn: $showsPodium)
-            Toggle("Moods and Genres in Favorites", isOn: $showsFavoriteFilters)
         } header: {
             Text("Headers")
         } footer: {
@@ -51,6 +50,17 @@ struct AppearanceScreen: View {
             Text("Play Buttons")
         } footer: {
             Text("“Cover” takes the colour from the artwork of the album or playlist. Artist and genre pages have no cover to take a colour from.")
+        }
+    }
+
+    private var listSection: some View {
+        Section {
+            Toggle("Podium in Most Played", isOn: $showsPodium)
+            Toggle("Moods and Genres in Favorites", isOn: $showsFavoriteFilters)
+        } header: {
+            Text("Lists")
+        } footer: {
+            Text("The podium shows your top three songs. Moods and genres filter your favorites and appear once at least three songs, but not all of them, share one.")
         }
     }
 

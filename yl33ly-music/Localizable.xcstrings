@@ -3836,6 +3836,7 @@
         }
       }
     },
+    "Lists" : {},
     "Load Moods for Filters" : {
 
     },
@@ -17137,6 +17138,7 @@
         }
       }
     },
+    "The podium shows your top three songs. Moods and genres filter your favorites and appear once at least three songs, but not all of them, share one." : {},
     "The queue and the position move along, and the Mac pauses." : {
       "localizations" : {
         "de" : {
