@@ -46,9 +46,10 @@ private struct PlaylistHeroBar: ViewModifier {
 
     @State private var isPastHero = false
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.usesCompactHeaders) private var usesCompactHeaders
 
     func body(content: Content) -> some View {
-        let threshold = DetailHeroMetrics.coverSide(verticalSizeClass) + Spacing.xl
+        let threshold = DetailHeroMetrics.coverSide(verticalSizeClass, isCompact: usesCompactHeaders) + Spacing.xl
         content
             .scrollEdgeEffectStyle(.soft, for: .top)
             .onScrollGeometryChange(for: Bool.self) { geometry in

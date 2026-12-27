@@ -101,6 +101,7 @@ struct AlbumDetailScreen: View {
                 DetailHeroBackdrop(source: backdrop, covers: session.covers)
                     .ignoresSafeArea(edges: .horizontal)
             }
+            .environment(\.usesCompactHeaders, false)
         } else {
             trackList(showsHeader: true)
         }
@@ -208,7 +209,6 @@ struct AlbumDetailScreen: View {
             } label: {
                 Text(album.artist)
                     .foregroundStyle(.tint)
-                    .multilineTextAlignment(.center)
             }
             .menuIndicator(.hidden)
         }

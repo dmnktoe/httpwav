@@ -18,14 +18,19 @@ struct DetailHero<Cover: View, Details: View, Buttons: View>: View {
 
     @State private var coverAccent: CoverAccent?
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.usesCompactHeaders) private var isCompact
 
     var body: some View {
         VStack(spacing: Spacing.xl) {
-            VStack(spacing: Spacing.l) {
+            let summary = isCompact
+                ? AnyLayout(HStackLayout(spacing: Spacing.l))
+                : AnyLayout(VStackLayout(spacing: Spacing.l))
+            summary {
                 cover
                     .elevation(.tile)
-                    .frame(maxWidth: DetailHeroMetrics.coverSide(verticalSizeClass))
-                DetailHeadline(title: title) { details }
+                    .frame(maxWidth: DetailHeroMetrics.coverSide(verticalSizeClass, isCompact: isCompact))
+                    .layoutPriority(isCompact ? 1 : 0)
+                DetailHeadline(title: title, isCompact: isCompact) { details }
             }
             buttons(accentColor)
                 .frame(maxWidth: DetailHeroMetrics.buttonsMaxWidth)
@@ -64,6 +69,7 @@ struct DetailHeroBackdrop: View {
     var coverAspect: CGFloat = 1
 
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.usesCompactHeaders) private var isCompact
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
 
     var body: some View {
@@ -74,7 +80,7 @@ struct DetailHeroBackdrop: View {
         }
     }
 
-    private var coverHeight: CGFloat { DetailHeroMetrics.coverSide(verticalSizeClass) / coverAspect }
+    private var coverHeight: CGFloat { DetailHeroMetrics.coverSide(verticalSizeClass, isCompact: isCompact) / coverAspect }
 }
 
 enum DetailHeroMetrics {
@@ -83,8 +89,9 @@ enum DetailHeroMetrics {
     static let backdropReach: CGFloat = 260
     static let backdropFade: CGFloat = 100
 
-    static func coverSide(_ verticalSizeClass: UserInterfaceSizeClass?) -> CGFloat {
-        verticalSizeClass == .compact ? CoverMetric.portrait : CoverMetric.header
+    static func coverSide(_ verticalSizeClass: UserInterfaceSizeClass?, isCompact: Bool) -> CGFloat {
+        guard !isCompact else { return CoverMetric.shelf }
+        return verticalSizeClass == .compact ? CoverMetric.portrait : CoverMetric.header
     }
 }
 #endif

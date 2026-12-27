@@ -69,6 +69,7 @@ struct AlbumGridScreen: View {
     @State private var mosaic: [String]?
     @State private var genreTracks = GenreTracks()
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.usesCompactHeaders) private var usesCompactHeaders
 
     private nonisolated struct GenreTracks: Sendable {
         var ids: [String] = []
@@ -178,7 +179,7 @@ struct AlbumGridScreen: View {
 
     private var titleThreshold: CGFloat {
         guard showsGenreHero else { return heroHeight * Self.heroTitleThreshold }
-        return DetailHeroMetrics.coverSide(verticalSizeClass) / GenreArtworkView.aspect + Spacing.xl
+        return DetailHeroMetrics.coverSide(verticalSizeClass, isCompact: usesCompactHeaders) / GenreArtworkView.aspect + Spacing.xl
     }
 
     private var grid: some View {
