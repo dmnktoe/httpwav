@@ -68,7 +68,7 @@ struct CollectionCard<PlayIntent: AppIntent, Badge: View>: View {
 
     private static var titleScale: CGFloat { 0.8 }
     private static var controlHeight: CGFloat { 28 }
-    private static var markHeight: CGFloat { 14 }
+    private static var markHeight: CGFloat { 12 }
 }
 
 struct CoverWall: View {
@@ -128,7 +128,7 @@ struct AccessoryCard: View {
     }
 
     private static let titleScale: CGFloat = 0.8
-    private static let markHeight: CGFloat = 11
+    private static let markHeight: CGFloat = 9
 }
 
 struct CollectionHint: View {

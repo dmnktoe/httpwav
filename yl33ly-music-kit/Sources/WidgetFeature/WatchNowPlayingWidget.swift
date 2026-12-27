@@ -157,9 +157,9 @@ struct WatchNowPlayingWidgetView: View {
     }
 
     private static let appName = "httpwav"
-    private static let circularMark: CGFloat = 20
-    private static let cornerMark: CGFloat = 16
-    private static let rectangularMark: CGFloat = 26
+    private static let circularMark: CGFloat = 15
+    private static let cornerMark: CGFloat = 12
+    private static let rectangularMark: CGFloat = 20
     private static let control: CGFloat = 34
 }
 #endif
