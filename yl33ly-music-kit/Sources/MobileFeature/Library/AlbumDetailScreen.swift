@@ -15,7 +15,6 @@ struct AlbumDetailScreen: View {
     @Environment(Navigator.self) private var navigator: Navigator?
     @State private var tracks: [TrackRow] = []
     @State private var isReady = false
-    @State private var coverAccent: CoverAccent?
     @State private var missingTracks = MissingTracksLookup()
     @State private var isShowingCover = false
     @AppStorage(SettingsKey.usesMusicBrainz, store: AppProfile.defaults) private var usesMusicBrainz = true
@@ -103,7 +102,7 @@ struct AlbumDetailScreen: View {
             if showsHeader {
                 Section {
                     header
-                        .frame(maxWidth: .infinity)
+                        .listRowInsets(EdgeInsets())
                         .listRowSeparator(.hidden)
                         .listRowBackground(Color.clear)
                 }
@@ -208,29 +207,23 @@ struct AlbumDetailScreen: View {
     }
 
     private var header: some View {
-        VStack(spacing: Spacing.m) {
+        DetailHero(title: album?.name ?? "", coverID: album?.coverArt, covers: session.covers) {
             Button { isShowingCover = true } label: {
                 CoverView(id: album?.coverArt, size: .large, covers: session.covers)
-                    .frame(maxWidth: coverMaximum)
                     .clipShape(.rect(cornerRadius: Radius.artwork))
                     .matchedTransitionSource(id: albumID, in: coverTransition)
             }
             .buttonStyle(PressStyle())
             .disabled(album?.coverArt == nil)
             .accessibilityLabel(Text("Show Cover"))
-            .elevation(.artwork)
-            .padding(.horizontal, Spacing.xxl)
-            .padding(.top, Spacing.s)
-
-            DetailHeadline(title: album?.name ?? "") {
-                if let album {
-                    artistLine(album)
-                    Text(details(of: album))
-                }
+        } details: {
+            if let album {
+                artistLine(album)
+                Text(details(of: album))
             }
-
+        } buttons: { tint in
             PlayShuffleButtons(
-                emphasis: .tinted(accentColor),
+                emphasis: .tinted(tint),
                 isPlaying: playback.track?.albumID == albumID && playback.isPlaying,
                 play: {
                     if playback.track?.albumID == albumID {
@@ -243,24 +236,7 @@ struct AlbumDetailScreen: View {
             )
             .disabled(tracks.isEmpty)
         }
-        .padding(.bottom, Spacing.s)
-        .tint(accentColor)
-        .animation(Motion.standard, value: coverAccent)
-        .task(id: album?.coverArt) {
-            guard let id = album?.coverArt,
-                  let image = try? await session.covers.image(id: id, size: .large) else { return }
-            let accent = await CoverAccent.extract(from: image)
-            guard !Task.isCancelled else { return }
-            coverAccent = accent
-        }
-    }
-
-    private var accentColor: Color {
-        switch coverAccent {
-        case .color(let color, _): color
-        case .monochrome: Color.primary
-        case nil: Palette.accent
-        }
+        .padding(.bottom, Spacing.l)
     }
 
     private var downloadButton: some View {

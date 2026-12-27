@@ -17,7 +17,7 @@ struct TrackFacetBar: View {
             .padding(.vertical, Spacing.xs)
         }
         .scrollIndicators(.hidden)
-        .contentMargins(.horizontal, PlaylistHeroMetrics.margin, for: .scrollContent)
+        .contentMargins(.horizontal, DetailHeroMetrics.margin, for: .scrollContent)
         .sensoryFeedback(.selection, trigger: filter.selection)
     }
 

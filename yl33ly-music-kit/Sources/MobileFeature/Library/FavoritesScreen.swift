@@ -14,7 +14,6 @@ struct FavoritesScreen: View {
     @State private var arrangement = FavoritesArrangement()
     @State private var isReady = false
     @State private var filter = TrackFacetFilter()
-    @State private var heroFrame = PlaylistHeroFrame()
     @AppStorage(SettingsKey.showsFavoriteFilters, store: AppProfile.defaults) private var showsFilters = true
 
     private struct Inputs: Equatable {
@@ -55,7 +54,7 @@ struct FavoritesScreen: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .playlistHeroBar(title: SmartList.favorites.title, hasHero: !rows.isEmpty, frame: $heroFrame)
+        .playlistHeroBar(title: SmartList.favorites.title, hasHero: !rows.isEmpty)
         .toolbar {
             if !rows.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -100,7 +99,7 @@ struct FavoritesScreen: View {
     private func hero(_ shown: [TrackRow]) -> some View {
         PlaylistHero(
             title: SmartList.favorites.title, details: summary(shown), coverIDs: PlaylistArtwork.coverIDs(of: rows),
-            trackIDs: shown.map(\.id), session: session, frame: heroFrame, accent: Palette.favorite,
+            trackIDs: shown.map(\.id), session: session, accent: Palette.favorite,
             bottomInset: offersFilters ? Spacing.s : Spacing.l
         )
     }

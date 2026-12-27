@@ -10,7 +10,6 @@ struct TopSongsScreen: View {
     let smartLists: SmartLists
 
     @State private var ranking = PlayRanking.songs
-    @State private var heroFrame = PlaylistHeroFrame()
     @AppStorage(SettingsKey.showsPodium, store: AppProfile.defaults) private var showsPodium = false
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(Navigator.self) private var navigator: Navigator?
@@ -39,7 +38,7 @@ struct TopSongsScreen: View {
                     if offersArtists {
                         rankingPicker
                             .listRowInsets(EdgeInsets(
-                                top: 0, leading: PlaylistHeroMetrics.margin, bottom: 0, trailing: PlaylistHeroMetrics.margin
+                                top: 0, leading: DetailHeroMetrics.margin, bottom: 0, trailing: DetailHeroMetrics.margin
                             ))
                             .listRowSeparator(.hidden)
                             .listRowBackground(Color.clear)
@@ -58,7 +57,7 @@ struct TopSongsScreen: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .playlistHeroBar(title: SmartList.mostPlayed.title, hasHero: !rows.isEmpty, frame: $heroFrame)
+        .playlistHeroBar(title: SmartList.mostPlayed.title, hasHero: !rows.isEmpty)
         .overlay {
             if rows.isEmpty {
                 ContentUnavailableView(
@@ -94,7 +93,7 @@ struct TopSongsScreen: View {
             }
             .buttonStyle(PressStyle())
             .trackActions(track, session: session)
-            .listRowInsets(EdgeInsets(top: 0, leading: PlaylistHeroMetrics.margin, bottom: 0, trailing: PlaylistHeroMetrics.margin))
+            .listRowInsets(EdgeInsets(top: 0, leading: DetailHeroMetrics.margin, bottom: 0, trailing: DetailHeroMetrics.margin))
             .listRowBackground(Color.clear)
         }
     }
@@ -116,7 +115,7 @@ struct TopSongsScreen: View {
             }
             .buttonStyle(PressStyle())
             .contextMenu { TopArtistMenu(artist: artist, session: session) }
-            .listRowInsets(EdgeInsets(top: 0, leading: PlaylistHeroMetrics.margin, bottom: 0, trailing: PlaylistHeroMetrics.margin))
+            .listRowInsets(EdgeInsets(top: 0, leading: DetailHeroMetrics.margin, bottom: 0, trailing: DetailHeroMetrics.margin))
             .listRowBackground(Color.clear)
         }
     }
@@ -137,7 +136,7 @@ struct TopSongsScreen: View {
     private func hero(_ rows: [TrackRow]) -> some View {
         PlaylistHero(
             title: SmartList.mostPlayed.title, details: summary(rows), coverIDs: PlaylistArtwork.coverIDs(of: rows),
-            trackIDs: rows.map(\.id), session: session, frame: heroFrame
+            trackIDs: rows.map(\.id), session: session
         )
     }
 

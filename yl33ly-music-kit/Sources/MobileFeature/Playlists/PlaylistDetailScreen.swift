@@ -13,7 +13,6 @@ struct PlaylistDetailScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var entries: [Entry] = []
     @State private var editMode = EditMode.inactive
-    @State private var heroFrame = PlaylistHeroFrame()
     @State private var isRenaming = false
     @State private var newName = ""
 
@@ -64,7 +63,7 @@ struct PlaylistDetailScreen: View {
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .refreshable { await app.refreshAndWait() }
-        .playlistHeroBar(title: title, hasHero: !entries.isEmpty, frame: $heroFrame)
+        .playlistHeroBar(title: title, hasHero: !entries.isEmpty)
         .environment(\.editMode, $editMode)
         .toolbar {
             if editMode.isEditing {
@@ -117,7 +116,7 @@ struct PlaylistDetailScreen: View {
             title: title,
             badge: summary?.mix == nil ? nil : PlaylistHero.Badge(title: "Made for You", systemImage: "wand.and.stars"),
             details: details, coverIDs: PlaylistArtwork.coverIDs(of: entries.lazy.map(\.row)),
-            trackIDs: entryTrackIDs, session: session, frame: heroFrame
+            trackIDs: entryTrackIDs, session: session
         )
     }
 

@@ -101,6 +101,7 @@ The widgets cannot read the app's colour sets, so their brand gradient lives in 
 | `CoverMetric.tileMinimum` | 150 |
 | `CoverMetric.portrait` | 180 |
 | `CoverMetric.tileMaximum` | 220 |
+| `CoverMetric.header` | 240 |
 | `CoverMetric.heroMaximum` | 340 |
 
 ## Text sizes

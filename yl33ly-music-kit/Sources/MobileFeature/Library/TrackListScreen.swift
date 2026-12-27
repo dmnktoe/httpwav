@@ -57,7 +57,6 @@ struct TrackListScreen: View {
     @State private var sections: [LetterSection<TrackRow>] = []
     @State private var isReady = false
     @State private var query = ""
-    @State private var heroFrame = PlaylistHeroFrame()
 
     private struct Inputs: Equatable {
         var revision: Int
@@ -102,7 +101,7 @@ struct TrackListScreen: View {
         if isPlaylist {
             list
                 .scrollContentBackground(.hidden)
-                .playlistHeroBar(title: shownTitle, hasHero: !rows.isEmpty, frame: $heroFrame)
+                .playlistHeroBar(title: shownTitle, hasHero: !rows.isEmpty)
         } else {
             list
                 .librarySearch($query, prompt: isLibrary ? "Search Songs" : nil)
@@ -113,7 +112,7 @@ struct TrackListScreen: View {
     private var hero: some View {
         PlaylistHero(
             title: shownTitle, details: details, coverIDs: PlaylistArtwork.coverIDs(of: rows),
-            trackIDs: rows.map(\.id), session: session, frame: heroFrame
+            trackIDs: rows.map(\.id), session: session
         )
     }
 
