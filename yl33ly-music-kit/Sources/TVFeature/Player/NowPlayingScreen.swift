@@ -92,7 +92,7 @@ private struct TrackStage: View {
     private var titles: some View {
         VStack(spacing: Spacing.xs) {
             Text(verbatim: track.title)
-                .font(.headline)
+                .headlineText(size: TextSize.headline)
             Text(verbatim: [track.artist, track.album].filter { !$0.isEmpty }.joined(separator: " — "))
                 .font(.callout)
                 .foregroundStyle(.secondary)
@@ -193,7 +193,7 @@ private struct RadioStage: View {
                 .elevation(.artwork)
             VStack(spacing: Spacing.xs) {
                 Text(verbatim: radio.station?.name ?? "")
-                    .font(.headline)
+                    .headlineText(size: TextSize.headline)
                 Text(verbatim: radio.streamTitle ?? radio.statusText)
                     .font(.callout)
                     .foregroundStyle(.secondary)

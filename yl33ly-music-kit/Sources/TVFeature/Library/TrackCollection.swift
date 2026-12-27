@@ -43,7 +43,7 @@ struct TrackCollection<Artwork: View>: View {
                 .elevation(.artwork)
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text(verbatim: title)
-                    .font(.headline)
+                    .headlineText(size: TextSize.headline)
                     .lineLimit(2)
                 if !subtitle.isEmpty {
                     Text(verbatim: subtitle)
@@ -186,7 +186,7 @@ struct TrackLine: View {
                             .background(.black.opacity(Self.currentDim))
                     }
                 }
-                .clipShape(.rect(cornerRadius: Radius.tile, style: .continuous))
+                .clipShape(.rect(cornerRadius: Radius.thumbnail, style: .continuous))
         }
     }
 

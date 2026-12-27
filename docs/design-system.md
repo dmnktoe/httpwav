@@ -1,6 +1,6 @@
 # Design system
 
-The values and shared views that give yl33ly Music one look on the Mac, iPhone and iPad, and on its website.
+The values and shared views that give yl33ly Music one look on the Mac, iPhone, iPad and Apple TV, and on its website.
 
 | Layer | Where | Contents |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ The values and shared views that give yl33ly Music one look on the Mac, iPhone a
 | Tokens | `yl33ly-music-kit/Sources/Tokens/` | `GeneratedTokens.swift` holds the values; `Palette.swift` and `Tokens.swift` add what only SwiftUI knows, such as system colours and animation curves |
 | Colour sets | `yl33ly-music/Assets.xcassets/` | generated; colours that differ between light and dark |
 | Website | `docs/tokens.css` | generated; the values as CSS variables, used by `docs/landing.css` |
-| Components | `yl33ly-music-kit/Sources/DesignSystem/` | views both apps share |
+| Components | `yl33ly-music-kit/Sources/DesignSystem/` | views the apps share |
 
 Views use a token instead of a raw number unless the value is genuinely one-off.
 
@@ -111,9 +111,9 @@ Text uses the system styles (`.body`, `.callout`, `.caption`, …) and `CardFont
 | Token | Points | Used for |
 | --- | --- | --- |
 | `TextSize.figure` | 34 | numbers in the statistics and of a server, the welcome |
-| `TextSize.headline` | 38 | headlines of the large cards on Home, names of albums, playlists and artists on the Mac, names of genres on all devices |
+| `TextSize.headline` | 38 | headlines of the large cards on Home, names of albums, playlists and artists on the Mac, names of genres on all devices; names of albums, playlists and the playing song on the Apple TV |
 | `TextSize.statementCompact` | 44 | the listening time in the statistics on the iPhone |
-| `TextSize.statement` | 68 | the listening time in the statistics on the Mac and iPad |
+| `TextSize.statement` | 68 | the listening time in the statistics on the Mac and iPad, the name of an artist on the Apple TV |
 
 ## Elevation
 
@@ -145,7 +145,7 @@ Every animation steps aside for Reduce Motion.
 
 ## Components
 
-`DesignSystem` holds the views both apps share. The ones most screens are built from:
+`DesignSystem` holds the views the apps share. The ones most screens are built from:
 
 | View | Purpose |
 | --- | --- |

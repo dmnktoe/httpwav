@@ -30,7 +30,7 @@ struct CardLabel<Artwork: View>: View {
 
 extension View {
     func cardArtwork() -> some View {
-        clipShape(.rect(cornerRadius: TVMetric.cardRadius, style: .continuous))
+        clipShape(.rect(cornerRadius: Radius.artwork, style: .continuous))
     }
 }
 

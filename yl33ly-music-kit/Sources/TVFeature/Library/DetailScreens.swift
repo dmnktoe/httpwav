@@ -3,6 +3,7 @@ import DesignSystem
 import LibraryStore
 import yl33lyMusicCore
 import SwiftUI
+import Tokens
 
 struct AlbumScreen: View {
     let session: AppModel.Session
@@ -123,7 +124,7 @@ struct ArtistScreen: View {
                 .frame(width: TVMetric.card, height: TVMetric.card)
             VStack(alignment: .leading, spacing: TVMetric.cardGap) {
                 Text(verbatim: page.artist.name.isEmpty ? String(localized: "Unknown Artist") : page.artist.name)
-                    .font(.title2.weight(.semibold))
+                    .headlineText(size: TextSize.statement)
                     .lineLimit(2)
                 PlayButtons(session: session, trackIDs: page.trackIDs)
             }

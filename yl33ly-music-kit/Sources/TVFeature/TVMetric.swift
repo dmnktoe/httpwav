@@ -5,7 +5,6 @@ enum TVMetric {
     static let card: CGFloat = 260
     static let cardGap: CGFloat = 48
     static let sectionGap: CGFloat = 56
-    static let cardRadius: CGFloat = 16
     static let rowCover: CGFloat = 72
     static let rowNumber: CGFloat = 56
     static let headerColumn: CGFloat = 440
