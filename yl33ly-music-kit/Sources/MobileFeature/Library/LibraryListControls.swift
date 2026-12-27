@@ -7,11 +7,43 @@ import yl33lyMusicCore
 
 nonisolated protocol SortOption: CaseIterable, Identifiable, RawRepresentable<String> where AllCases: RandomAccessCollection {
     var title: String { get }
+    var systemImage: String { get }
 }
 
-extension AlbumGridScreen.Order: SortOption {}
-extension TrackListScreen.Order: SortOption {}
-extension FavoritesArrangement.Order: SortOption {}
+nonisolated extension AlbumGridScreen.Order: SortOption {
+    var systemImage: String {
+        switch self {
+        case .artist: "music.mic"
+        case .name: "square.stack"
+        case .year: "calendar"
+        case .dateAdded: "clock"
+        }
+    }
+}
+
+nonisolated extension TrackListScreen.Order: SortOption {
+    var systemImage: String {
+        switch self {
+        case .title: "music.note"
+        case .artist: "music.mic"
+        case .album: "square.stack"
+        case .dateAdded: "clock"
+        case .playCount: "chart.bar"
+        }
+    }
+}
+
+nonisolated extension FavoritesArrangement.Order: SortOption {
+    var systemImage: String {
+        switch self {
+        case .dateStarred: "heart"
+        case .title: "music.note"
+        case .artist: "music.mic"
+        case .album: "square.stack"
+        case .playCount: "chart.bar"
+        }
+    }
+}
 
 struct SortPicker<Option: SortOption>: View {
     @Binding var selection: String
@@ -20,7 +52,7 @@ struct SortPicker<Option: SortOption>: View {
     var body: some View {
         Picker("Sort By", systemImage: SortMenu<Option>.systemImage, selection: $selection) {
             ForEach(options.allCases) { option in
-                Text(option.title).tag(option.rawValue)
+                Label(option.title, systemImage: option.systemImage).tag(option.rawValue)
             }
         }
     }
