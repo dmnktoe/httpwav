@@ -26,18 +26,15 @@
 
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav glass" data-nav>
+  <header class="nav glass" data-nav data-tone="dark">
     <a class="nav__brand" href="#top">
       <img src="media/icon.webp" width="30" height="30" alt="">
       <span>httpwav</span>
     </a>
     <nav class="nav__links" aria-label="Sections">
       <a href="#pro">Pro</a>
-      <a href="#highlights">Highlights</a>
       <a href="#mac">Mac</a>
       <a href="#iphone">iPhone</a>
-      <a href="#playback">Playback</a>
-      <a href="#library">Library</a>
       <a href="#features">Features</a>
       <a href="#questions">Questions</a>
     </nav>
@@ -45,21 +42,22 @@
   </header>
 
   <main id="main">
-    <section class="tile tile--white hero" id="top" data-tone="page">
+    <section class="tile hero" id="top" data-tone="dark">
       <div class="hero__copy">
-        <p class="eyebrow" data-reveal>httpwav</p>
+        <img class="hero__icon" src="media/icon.webp" width="140" height="140" alt="" data-reveal>
         <h1 data-reveal style="--i: 1">The pro library <em>for your music.</em></h1>
         <p class="lead" data-reveal style="--i: 2">Manage your whole collection, down to every file. On Mac, iPhone, iPad and Apple Watch.</p>
         <div class="actions" data-reveal style="--i: 3">
-          <a class="button" href="#buy">Buy once</a>
-          <a class="button button--ghost" href="#pro">See what it does</a>
+          <a class="button button--light" href="#buy">Buy once for €3.99</a>
+          <a class="button glass" data-tone="dark" href="#pro">See what it does</a>
         </div>
-        <p class="fine" data-reveal style="--i: 4">Needs a Navidrome server with your music on it.</p>
+        <p class="fine" data-reveal style="--i: 4">Launch price until March 1, 2027, then €7.99. Needs a Navidrome server with your music on it.</p>
       </div>
-      <picture class="hero__render" data-scroll>
-        <source media="(prefers-color-scheme: dark)" srcset="media/mac-home-dark.webp">
-        <img src="media/mac-home-light.webp" width="3200" height="1900" alt="The home page of httpwav on the Mac" fetchpriority="high">
-      </picture>
+      <div class="hero__stage" data-scroll>
+        <svg class="hero__wave" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M7.5 200v121M22.5 146v229M37.5 180v161M52.5 174v172M67.5 114v292M82.5 144v232M97.5 108v304M112.5 127v267M127.5 65v390M142.5 42v435M157.5 121v278M172.5 115v290M187.5 182v156M202.5 163v194M217.5 155v210M232.5 180v160M247.5 96v329M262.5 119v282M277.5 129v262M292.5 176v169M307.5 151v219M322.5 191v137M337.5 208v103M352.5 183v154M367.5 193v134M382.5 198v124M397.5 185v149M412.5 219v82M427.5 192v136M442.5 211v98M457.5 214v93M472.5 224v72M487.5 240v41M502.5 236v49M517.5 238v44M532.5 235v51M547.5 232v57M562.5 237v46M577.5 238v43M592.5 250v19M607.5 245v30M622.5 251v18M637.5 247v26M652.5 242v37M667.5 245v30M682.5 238v45M697.5 243v35M712.5 242v36M727.5 242v37M742.5 246v28M757.5 240v39M772.5 250v21M787.5 248v23M802.5 239v41M817.5 253v15M832.5 241v39M847.5 243v34M862.5 236v48M877.5 239v42M892.5 242v35M907.5 245v31M922.5 242v37M937.5 230v61M952.5 225v70M967.5 212v95M982.5 196v129M997.5 229v62M1012.5 201v118M1027.5 217v86M1042.5 197v126M1057.5 202v115M1072.5 210v100M1087.5 164v192M1102.5 158v204M1117.5 180v161M1132.5 166v188M1147.5 144v233M1162.5 113v295M1177.5 202v117M1192.5 191v137M1207.5 152v217M1222.5 201v119M1237.5 145v231M1252.5 111v298M1267.5 39v441M1282.5 74v371M1297.5 137v246M1312.5 130v260M1327.5 159v201M1342.5 101v318M1357.5 155v211M1372.5 119v283M1387.5 80v360M1402.5 172v177M1417.5 180v159M1432.5 186v148"/></svg>
+        <img class="hero__mac" src="media/mac-home-dark.webp" width="3200" height="1900" alt="The home page of httpwav on the Mac" fetchpriority="high">
+        <img class="hero__phone" src="media/ios-player-dark.webp" width="540" height="1174" alt="The player of httpwav on the iPhone">
+      </div>
     </section>
 
     <section class="tile tile--black pro" id="pro" data-tone="dark">
@@ -464,15 +462,15 @@
         <div class="offer" data-reveal>
           <div class="offer__copy">
             <img src="media/icon.webp" width="140" height="140" loading="lazy" alt="">
-            <h2 class="headline">Buy it once. <em>Keep it.</em></h2>
-            <p class="offer__price">€4.99</p>
-            <p class="fine">Coming to the App Store. Prices differ by country.</p>
+            <h2 class="headline">Pay once. <em>Every update included.</em></h2>
+            <p class="offer__price">€3.99 <span>until March 1, 2027, then €7.99</span></p>
+            <p class="fine">Launch price. Coming to the App Store. Prices differ by country.</p>
           </div>
           <ul class="offer__list">
             <li><strong>Mac</strong> The full library manager</li>
             <li><strong>iPhone and iPad</strong> The library, the player and a remote for the Mac</li>
             <li><strong>Apple Watch</strong> Your library and the controls</li>
-            <li><strong>Every feature</strong> No subscription, no in-app purchases</li>
+            <li><strong>Every feature</strong> Today’s and the ones in later updates, without a subscription or in-app purchases</li>
           </ul>
         </div>
       </div>
@@ -496,7 +494,7 @@
           </details>
           <details name="questions">
             <summary>Is there a subscription?</summary>
-            <p>No. You pay once, every feature is included, and nothing is sold inside the app.</p>
+            <p>No. You pay once. Every feature and every update is included, and nothing is sold inside the app.</p>
           </details>
           <details name="questions">
             <summary>Does it work without a connection?</summary>
