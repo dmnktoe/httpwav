@@ -52,6 +52,20 @@ enum WatchCopy {
         String(localized: "\(count) songs", bundle: .module)
     }
 
+    static var keepOnWatch: String { String(localized: "Keep on Watch", bundle: .module) }
+    static var onThisWatch: String { String(localized: "On This Watch", bundle: .module) }
+    static var removeFromWatch: String { String(localized: "Remove from Watch", bundle: .module) }
+
+    static func size(_ bytes: Int) -> String {
+        Int64(bytes).formatted(.byteCount(style: .file))
+    }
+
+    static func kept(_ progress: WatchShelf.Progress, isReachable: Bool) -> String {
+        if progress.isComplete { return size(progress.bytes) }
+        guard isReachable || progress.stored > 0 else { return String(localized: "Waiting for iPhone", bundle: .module) }
+        return String(localized: "\(progress.stored) of \(progress.total) songs", bundle: .module)
+    }
+
     static func more(_ count: Int) -> String {
         String(localized: "… and \(count) more", bundle: .module)
     }

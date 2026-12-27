@@ -20,6 +20,7 @@ public final class WatchModel {
     private var prediction: WatchPlayer?
 
     @ObservationIgnored let covers: WatchCovers
+    @ObservationIgnored let songs: WatchSongs
     @ObservationIgnored private let link: WatchSessionLink
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var isStarted = false
@@ -31,9 +32,11 @@ public final class WatchModel {
     @ObservationIgnored private var hasShared = false
 
     public init() {
-        let link = WatchSessionLink()
+        let folder = WatchSongFolder(root: .applicationSupportDirectory.appending(path: "Songs", directoryHint: .isDirectory))
+        let link = WatchSessionLink(songFolder: folder)
         self.link = link
         covers = WatchCovers(link: link)
+        songs = WatchSongs(link: link, folder: folder)
         defaults = .standard
     }
 
@@ -48,6 +51,7 @@ public final class WatchModel {
         isStarted = true
         if let data = defaults.data(forKey: Self.snapshotKey), let stored = WatchWire.decode(WatchSnapshot.self, from: data) {
             snapshot = stored
+            songs.open(stored.account)
             updateArtwork()
         }
         PlaybackRemote.handler = { [weak self] command in
@@ -55,7 +59,8 @@ public final class WatchModel {
         }
         link.activate(
             onSnapshot: { [weak self] in self?.accept($0) },
-            onReachability: { [weak self] in self?.setReachable($0) }
+            onReachability: { [weak self] in self?.setReachable($0) },
+            onSong: { [weak self] in self?.songs.receive($0, bytes: $1) }
         )
     }
 
@@ -67,7 +72,10 @@ public final class WatchModel {
             artworkID = nil
             updateArtwork()
         }
-        Task { await refresh() }
+        Task {
+            await refresh()
+            await songs.update()
+        }
     }
 
     // MARK: - Requests
@@ -121,6 +129,7 @@ public final class WatchModel {
     private func accept(_ new: WatchSnapshot) {
         guard new.replaces(snapshot) else { return }
         snapshot = new
+        songs.open(new.account)
         if pending == 0 { prediction = nil }
         if let data = WatchWire.encode(new) {
             defaults.set(data, forKey: Self.snapshotKey)

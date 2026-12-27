@@ -101,6 +101,9 @@ struct CollectionScreen: View {
                 }
             }
             .disabled(list.tracks.isEmpty)
+            if model.songs.canKeep, !list.tracks.isEmpty {
+                KeepButton(list: list)
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(.bottom, Spacing.xs)
@@ -120,6 +123,7 @@ struct CollectionScreen: View {
             list = loaded
             didFail = false
         } else {
+            if list == nil { list = model.songs.shelf.list(for: collection) }
             didFail = list == nil
         }
     }

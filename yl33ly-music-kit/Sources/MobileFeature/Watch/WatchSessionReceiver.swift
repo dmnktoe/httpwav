@@ -5,6 +5,7 @@ import WatchConnectivity
 nonisolated final class WatchSessionReceiver: NSObject, WCSessionDelegate, @unchecked Sendable {
     private let onChange: @MainActor @Sendable () -> Void
     private let onRequest: @MainActor @Sendable (Data) async -> Data
+    private let onTransferEnd: @MainActor @Sendable () -> Void
 
     private nonisolated struct Reply: @unchecked Sendable {
         let send: (Data) -> Void
@@ -12,10 +13,12 @@ nonisolated final class WatchSessionReceiver: NSObject, WCSessionDelegate, @unch
 
     init(
         onChange: @escaping @MainActor @Sendable () -> Void,
-        onRequest: @escaping @MainActor @Sendable (Data) async -> Data
+        onRequest: @escaping @MainActor @Sendable (Data) async -> Data,
+        onTransferEnd: @escaping @MainActor @Sendable () -> Void
     ) {
         self.onChange = onChange
         self.onRequest = onRequest
+        self.onTransferEnd = onTransferEnd
         super.init()
     }
 
@@ -45,6 +48,12 @@ nonisolated final class WatchSessionReceiver: NSObject, WCSessionDelegate, @unch
         Task { @MainActor in
             reply.send(await onRequest(messageData))
         }
+    }
+
+    func session(_ session: WCSession, didFinish fileTransfer: WCSessionFileTransfer, error: (any Error)?) {
+        try? FileManager.default.removeItem(at: fileTransfer.file.fileURL)
+        let onTransferEnd = onTransferEnd
+        Task { @MainActor in onTransferEnd() }
     }
 
     private func notify() {

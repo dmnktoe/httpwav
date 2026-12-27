@@ -49,6 +49,11 @@ struct LibraryScreen: View {
                     Text(WatchCopy.madeForYou)
                 }
             }
+            if !model.songs.shelf.lists.isEmpty {
+                NavigationLink(value: WatchRoute.kept) {
+                    LibraryRow(title: WatchCopy.onThisWatch, systemImage: "applewatch", tint: Palette.accent)
+                }
+            }
             Section {
                 ForEach(library.smartLists.filter { $0.count > 0 }) { summary in
                     NavigationLink(value: WatchRoute.collection(.smartList(summary.list), title: WatchCopy.title(summary.list))) {

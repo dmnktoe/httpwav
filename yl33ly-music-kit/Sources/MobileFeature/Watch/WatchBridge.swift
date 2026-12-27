@@ -45,13 +45,15 @@ final class WatchBridge {
     private var builtServerID: String?
     private var libraryTask: Task<Void, Never>?
     private var stationsServerID: String?
+    private let songs = WatchSongSender()
 
     func start(app: AppModel) {
         guard receiver == nil, WCSession.isSupported() else { return }
         self.app = app
         let receiver = WatchSessionReceiver(
             onChange: { [weak self] in self?.publish(force: true) },
-            onRequest: { [weak self] data in await self?.answer(data) ?? WatchBridge.encoded(.failed(.unreachable)) }
+            onRequest: { [weak self] data in await self?.answer(data) ?? WatchBridge.encoded(.failed(.unreachable)) },
+            onTransferEnd: { [weak self] in self?.songs.sendNext() }
         )
         self.receiver = receiver
         let session = WCSession.default
@@ -79,6 +81,7 @@ final class WatchBridge {
 
     private func apply(_ observed: Observed) {
         self.observed = observed
+        if observed.account == nil { songs.stop() }
         updateLibrary(from: observed.source)
         publish()
     }
@@ -137,7 +140,11 @@ final class WatchBridge {
                 stations: session.radio.stations
             )
             : nil
-        return Observed(account: WatchAccount(name: session.account.displayName), player: player(session), source: source)
+        let account = WatchAccount(
+            name: session.account.displayName, serverID: session.library.location.serverID,
+            knownServerIDs: app.accounts.map(\.location.serverID)
+        )
+        return Observed(account: account, player: player(session), source: source)
     }
 
     private static func player(_ session: AppModel.Session) -> WatchPlayer {
@@ -301,6 +308,10 @@ final class WatchBridge {
             return trackList(collection, session: session).map(WatchReply.tracks) ?? .failed(.notFound)
         case .queue:
             return .queue(queue(session))
+        case .songs(let serverID, let trackIDs):
+            guard session.library.location.serverID == serverID else { return .failed(.notFound) }
+            songs.send(trackIDs, serverID: serverID, client: session.client)
+            return .accepted
         case .refresh:
             return await current(app)
         case .togglePlayPause:
