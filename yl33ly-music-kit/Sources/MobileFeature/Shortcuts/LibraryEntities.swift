@@ -9,15 +9,15 @@ private nonisolated enum Suggestions {
 
 // MARK: - Album
 
-struct AlbumEntity: AppEntity {
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Album"
-    static let defaultQuery = AlbumQuery()
+public struct AlbumEntity: AppEntity {
+    public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Album"
+    public static let defaultQuery = AlbumQuery()
 
-    let id: String
-    let name: String
-    let artist: String
+    public let id: String
+    public let name: String
+    public let artist: String
 
-    var displayRepresentation: DisplayRepresentation {
+    public var displayRepresentation: DisplayRepresentation {
         DisplayRepresentation(title: "\(name)", subtitle: "\(artist)")
     }
 
@@ -28,20 +28,22 @@ struct AlbumEntity: AppEntity {
     }
 }
 
-struct AlbumQuery: EntityStringQuery {
+public struct AlbumQuery: EntityStringQuery {
+    public init() {}
+
     @MainActor
-    func entities(for identifiers: [String]) async throws -> [AlbumEntity] {
+    public func entities(for identifiers: [String]) async throws -> [AlbumEntity] {
         let wanted = Set(identifiers)
         return try await ShortcutLibrary.session().content.albums.filter { wanted.contains($0.id) }.map { AlbumEntity($0) }
     }
 
     @MainActor
-    func entities(matching string: String) async throws -> [AlbumEntity] {
+    public func entities(matching string: String) async throws -> [AlbumEntity] {
         try await ShortcutLibrary.search(string).albums.map { AlbumEntity($0) }
     }
 
     @MainActor
-    func suggestedEntities() async throws -> [AlbumEntity] {
+    public func suggestedEntities() async throws -> [AlbumEntity] {
         let albums = try await ShortcutLibrary.session().content.albums
         return albums
             .sorted { ($0.dateAdded ?? .distantPast) > ($1.dateAdded ?? .distantPast) }
@@ -52,21 +54,23 @@ struct AlbumQuery: EntityStringQuery {
 
 // MARK: - Artist
 
-struct ArtistEntity: AppEntity {
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Artist"
-    static let defaultQuery = ArtistQuery()
+public struct ArtistEntity: AppEntity {
+    public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Artist"
+    public static let defaultQuery = ArtistQuery()
 
-    let id: String
-    let name: String
+    public let id: String
+    public let name: String
 
-    var displayRepresentation: DisplayRepresentation {
+    public var displayRepresentation: DisplayRepresentation {
         DisplayRepresentation(title: "\(name)")
     }
 }
 
-struct ArtistQuery: EntityStringQuery {
+public struct ArtistQuery: EntityStringQuery {
+    public init() {}
+
     @MainActor
-    func entities(for identifiers: [String]) async throws -> [ArtistEntity] {
+    public func entities(for identifiers: [String]) async throws -> [ArtistEntity] {
         let albums = try await ShortcutLibrary.session().content.albums
         return identifiers.compactMap { key in
             albums.first { $0.artistKey == key }.map { ArtistEntity(id: key, name: $0.artist) }
@@ -74,12 +78,12 @@ struct ArtistQuery: EntityStringQuery {
     }
 
     @MainActor
-    func entities(matching string: String) async throws -> [ArtistEntity] {
+    public func entities(matching string: String) async throws -> [ArtistEntity] {
         try await ShortcutLibrary.search(string).artists.map { ArtistEntity(id: $0.id, name: $0.name) }
     }
 
     @MainActor
-    func suggestedEntities() async throws -> [ArtistEntity] {
+    public func suggestedEntities() async throws -> [ArtistEntity] {
         let content = try await ShortcutLibrary.session().content
         var plays: [String: Int] = [:]
         for track in content.tracks { plays[track.albumArtistKey, default: 0] += track.playCount }
@@ -95,32 +99,34 @@ struct ArtistQuery: EntityStringQuery {
 
 // MARK: - Playlist
 
-struct PlaylistEntity: AppEntity {
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Playlist"
-    static let defaultQuery = PlaylistQuery()
+public struct PlaylistEntity: AppEntity {
+    public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Playlist"
+    public static let defaultQuery = PlaylistQuery()
 
-    let id: String
-    let name: String
+    public let id: String
+    public let name: String
 
-    var displayRepresentation: DisplayRepresentation {
+    public var displayRepresentation: DisplayRepresentation {
         DisplayRepresentation(title: "\(name)")
     }
 }
 
-struct PlaylistQuery: EntityStringQuery {
+public struct PlaylistQuery: EntityStringQuery {
+    public init() {}
+
     @MainActor
-    func entities(for identifiers: [String]) async throws -> [PlaylistEntity] {
+    public func entities(for identifiers: [String]) async throws -> [PlaylistEntity] {
         let wanted = Set(identifiers)
         return try await suggestedEntities().filter { wanted.contains($0.id) }
     }
 
     @MainActor
-    func entities(matching string: String) async throws -> [PlaylistEntity] {
+    public func entities(matching string: String) async throws -> [PlaylistEntity] {
         try await ShortcutLibrary.search(string).playlists.map { PlaylistEntity(id: $0.id, name: $0.name) }
     }
 
     @MainActor
-    func suggestedEntities() async throws -> [PlaylistEntity] {
+    public func suggestedEntities() async throws -> [PlaylistEntity] {
         let session = try await ShortcutLibrary.session()
         return ShortcutLibrary.playlists(in: session).map { PlaylistEntity(id: $0.id, name: $0.name) }
     }
