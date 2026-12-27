@@ -42,6 +42,7 @@ public final class AppModel {
         public let newReleases: NewReleases
         public let artistSuggestions: ArtistSuggestions
         public let moodTags: MoodTags
+        public let playlistSummaries: PlaylistSummaries
         public let listening: ListeningHistory
 
         public var hasPlayer: Bool {
@@ -246,6 +247,7 @@ public final class AppModel {
             newReleases: NewReleases(client: client, content: content, location: library.location),
             artistSuggestions: ArtistSuggestions(client: client, content: content, location: library.location),
             moodTags: MoodTags(location: library.location),
+            playlistSummaries: PlaylistSummaries(location: library.location),
             listening: ListeningHistory(client: client, content: content)
         )
     }

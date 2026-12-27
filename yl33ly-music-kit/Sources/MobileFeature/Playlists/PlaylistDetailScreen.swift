@@ -40,6 +40,8 @@ struct PlaylistDetailScreen: View {
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
     @AppStorage private var storedOrder: String
+    @AppStorage(SettingsKey.showsPlaylistSummaries, store: AppProfile.defaults) private var showsSummary = true
+    @State private var summaryText: String?
     @State private var entries: [Entry] = []
     @State private var editMode = EditMode.inactive
     @State private var isRenaming = false
@@ -62,6 +64,12 @@ struct PlaylistDetailScreen: View {
         var revision: Int
         var trackIDs: [String]
         var order: Order
+    }
+
+    private struct SummaryInputs: Equatable {
+        var title: String
+        var trackIDs: Set<String>
+        var isShown: Bool
     }
 
     private var playlists: PlaylistsModel { session.playlists }
@@ -122,6 +130,11 @@ struct PlaylistDetailScreen: View {
         .task(id: Inputs(revision: session.content.revision, trackIDs: trackIDs, order: order)) {
             entries = makeEntries(in: order)
         }
+        .task(id: SummaryInputs(
+            title: title, trackIDs: Set(entries.map(\.row.id)), isShown: showsSummary && !editMode.isEditing
+        )) {
+            await updateSummary()
+        }
         .overlay {
             if entries.isEmpty {
                 ContentUnavailableView(
@@ -154,7 +167,7 @@ struct PlaylistDetailScreen: View {
             title: title,
             badge: summary?.mix == nil ? nil : PlaylistHero.Badge(title: "Made for You", systemImage: "wand.and.stars"),
             details: details, coverIDs: PlaylistArtwork.coverIDs(of: session.content.rows(for: trackIDs)),
-            trackIDs: entryTrackIDs, session: session
+            trackIDs: entryTrackIDs, session: session, summary: showsSummary ? summaryText : nil
         )
     }
 
@@ -182,6 +195,16 @@ struct PlaylistDetailScreen: View {
                 }
             }
         }
+    }
+
+    private func updateSummary() async {
+        guard showsSummary, !editMode.isEditing, !entries.isEmpty else { return }
+        var text: String?
+        if let facts = await PlaylistFacts.make(name: title, rows: entries.map(\.row)) {
+            text = await session.playlistSummaries.summary(of: playlistID, facts: facts)
+        }
+        guard !Task.isCancelled else { return }
+        withAnimation(Motion.standard) { summaryText = text }
     }
 
     private func setEditing(_ isEditing: Bool) {

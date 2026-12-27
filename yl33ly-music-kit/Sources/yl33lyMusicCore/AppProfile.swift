@@ -92,6 +92,7 @@ public enum SettingsKey {
     public static let playButtonTint = "playButtonTint"
     public static let showsPodium = "showsPodium"
     public static let showsFavoriteFilters = "showsFavoriteFilters"
+    public static let showsPlaylistSummaries = "showsPlaylistSummaries"
     public static let statisticsPeriod = "statisticsPeriod"
     public static let madeForYouPlaylists = "madeForYouPlaylists"
     public static let columnBrowserHeight = "columnBrowserHeight"

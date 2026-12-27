@@ -2374,6 +2374,7 @@
         }
       }
     },
+    "Apple Intelligence describes playlists with at least five songs in one sentence. This happens on your device and can be inaccurate." : {},
     "Artist and Album" : {
       "localizations" : {
         "de" : {
@@ -12618,6 +12619,7 @@
         }
       }
     },
+    "Playlist Summaries" : {},
     "Playlists" : {
       "localizations" : {
         "de" : {
