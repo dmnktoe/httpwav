@@ -2198,6 +2198,12 @@
         }
       }
     },
+    "Amount" : {
+
+    },
+    "Amount in Euros" : {
+
+    },
     "An administrator can add internet radio stations in Navidrome’s web interface." : {
       "localizations" : {
         "de" : {
@@ -3465,6 +3471,9 @@
     },
     "httpwav can’t delete files on the server. Remove the copies you don’t want from the music folder, then sync the library." : {},
     "httpwav is an independent client for Navidrome and other Subsonic servers. It isn’t affiliated with the Navidrome project." : {},
+    "httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing. Enter an amount from 1 to 500 euros under “Other”." : {
+
+    },
     "httpwav on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect." : {},
     "Icons of internet radio stations. Loads the homepage of each station shown." : {
       "localizations" : {
@@ -5343,6 +5352,9 @@
           }
         }
       }
+    },
+    "Apple Pay isn’t available on this Mac." : {
+
     },
     "Artist" : {
       "localizations" : {
@@ -9504,6 +9516,9 @@
           }
         }
       }
+    },
+    "Leave a Tip" : {
+
     },
     "Library" : {
       "localizations" : {
@@ -16539,6 +16554,9 @@
         }
       }
     },
+    "Thank you for your tip." : {
+
+    },
     "The cover limit has been reached; not all album covers are downloaded." : {
       "localizations" : {
         "de" : {
@@ -16803,6 +16821,12 @@
           }
         }
       }
+    },
+    "The payment couldn’t be confirmed. Check your card before you try again." : {
+
+    },
+    "The payment couldn’t be started. Try again later." : {
+
     },
     "The playlist couldn’t be changed." : {
       "localizations" : {
@@ -18724,6 +18748,9 @@
           }
         }
       }
+    },
+    "Your card was declined." : {
+
     },
     "Your music on the server, by file format." : {
       "localizations" : {
