@@ -8,7 +8,6 @@ private struct RemoteToolbarButton: ViewModifier {
 
     @State private var remote = RemoteControl.shared
     @State private var showsDevices = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
         content
@@ -16,10 +15,8 @@ private struct RemoteToolbarButton: ViewModifier {
                 if let device = remote.active {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { showsDevices = true } label: {
-                            Label("Playing on \(device.name)", systemImage: RemoteDevicesSheet.symbol(for: device.name))
+                            Label("Playing on \(device.name)", systemImage: "appletvremote.gen4.fill")
                                 .labelStyle(.iconOnly)
-                                .symbolRenderingMode(.monochrome)
-                                .symbolEffect(.breathe, isActive: device.player.isPlaying && !reduceMotion)
                                 .font(.body.weight(.medium))
                                 .foregroundStyle(Palette.control)
                                 .frame(width: Self.side, height: Self.side)
