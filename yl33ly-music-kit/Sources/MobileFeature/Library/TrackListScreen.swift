@@ -91,22 +91,15 @@ struct TrackListScreen: View {
         if case .library = source { true } else { false }
     }
 
-    private var isPlaylist: Bool {
-        switch source {
-        case .smartList, .smartPlaylist: true
-        case .library, .selection: false
-        }
-    }
-
     var body: some View {
-        if isPlaylist {
+        if isLibrary {
+            list
+                .librarySearch($query, prompt: "Search Songs")
+                .navigationTitle(shownTitle)
+        } else {
             list
                 .scrollContentBackground(.hidden)
                 .playlistHeroBar(title: shownTitle, hasHero: !rows.isEmpty)
-        } else {
-            list
-                .librarySearch($query, prompt: isLibrary ? "Search Songs" : nil)
-                .navigationTitle(shownTitle)
         }
     }
 
@@ -128,23 +121,17 @@ struct TrackListScreen: View {
         List {
             if !rows.isEmpty, !isLibrary {
                 Section {
-                    if isPlaylist {
-                        hero
-                            .listRowInsets(EdgeInsets())
-                            .listRowSeparator(.hidden)
-                            .listRowBackground(Color.clear)
-                    } else {
-                        TrackListPlayButtons(playback: playback, trackIDs: rows.map(\.id))
-                            .listRowSeparator(.hidden)
-                            .listRowBackground(Color.clear)
-                    }
+                    hero
+                        .listRowInsets(EdgeInsets())
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
                 }
-                .listSectionSeparator(isPlaylist ? .hidden : .automatic)
+                .listSectionSeparator(.hidden)
             }
             if sections.isEmpty {
                 Section {
                     TrackRows(rows: rows, session: session)
-                        .listRowBackground(isPlaylist ? Color.clear : nil)
+                        .listRowBackground(isLibrary ? nil : Color.clear)
                 } footer: {
                     if !rows.isEmpty {
                         ListFooter(tracks: rows)
