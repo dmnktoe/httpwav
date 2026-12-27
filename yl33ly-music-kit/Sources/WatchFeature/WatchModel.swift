@@ -164,7 +164,7 @@ public final class WatchModel {
         case .togglePlayPause: await perform(.togglePlayPause)
         case .next: await perform(.next)
         case .playAlbum(let id): await perform(.play(.album(id), startAt: nil, shuffled: false))
-        case .playSong, .playMix, .shuffleFavorites, .continueListening: break
+        case .resume, .playSong, .playMix, .playCurrentMix, .shuffleFavorites, .continueListening: break
         }
     }
 

@@ -21,19 +21,21 @@ public actor DownloadStore {
         }
     }
 
-    public struct Request: Sendable, Hashable {
+    public struct Request: Sendable, Hashable, Codable {
         public var trackID: String
         public var suffix: String
         public var size: Int
+        public var allowsCellular: Bool
 
-        public init(trackID: String, suffix: String, size: Int = 0) {
+        public init(trackID: String, suffix: String, size: Int = 0, allowsCellular: Bool = true) {
             self.trackID = trackID
             self.suffix = suffix
             self.size = size
+            self.allowsCellular = allowsCellular
         }
 
-        public init(_ row: TrackRow) {
-            self.init(trackID: row.id, suffix: row.suffix, size: row.size)
+        public init(_ row: TrackRow, allowsCellular: Bool = true) {
+            self.init(trackID: row.id, suffix: row.suffix, size: row.size, allowsCellular: allowsCellular)
         }
     }
 
@@ -62,6 +64,7 @@ public actor DownloadStore {
 
     private struct Running {
         var token: Int
+        var request: Request
         var task: Task<Void, Never>
     }
 
@@ -69,25 +72,25 @@ public actor DownloadStore {
     private nonisolated let incoming: URL
     private nonisolated let shared: Shared
     private let client: SubsonicClient
-    private let maxConcurrentDownloads: Int
+    private let songTransfers: any SongTransfers
 
     private var pending: [Request] = []
     private var running: [String: Running] = [:]
     private var failures: [String: String] = [:]
     private var nextToken = 0
 
-    public init(client: SubsonicClient, directory: URL, maxConcurrentDownloads: Int = 2) {
+    public init(client: SubsonicClient, directory: URL, transfers: (any SongTransfers)? = nil) {
         let incoming = directory.appending(path: ".incoming")
         try? FileManager.default.removeItem(at: incoming)
         self.client = client
         self.directory = directory
         self.incoming = incoming
-        self.maxConcurrentDownloads = max(maxConcurrentDownloads, 1)
+        songTransfers = transfers ?? ForegroundTransfers(limit: 2)
         shared = Shared(entries: DownloadStore.scan(directory))
     }
 
-    public init(client: SubsonicClient, location: LibraryLocation) {
-        self.init(client: client, directory: Self.directory(for: location))
+    public init(client: SubsonicClient, location: LibraryLocation, transfers: (any SongTransfers)? = nil) {
+        self.init(client: client, directory: Self.directory(for: location), transfers: transfers)
     }
 
     public static func directory(for location: LibraryLocation) -> URL {
@@ -133,6 +136,13 @@ public actor DownloadStore {
 
     // MARK: - Changing
 
+    public func resume() async {
+        guard songTransfers.continuesWithoutApp else { return }
+        let stored = (try? Data(contentsOf: queueFile)).flatMap { try? JSONDecoder().decode([Request].self, from: $0) } ?? []
+        enqueue(stored)
+        await songTransfers.cancelAll(except: Set(pending.map(\.trackID)).union(running.keys))
+    }
+
     public func enqueue(_ requests: [Request]) {
         for request in requests {
             let id = request.trackID
@@ -142,6 +152,7 @@ public actor DownloadStore {
             shared.emit(Update(trackID: id, state: .queued))
         }
         startNext()
+        saveQueue()
     }
 
     public func cancel(_ trackIDs: some Sequence<String>) {
@@ -156,6 +167,7 @@ public actor DownloadStore {
             }
         }
         startNext()
+        saveQueue()
     }
 
     public func cancelAll() {
@@ -194,12 +206,12 @@ public actor DownloadStore {
     // MARK: - Downloading
 
     private func startNext() {
-        while running.count < maxConcurrentDownloads, !pending.isEmpty {
+        while running.count < songTransfers.limit, !pending.isEmpty {
             let request = pending.removeFirst()
             nextToken += 1
             let token = nextToken
             let task = Task { await self.download(request, token: token) }
-            running[request.trackID] = Running(token: token, task: task)
+            running[request.trackID] = Running(token: token, request: request, task: task)
         }
     }
 
@@ -208,14 +220,14 @@ public actor DownloadStore {
         let partial = incoming.appending(path: UUID().uuidString)
         let shared = shared
         let initial: Double? = request.size > 0 ? 0 : nil
-        shared.emit(Update(trackID: id, state: .downloading(initial)))
+        if !songTransfers.continuesWithoutApp { shared.emit(Update(trackID: id, state: .downloading(initial))) }
 
         let reported = Reported()
         let fallbackSize = Int64(request.size)
         let result: Result<Void, any Error>
         do {
             try FileManager.default.createDirectory(at: incoming, withIntermediateDirectories: true)
-            try await client.downloadSong(id: id, to: partial) { received, expected in
+            try await songTransfers.download(request, from: client, to: partial) { received, expected in
                 guard !Task.isCancelled, let total = expected ?? (fallbackSize > 0 ? fallbackSize : nil) else { return }
                 let fraction = min(Double(received) / Double(total), 1)
                 let isStep = reported.fraction.withLock { last -> Bool in
@@ -231,7 +243,10 @@ public actor DownloadStore {
             result = .failure(error)
         }
 
-        defer { startNext() }
+        defer {
+            startNext()
+            saveQueue()
+        }
         guard running[id]?.token == token else {
             try? FileManager.default.removeItem(at: partial)
             return
@@ -255,6 +270,21 @@ public actor DownloadStore {
                 fail(id, error)
             }
         }
+    }
+
+    private nonisolated var queueFile: URL {
+        directory.appending(path: ".queue.json")
+    }
+
+    private func saveQueue() {
+        guard songTransfers.continuesWithoutApp else { return }
+        let queue = running.values.map(\.request) + pending
+        guard !queue.isEmpty else {
+            try? FileManager.default.removeItem(at: queueFile)
+            return
+        }
+        try? Self.prepare(directory)
+        try? JSONEncoder().encode(queue).write(to: queueFile, options: .atomic)
     }
 
     private func fail(_ id: String, _ error: any Error) {

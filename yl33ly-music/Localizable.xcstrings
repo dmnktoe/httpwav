@@ -4426,6 +4426,7 @@
         }
       }
     },
+    "Open yl33ly Music and sign in first." : {},
     "Opens MusicBrainz" : {
       "localizations" : {
         "de" : {
@@ -4545,6 +4546,8 @@
     "Play Buttons" : {
 
     },
+    "Play Playlist" : {},
+    "Play the Mix for Now" : {},
     "Playback couldn’t be moved. The song may be missing from the other library." : {
       "localizations" : {
         "de" : {
@@ -14777,6 +14780,7 @@
     "Shuffle and Repeat" : {
 
     },
+    "Shuffle Artist" : {},
     "Shuffle Favorites" : {
       "localizations" : {
         "de" : {
@@ -16829,6 +16833,7 @@
         }
       }
     },
+    "The library couldn’t be loaded. Open yl33ly Music and try again." : {},
     "The library on this device couldn’t be read. %@" : {
       "localizations" : {
         "de" : {
@@ -17383,6 +17388,7 @@
         }
       }
     },
+    "There are no songs to play." : {},
     "There’s nothing like this song in your library yet." : {
       "localizations" : {
         "de" : {
