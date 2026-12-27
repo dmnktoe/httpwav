@@ -162,14 +162,20 @@ private struct TopSongsHeader: View {
 
     var body: some View {
         if showsPodium {
-            PlaylistHeader(title: SmartList.mostPlayed.title, trackIDs: ids, session: session, details: details) {
+            PlaylistHeader(
+                title: SmartList.mostPlayed.title, trackIDs: ids, session: session, details: details,
+                collection: .smartList(.mostPlayed)
+            ) {
                 ViewThatFits(in: .horizontal) {
                     podium
                     Color.clear.frame(width: 0, height: 0)
                 }
             }
         } else {
-            PlaylistHeader(title: SmartList.mostPlayed.title, trackIDs: ids, session: session, details: details)
+            PlaylistHeader(
+                title: SmartList.mostPlayed.title, trackIDs: ids, session: session, details: details,
+                collection: .smartList(.mostPlayed)
+            )
         }
     }
 

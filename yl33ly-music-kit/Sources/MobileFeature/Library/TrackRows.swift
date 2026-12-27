@@ -20,6 +20,7 @@ struct TrackRowView: View {
             isCurrent: session.playback.track?.id == track.id,
             isDownloaded: isDownloaded
         ) {
+            TrackDownloadRing(trackID: track.id, downloads: session.downloads)
             Menu {
                 TrackMenu(track: track, session: session)
             } label: {

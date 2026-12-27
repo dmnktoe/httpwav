@@ -246,6 +246,10 @@ struct AlbumPageView: View {
                 .frame(width: Self.buttonsWidth)
                 .disabled(page.tracks.isEmpty)
 
+                HeaderDownloadButton(
+                    collection: .album(albumID), trackIDs: page.tracks.map(\.id), downloads: session.downloads
+                )
+                .id(albumID)
                 missingTracksMenu
             }
         }

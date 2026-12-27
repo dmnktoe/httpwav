@@ -55,7 +55,7 @@ struct GenrePageView: View {
             PlaylistHeaderText(
                 title: genre, details: summary.isReady ? counts : " ",
                 accent: .primary, trackIDs: summary.trackIDs, playback: playback
-            )
+            ) { EmptyView() }
             Spacer(minLength: 0)
         }
         .modifier(DetailHeaderInsets())

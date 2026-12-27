@@ -10,6 +10,7 @@ struct PlaylistHeader<Accessory: View>: View {
     let trackIDs: [String]
     let session: AppModel.Session
     var details: String?
+    var collection: HeaderDownloadButton.Collection?
     @ViewBuilder let accessory: Accessory
 
     @State private var artworkAccent = HeaderAccentState()
@@ -39,7 +40,12 @@ struct PlaylistHeader<Accessory: View>: View {
             PlaylistHeaderText(
                 title: title, details: details ?? summary, accent: HeaderAccents.color(coverAccent),
                 trackIDs: rows.map(\.id), playback: session.playback
-            )
+            ) {
+                if let collection {
+                    HeaderDownloadButton(collection: collection, trackIDs: rows.map(\.id), downloads: session.downloads)
+                        .id(collection)
+                }
+            }
             .layoutPriority(1)
             Spacer(minLength: 0)
             accessory
@@ -55,8 +61,11 @@ struct PlaylistHeader<Accessory: View>: View {
 }
 
 extension PlaylistHeader where Accessory == EmptyView {
-    init(title: String, trackIDs: [String], session: AppModel.Session, details: String? = nil) {
-        self.init(title: title, trackIDs: trackIDs, session: session, details: details) { EmptyView() }
+    init(
+        title: String, trackIDs: [String], session: AppModel.Session, details: String? = nil,
+        collection: HeaderDownloadButton.Collection? = nil
+    ) {
+        self.init(title: title, trackIDs: trackIDs, session: session, details: details, collection: collection) { EmptyView() }
     }
 }
 
@@ -91,12 +100,13 @@ private struct CoverHeader: ViewModifier {
     }
 }
 
-struct PlaylistHeaderText: View {
+struct PlaylistHeaderText<Accessory: View>: View {
     let title: String
     let details: String
     let accent: Color
     let trackIDs: [String]
     let playback: Playback
+    @ViewBuilder let accessory: Accessory
 
     var body: some View {
         let isSource = playback.isPlaying(fromAnyOrderOf: trackIDs)
@@ -107,15 +117,19 @@ struct PlaylistHeaderText: View {
                     .detailHeaderMetadata()
             }
         } buttons: {
-            PlayShuffleButtons(
-                emphasis: .tinted(accent),
-                isPlaying: isSource && playback.isPlaying,
-                play: { isSource ? playback.togglePlayPause() : PagePlayback.play(trackIDs, with: playback) },
-                shuffle: { PagePlayback.shuffle(trackIDs, with: playback) }
-            )
-            .animation(Motion.quick, value: accent)
-            .frame(width: HeaderMetrics.buttonsWidth)
-            .disabled(trackIDs.isEmpty)
+            HStack(spacing: Spacing.m) {
+                PlayShuffleButtons(
+                    emphasis: .tinted(accent),
+                    isPlaying: isSource && playback.isPlaying,
+                    play: { isSource ? playback.togglePlayPause() : PagePlayback.play(trackIDs, with: playback) },
+                    shuffle: { PagePlayback.shuffle(trackIDs, with: playback) }
+                )
+                .animation(Motion.quick, value: accent)
+                .frame(width: HeaderMetrics.buttonsWidth)
+                .disabled(trackIDs.isEmpty)
+
+                accessory
+            }
         }
     }
 }
