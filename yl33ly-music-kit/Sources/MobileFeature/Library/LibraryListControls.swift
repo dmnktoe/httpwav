@@ -162,6 +162,7 @@ struct GenreGrid: View {
                 .buttonStyle(PressStyle())
             }
         }
+        .preparesGenreArtwork(genres)
     }
 
     private static let compactColumns = 2

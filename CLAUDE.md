@@ -75,6 +75,7 @@ The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widge
 
 - Passwords live only in the keychain.
 - The library mirror is disposable: when a SwiftData model changes, raise `LibraryLocation.schemaVersion` and the next sync rebuilds it. Accounts, the saved queue, downloads and the scrobble backlog are not disposable and must survive an update.
+- Genre artwork is drawn once and kept as an image in the caches folder: when its look changes (`GenreCanvas`, `GenreDrawing`), raise `GenreArtworkStore.edition`.
 - Keys in `SettingsKey` are stored on users' devices. Don't rename one without reading the old value.
 
 ## Testing
