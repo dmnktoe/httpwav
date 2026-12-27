@@ -1,6 +1,6 @@
 # Coding Agent Guidelines
 
-> Guide for AI coding agents working in `yl33ly-music-player`. Mirror existing conventions; don't invent new patterns without a strong reason.
+> Guide for AI coding agents working in `httpwav`. Mirror existing conventions; don't invent new patterns without a strong reason.
 
 ## What this is
 
