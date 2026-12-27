@@ -58,6 +58,7 @@ public final class PlaylistsModel {
     public var selection: SidebarItem? = .music {
         didSet { AppProfile.defaults.set(selection?.storageKey, forKey: selectionKey) }
     }
+    public var startedItem: SidebarItem?
     public var renaming: String?
     public var all: [Summary] = [] {
         didSet { dropConfirmed() }

@@ -27,6 +27,7 @@ public final class Playback {
     public private(set) var positionAnchor = PositionAnchor.zero
     public private(set) var downloaded: Double?
     public private(set) var queue = Queue()
+    public private(set) var startCount = 0
     public private(set) var volume: Double
     public private(set) var equalizer: Equalizer
     public private(set) var endlessMix: EndlessMix?
@@ -251,6 +252,7 @@ public final class Playback {
         guard !trackIDs.isEmpty else { return }
         endEndlessMix()
         queue.replace(with: trackIDs, startAt: index)
+        startCount += 1
         consecutiveFailures = 0
         start(queue.current, playing: true, at: position)
     }

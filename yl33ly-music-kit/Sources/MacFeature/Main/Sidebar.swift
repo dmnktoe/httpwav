@@ -55,6 +55,9 @@ struct Sidebar: View {
                 model.selection = .music
             }
         }
+        .onChange(of: session.playback.startCount) {
+            PlayingContext.rememberStart(in: session, smartLists: smartLists)
+        }
         .onChange(of: showsMadeForYou, initial: true) { _, isShown in
             model.showsMixShelf = isShown
         }
@@ -72,6 +75,7 @@ struct Sidebar: View {
 
     private var libraryList: some View {
         @Bindable var model = session.playlists
+        let playing = PlayingContext.current(in: session, smartLists: smartLists)?.item
 
         return List(selection: $model.selection) {
             Section("Library") {
@@ -89,13 +93,15 @@ struct Sidebar: View {
                     ForEach(SmartList.allCases) { list in
                         SidebarRow(
                             Text(list.title), systemImage: list.systemImage, count: smartLists.count(list),
-                            source: session.playback.isPlaying(fromAnyOrderOf: smartLists.trackIDs[list] ?? []) ? session.playback : nil
+                            source: playing == .smart(list) ? session.playback : nil
                         )
                             .sidebarItem(SidebarItem.smart(list), selected: model.selection)
                             .symbolContextMenu { smartMenu(list) }
                     }
                     ForEach(session.smartPlaylists.definitions) { playlist in
-                        SmartPlaylistSidebarRow(playlist: playlist, session: session)
+                        SmartPlaylistSidebarRow(
+                            playlist: playlist, session: session, isSource: playing == .smartPlaylist(playlist.id)
+                        )
                             .sidebarItem(SidebarItem.smartPlaylist(playlist.id), selected: model.selection)
                     }
                 }
@@ -111,7 +117,9 @@ struct Sidebar: View {
             Section {
                 if showsPlaylists {
                     ForEach(model.regular) { playlist in
-                        PlaylistRow(playlist: playlist, session: session) { deleting = playlist }
+                        PlaylistRow(
+                            playlist: playlist, session: session, isSource: playing == .playlist(playlist.id)
+                        ) { deleting = playlist }
                             .sidebarItem(SidebarItem.playlist(playlist.id), selected: model.selection)
                     }
                 }
@@ -125,7 +133,7 @@ struct Sidebar: View {
                 Section {
                     if showsMixes {
                         ForEach(MixShelf.arrange(model.ownSectionMixes)) { entry in
-                            MixSidebarRow(entry: entry, session: session)
+                            MixSidebarRow(entry: entry, session: session, isSource: playing == .playlist(entry.id))
                                 .sidebarItem(SidebarItem.playlist(entry.id), selected: model.selection)
                         }
                     }
@@ -229,13 +237,14 @@ private struct HeaderButton: View {
 private struct MixSidebarRow: View {
     let entry: MixShelfEntry
     let session: AppModel.Session
+    let isSource: Bool
 
     var body: some View {
         let playback = session.playback
         let ids = session.playlists.tracks(of: entry.id)
         SidebarRow(
             Text(verbatim: entry.title), systemImage: entry.playlist.mix?.systemImage ?? "music.note.list", count: ids.count,
-            source: playback.isPlaying(fromAnyOrderOf: ids) ? playback : nil
+            source: isSource ? playback : nil
         )
         .symbolContextMenu {
             Button("Play", systemImage: TrackMenuIcon.play) { PagePlayback.play(ids, with: playback) }
@@ -249,6 +258,7 @@ private struct MixSidebarRow: View {
 private struct PlaylistRow: View {
     let playlist: PlaylistsModel.Summary
     let session: AppModel.Session
+    let isSource: Bool
     let onDelete: () -> Void
 
     @State private var name = ""
@@ -323,12 +333,6 @@ private struct PlaylistRow: View {
                 .lineLimit(1)
                 .fontWeight(isSelected ? .semibold : .regular)
         }
-    }
-
-    private var isSource: Bool {
-        let playback = session.playback
-        guard playback.sourceCount > 0, playback.sourceCount <= playlist.trackIDs.count else { return false }
-        return playback.isPlaying(fromAnyOrderOf: known(playlist.trackIDs))
     }
 
     private var coverIDs: [String] {

@@ -9,24 +9,43 @@ struct PlayingContext: Equatable {
     let systemImage: String
 
     static func current(in session: AppModel.Session, smartLists: SmartLists) -> PlayingContext? {
+        let contexts = matches(in: session, smartLists: smartLists)
+        let item = PlayingSource.current(among: contexts.map(\.source), started: session.playlists.startedItem)
+        return contexts.first { $0.context.item == item }?.context
+    }
+
+    static func rememberStart(in session: AppModel.Session, smartLists: SmartLists) {
+        let sources = matches(in: session, smartLists: smartLists).map(\.source)
+        session.playlists.startedItem = PlayingSource.atStart(among: sources, selection: session.playlists.selection)
+    }
+
+    private static func matches(
+        in session: AppModel.Session, smartLists: SmartLists
+    ) -> [(context: PlayingContext, source: PlayingSource)] {
         let playback = session.playback
         let count = playback.sourceCount
-        guard count > 0 else { return nil }
+        guard count > 0 else { return [] }
+        var result: [(context: PlayingContext, source: PlayingSource)] = []
+        func add(_ item: SidebarItem, _ title: String, _ systemImage: String, _ ids: [String]) {
+            guard playback.isPlaying(fromAnyOrderOf: ids) else { return }
+            result.append((
+                PlayingContext(item: item, title: title, systemImage: systemImage),
+                PlayingSource(item: item, hasSameOrder: playback.isPlaying(from: ids))
+            ))
+        }
         for playlist in session.playlists.all where playlist.trackIDs.count >= count {
-            let ids = session.content.rows(for: playlist.trackIDs).map(\.id)
-            if playback.isPlaying(fromAnyOrderOf: ids) {
-                return PlayingContext(item: .playlist(playlist.id), title: playlist.name, systemImage: "music.note.list")
-            }
+            add(.playlist(playlist.id), playlist.name, "music.note.list", session.content.rows(for: playlist.trackIDs).map(\.id))
         }
         for definition in session.smartPlaylists.definitions {
-            if playback.isPlaying(fromAnyOrderOf: session.smartPlaylists.trackIDs[definition.id] ?? []) {
-                return PlayingContext(item: .smartPlaylist(definition.id), title: definition.name, systemImage: SmartPlaylists.systemImage)
-            }
+            add(
+                .smartPlaylist(definition.id), definition.name, SmartPlaylists.systemImage,
+                session.smartPlaylists.trackIDs[definition.id] ?? []
+            )
         }
-        for list in SmartList.allCases where playback.isPlaying(fromAnyOrderOf: smartLists.trackIDs[list] ?? []) {
-            return PlayingContext(item: .smart(list), title: list.title, systemImage: list.systemImage)
+        for list in SmartList.allCases {
+            add(.smart(list), list.title, list.systemImage, smartLists.trackIDs[list] ?? [])
         }
-        return nil
+        return result
     }
 
     static func open(in session: AppModel.Session, smartLists: SmartLists, pages: LibraryPageStack? = nil) {

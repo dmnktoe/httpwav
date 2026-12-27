@@ -7,13 +7,14 @@ import Tokens
 struct SmartPlaylistSidebarRow: View {
     let playlist: SmartPlaylistDefinition
     let session: AppModel.Session
+    let isSource: Bool
 
     private var model: SmartPlaylists { session.smartPlaylists }
 
     var body: some View {
         SidebarRow(
             Text(playlist.name), systemImage: SmartPlaylists.systemImage, count: model.count(playlist.id),
-            source: session.playback.isPlaying(fromAnyOrderOf: model.trackIDs[playlist.id] ?? []) ? session.playback : nil
+            source: isSource ? session.playback : nil
         )
             .symbolContextMenu { menu }
     }
