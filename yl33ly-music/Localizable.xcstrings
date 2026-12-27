@@ -2,10 +2,18 @@
   "sourceLanguage" : "en",
   "strings" : {
     "“%@” couldn’t play this. The connection may be gone, or the song may be missing from its library." : {},
-    "“Automatic” colours the Play button from the cover while the headers use “Cover”. Artist and genre pages have no cover to take a colour from." : {},
-    "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Off” hides the header above playlists and genres; albums keep theirs." : {},
-    "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Compact” puts a smaller cover beside the title." : {},
-    "“Cover” takes the colour from the artwork of the album or playlist. Artist and genre pages have no cover to take a colour from." : {},
+    "“Automatic” colours the Play button from the cover while the headers use “Cover”. Artist and genre pages have no cover to take a colour from." : {
+
+    },
+    "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Off” hides the header above playlists and genres; albums keep theirs." : {
+
+    },
+    "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Compact” puts a smaller cover beside the title." : {
+
+    },
+    "“Cover” takes the colour from the artwork of the album or playlist. Artist and genre pages have no cover to take a colour from." : {
+
+    },
     "%@ album covers couldn’t be downloaded." : {
       "localizations" : {
         "de" : {
@@ -1832,7 +1840,9 @@
         }
       }
     },
-    "Albums, playlists, artists and genres open in the chosen view. The button on each page still switches it." : {},
+    "Albums, playlists, artists and genres open in the chosen view. The button on each page still switches it." : {
+
+    },
     "All" : {
       "localizations" : {
         "de" : {
@@ -2273,7 +2283,9 @@
         }
       }
     },
-    "An iPhone or iPad is connected and can control this Mac" : {},
+    "An iPhone or iPad is connected and can control this Mac" : {
+
+    },
     "API Version" : {
       "localizations" : {
         "de" : {
@@ -2538,7 +2550,9 @@
         }
       }
     },
-    "Blue" : {},
+    "Blue" : {
+
+    },
     "Blurred Cover" : {
       "localizations" : {
         "de" : {
@@ -2628,7 +2642,9 @@
         }
       }
     },
-    "Chill" : {},
+    "Chill" : {
+
+    },
     "Collapsed" : {
       "localizations" : {
         "de" : {
@@ -2651,7 +2667,9 @@
         }
       }
     },
-    "Colour" : {},
+    "Colour" : {
+
+    },
     "Compact List" : {
       "localizations" : {
         "de" : {
@@ -2894,7 +2912,9 @@
         }
       }
     },
-    "Cover" : {},
+    "Cover" : {
+
+    },
     "Cover Colours" : {
       "localizations" : {
         "de" : {
@@ -3049,7 +3069,9 @@
         }
       }
     },
-    "Downloaded songs play without a connection. Select songs and choose Download from their menu." : {},
+    "Downloaded songs play without a connection. Select songs and choose Download from their menu." : {
+
+    },
     "Drag the handles to change the order. Hidden sections stay off Home." : {
       "localizations" : {
         "de" : {
@@ -3204,7 +3226,9 @@
         }
       }
     },
-    "Energetic" : {},
+    "Energetic" : {
+
+    },
     "Everything else in yl33ly Music works without these services. Turning one off stops its requests right away." : {
       "localizations" : {
         "de" : {
@@ -3381,7 +3405,9 @@
         }
       }
     },
-    "Focus" : {},
+    "Focus" : {
+
+    },
     "Glass Disc" : {
       "localizations" : {
         "de" : {
@@ -3448,8 +3474,12 @@
         }
       }
     },
-    "Happy" : {},
-    "Headers" : {},
+    "Happy" : {
+
+    },
+    "Headers" : {
+
+    },
     "Hide Playlist Header" : {
       "localizations" : {
         "de" : {
@@ -3626,7 +3656,9 @@
         }
       }
     },
-    "iPhone or iPad Connected" : {},
+    "iPhone or iPad Connected" : {
+
+    },
     "ISRC" : {
       "localizations" : {
         "de" : {
@@ -3804,7 +3836,9 @@
       }
     },
     "Lists" : {},
-    "Load Moods for Filters" : {},
+    "Load Moods for Filters" : {
+
+    },
     "Local library" : {
       "localizations" : {
         "de" : {
@@ -3871,7 +3905,9 @@
         }
       }
     },
-    "Melancholic" : {},
+    "Melancholic" : {
+
+    },
     "Menu Bar Icon" : {
       "localizations" : {
         "de" : {
@@ -3938,8 +3974,12 @@
         }
       }
     },
-    "Moods" : {},
-    "Moods and Genres in Favorites" : {},
+    "Moods" : {
+
+    },
+    "Moods and Genres in Favorites" : {
+
+    },
     "More Links" : {
       "localizations" : {
         "de" : {
@@ -4116,7 +4156,9 @@
         }
       }
     },
-    "Needs ListenBrainz. Adds moods to the filters in playlists and favorites. Sends the MusicBrainz IDs of the songs in the playlists you open and in your favorites to listenbrainz.org. Without it, the filters use the tags of your files." : {},
+    "Needs ListenBrainz. Adds moods to the filters in playlists and favorites. Sends the MusicBrainz IDs of the songs in the playlists you open and in your favorites to listenbrainz.org. Without it, the filters use the tags of your files." : {
+
+    },
     "Needs ListenBrainz. Artist pages show similar artists even without the suggestions on Home." : {
       "localizations" : {
         "de" : {
@@ -4139,7 +4181,9 @@
         }
       }
     },
-    "Neutral" : {},
+    "Neutral" : {
+
+    },
     "New" : {
       "localizations" : {
         "de" : {
@@ -4449,7 +4493,9 @@
         }
       }
     },
-    "Party" : {},
+    "Party" : {
+
+    },
     "Period" : {
       "localizations" : {
         "de" : {
@@ -4494,8 +4540,12 @@
         }
       }
     },
-    "Plain" : {},
-    "Play Buttons" : {},
+    "Plain" : {
+
+    },
+    "Play Buttons" : {
+
+    },
     "Play Playlist" : {},
     "Play the Mix for Now" : {},
     "Playback couldn’t be moved. The song may be missing from the other library." : {
@@ -4586,7 +4636,9 @@
         }
       }
     },
-    "Podium in Most Played" : {},
+    "Podium in Most Played" : {
+
+    },
     "Pos." : {
       "localizations" : {
         "de" : {
@@ -4851,8 +4903,12 @@
         }
       }
     },
-    "Romantic" : {},
-    "Search Albums" : {},
+    "Romantic" : {
+
+    },
+    "Search Albums" : {
+
+    },
     "Search Artists" : {
       "localizations" : {
         "de" : {
@@ -4875,8 +4931,12 @@
         }
       }
     },
-    "Search Compilations" : {},
-    "Search Genres" : {},
+    "Search Compilations" : {
+
+    },
+    "Search Genres" : {
+
+    },
     "Search Library" : {
       "localizations" : {
         "de" : {
@@ -4921,7 +4981,9 @@
         }
       }
     },
-    "Search Songs" : {},
+    "Search Songs" : {
+
+    },
     "Second Line" : {
       "localizations" : {
         "de" : {
@@ -10202,7 +10264,9 @@
         }
       }
     },
-    "Mix for the Time of Day" : {},
+    "Mix for the Time of Day" : {
+
+    },
     "Mixed" : {
       "localizations" : {
         "de" : {
@@ -14713,7 +14777,9 @@
         }
       }
     },
-    "Shuffle and Repeat" : {},
+    "Shuffle and Repeat" : {
+
+    },
     "Shuffle Artist" : {},
     "Shuffle Favorites" : {
       "localizations" : {
@@ -15969,7 +16035,9 @@
         }
       }
     },
-    "Statistics need a server address with https, because reading them sends your password to the server." : {},
+    "Statistics need a server address with https, because reading them sends your password to the server." : {
+
+    },
     "Statistics need Navidrome 0.64 or later and an account that signs in with a password." : {
       "localizations" : {
         "de" : {
@@ -16212,7 +16280,9 @@
         }
       }
     },
-    "Style" : {},
+    "Style" : {
+
+    },
     "Suggest Artists on Home" : {
       "localizations" : {
         "de" : {
@@ -17271,7 +17341,9 @@
         }
       }
     },
-    "The toolbar takes its colours from the cover of the current song." : {},
+    "The toolbar takes its colours from the cover of the current song." : {
+
+    },
     "The tracks in your library couldn’t be matched to this edition." : {
       "localizations" : {
         "de" : {
