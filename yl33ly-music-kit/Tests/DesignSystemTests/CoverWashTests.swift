@@ -4,6 +4,13 @@ import SwiftUI
 import Testing
 
 @MainActor struct CoverWashTests {
+    @Test func aGenreGivesTheHueOfItsPicture() throws {
+        let washes = CoverAccent.washes(of: GenreStyle(genre: "Electronic"))
+        #expect(washes.count == 2)
+        let first = try #require(washes.first).resolve(in: EnvironmentValues())
+        #expect(first.red < first.green && first.red < first.blue)
+    }
+
     @Test func theLeadCoverGivesTheColorOfTheButton() async throws {
         let lead = try image([(0.1, 0.2, 0.9)])
         let washes = await CoverAccent.washes(lead: lead, from: [lead, try image([(1, 0, 0)]), try image([(1, 0, 0)])])

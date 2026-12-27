@@ -29,7 +29,8 @@ static float speck(float2 cell) {
 
     float glow = smoothstep(0.35, 1.0, swell * 0.6 + ripple * 0.4);
     float3 dark = mix(rich * 0.45, rich, glow);
-    float3 bright = mix(rich * 1.15, saturate(rich * 1.75), glow);
+    float headroom = 1.0 / max(max(rich.r, max(rich.g, rich.b)), 0.001);
+    float3 bright = rich * min(mix(1.15, 1.75, glow), headroom);
     tint = mix(dark, bright, light);
 
     float fade = smoothstep(0.22, mix(0.95, 0.86, light), across + bend * 0.12);

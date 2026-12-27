@@ -46,6 +46,21 @@ public nonisolated enum CoverAccent: Equatable, Sendable {
         return [first, second].compactMap { $0?.wash }
     }
 
+    public static func washes(of style: GenreStyle) -> [Color] {
+        [style.hue, GenreStyle.wrapped(style.hue + style.lift * 0.6)].map { hue in
+            let hue = CGFloat(hue)
+            guard !muddyHues.contains(hue) else { return unadjusted(hue: hue, saturation: saturationRange.upperBound) }
+            return readable(Shade(hue: hue, saturation: saturationRange.upperBound, brightness: brightnessRange.upperBound))
+        }
+    }
+
+    private static func unadjusted(hue: CGFloat, saturation: CGFloat) -> Color {
+        Color(
+            hue: hue, saturation: min(max(saturation, saturationRange.lowerBound), saturationRange.upperBound),
+            brightness: brightnessRange.upperBound
+        )
+    }
+
     private static func dominantBucket(of pixels: [UInt8]) -> Bucket? {
         var buckets = Array(repeating: Bucket(), count: hueBuckets)
         let chromaticPixels = collect(pixels, into: &buckets)
@@ -196,12 +211,7 @@ public nonisolated enum CoverAccent: Equatable, Sendable {
         }
 
         var wash: Color {
-            let (hue, saturation, _) = hsb
-            guard muddyHues.contains(hue) else { return accent }
-            return Color(
-                hue: hue, saturation: min(max(saturation, saturationRange.lowerBound), saturationRange.upperBound),
-                brightness: brightnessRange.upperBound
-            )
+            muddyHues.contains(hsb.hue) ? unadjusted(hue: hsb.hue, saturation: hsb.saturation) : accent
         }
     }
 
