@@ -14,6 +14,7 @@ struct NowPlayingScreen: View {
     @State private var showsLyrics = false
     @State private var showsDevices = false
     @State private var remote = RemoteControl.shared
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var playback: Playback { session.playback }
 
@@ -183,6 +184,7 @@ struct NowPlayingScreen: View {
                 Spacer()
                 Button("Devices", systemImage: "macbook.and.iphone") { showsDevices = true }
                     .buttonStyle(PlayerToggleStyle(isOn: false))
+                    .transition(.scale(scale: Self.arrivalScale).combined(with: .opacity))
             }
             Spacer()
             Button("Lyrics", systemImage: "quote.bubble") { showsLyrics = true }
@@ -194,6 +196,7 @@ struct NowPlayingScreen: View {
         }
         .labelStyle(.iconOnly)
         .font(.title3)
+        .animation(reduceMotion ? nil : Motion.standard, value: remote.devices.isEmpty)
         .sensoryFeedback(.selection, trigger: playback.isShuffled)
         .sensoryFeedback(.selection, trigger: playback.repeatMode)
     }
@@ -210,5 +213,6 @@ struct NowPlayingScreen: View {
     private static let playSymbolSpeed = 2.0
     private static let playButtonSide: CGFloat = 64
     private static let routeSide: CGFloat = 28
+    private static let arrivalScale: CGFloat = 0.4
 }
 #endif
