@@ -1,4 +1,4 @@
-const repository = "dmnktoe/yl33ly-music-player";
+const repository = "dmnktoe/httpwav";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 document.documentElement.classList.add("js");

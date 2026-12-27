@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "include-component-in-tag": false,
   "pull-request-title-pattern": "chore: release v${version}",
-  "pull-request-header": "<img src=\"https://raw.githubusercontent.com/dmnktoe/yl33ly-music-player/main/docs/icon-mac.png\" width=\"88\" align=\"right\" alt=\"httpwav\">\n\n## A new httpwav for Mac is ready\n\nMerging this pull request tags the version, builds the Mac app, signs the update for Sparkle and publishes the disk image together with the appcast. Mac users get it through **Check for Updates…**. Changes that touch only the iPhone and iPad app are left out and never start a release on their own.\n",
+  "pull-request-header": "<img src=\"https://raw.githubusercontent.com/dmnktoe/httpwav/main/docs/icon-mac.png\" width=\"88\" align=\"right\" alt=\"httpwav\">\n\n## A new httpwav for Mac is ready\n\nMerging this pull request tags the version, builds the Mac app, signs the update for Sparkle and publishes the disk image together with the appcast. Mac users get it through **Check for Updates…**. Changes that touch only the iPhone and iPad app are left out and never start a release on their own.\n",
   "pull-request-footer": "<sub>httpwav for Mac · These notes go into the CHANGELOG, the GitHub release and the update window</sub>",
   "packages": {
     ".": {

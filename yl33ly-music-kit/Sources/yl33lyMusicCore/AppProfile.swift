@@ -7,11 +7,11 @@ public enum AppProfile {
 
     public static let build = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "1"
 
-    public static let repositoryURL = URL(string: "https://github.com/dmnktoe/yl33ly-music-player")!
+    public static let repositoryURL = URL(string: "https://github.com/dmnktoe/httpwav")!
 
-    public static let issuesURL = URL(string: "https://github.com/dmnktoe/yl33ly-music-player/issues")!
+    public static let issuesURL = URL(string: "https://github.com/dmnktoe/httpwav/issues")!
 
-    public static let releasesURL = URL(string: "https://github.com/dmnktoe/yl33ly-music-player/releases")!
+    public static let releasesURL = URL(string: "https://github.com/dmnktoe/httpwav/releases")!
 
     public static let name: String? = {
         #if DEBUG
