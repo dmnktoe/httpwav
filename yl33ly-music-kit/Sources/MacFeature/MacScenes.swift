@@ -8,7 +8,7 @@ public struct MacScenes: Scene {
     let app: AppModel
 
     @AppStorage(SettingsKey.showsMenuBarPlayer, store: AppProfile.defaults) private var showsMenuBarPlayer = true
-    @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.automatic
+    @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.neutral
     @AppStorage(SettingsKey.miniPlayerFloats, store: AppProfile.defaults) private var miniPlayerFloats = true
 
     public init(app: AppModel) {
