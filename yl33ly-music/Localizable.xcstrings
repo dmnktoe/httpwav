@@ -3942,7 +3942,6 @@
         }
       }
     },
-    "httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing." : {},
     "httpwav on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect." : {
       "localizations" : {
         "de" : {
@@ -6673,28 +6672,6 @@
         }
       }
     },
-    "Automatically Check for Updates" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Automatisch nach Updates suchen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar actualizaciones automáticamente"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher automatiquement les mises à jour"
-          }
-        }
-      }
-    },
     "Automatically check for updates" : {
       "localizations" : {
         "de" : {
@@ -7131,50 +7108,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérifier les changements au retour dans httpwav"
-          }
-        }
-      }
-    },
-    "Check for Updates…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nach Updates suchen …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar actualizaciones…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher les mises à jour…"
-          }
-        }
-      }
-    },
-    "Check Now…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jetzt suchen …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar ahora…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher…"
           }
         }
       }
@@ -10479,28 +10412,6 @@
         }
       }
     },
-    "Leave a Tip" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trinkgeld geben"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dejar una propina"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Laisser un pourboire"
-          }
-        }
-      }
-    },
     "Library" : {
       "localizations" : {
         "de" : {
@@ -11509,28 +11420,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les nouveaux morceaux des albums et playlists conservés hors ligne attendent une connexion Wi-Fi."
-          }
-        }
-      }
-    },
-    "New version available (%@)" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neue Version verfügbar (%@)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nueva versión disponible (%@)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouvelle version disponible (%@)"
           }
         }
       }
@@ -16727,28 +16616,6 @@
         }
       }
     },
-    "Source Code" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quellcode"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Código fuente"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Code source"
-          }
-        }
-      }
-    },
     "Space Used" : {
       "localizations" : {
         "de" : {
@@ -18557,28 +18424,6 @@
         }
       }
     },
-    "This build does not check for updates." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieser Build sucht nicht nach Updates."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta compilación no busca actualizaciones."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ce build ne recherche pas les mises à jour."
-          }
-        }
-      }
-    },
     "This iPad" : {
       "localizations" : {
         "de" : {
@@ -19416,28 +19261,6 @@
         }
       }
     },
-    "Update Available" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Update verfügbar"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Actualización disponible"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mise à jour disponible"
-          }
-        }
-      }
-    },
     "Updated %@" : {
       "localizations" : {
         "de" : {
@@ -19724,28 +19547,6 @@
         }
       }
     },
-    "View on GitHub" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auf GitHub ansehen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver en GitHub"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voir sur GitHub"
-          }
-        }
-      }
-    },
     "View Options" : {
       "localizations" : {
         "de" : {
@@ -19944,28 +19745,6 @@
         }
       }
     },
-    "What’s New, Source Code, Check for Updates…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neuigkeiten, Quellcode, Nach Updates suchen …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Novedades, Código fuente, Buscar actualizaciones…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouveautés, Code source, Rechercher les mises à jour…"
-          }
-        }
-      }
-    },
     "When a Mac signed in with the same account plays music, the player shows it and controls it. Playback can move between the Mac and this device." : {
       "localizations" : {
         "de" : {
@@ -20076,7 +19855,6 @@
         }
       }
     },
-    "Your tip is waiting for approval." : {},
     "Your music on the server, by file format." : {
       "localizations" : {
         "de" : {

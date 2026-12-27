@@ -13,7 +13,7 @@ A native client for [Navidrome](https://www.navidrome.org) (Subsonic / OpenSubso
 - **XcodeGen**: `project.yml` is the source of truth for targets and `Info.plist` values; the `.xcodeproj` is generated and not checked in
 - **xcconfig** build settings in `Config/` (`Shared`, `Mac`, `iOS`, `Widgets`, `Watch`, `WatchWidgets`)
 - SwiftUI everywhere, AppKit where SwiftUI falls short on the Mac (the track table is an `NSTableView`), SwiftData for the library mirror, `AVAudioEngine` for playback
-- Few dependencies, at most ten: Sparkle (Mac updates), MarqueeLabel (scrolling titles on iOS), LNPopupUI (the iOS popup player bar) and TelemetryDeck (usage data)
+- Few dependencies, at most ten: MarqueeLabel (scrolling titles on iOS), LNPopupUI (the iOS popup player bar) and TelemetryDeck (usage data)
 
 ## Commands
 
@@ -42,7 +42,7 @@ The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widge
 | `Telemetry` | usage data through TelemetryDeck, and its switch | – |
 | `WidgetFeature` | the Now Playing, Most Played, Mix, Favorites, Continue Listening and listening time widgets, and the watch complications | `Tokens`, `NowPlayingShare` |
 | `WatchFeature` | the watch app's screens, its connection to the iPhone, cover cache, publishing to the complications | `Tokens`, `NowPlayingShare`, `WatchLink`, `Telemetry` |
-| `MacFeature` | the Mac app's windows, menus, views, app delegate, Sparkle, answering the iPhone remote | everything above except `NowPlayingShare`, `WatchLink`, `WidgetFeature` and `WatchFeature` |
+| `MacFeature` | the Mac app's windows, menus, views, app delegate, answering the iPhone remote | everything above except `NowPlayingShare`, `WatchLink`, `WidgetFeature` and `WatchFeature` |
 | `MobileFeature` | the iPhone and iPad screens, audio-session handling, publishing to the widgets, answering the watch, controlling a Mac | everything above except the other features |
 
 **Direction.** Dependencies are one-way, as declared in `Package.swift`. Nothing below the features knows about either app. A hook only one platform needs goes into that platform's feature (for example `HitchMonitor` and `SpaceKeyGuard` start in `AppDelegate`).
@@ -79,7 +79,8 @@ The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widge
 
 - Passwords live only in the keychain. Every device keeps its own copy; `SharedSignIns` puts a second one, with address, username and name, into iCloud Keychain. Signing out never removes the shared one, or the other devices would lose the offer.
 - `SettingsSync` keeps the settings listed in `SettingsSync.entries` the same through the iCloud key-value store. Add a key there only if it isn't about the device: volume, window sizes, downloads, streaming quality and the resume point stay local. Where the Mac and iOS use different keys for the same setting, both name one cloud key. Never rename a cloud key. What is synced has to match `docs/privacy.html`.
-- iCloud needs an entitlement. iOS always has it; the Mac app only in a release signed with a Developer ID certificate and the profile in the secret `DEVELOPER_ID_PROFILE`. `CloudAccess` checks for it, and without it the Mac app hides the switches.
+- iCloud needs an entitlement. iOS always has it; the Mac app only in the App Store build, which `testflight.yml` signs with `yl33ly-music-mac.entitlements`. Local builds use `Local.entitlements`, the same sandbox without iCloud. `CloudAccess` checks for it, and without it the Mac app hides the switches.
+- The Mac app is sandboxed: it reaches only its container, the network and files chosen in an open or save panel. A new capability needs its entitlement in both files.
 - The library mirror is disposable: when a SwiftData model changes, raise `LibraryLocation.schemaVersion` and the next sync rebuilds it. Accounts, the saved queue, downloads and the scrobble backlog are not disposable and must survive an update.
 - Genre artwork is drawn once and kept as an image in the caches folder: when its look changes (`GenreCanvas`, `GenreDrawing`), raise `GenreArtworkStore.edition`.
 - Keys in `SettingsKey` are stored on users' devices. Don't rename one without reading the old value.
@@ -101,7 +102,7 @@ CI runs the kit tests and builds the apps for every pull request that isn't a dr
 ## Pull requests and releases
 
 - Pull requests are squash-merged, so the title becomes the commit on `main`. It is a Conventional Commit of type `feat`, `fix`, `perf`, `refactor`, `chore`, `docs`, `test` or `ci`, with the scope `macos` or `ios` when only one app is affected; the watch app ships inside the iOS app and uses `ios`.
-- `feat`, `fix` and `perf` titles appear in the changelog and in the Mac app's update window. Describe what users notice.
+- `feat`, `fix` and `perf` titles appear in the changelog and in the release notes inside the apps. Describe what users notice.
 - release-please owns `CHANGELOG.md`, `version.txt` and `.release-please-manifest.json`; never edit them by hand. Paths that belong only to the iOS app or the watch app are listed under `exclude-paths` in `release-please-config.json` and don't start a Mac release. Add new iOS-only paths there.
 - Renovate updates the dependencies.
 

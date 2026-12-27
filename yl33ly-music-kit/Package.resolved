@@ -1,5 +1,5 @@
 {
-  "originHash" : "7eca70c7dcaa5308edce77dae1af173fb54ff2f00917b11211fa4957b850e3a0",
+  "originHash" : "d39f17a58f0e93ba2e0415c3887a876bff8e6547a406479f297acdd7f877b5ed",
   "pins" : [
     {
       "identity" : "lnpopupcontroller",
@@ -44,15 +44,6 @@
       "state" : {
         "revision" : "c6b4da400c00dfd5db7a4f6e4915ca531d95fc49",
         "version" : "4.5.3"
-      }
-    },
-    {
-      "identity" : "sparkle",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/sparkle-project/Sparkle",
-      "state" : {
-        "revision" : "bef2743ccad93e1c04e70c44cd80252d90d2637f",
-        "version" : "2.11.0"
       }
     },
     {

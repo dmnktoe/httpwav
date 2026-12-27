@@ -9,11 +9,9 @@ public enum AppProfile {
 
     public static let build = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "1"
 
-    public static let repositoryURL = URL(string: "https://github.com/dmnktoe/httpwav")!
+    public static let websiteURL = URL(string: "https://httpwav.yl33ly.dev")!
 
-    public static let issuesURL = URL(string: "https://github.com/dmnktoe/httpwav/issues")!
-
-    public static let releasesURL = URL(string: "https://github.com/dmnktoe/httpwav/releases")!
+    public static let supportURL = URL(string: "https://httpwav.yl33ly.dev/#questions")!
 
     public static let name: String? = {
         #if DEBUG

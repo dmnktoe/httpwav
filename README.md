@@ -36,7 +36,7 @@ your own library on the device: instant, offline, gapless.
 
 </div>
 
-( o.o ) ·° ⋆ a navidrome client in the spirit of itunes. the library lives on the device: browsing, sorting and searching stay instant, even when the server is gone. audio streams through its own engine, gapless and crossfaded.
+( o.o ) ·° ⋆ professional management for your own music, as a native navidrome client. the library lives on the device: browsing, sorting and searching stay instant, even when the server is gone. audio streams through its own engine, gapless and crossfaded.
 
 on the mac a full library manager: home page, track table, column browser, album grid, cover flow, mini player, menu bar player. on iphone and ipad a player with the artwork behind everything and the queue shared with the mac. on the apple watch the library and the controls for what the iphone plays.
 
@@ -170,9 +170,9 @@ the pictures show the [demo library](#demo-library). its artists, albums and cov
 | ✦ **library** | local mirror with background sync, search that ignores case and accents, ratings, favourites, playlists, smart playlists with rules, several servers, offline downloads, listening statistics from the server's play history, undo |
 | ☆ **home** | a mix for the time of day and more mixes from your server, new and upcoming releases, artists you don't have yet |
 | ♪ **playback** | gapless, crossfade, replaygain, ten-band equalizer, queue shared with the server, lyrics, internet radio, endless mix with similar songs, scrobbling to navidrome |
-| ◆ **mac** | track table, column browser, album grid, cover flow, mini player, menu bar player, get info, duplicate and gap checks, a shortcut for everything, spotlight search, updates through [sparkle](https://sparkle-project.org) |
-| ♥ **iphone and ipad** | tabs and home sections you arrange yourself, full player, a queue you can reorder, background audio, airplay, home screen quick actions, spotlight search, siri and shortcuts, control center controls, widgets for now playing, most played, the mix for the time of day, favourites and the albums you played last, your listening time on the lock screen, a remote for the mac in the same network that also moves playback between the two. not part of a release yet |
-| ◎ **apple watch** | now playing with artwork, the queue, shuffle and repeat, favourites, iphone volume on the digital crown, albums, mixes, playlists and radio from your library, complications and a smart stack widget. the music plays on the iphone, or on the watch itself from the playlists and albums you keep there. not part of a release yet |
+| ◆ **mac** | track table, column browser, album grid, cover flow, mini player, menu bar player, get info, duplicate and gap checks, a shortcut for everything, spotlight search |
+| ♥ **iphone and ipad** | tabs and home sections you arrange yourself, full player, a queue you can reorder, background audio, airplay, home screen quick actions, spotlight search, siri and shortcuts, control center controls, widgets for now playing, most played, the mix for the time of day, favourites and the albums you played last, your listening time on the lock screen, a remote for the mac in the same network that also moves playback between the two |
+| ◎ **apple watch** | now playing with artwork, the queue, shuffle and repeat, favourites, iphone volume on the digital crown, albums, mixes, playlists and radio from your library, complications and a smart stack widget. the music plays on the iphone, or on the watch itself from the playlists and albums you keep there |
 | ◇ **outside services** | missing album tracks, artist details and pictures of suggested artists from [musicbrainz](https://musicbrainz.org) and wikimedia commons, similar artists and moods for the playlist filters from [listenbrainz](https://listenbrainz.org), station icons. each one has its own switch, listenbrainz is off until you turn it on |
 | ○ **usage data** | the apps send a hashed device id, technical details about the app and the device, and when they are opened to [telemetrydeck](https://telemetrydeck.com). nothing about your music, your server or your account, and one switch in the settings turns it off. [privacy policy](https://httpwav.yl33ly.dev/privacy.html) |
 

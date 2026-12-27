@@ -233,7 +233,7 @@ public enum MusicBrainz {
     }
 
     private static var userAgent: String {
-        "yl33lyMusic/\(AppProfile.version) ( \(AppProfile.repositoryURL.absoluteString) )"
+        "yl33lyMusic/\(AppProfile.version) ( \(AppProfile.websiteURL.absoluteString) )"
     }
 
     private static let portraitLimit = 64

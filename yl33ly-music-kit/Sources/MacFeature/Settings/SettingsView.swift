@@ -70,7 +70,6 @@ private struct GeneralSettings: View {
     @AppStorage(SettingsKey.showsMenuBarPlayer, store: AppProfile.defaults) private var showsMenuBarPlayer = true
     @AppStorage(SettingsKey.menuBarPlayerIcon, store: AppProfile.defaults) private var menuBarIcon = MenuBarPlayerIcon.cover
     @AppStorage(SettingsKey.menuBarShowsTitle, store: AppProfile.defaults) private var menuBarShowsTitle = true
-    @State private var updater = AppUpdater.shared
     @Environment(AppModel.self) private var app
     @Environment(\.openWindow) private var openWindow
 
@@ -93,18 +92,7 @@ private struct GeneralSettings: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             Section("Updates") {
-                if updater.isAvailable {
-                    Toggle("Automatically Check for Updates", isOn: $updater.checksAutomatically)
-                    LabeledContent("Version \(AppProfile.version)") {
-                        Button("Check Now…") { updater.checkForUpdates() }
-                            .disabled(!updater.canCheck)
-                    }
-                } else {
-                    LabeledContent("Version \(AppProfile.version)") {
-                        Text("This build does not check for updates.")
-                            .foregroundStyle(.secondary)
-                    }
-                }
+                LabeledContent("Version") { Text(verbatim: AppProfile.version) }
                 Button("Release Notes") { openWindow(id: ReleaseNotesWindow.id) }
                     .buttonStyle(.accentLink)
             }

@@ -15,7 +15,7 @@ extension MusicBrainz {
     private static let releases = ReleaseTrackCache()
 
     public static func tracks(releaseID id: UUID) async throws -> [ReleaseTrack] {
-        let userAgent = "yl33lyMusic/\(AppProfile.version) ( \(AppProfile.repositoryURL.absoluteString) )"
+        let userAgent = "yl33lyMusic/\(AppProfile.version) ( \(AppProfile.websiteURL.absoluteString) )"
         return try await releases.tracks(for: id, userAgent: userAgent)
     }
 }
