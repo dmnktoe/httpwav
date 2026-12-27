@@ -14,6 +14,7 @@ struct PlaylistHeader<Accessory: View>: View {
     @ViewBuilder let accessory: Accessory
 
     @State private var artworkAccent = HeaderAccentState()
+    @Environment(\.playButtonTint) private var playButtonTint
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
 
     private var rows: [TrackRow] { session.content.rows(for: trackIDs) }
@@ -30,7 +31,7 @@ struct PlaylistHeader<Accessory: View>: View {
 
     var body: some View {
         let coverIDs = coverIDs
-        let coverAccent = usesCoverColors ? artworkAccent.value(for: coverIDs.first, covers: session.covers) : nil
+        let coverAccent = usesCoverColors || playButtonTint == .cover ? artworkAccent.value(for: coverIDs.first, covers: session.covers) : nil
         HStack(spacing: Spacing.xxl) {
             PlaylistArtwork(coverIDs: CompilationMosaic.tiles(coverIDs), covers: session.covers)
                 .frame(width: HeaderMetrics.artworkSide, height: HeaderMetrics.artworkSide)

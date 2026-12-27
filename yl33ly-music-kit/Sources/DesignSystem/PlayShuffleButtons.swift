@@ -10,16 +10,24 @@ public struct PlayShuffleButtons: View {
     }
 
     @Environment(\.self) private var environment
-    let emphasis: Emphasis
+    private let requestedEmphasis: Emphasis
     let isPlaying: Bool
     let play: () -> Void
     let shuffle: () -> Void
 
     public init(emphasis: Emphasis = .accent, isPlaying: Bool = false, play: @escaping () -> Void, shuffle: @escaping () -> Void) {
-        self.emphasis = emphasis
+        requestedEmphasis = emphasis
         self.isPlaying = isPlaying
         self.play = play
         self.shuffle = shuffle
+    }
+
+    private var emphasis: Emphasis {
+        switch (environment.playButtonTint, requestedEmphasis) {
+        case (.blue, .accent), (.blue, .neutral), (.blue, .tinted): .tinted(Palette.control)
+        case (.neutral, .tinted): .tinted(.primary)
+        default: requestedEmphasis
+        }
     }
 
     public var body: some View {

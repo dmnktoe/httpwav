@@ -9,6 +9,7 @@ struct AppearanceScreen: View {
     @AppStorage(SettingsKey.mobileStillArtwork) private var holdsArtworkStill = false
 
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
+    @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.cover
     @AppStorage(SettingsKey.showsPodium, store: AppProfile.defaults) private var showsPodium = false
     @AppStorage(SettingsKey.showsFavoriteFilters, store: AppProfile.defaults) private var showsFavoriteFilters = true
 
@@ -16,6 +17,7 @@ struct AppearanceScreen: View {
         Form {
             appearanceSection
             headerSection
+            playButtonSection
         }
         .navigationTitle("Appearance")
         .navigationBarTitleDisplayMode(.inline)
@@ -33,6 +35,20 @@ struct AppearanceScreen: View {
             Text("Headers")
         } footer: {
             Text("“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres.")
+        }
+    }
+
+    private var playButtonSection: some View {
+        Section {
+            Picker("Colour", selection: $playButtonTint) {
+                Text("Cover").tag(PlayButtonTint.cover)
+                Text("Blue").tag(PlayButtonTint.blue)
+                Text("Neutral").tag(PlayButtonTint.neutral)
+            }
+        } header: {
+            Text("Play Buttons")
+        } footer: {
+            Text("“Cover” takes the colour from the artwork of the album or playlist. Artist and genre pages have no cover to take a colour from.")
         }
     }
 

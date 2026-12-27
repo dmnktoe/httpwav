@@ -386,6 +386,7 @@ private struct PlaylistGridCard<Actions: View>: View {
     @ViewBuilder let actions: Actions
 
     @Environment(\.showsTileTitles) private var showsTitles
+    @Environment(\.playButtonTint) private var playButtonTint
 
     var body: some View {
         Menu {
@@ -420,10 +421,10 @@ private struct PlaylistGridCard<Actions: View>: View {
         Button(action: play) {
             Image(systemName: isPlaying ? "pause.fill" : "play.fill")
                 .font(.footnote.weight(.bold))
-                .foregroundStyle(Palette.onAccent)
+                .foregroundStyle(playButtonTint.ink)
                 .symbolReplacement()
                 .frame(width: PlaylistMetric.playButton, height: PlaylistMetric.playButton)
-                .glassEffect(.regular.tint(.accentColor), in: .circle)
+                .glassEffect(.regular.tint(playButtonTint.fill), in: .circle)
                 .padding(Spacing.s)
                 .contentShape(.rect)
         }

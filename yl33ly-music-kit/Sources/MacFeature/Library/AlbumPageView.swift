@@ -17,6 +17,7 @@ struct AlbumPageView: View {
     @State private var showsTrackProgress = false
     @State private var selection = Set<TrackRow.ID>()
     @State private var artworkAccent = HeaderAccentState()
+    @Environment(\.playButtonTint) private var playButtonTint
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
     @State private var missingTracks = MissingTracksLookup()
     @AppStorage(SettingsKey.usesMusicBrainz, store: AppProfile.defaults) private var usesMusicBrainz = true
@@ -152,6 +153,11 @@ struct AlbumPageView: View {
 
     private var accentColor: Color { HeaderAccents.color(coverAccent) }
 
+    private var buttonColor: Color {
+        guard playButtonTint == .cover else { return accentColor }
+        return HeaderAccents.color(artworkAccent.value(for: coverID, covers: session.covers))
+    }
+
     private var summary: String {
         let count = page.tracks.count
         let songs = count == 1 ? String(localized: "1 song") : String(localized: "\(count.formatted()) songs")
@@ -231,11 +237,11 @@ struct AlbumPageView: View {
         } buttons: {
             HStack(spacing: Spacing.m) {
                 PlayShuffleButtons(
-                    emphasis: .tinted(accentColor),
+                    emphasis: .tinted(buttonColor),
                     play: { PagePlayback.play(page.tracks.map(\.id), with: playback) },
                     shuffle: { PagePlayback.shuffle(page.tracks.map(\.id), with: playback) }
                 )
-                .animation(Motion.quick, value: coverAccent)
+                .animation(Motion.quick, value: buttonColor)
                 .frame(width: Self.buttonsWidth)
                 .disabled(page.tracks.isEmpty)
 
