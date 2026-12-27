@@ -176,7 +176,7 @@ the pictures show the [demo library](#demo-library). its artists, albums and cov
 | ◇ **outside services** | missing album tracks, artist details and pictures of suggested artists from [musicbrainz](https://musicbrainz.org) and wikimedia commons, similar artists and moods for the playlist filters from [listenbrainz](https://listenbrainz.org), station icons. each one has its own switch, listenbrainz is off until you turn it on |
 | ○ **usage data** | the apps send a hashed device id, technical details about the app and the device, and when they are opened to [telemetrydeck](https://telemetrydeck.com). nothing about your music, your server or your account, and one switch in the settings turns it off. [privacy policy](https://httpwav.yl33ly.dev/privacy.html) |
 
-▰▱▰▱▰▱ english, with a german translation. more languages are welcome on [crowdin](https://crowdin.com/project/yl33ly-music-player)
+▰▱▰▱▰▱ english, with translations into german, spanish and french. more languages are welcome on [crowdin](https://crowdin.com/project/yl33ly-music-player)
 
 ## ⇝building
 

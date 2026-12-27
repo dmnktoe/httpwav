@@ -12,6 +12,7 @@ struct AboutScreen: View {
     @State private var server: ServerInfo?
     @State private var isServerUnreachable = false
     @State private var stats = LibraryStats()
+    @State private var translated: String?
 
     var body: some View {
         List {
@@ -51,6 +52,10 @@ struct AboutScreen: View {
                 ExternalLinkRow(
                     title: String(localized: "Report a Problem"), systemImage: "ladybug.fill", color: .red,
                     destination: AppProfile.issuesURL
+                )
+                ExternalLinkRow(
+                    title: String(localized: "Help Translate"), systemImage: "character.bubble.fill", color: .green,
+                    value: translated, destination: TranslationProgress.projectURL
                 )
                 ExternalLinkRow(
                     title: String(localized: "Source Code"), systemImage: "chevron.left.forwardslash.chevron.right",
@@ -98,6 +103,7 @@ struct AboutScreen: View {
                 isServerUnreachable = true
             }
         }
+        .task { translated = await TranslationProgress.load() }
         .task(id: session.content.revision) {
             stats = LibraryStats(content: session.content)
         }
@@ -244,6 +250,7 @@ struct ExternalLinkRow: View {
     let title: String
     let systemImage: String
     let color: Color
+    var value: String?
     let destination: URL
 
     var body: some View {
@@ -251,6 +258,11 @@ struct ExternalLinkRow: View {
             HStack {
                 SettingsRowLabel(title: title, systemImage: systemImage, color: color)
                 Spacer(minLength: Spacing.s)
+                if let value {
+                    Text(verbatim: value)
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                }
                 OutboundArrow()
             }
         }
