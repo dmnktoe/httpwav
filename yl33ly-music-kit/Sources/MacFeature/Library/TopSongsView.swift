@@ -86,6 +86,7 @@ struct TopSongsView: View {
             }
         }
         .listStyle(.inset)
+        .modifier(PureBlackList())
     }
 
     private func list(_ rows: [TrackRow]) -> some View {
@@ -101,6 +102,7 @@ struct TopSongsView: View {
             }
         }
         .listStyle(.inset)
+        .modifier(PureBlackList())
         .symbolContextMenu(forSelectionType: TrackRow.ID.self) { ids in
             PageTrackMenu(rows: rows.filter { ids.contains($0.id) }, session: session, pages: pages) { play(ids, in: rows) }
         } primaryAction: { ids in
