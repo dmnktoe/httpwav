@@ -42,7 +42,7 @@ let package = Package(
         .target(
             name: "DesignSystem",
             dependencies: ["Tokens", "LibraryStore"],
-            resources: [.process("Resources")]
+            resources: [.process("Resources"), .process("CoverGrain.metal")]
         ),
 
         .target(name: "NowPlayingShare"),
@@ -65,7 +65,6 @@ let package = Package(
                 "yl33lyMusicCore", "DesignSystem", "Tokens", "LibraryStore", "NavidromeKit", "AudioEngine", "RemoteLink",
                 .product(name: "Sparkle", package: "Sparkle", condition: .when(platforms: [.macOS])),
             ],
-            resources: [.process("Library/CoverGrain.metal")],
             swiftSettings: appLayer
         ),
 

@@ -180,7 +180,7 @@ struct AlbumPageView: View {
         }
         .skeletonShimmer(isActive: isPlaceholder)
         .modifier(DetailHeaderInsets(horizontal: Spacing.l))
-        .coverHeader(coverID.map { [$0] } ?? [], covers: session.covers, bleed: Spacing.xl - Spacing.l)
+        .coverHeader(.covers(coverID.map { [$0] } ?? []), covers: session.covers, bleed: Spacing.xl - Spacing.l)
         .listRowInsets(EdgeInsets())
         .tint(accentColor)
         .background(OverlayScroller())

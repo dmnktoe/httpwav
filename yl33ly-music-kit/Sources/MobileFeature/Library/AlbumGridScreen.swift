@@ -68,10 +68,7 @@ struct AlbumGridScreen: View {
     @State private var query = ""
     @State private var mosaic: [String]?
     @State private var genreTracks = GenreTracks()
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @AppStorage(SettingsKey.mobileStillArtwork, store: AppProfile.defaults) private var holdsStill = false
-
-    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var showsHeaderCovers = true
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     private nonisolated struct GenreTracks: Sendable {
         var ids: [String] = []
@@ -177,8 +174,12 @@ struct AlbumGridScreen: View {
     }
 
     private var hasHero: Bool { heroCoverID != nil || showsGenreHero }
-    private var genreHeroHeight: CGFloat { showsHeaderCovers ? GenreHero.height : GenreHero.plainHeight }
     private var showsGenreHero: Bool { scope.genre != nil && (!isReady || !albums.isEmpty) }
+
+    private var titleThreshold: CGFloat {
+        guard showsGenreHero else { return heroHeight * Self.heroTitleThreshold }
+        return DetailHeroMetrics.coverSide(verticalSizeClass) / GenreArtworkView.aspect + Spacing.xl
+    }
 
     private var grid: some View {
         ScrollView {
@@ -233,7 +234,7 @@ struct AlbumGridScreen: View {
         .ignoresSafeArea(.container, edges: heroCoverID == nil ? [] : .top)
         .scrollEdgeEffectHidden(hasHero && !isPastHero, for: .top)
         .onScrollGeometryChange(for: Bool.self) { geometry in
-            geometry.contentOffset.y + geometry.contentInsets.top > (showsGenreHero ? genreHeroHeight : heroHeight) * Self.heroTitleThreshold
+            geometry.contentOffset.y + geometry.contentInsets.top > titleThreshold
         } action: { _, isPast in
             isPastHero = isPast
         }
@@ -285,20 +286,19 @@ struct AlbumGridScreen: View {
     }
 
     private var genreHero: some View {
-        let tint = GenreStyle(genre: title).tint
-        return VStack(alignment: .leading, spacing: Spacing.l) {
-            GenreHero(
-                genre: title, details: isReady ? genreDetails : " ",
-                isStill: reduceMotion || holdsStill || isPastHero, showsStage: showsHeaderCovers
-            )
-            TrackListPlayButtons(
-                playback: playback, trackIDs: genreTracks.ids, emphasis: .tinted(showsHeaderCovers ? tint : .primary)
-            )
-            .disabled(genreTracks.ids.isEmpty)
-            .frame(maxWidth: Self.buttonsMaxWidth)
-            .padding(.horizontal, Spacing.l)
+        DetailHero(
+            title: title, coverID: nil, backdrop: .genre(title), covers: session.covers,
+            accent: .primary, coverAspect: GenreArtworkView.aspect
+        ) {
+            GenreArtworkView(genre: title)
+                .clipShape(.rect(cornerRadius: Radius.artwork, style: .continuous))
+        } details: {
+            Text(verbatim: isReady ? genreDetails : " ")
+                .monospacedDigit()
+        } buttons: { tint in
+            TrackListPlayButtons(playback: playback, trackIDs: genreTracks.ids, emphasis: .tinted(tint))
+                .disabled(genreTracks.ids.isEmpty)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.bottom, Spacing.xl)
     }
 

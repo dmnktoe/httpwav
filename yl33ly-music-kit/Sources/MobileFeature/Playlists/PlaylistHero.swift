@@ -21,7 +21,7 @@ struct PlaylistHero: View {
     var bottomInset = Spacing.l
 
     var body: some View {
-        DetailHero(title: title, coverID: coverIDs.first, covers: session.covers, accent: accent) {
+        DetailHero(title: title, coverID: coverIDs.first, backdrop: .covers(coverIDs), covers: session.covers, accent: accent) {
             PlaylistArtwork(coverIDs: CompilationMosaic.tiles(coverIDs), covers: session.covers)
                 .clipShape(.rect(cornerRadius: Radius.artwork))
         } details: {

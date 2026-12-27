@@ -1,5 +1,5 @@
 import Testing
-@testable import MacFeature
+@testable import DesignSystem
 
 struct CoverGrainTests {
     @Test func aListKeepsItsGradient() {

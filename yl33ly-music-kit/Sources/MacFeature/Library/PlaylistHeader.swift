@@ -45,7 +45,7 @@ struct PlaylistHeader<Accessory: View>: View {
             accessory
         }
         .modifier(DetailHeaderInsets())
-        .coverHeader(coverIDs, covers: session.covers)
+        .coverHeader(.covers(coverIDs), covers: session.covers)
         .task(id: coverIDs.first) {
             let resolved = await HeaderAccents.accent(of: coverIDs.first, covers: session.covers)
             guard !Task.isCancelled else { return }
@@ -68,43 +68,27 @@ enum HeaderMetrics {
 }
 
 private struct CoverHeader: ViewModifier {
-    let coverIDs: [String]
+    let source: HeaderBackdrop.Source
     let covers: CoverArtCache
     let bleed: CGFloat
 
-    @State private var resolved: HeaderBackdrop?
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
-
-    private var backdrop: HeaderBackdrop? {
-        if let cached = HeaderAccents.cachedBackdrop(of: coverIDs, covers: covers) { return cached }
-        return resolved?.ids.first == coverIDs.first ? resolved : nil
-    }
 
     func body(content: Content) -> some View {
         content
-            .headerGradient(usesCoverColors ? backdrop : nil, bleed: bleed)
-            .task(id: coverIDs) {
-                let loaded = await HeaderAccents.backdrop(of: coverIDs, covers: covers)
-                guard !Task.isCancelled else { return }
-                resolved = loaded
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(height: HeaderMetrics.height)
+            .background {
+                ZStack {
+                    if usesCoverColors {
+                        HeaderBackdrop(source, covers: covers, edge: .trailing)
+                            .transition(.opacity)
+                    }
+                }
+                .padding(.horizontal, -bleed)
+                .animation(Motion.standard, value: usesCoverColors)
             }
     }
-}
-
-private struct GenreHeader: ViewModifier {
-    let genre: String
-
-    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
-
-    func body(content: Content) -> some View {
-        let backdrop = HeaderBackdrop(ids: [genre], washes: CoverAccent.washes(of: GenreStyle(genre: genre)))
-        content.headerGradient(usesCoverColors ? backdrop : nil)
-    }
-}
-
-struct HeaderBackdrop: Equatable {
-    let ids: [String]
-    let washes: [Color]
 }
 
 struct PlaylistHeaderText: View {
@@ -189,57 +173,13 @@ enum HeaderAccents {
         let coverID: String
     }
 
-    private struct WashKey: Hashable {
-        let cache: ObjectIdentifier
-        let coverIDs: [String]
-    }
-
     private static var known: [Key: CoverAccent] = [:]
-    private static var knownWashes: [WashKey: [Color]] = [:]
     private static var pending: [Key: Task<CoverAccent?, Never>] = [:]
 
     static func color(_ accent: CoverAccent?) -> Color {
         guard case .color(let color, _) = accent else { return .primary }
         let hue = NSColor(color).usingColorSpace(.sRGB)?.hueComponent ?? 0
         return CoverAccent.muddyHues.contains(hue) ? .primary : color
-    }
-
-    static func cachedBackdrop(of coverIDs: [String], covers: CoverArtCache) -> HeaderBackdrop? {
-        knownWashes[WashKey(cache: ObjectIdentifier(covers), coverIDs: coverIDs)]
-            .map { HeaderBackdrop(ids: coverIDs, washes: $0) }
-    }
-
-    static func backdrop(of coverIDs: [String], covers: CoverArtCache) async -> HeaderBackdrop {
-        HeaderBackdrop(ids: coverIDs, washes: await washes(of: coverIDs, covers: covers))
-    }
-
-    private static func washes(of coverIDs: [String], covers: CoverArtCache) async -> [Color] {
-        if let known = cachedBackdrop(of: coverIDs, covers: covers) { return known.washes }
-        let size: CoverSize = coverIDs.count == 4 ? .grid : .large
-        let unique = Set(coverIDs)
-        async let leadImage = loadedImage(of: coverIDs.first, covers: covers)
-        let images = await withTaskGroup(of: CGImage?.self) { group in
-            for id in unique {
-                group.addTask { await image(of: id, size: size, covers: covers) }
-            }
-            var images: [CGImage] = []
-            for await image in group {
-                if let image { images.append(image) }
-            }
-            return images
-        }
-        let lead = await leadImage
-        let washes = await CoverAccent.washes(lead: lead, from: images)
-        if images.count == unique.count, lead != nil || coverIDs.isEmpty {
-            if knownWashes.count >= 256, let oldest = knownWashes.keys.first { knownWashes.removeValue(forKey: oldest) }
-            knownWashes[WashKey(cache: ObjectIdentifier(covers), coverIDs: coverIDs)] = washes
-        }
-        return washes
-    }
-
-    private static func loadedImage(of coverID: String?, covers: CoverArtCache) async -> CGImage? {
-        guard let coverID else { return nil }
-        return await image(of: coverID, size: .large, covers: covers)
     }
 
     private static func image(of coverID: String, size: CoverSize, covers: CoverArtCache) async -> CGImage? {
@@ -279,28 +219,8 @@ extension View {
             .frame(minHeight: DetailHeaderInsets.metadataHeight)
     }
 
-    func coverHeader(_ coverIDs: [String], covers: CoverArtCache, bleed: CGFloat = 0) -> some View {
-        modifier(CoverHeader(coverIDs: coverIDs, covers: covers, bleed: bleed))
-    }
-
-    func genreHeader(_ genre: String) -> some View {
-        modifier(GenreHeader(genre: genre))
-    }
-
-    fileprivate func headerGradient(_ backdrop: HeaderBackdrop?, bleed: CGFloat = 0) -> some View {
-        frame(maxWidth: .infinity, alignment: .leading)
-            .frame(height: HeaderMetrics.height)
-            .background {
-                ZStack {
-                    if let backdrop, !backdrop.ids.isEmpty {
-                        CoverGrain(washes: backdrop.washes, drift: CoverGrain.drift(for: backdrop.ids))
-                            .id(backdrop.ids)
-                            .transition(.opacity)
-                    }
-                }
-                .padding(.horizontal, -bleed)
-                .animation(Motion.standard, value: backdrop)
-            }
+    func coverHeader(_ source: HeaderBackdrop.Source, covers: CoverArtCache, bleed: CGFloat = 0) -> some View {
+        modifier(CoverHeader(source: source, covers: covers, bleed: bleed))
     }
 
     func collapsible(isShown: Bool, height: CGFloat) -> some View {
