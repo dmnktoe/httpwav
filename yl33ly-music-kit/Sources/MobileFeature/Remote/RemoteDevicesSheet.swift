@@ -79,8 +79,10 @@ struct RemoteDevicesSheet: View {
         ) {
             RemoteLevelIndicator(device: device)
         } action: {
-            remote.select(device)
-            dismiss()
+            move {
+                await remote.takeOver(device, session: session)
+                return true
+            }
         }
     }
 
