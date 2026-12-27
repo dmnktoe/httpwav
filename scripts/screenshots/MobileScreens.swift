@@ -104,10 +104,9 @@ private extension MobileScreens {
     }
 
     func song(_ title: String) -> XCUIElement {
-        let rows = app.cells.containing(NSPredicate(format: "label CONTAINS %@", "Coral Arcade"))
-            .containing(NSPredicate(format: "label CONTAINS %@", title))
-        XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 20), app.debugDescription)
-        return rows.firstMatch
+        let row = app.buttons.matching(NSPredicate(format: "label MATCHES %@", "[0-9]+, \\Q\(title)\\E, .*")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 20), app.debugDescription)
+        return row
     }
 
     func openPlayer(_ title: String) {
