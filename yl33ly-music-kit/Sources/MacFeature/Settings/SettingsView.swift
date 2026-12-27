@@ -121,6 +121,7 @@ private struct AppearanceSettings: View {
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var headerCoverColors = false
     @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.neutral
     @AppStorage(SettingsKey.showsPodium, store: AppProfile.defaults) private var showsPodium = false
+    @AppStorage(SettingsKey.showsPlaylistSummaries, store: AppProfile.defaults) private var showsPlaylistSummaries = true
     @AppStorage(SettingsKey.toolbarShowsTimes, store: AppProfile.defaults) private var toolbarShowsTimes = false
 
     private enum HeaderStyle {
@@ -165,6 +166,14 @@ private struct AppearanceSettings: View {
             } footer: {
                 Text("“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Off” hides the header above playlists and genres; albums keep theirs.")
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            if PlaylistSummaries.isSupported {
+                Section {
+                    Toggle("Playlist Summaries", isOn: $showsPlaylistSummaries)
+                } footer: {
+                    Text("Apple Intelligence describes playlists with at least five songs in one sentence. This happens on your device and can be inaccurate.")
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             Section {
                 Picker("Colour", selection: $playButtonTint) {

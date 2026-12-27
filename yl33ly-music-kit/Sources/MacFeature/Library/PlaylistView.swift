@@ -3,6 +3,7 @@ import LibraryStore
 import yl33lyMusicCore
 import SwiftData
 import SwiftUI
+import Tokens
 
 struct PlaylistView: View {
     let playlistID: String
@@ -11,6 +12,8 @@ struct PlaylistView: View {
     @Query private var playlists: [LibraryPlaylist]
     @State private var sort: TrackSort?
     @AppStorage(SettingsKey.showPlaylistHeader, store: AppProfile.defaults) private var showsHeader = true
+    @AppStorage(SettingsKey.showsPlaylistSummaries, store: AppProfile.defaults) private var showsSummary = true
+    @State private var summary: String?
     @Environment(\.undoManager) private var undoManager
 
     init(playlistID: String, session: AppModel.Session) {
@@ -32,13 +35,37 @@ struct PlaylistView: View {
         VStack(spacing: 0) {
             PlaylistHeader(
                 title: playlists.first?.name ?? "",
-                trackIDs: trackIDs, session: session, collection: .playlist(playlistID)
+                trackIDs: trackIDs, session: session, collection: .playlist(playlistID),
+                note: showsSummary ? summary : nil
             )
             .collapsible(isShown: showsHeader, height: HeaderMetrics.height)
             list
         }
         .environment(\.offersPlaylistHeader, true)
         .animation(CollapsibleHeader.motion, value: showsHeader)
+        .task(id: SummaryInputs(
+            name: playlists.first?.name ?? "", trackIDs: Set(trackIDs), isShown: showsHeader && showsSummary,
+            isLoaded: session.content.isLoaded
+        )) {
+            await updateSummary()
+        }
+    }
+
+    private struct SummaryInputs: Equatable {
+        var name: String
+        var trackIDs: Set<String>
+        var isShown: Bool
+        var isLoaded: Bool
+    }
+
+    private func updateSummary() async {
+        guard showsHeader, showsSummary, session.content.isLoaded, let name = playlists.first?.name else { return }
+        var text: String?
+        if let facts = await PlaylistFacts.make(name: name, rows: session.content.rows(for: trackIDs)) {
+            text = await session.playlistSummaries.summary(of: playlistID, facts: facts)
+        }
+        guard !Task.isCancelled else { return }
+        withAnimation(Motion.standard) { summary = text }
     }
 
     private var list: some View {

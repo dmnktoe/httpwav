@@ -17,9 +17,26 @@ struct PlaylistHero: View {
     let coverIDs: [String]
     let trackIDs: [String]
     let session: AppModel.Session
+    var summary: String?
     var bottomInset = Spacing.l
 
     var body: some View {
+        VStack(spacing: Spacing.l) {
+            hero
+            if let summary {
+                Text(verbatim: summary)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, DetailHeroMetrics.margin)
+                    .transition(.opacity)
+            }
+        }
+        .padding(.bottom, bottomInset)
+    }
+
+    private var hero: some View {
         DetailHero(title: title, coverID: coverIDs.first, backdrop: .covers(coverIDs), covers: session.covers) {
             PlaylistArtwork(coverIDs: CompilationMosaic.tiles(coverIDs), covers: session.covers)
                 .clipShape(.rect(cornerRadius: Radius.artwork))
@@ -35,7 +52,6 @@ struct PlaylistHero: View {
         } buttons: { tint in
             TrackListPlayButtons(playback: session.playback, trackIDs: trackIDs, emphasis: .tinted(tint))
         }
-        .padding(.bottom, bottomInset)
     }
 }
 

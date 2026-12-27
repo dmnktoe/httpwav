@@ -13,6 +13,7 @@ struct AppearanceScreen: View {
     @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.neutral
     @AppStorage(SettingsKey.showsPodium, store: AppProfile.defaults) private var showsPodium = false
     @AppStorage(SettingsKey.showsFavoriteFilters, store: AppProfile.defaults) private var showsFavoriteFilters = true
+    @AppStorage(SettingsKey.showsPlaylistSummaries, store: AppProfile.defaults) private var showsPlaylistSummaries = true
 
     var body: some View {
         Form {
@@ -20,6 +21,7 @@ struct AppearanceScreen: View {
             headerSection
             playButtonSection
             listSection
+            if PlaylistSummaries.isSupported { summarySection }
         }
         .navigationTitle("Appearance")
         .navigationBarTitleDisplayMode(.inline)
@@ -75,6 +77,14 @@ struct AppearanceScreen: View {
             Text("Lists")
         } footer: {
             Text("The podium shows your top three songs. Moods and genres filter your favorites and appear once at least three songs, but not all of them, share one.")
+        }
+    }
+
+    private var summarySection: some View {
+        Section {
+            Toggle("Playlist Summaries", isOn: $showsPlaylistSummaries)
+        } footer: {
+            Text("Apple Intelligence describes playlists with at least five songs in one sentence. This happens on your device and can be inaccurate.")
         }
     }
 
