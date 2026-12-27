@@ -2,19 +2,114 @@
   "sourceLanguage" : "en",
   "strings" : {
     "“%@” couldn’t play this. The connection may be gone, or the song may be missing from its library." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ konnte das nicht wiedergeben. Vielleicht ist die Verbindung unterbrochen oder der Titel fehlt in der dortigen Mediathek."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» no ha podido reproducirlo. Puede que se haya perdido la conexión o que la canción no esté en su biblioteca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » n’a pas pu lire ce contenu. La connexion est peut-être perdue, ou le morceau est absent de sa bibliothèque."
+          }
+        }
+      }
     },
     "“Automatic” colours the Play button from the cover while the headers use “Cover”. Artist and genre pages have no cover to take a colour from." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Automatisch“ färbt die Wiedergabetaste nach dem Cover, solange die Kopfbereiche „Cover“ verwenden. Künstler- und Genreseiten haben kein Cover, von dem sich eine Farbe übernehmen lässt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Automático» colorea el botón de reproducción según la portada mientras las cabeceras usen «Portada». Las páginas de artistas y géneros no tienen ninguna portada de la que tomar un color."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Automatique » colore le bouton de lecture d’après la pochette tant que les en-têtes utilisent « Pochette ». Les pages d’artistes et de genres n’ont pas de pochette dont reprendre une couleur."
+          }
+        }
+      }
     },
     "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Off” hides the header above playlists and genres; albums keep theirs." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Cover“ zeigt hinter dem Titel von Playlists, Alben und Genres einen körnigen Verlauf in den Farben des Covers. „Aus“ blendet den Kopfbereich über Playlists und Genres aus; Alben behalten ihren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Portada» muestra un degradado granulado con los colores de la portada detrás del título de las playlists, los álbumes y los géneros. «Desactivado» oculta la cabecera de las playlists y los géneros; los álbumes conservan la suya."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Pochette » affiche un dégradé granuleux aux couleurs de la pochette derrière le titre des playlists, des albums et des genres. « Désactivé » masque l’en-tête des playlists et des genres ; les albums gardent le leur."
+          }
+        }
+      }
     },
     "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Compact” puts a smaller cover beside the title." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Cover“ zeigt hinter dem Titel von Playlists, Alben und Genres einen körnigen Verlauf in den Farben des Covers. „Kompakt“ setzt ein kleineres Cover neben den Titel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Portada» muestra un degradado granulado con los colores de la portada detrás del título de las playlists, los álbumes y los géneros. «Compacto» coloca una portada más pequeña junto al título."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Pochette » affiche un dégradé granuleux aux couleurs de la pochette derrière le titre des playlists, des albums et des genres. « Compact » place une pochette plus petite à côté du titre."
+          }
+        }
+      }
     },
     "“Cover” takes the colour from the artwork of the album or playlist. Artist and genre pages have no cover to take a colour from." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Cover“ übernimmt die Farbe vom Cover des Albums oder der Playlist. Künstler- und Genreseiten haben kein Cover, von dem sich eine Farbe übernehmen lässt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Portada» toma el color de la portada del álbum o de la playlist. Las páginas de artistas y géneros no tienen ninguna portada de la que tomar un color."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Pochette » reprend la couleur de la pochette de l’album ou de la playlist. Les pages d’artistes et de genres n’ont pas de pochette dont reprendre une couleur."
+          }
+        }
+      }
     },
     "%@ album covers couldn’t be downloaded." : {
       "localizations" : {
@@ -1843,7 +1938,26 @@
       }
     },
     "Albums, playlists, artists and genres open in the chosen view. The button on each page still switches it." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alben, Playlists, Künstler und Genres öffnen sich in der gewählten Ansicht. Mit der Taste auf jeder Seite lässt sie sich weiterhin wechseln."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los álbumes, las playlists, los artistas y los géneros se abren en la vista elegida. El botón de cada página permite seguir cambiándola."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les albums, playlists, artistes et genres s’ouvrent dans la présentation choisie. Le bouton de chaque page permet toujours d’en changer."
+          }
+        }
+      }
     },
     "All" : {
       "localizations" : {
@@ -2286,7 +2400,26 @@
       }
     },
     "An iPhone or iPad is connected and can control this Mac" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein iPhone oder iPad ist verbunden und kann diesen Mac steuern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay un iPhone o iPad conectado que puede controlar este Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un iPhone ou un iPad est connecté et peut contrôler ce Mac"
+          }
+        }
+      }
     },
     "API Version" : {
       "localizations" : {
@@ -2553,7 +2686,26 @@
       }
     },
     "Blue" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blau"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azul"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleu"
+          }
+        }
+      }
     },
     "Blurred Cover" : {
       "localizations" : {
@@ -2600,7 +2752,26 @@
       }
     },
     "Can’t Play on Mac" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergabe auf Mac nicht möglich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede reproducir en el Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture impossible sur le Mac"
+          }
+        }
+      }
     },
     "Checking album metadata…" : {
       "localizations" : {
@@ -2647,7 +2818,26 @@
       }
     },
     "Chill" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entspannt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relajado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détente"
+          }
+        }
+      }
     },
     "Collapsed" : {
       "localizations" : {
@@ -2672,7 +2862,26 @@
       }
     },
     "Colour" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farbe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couleur"
+          }
+        }
+      }
     },
     "Compact List" : {
       "localizations" : {
@@ -2917,7 +3126,26 @@
       }
     },
     "Cover" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pochette"
+          }
+        }
+      }
     },
     "Cover Colours" : {
       "localizations" : {
@@ -3074,7 +3302,26 @@
       }
     },
     "Downloaded songs play without a connection. Select songs and choose Download from their menu." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladene Titel spielen auch ohne Verbindung. Wähle Titel aus und lade sie über ihr Menü."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las canciones descargadas se reproducen sin conexión. Selecciona canciones y descárgalas desde su menú."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les morceaux téléchargés sont lus sans connexion. Sélectionne des morceaux et télécharge-les depuis leur menu."
+          }
+        }
+      }
     },
     "Drag the handles to change the order. Hidden sections stay off Home." : {
       "localizations" : {
@@ -3231,7 +3478,26 @@
       }
     },
     "Energetic" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energiegeladen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enérgico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Énergique"
+          }
+        }
+      }
     },
     "Everything else in yl33ly Music works without these services. Turning one off stops its requests right away." : {
       "localizations" : {
@@ -3410,7 +3676,26 @@
       }
     },
     "Focus" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konzentration"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentración"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentration"
+          }
+        }
+      }
     },
     "Glass Disc" : {
       "localizations" : {
@@ -3479,10 +3764,48 @@
       }
     },
     "Happy" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fröhlich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alegre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joyeux"
+          }
+        }
+      }
     },
     "Headers" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopfbereiche"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cabeceras"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En-têtes"
+          }
+        }
+      }
     },
     "Hide Playlist Header" : {
       "localizations" : {
@@ -3661,7 +3984,26 @@
       }
     },
     "iPhone or iPad Connected" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone oder iPad verbunden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone o iPad conectado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone ou iPad connecté"
+          }
+        }
+      }
     },
     "ISRC" : {
       "localizations" : {
@@ -3840,10 +4182,48 @@
       }
     },
     "Lists" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listes"
+          }
+        }
+      }
     },
     "Load Moods for Filters" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimmungen für Filter laden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargar estados de ánimo para los filtros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charger les ambiances pour les filtres"
+          }
+        }
+      }
     },
     "Local library" : {
       "localizations" : {
@@ -3912,7 +4292,26 @@
       }
     },
     "Melancholic" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melancholisch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melancólico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mélancolique"
+          }
+        }
+      }
     },
     "Menu Bar Icon" : {
       "localizations" : {
@@ -3981,10 +4380,48 @@
       }
     },
     "Moods" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimmungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estados de ánimo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambiances"
+          }
+        }
+      }
     },
     "Moods and Genres in Favorites" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimmungen und Genres in Favoriten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estados de ánimo y géneros en Favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambiances et genres dans les favoris"
+          }
+        }
+      }
     },
     "More Links" : {
       "localizations" : {
@@ -4163,7 +4600,26 @@
       }
     },
     "Needs ListenBrainz. Adds moods to the filters in playlists and favorites. Sends the MusicBrainz IDs of the songs in the playlists you open and in your favorites to listenbrainz.org. Without it, the filters use the tags of your files." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benötigt ListenBrainz. Ergänzt die Filter in Playlists und Favoriten um Stimmungen. Sendet die MusicBrainz-IDs der Titel in den Playlists, die du öffnest, und in deinen Favoriten an listenbrainz.org. Ohne diese Option nutzen die Filter die Tags deiner Dateien."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere ListenBrainz. Añade estados de ánimo a los filtros de las playlists y los favoritos. Envía a listenbrainz.org los ID de MusicBrainz de las canciones de las playlists que abres y de tus favoritos. Sin esta opción, los filtros usan las etiquetas de tus archivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessite ListenBrainz. Ajoute des ambiances aux filtres des playlists et des favoris. Envoie à listenbrainz.org les identifiants MusicBrainz des morceaux des playlists que tu ouvres et de tes favoris. Sans cette option, les filtres utilisent les tags de tes fichiers."
+          }
+        }
+      }
     },
     "Needs ListenBrainz. Artist pages show similar artists even without the suggestions on Home." : {
       "localizations" : {
@@ -4188,7 +4644,26 @@
       }
     },
     "Neutral" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neutral"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neutro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neutre"
+          }
+        }
+      }
     },
     "New" : {
       "localizations" : {
@@ -4499,7 +4974,26 @@
       }
     },
     "Party" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Party"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fiesta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fête"
+          }
+        }
+      }
     },
     "Period" : {
       "localizations" : {
@@ -4546,10 +5040,48 @@
       }
     },
     "Plain" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlicht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sencillo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simple"
+          }
+        }
+      }
     },
     "Play Buttons" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergabetasten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botones de reproducción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boutons de lecture"
+          }
+        }
+      }
     },
     "Playback couldn’t be moved. The song may be missing from the other library." : {
       "localizations" : {
@@ -4640,7 +5172,26 @@
       }
     },
     "Podium in Most Played" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podium in „Meistgespielt“"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podio en «Lo más escuchado»"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podium dans « Les plus écoutés »"
+          }
+        }
+      }
     },
     "Pos." : {
       "localizations" : {
@@ -4907,10 +5458,48 @@
       }
     },
     "Romantic" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Romantisch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Romántico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Romantique"
+          }
+        }
+      }
     },
     "Search Albums" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alben suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar álbumes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des albums"
+          }
+        }
+      }
     },
     "Search Artists" : {
       "localizations" : {
@@ -4935,10 +5524,48 @@
       }
     },
     "Search Compilations" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompilationen suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar recopilatorios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des compilations"
+          }
+        }
+      }
     },
     "Search Genres" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genres suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar géneros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des genres"
+          }
+        }
+      }
     },
     "Search Library" : {
       "localizations" : {
@@ -4985,7 +5612,26 @@
       }
     },
     "Search Songs" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titel suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar canciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des morceaux"
+          }
+        }
+      }
     },
     "Second Line" : {
       "localizations" : {
@@ -10268,7 +10914,26 @@
       }
     },
     "Mix for the Time of Day" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mix zur Tageszeit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mix para el momento del día"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mix du moment de la journée"
+          }
+        }
+      }
     },
     "Mixed" : {
       "localizations" : {
@@ -14781,7 +15446,26 @@
       }
     },
     "Shuffle and Repeat" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zufall und Wiederholen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aleatorio y repetir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aléatoire et répétition"
+          }
+        }
+      }
     },
     "Shuffle Favorites" : {
       "localizations" : {
@@ -16038,7 +16722,26 @@
       }
     },
     "Statistics need a server address with https, because reading them sends your password to the server." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Statistik braucht eine Serveradresse mit https, weil beim Abrufen dein Passwort an den Server gesendet wird."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las estadísticas necesitan una dirección del servidor con https, porque al consultarlas se envía tu contraseña al servidor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les statistiques nécessitent une adresse de serveur en https, car leur lecture envoie ton mot de passe au serveur."
+          }
+        }
+      }
     },
     "Statistics need Navidrome 0.64 or later and an account that signs in with a password." : {
       "localizations" : {
@@ -16283,7 +16986,26 @@
       }
     },
     "Style" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stil"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estilo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Style"
+          }
+        }
+      }
     },
     "Suggest Artists on Home" : {
       "localizations" : {
@@ -17144,7 +17866,26 @@
       }
     },
     "The podium shows your top three songs. Moods and genres filter your favorites and appear once at least three songs, but not all of them, share one." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Podium zeigt deine drei meistgespielten Titel. Stimmungen und Genres filtern deine Favoriten und erscheinen, sobald mindestens drei, aber nicht alle Titel sie gemeinsam haben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El podio muestra tus tres canciones más escuchadas. Los estados de ánimo y los géneros filtran tus favoritos y aparecen cuando los comparten al menos tres canciones, pero no todas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le podium affiche tes trois morceaux les plus écoutés. Les ambiances et les genres filtrent tes favoris et apparaissent dès qu’au moins trois morceaux, mais pas tous, en partagent un."
+          }
+        }
+      }
     },
     "The queue and the position move along, and the Mac pauses." : {
       "localizations" : {
@@ -17345,7 +18086,26 @@
       }
     },
     "The toolbar takes its colours from the cover of the current song." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Symbolleiste übernimmt die Farben vom Cover des aktuellen Titels."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barra de herramientas toma los colores de la portada de la canción actual."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barre d’outils reprend les couleurs de la pochette du morceau en cours."
+          }
+        }
+      }
     },
     "The tracks in your library couldn’t be matched to this edition." : {
       "localizations" : {
