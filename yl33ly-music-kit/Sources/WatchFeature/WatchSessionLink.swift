@@ -4,16 +4,25 @@ import WatchConnectivity
 import WatchLink
 
 nonisolated final class WatchSessionLink: NSObject, WCSessionDelegate, @unchecked Sendable {
+    private let songFolder: WatchSongFolder
     private var onSnapshot: (@MainActor @Sendable (WatchSnapshot) -> Void)?
     private var onReachability: (@MainActor @Sendable (Bool) -> Void)?
+    private var onSong: (@MainActor @Sendable (WatchSongDelivery, Int) -> Void)?
+
+    init(songFolder: WatchSongFolder) {
+        self.songFolder = songFolder
+        super.init()
+    }
 
     func activate(
         onSnapshot: @escaping @MainActor @Sendable (WatchSnapshot) -> Void,
-        onReachability: @escaping @MainActor @Sendable (Bool) -> Void
+        onReachability: @escaping @MainActor @Sendable (Bool) -> Void,
+        onSong: @escaping @MainActor @Sendable (WatchSongDelivery, Int) -> Void
     ) {
         guard WCSession.isSupported(), self.onSnapshot == nil else { return }
         self.onSnapshot = onSnapshot
         self.onReachability = onReachability
+        self.onSong = onSong
         let session = WCSession.default
         session.delegate = self
         session.activate()
@@ -36,8 +45,13 @@ nonisolated final class WatchSessionLink: NSObject, WCSessionDelegate, @unchecke
         return WatchWire.decode(WatchReply.self, from: reply) ?? .failed(.outdated)
     }
 
+    func report(_ play: WatchPlay) {
+        guard WCSession.default.activationState == .activated, let userInfo = WatchWire.userInfo(for: play) else { return }
+        WCSession.default.transferUserInfo(userInfo)
+    }
+
     @concurrent
-    private static func waitUntilReachable() async -> Bool {
+    static func waitUntilReachable() async -> Bool {
         for _ in 0..<attempts {
             if isReachable { return true }
             guard !Task.isCancelled else { return false }
@@ -80,6 +94,13 @@ nonisolated final class WatchSessionLink: NSObject, WCSessionDelegate, @unchecke
 
     func session(_ session: WCSession, didReceiveMessageData messageData: Data) {
         deliver(WatchWire.decode(WatchSnapshot.self, from: messageData))
+    }
+
+    func session(_ session: WCSession, didReceive file: WCSessionFile) {
+        guard let delivery = WatchSongDelivery(metadata: file.metadata), let onSong,
+              let bytes = try? songFolder.adopt(file.fileURL, for: delivery)
+        else { return }
+        Task { @MainActor in onSong(delivery, bytes) }
     }
 
     private func deliver(_ snapshot: WatchSnapshot?) {

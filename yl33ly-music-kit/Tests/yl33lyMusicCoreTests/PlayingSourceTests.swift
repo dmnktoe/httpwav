@@ -27,4 +27,9 @@ struct PlayingSourceTests {
         #expect(PlayingSource.current(among: sources(sameOrder: played), started: .playlist("1")) == played)
         #expect(PlayingSource.current(among: [], started: played) == nil)
     }
+
+    @Test func theRadioWinsOverThePausedList() {
+        #expect(PlayingSource.current(among: sources(sameOrder: played), started: played, isRadioActive: true) == .radio)
+        #expect(PlayingSource.current(among: sources(sameOrder: played), started: played) == played)
+    }
 }

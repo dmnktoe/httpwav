@@ -79,6 +79,7 @@ struct ArtistListScreen: View {
                 .sectionIndexLabel(section.letter)
             }
         }
+        .id(query.isEmpty)
         .listStyle(.plain)
         .listSectionIndexVisibility(.visible)
     }

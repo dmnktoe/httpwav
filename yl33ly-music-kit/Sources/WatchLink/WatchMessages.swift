@@ -17,9 +17,13 @@ public struct WatchStamp: Codable, Sendable, Hashable, Comparable {
 
 public struct WatchAccount: Codable, Sendable, Equatable {
     public var name: String
+    public var serverID: String?
+    public var knownServerIDs: [String]?
 
-    public init(name: String) {
+    public init(name: String, serverID: String? = nil, knownServerIDs: [String]? = nil) {
         self.name = name
+        self.serverID = serverID
+        self.knownServerIDs = knownServerIDs
     }
 }
 
@@ -28,12 +32,17 @@ public struct WatchSnapshot: Codable, Sendable, Equatable {
     public var account: WatchAccount?
     public var player: WatchPlayer
     public var library: WatchLibrary
+    public var sharesUsageData: Bool?
 
-    public init(stamp: WatchStamp, account: WatchAccount?, player: WatchPlayer = .idle, library: WatchLibrary = .empty) {
+    public init(
+        stamp: WatchStamp, account: WatchAccount?, player: WatchPlayer = .idle, library: WatchLibrary = .empty,
+        sharesUsageData: Bool? = nil
+    ) {
         self.stamp = stamp
         self.account = account
         self.player = player
         self.library = library
+        self.sharesUsageData = sharesUsageData
     }
 
     public func replaces(_ shown: WatchSnapshot?) -> Bool {
@@ -56,10 +65,18 @@ public enum WatchRequest: Codable, Sendable, Equatable {
     case tracks(WatchCollection)
     case queue
     case cover(id: String, pixels: Int)
+    case songs(serverID: String, trackIDs: [String])
+
+    public var isTransport: Bool {
+        switch self {
+        case .togglePlayPause, .next, .previous, .setShuffled, .setRepeatMode, .jump: true
+        default: false
+        }
+    }
 
     public var changesPlayback: Bool {
         switch self {
-        case .refresh, .tracks, .queue, .cover: false
+        case .refresh, .tracks, .queue, .cover, .songs: false
         default: true
         }
     }
@@ -87,6 +104,7 @@ public enum WatchReply: Codable, Sendable, Equatable {
     case tracks(WatchTrackList)
     case queue(WatchQueue)
     case cover(WatchCoverImage)
+    case accepted
     case failed(WatchFailure)
 }
 

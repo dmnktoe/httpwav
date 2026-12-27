@@ -1,10 +1,10 @@
 # Coding Agent Guidelines
 
-> Guide for AI coding agents working in `yl33ly-music-player`. Mirror existing conventions; don't invent new patterns without a strong reason.
+> Guide for AI coding agents working in `httpwav`. Mirror existing conventions; don't invent new patterns without a strong reason.
 
 ## What this is
 
-A native client for [Navidrome](https://www.navidrome.org) (Subsonic / OpenSubsonic) on the Mac, iPhone, iPad and Apple Watch. The Mac app is the full library manager; the iOS app shares account, library mirror and playback with it, adds Home Screen widgets and controls a Mac in the same network. The watch app is a companion to the iPhone app: it browses the library and controls playback, and the music plays on the iPhone.
+A native client for [Navidrome](https://www.navidrome.org) (Subsonic / OpenSubsonic) on the Mac, iPhone, iPad and Apple Watch. The Mac app is the full library manager; the iOS app shares account, library mirror and playback with it, adds Home Screen widgets and controls a Mac in the same network. The watch app is a companion to the iPhone app: it browses the library and controls playback; the music plays on the iPhone, or on the watch from the lists kept there.
 
 ## Stack
 
@@ -13,7 +13,7 @@ A native client for [Navidrome](https://www.navidrome.org) (Subsonic / OpenSubso
 - **XcodeGen**: `project.yml` is the source of truth for targets and `Info.plist` values; the `.xcodeproj` is generated and not checked in
 - **xcconfig** build settings in `Config/` (`Shared`, `Mac`, `iOS`, `Widgets`, `Watch`, `WatchWidgets`)
 - SwiftUI everywhere, AppKit where SwiftUI falls short on the Mac (the track table is an `NSTableView`), SwiftData for the library mirror, `AVAudioEngine` for playback
-- Few dependencies, at most ten: Sparkle (Mac updates), MarqueeLabel (scrolling titles on iOS) and LNPopupUI (the iOS popup player bar)
+- Few dependencies, at most ten: Sparkle (Mac updates), MarqueeLabel (scrolling titles on iOS), LNPopupUI (the iOS popup player bar) and TelemetryDeck (usage data)
 
 ## Commands
 
@@ -22,6 +22,8 @@ A native client for [Navidrome](https://www.navidrome.org) (Subsonic / OpenSubso
 | `scripts/generate.sh` | generate `yl33ly-music.xcodeproj`; needs XcodeGen. With `YL33LY_MUSIC_DEVELOPMENT_TEAM` set to a team id, Debug builds of the Mac app are signed with that team's Apple Development certificate |
 | `scripts/test.sh` | run the kit tests; extra arguments go to `swift test` |
 | `python3 scripts/tokens.py` | write the design tokens from `design-tokens/tokens.json` into Swift, the colour sets and `docs/tokens.css`; `--check` only compares |
+| `node scripts/overview/render.mjs` | draw the README's feature overview (`docs/overview-light.webp`, `docs/overview-dark.webp`) and the name and Cover Flow pictures in `docs/media/bento/` from `scripts/overview/` and the design tokens; needs Node 22 and Google Chrome (`CHROME` sets another path) |
+| `npm test --prefix tips-server` | test the server that takes tips through Stripe; needs Node 22. `tips-server/README.md` has its setup |
 
 The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widgets, with the watch app embedded) and `yl33ly-music-watch` (the watch app and its complications alone); `.github/workflows/ci.yml` has the full `xcodebuild` calls. Building and testing need a Mac. Without one, leave both to CI and say what you couldn't verify.
 
@@ -38,8 +40,9 @@ The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widge
 | `yl33lyMusicCore` | app state both apps share: `AppModel`, `LibraryContent`, `Playback`, `PlaylistsModel`, smart lists, navigation values, Now Playing | everything above except `DesignSystem` |
 | `WatchLink` | what the iPhone and the watch exchange: snapshots, requests, replies and their wire format | `NowPlayingShare` |
 | `RemoteLink` | what the Mac and the iPhone exchange in the local network: player state, commands, replies, their wire format, discovery and the encrypted connection | – |
-| `WidgetFeature` | the Now Playing and Most Played widgets, and the watch complications | `Tokens`, `NowPlayingShare` |
-| `WatchFeature` | the watch app's screens, its connection to the iPhone, cover cache, publishing to the complications | `Tokens`, `NowPlayingShare`, `WatchLink` |
+| `Telemetry` | usage data through TelemetryDeck, and its switch | – |
+| `WidgetFeature` | the Now Playing, Most Played, Mix, Favorites, Continue Listening and listening time widgets, and the watch complications | `Tokens`, `NowPlayingShare` |
+| `WatchFeature` | the watch app's screens, its connection to the iPhone, cover cache, publishing to the complications | `Tokens`, `NowPlayingShare`, `WatchLink`, `Telemetry` |
 | `MacFeature` | the Mac app's windows, menus, views, app delegate, Sparkle, answering the iPhone remote | everything above except `NowPlayingShare`, `WatchLink`, `WidgetFeature` and `WatchFeature` |
 | `MobileFeature` | the iPhone and iPad screens, audio-session handling, publishing to the widgets, answering the watch, controlling a Mac | everything above except the other features |
 
@@ -47,11 +50,13 @@ The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widge
 
 **Imports.** No umbrella re-exports: a file imports the modules it names. Reading the import block tells you which layers it touches.
 
-**App folders.** `yl33ly-music/`, `yl33ly-music-mac/`, `yl33ly-music-widgets/`, `yl33ly-music-watch/` and `yl33ly-music-watch-widgets/` hold an `@main` struct, `Info.plist`, entitlements and resources, nothing else. `yl33ly-music/` also holds what the apps share: the app icon `cd.icon`, `Assets.xcassets` and the String Catalogs. `Icons/` belongs to the iOS app alone: the earlier icons people can choose in the settings, one per case of `AppIcon`. iOS can't draw them inside the app, so the picker uses the pictures in `IconPreviews.xcassets`.
+**App folders.** `yl33ly-music/`, `yl33ly-music-mac/`, `yl33ly-music-widgets/`, `yl33ly-music-watch/` and `yl33ly-music-watch-widgets/` hold an `@main` struct, `Info.plist`, entitlements and resources, nothing else. The one exception is `MusicShortcuts.swift`: Xcode finds the phrases for Siri only in the app target. `yl33ly-music/` also holds what the apps share: the app icon `cd.icon`, `Assets.xcassets` and the String Catalogs. `Icons/` belongs to the iOS app alone: the earlier icon people can choose in the settings, one per case of `AppIcon`. iOS can't draw them inside the app, so the picker uses the pictures in `IconPreviews.xcassets`.
 
-**Platforms.** `MacFeature` files sit inside `#if os(macOS)`, `MobileFeature` files inside `#if os(iOS)`, `WatchFeature` files inside `#if os(watchOS)` and `WidgetFeature` files inside the platform they draw for, so `swift test` builds the whole package on a Mac. The watch app compiles only `Tokens`, `NowPlayingShare`, `WatchLink`, `WidgetFeature` and `WatchFeature`; everything else compiles for the Mac and iOS.
+**Platforms.** `MacFeature` files sit inside `#if os(macOS)`, `MobileFeature` files inside `#if os(iOS)`, `WatchFeature` files inside `#if os(watchOS)` and `WidgetFeature` files inside the platform they draw for, so `swift test` builds the whole package on a Mac. The watch app compiles only `Tokens`, `NowPlayingShare`, `WatchLink`, `Telemetry`, `WidgetFeature` and `WatchFeature`; everything else compiles for the Mac and iOS.
 
-**Watch.** The iPhone owns the session, the library and the player. `WatchBridge` in `MobileFeature` publishes a `WatchSnapshot` whenever they change and answers each `WatchRequest`; the watch keeps the last snapshot and asks for track lists, the queue and covers when a screen needs them. A new capability is a new case in `WatchRequest`, answered in `WatchBridge`.
+**Watch.** The iPhone owns the session, the library and the player. `WatchBridge` in `MobileFeature` publishes a `WatchSnapshot` whenever they change and answers each `WatchRequest`; the watch keeps the last snapshot and asks for track lists, the queue and covers when a screen needs them. A new capability is a new case in `WatchRequest`, answered in `WatchBridge`. Songs kept on the watch: the watch decides which lists it keeps and sends the ids it is missing (`WatchSongs`); `WatchSongSender` loads them from the server as small MP3 files and hands them over with `transferFile`. Every request replaces the one before. `WatchLocalPlayer` plays them without the iPhone: always from On This Watch, elsewhere only while the iPhone is out of reach. What was played goes to the iPhone with `transferUserInfo`, which waits for it, and into the scrobble backlog there.
+
+**Usage data.** `Telemetry` sends only the events TelemetryDeck sends by itself: a new installation and the start of a session. Titles, names, server addresses and anything else about the library or the account never go into an event. The switch is `SettingsKey.sharesUsageData`; the watch follows the iPhone and sends nothing until it knows its setting. What is sent has to match `docs/privacy.html`.
 
 **Remote.** A Mac advertises itself in the local network and keeps its own library and player; `RemoteHost` in `MacFeature` pushes a `RemotePlayer` whenever they change, sends sound levels while a controller follows them and answers each `RemoteCommand`. `RemoteControl` in `MobileFeature` finds the Macs and shows the one it controls in the popup player. Both derive the connection key from the account, so only devices signed in with the same account connect, and nothing but that key protects the connection. A new capability is a new case in `RemoteCommand`, answered in `RemoteHost`.
 
@@ -75,6 +80,7 @@ The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widge
 
 - Passwords live only in the keychain.
 - The library mirror is disposable: when a SwiftData model changes, raise `LibraryLocation.schemaVersion` and the next sync rebuilds it. Accounts, the saved queue, downloads and the scrobble backlog are not disposable and must survive an update.
+- Genre artwork is drawn once and kept as an image in the caches folder: when its look changes (`GenreCanvas`, `GenreDrawing`), raise `GenreArtworkStore.edition`.
 - Keys in `SettingsKey` are stored on users' devices. Don't rename one without reading the old value.
 
 ## Testing

@@ -264,7 +264,7 @@ struct LibraryHomeScreen: View {
                                 let track = tracks[index]
                                 if index > offset { Divider().padding(.leading, CoverMetric.row + Spacing.m) }
                                 Button {
-                                    session.playback.play(trackIDs: ids, startAt: index)
+                                    session.playback.playOnSelectedDevice(ids, startAt: index)
                                 } label: {
                                     TrackRowView(track: track, session: session)
                                         .frame(minHeight: 48)
@@ -375,7 +375,7 @@ struct LibraryHomeScreen: View {
             artwork: .wall, control: .play(isPlaying: isCurrent && playback.isPlaying),
             accessibilityLabel: Text(verbatim: "\(eyebrow), \(title)"),
             route: entry.map { .playlist($0.id) } ?? .madeForYou, isPlaceholder: isPlaceholder, isCompact: isCompact, margin: Self.margin,
-            play: { if isCurrent { playback.togglePlayPause() } else { playback.playInOrder(ids) } },
+            play: { playback.playOrPause(ids, isCurrent: isCurrent) },
             shuffle: { playback.playShuffled(ids) }
         )
     }
@@ -933,7 +933,7 @@ private struct ContinueListeningButton: View {
             label: isPlaying ? Text("Pause \(album.name)") : Text("Play \(album.name)"),
             diameter: ContinueListeningCard.playSide
         ) {
-            playback.continueListening(to: album.id)
+            playback.continueOnSelectedDevice(albumID: album.id)
         }
         .padding(ContinueListeningCard.inset)
     }

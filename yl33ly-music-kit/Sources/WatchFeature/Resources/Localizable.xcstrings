@@ -438,24 +438,24 @@
     "On This Watch" : {
 
     },
-    "Open yl33ly Music on your iPhone to get started." : {
+    "Open httpwav on your iPhone to get started." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne yl33ly Music auf deinem iPhone, um loszulegen."
+            "value" : "Öffne httpwav auf deinem iPhone, um loszulegen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre yl33ly Music en tu iPhone para empezar."
+            "value" : "Abre httpwav en tu iPhone para empezar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvre yl33ly Music sur ton iPhone pour commencer."
+            "value" : "Ouvre httpwav sur ton iPhone pour commencer."
           }
         }
       }
@@ -749,24 +749,24 @@
         }
       }
     },
-    "Sign in to your server in yl33ly Music on your iPhone." : {
+    "Sign in to your server in httpwav on your iPhone." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Melde dich in yl33ly Music auf deinem iPhone bei deinem Server an."
+            "value" : "Melde dich in httpwav auf deinem iPhone bei deinem Server an."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inicia sesión en tu servidor en yl33ly Music en tu iPhone."
+            "value" : "Inicia sesión en tu servidor en httpwav en tu iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connecte-toi à ton serveur dans yl33ly Music sur ton iPhone."
+            "value" : "Connecte-toi à ton serveur dans httpwav sur ton iPhone."
           }
         }
       }

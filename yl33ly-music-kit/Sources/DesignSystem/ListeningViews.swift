@@ -210,8 +210,10 @@ public struct ListeningHero: View {
                         .sentenceAttached(piece.isAttached)
                 case .artist:
                     if let artist {
-                        HeadlineLink(title: artist.name, isHovered: $isArtistHovered) { openArtist(artist) }
-                            .sentenceAttached(piece.isAttached)
+                        ForEach(Array(titleParts(artist.name).enumerated()), id: \.offset) { index, part in
+                            HeadlineLink(title: part, isHovered: $isArtistHovered) { openArtist(artist) }
+                                .sentenceAttached(index == 0 && piece.isAttached)
+                        }
                     }
                 case .track:
                     if let track {
@@ -436,7 +438,6 @@ public struct ListeningTimelineCard: View {
         let usesHours = (stats.timeline.map(\.seconds).max() ?? 0) >= Self.hourThreshold
         let divisor = usesHours ? Self.secondsPerHour : Self.secondsPerMinute
         let unit: Calendar.Component = stats.granularity == .day ? .day : .month
-        let dates: Date.FormatStyle = stats.granularity == .day ? .dateTime.day().month(.abbreviated) : .dateTime.month(.abbreviated)
         return Chart(stats.timeline) { bucket in
             BarMark(
                 x: .value(String(localized: "Date", bundle: .module), bucket.start, unit: unit),
@@ -449,8 +450,8 @@ public struct ListeningTimelineCard: View {
         }
         .chartXSelection(value: $selection)
         .chartXAxis {
-            AxisMarks(values: .automatic(desiredCount: Self.dateLabels)) { _ in
-                AxisValueLabel(format: dates, centered: true)
+            AxisMarks(values: labelDates(unit: unit)) { _ in
+                AxisValueLabel(format: dateFormat, anchor: .top)
                     .font(CardFont.detail)
             }
         }
@@ -468,6 +469,24 @@ public struct ListeningTimelineCard: View {
         .frame(height: Self.height)
     }
 
+    private var dateFormat: Date.FormatStyle {
+        switch stats.granularity {
+        case .day where stats.timeline.count <= Self.daysPerWeek: .dateTime.weekday(.abbreviated)
+        case .day: .dateTime.day().month(.abbreviated)
+        case .month: .dateTime.month(.abbreviated)
+        }
+    }
+
+    private func labelDates(unit: Calendar.Component) -> [Date] {
+        let count = stats.timeline.count
+        let step = count <= Self.daysPerWeek ? 1 : (count + Self.dateLabels - 1) / Self.dateLabels
+        return stride(from: 0, to: count, by: step).map { index in
+            let start = stats.timeline[index].start
+            guard let interval = Calendar.current.dateInterval(of: unit, for: start) else { return start }
+            return interval.start.addingTimeInterval(interval.duration / 2)
+        }
+    }
+
     private static func label(seconds: Double) -> String {
         Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes], width: .narrow))
     }
@@ -477,6 +496,7 @@ public struct ListeningTimelineCard: View {
     private static let secondsPerMinute: Double = 60
     private static let gridLines = 4
     private static let dateLabels = 6
+    private static let daysPerWeek = 7
     private static let barRadius: CGFloat = 3
     private static let dimmed = 0.35
     private static let height: CGFloat = 200

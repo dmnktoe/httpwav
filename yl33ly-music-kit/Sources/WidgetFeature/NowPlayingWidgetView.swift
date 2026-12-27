@@ -230,7 +230,7 @@ struct NowPlayingWidgetView: View {
     private static let smallCover: CGFloat = 56
     private static let largeCover: CGFloat = 116
     private static let rowCover: CGFloat = CoverMetric.row
-    private static let glyphHeight: CGFloat = 14
+    private static let glyphHeight: CGFloat = 12
     private static let controlHeight: CGFloat = 28
     private static let idleTitleLines = 2
 }

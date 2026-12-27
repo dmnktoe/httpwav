@@ -126,7 +126,7 @@ struct NowPlayingDisplay: View {
                 PlaceholderArtwork()
             } center: {
                 DisplayTitle(String(localized: "Not Playing")) {
-                    Text(verbatim: "yl33ly Music")
+                    Text(verbatim: "httpwav")
                 }
             }
             .accessibilityElement(children: .combine)

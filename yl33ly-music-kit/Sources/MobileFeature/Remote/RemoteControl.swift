@@ -75,6 +75,13 @@ final class RemoteControl {
         selectedID = device.id
     }
 
+    func takeOver(_ device: RemoteDevice, session: AppModel.Session) async {
+        if session.playback.isPlaying, device.player.track == nil, await move(to: device, session: session) { return }
+        session.playback.pause()
+        session.radio.pause()
+        select(device)
+    }
+
     func showLocal() {
         if let selectedID { declined.insert(selectedID) }
         selectedID = nil
@@ -98,6 +105,18 @@ final class RemoteControl {
         playback.pause()
         select(device)
         return true
+    }
+
+    func play(_ handoff: RemoteHandoff?, shuffled: Bool?, on device: RemoteDevice, pausing playback: Playback) {
+        guard let handoff else { return }
+        Task {
+            if let shuffled { await device.perform(.setShuffled(shuffled)) }
+            guard case .player = await device.perform(.play(handoff)) else {
+                app?.notices.post(.remotePlaybackFailed(device: device.name))
+                return
+            }
+            playback.pause()
+        }
     }
 
     // MARK: - Observing

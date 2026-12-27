@@ -12,6 +12,7 @@ struct ArtistSpotlightShelf: View {
     let margin: CGFloat
 
     @State private var coverAccent: CoverAccent?
+    @Environment(\.playButtonTint) private var playButtonTint
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xl) {
@@ -91,9 +92,9 @@ struct ArtistSpotlightShelf: View {
             } label: {
                 Image(systemName: "shuffle")
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Palette.onAccent)
+                    .foregroundStyle(playButtonTint.ink)
                     .frame(width: Self.shuffleSize, height: Self.shuffleSize)
-                    .glassEffect(.regular.tint(.accentColor), in: .circle)
+                    .glassEffect(.regular.tint(playButtonTint.fill), in: .circle)
                     .padding(Spacing.l)
                     .contentShape(.rect)
             }

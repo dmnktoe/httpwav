@@ -49,11 +49,11 @@ targets:
     info:
       path: yl33ly-music/Info.plist
       properties:
-        CFBundleDisplayName: yl33ly Music
+        CFBundleDisplayName: httpwav
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.music
-        NSLocalNetworkUsageDescription: yl33ly Music connects to your Navidrome server and to your other devices on your local network.
+        NSLocalNetworkUsageDescription: httpwav connects to your Navidrome server and to your other devices on your local network.
         NSBonjourServices: [_yl33ly-remote._tcp]
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
@@ -81,7 +81,7 @@ targets:
           UIApplicationSupportsMultipleScenes: true
         UTExportedTypeDeclarations:
           - UTTypeIdentifier: dev.yl33ly.Music.track
-            UTTypeDescription: yl33ly Music Song
+            UTTypeDescription: httpwav Song
             UTTypeConformsTo: [public.data]
 
   yl33ly-music-widgets:
@@ -104,7 +104,7 @@ targets:
     info:
       path: yl33ly-music-widgets/Info.plist
       properties:
-        CFBundleDisplayName: yl33ly Music
+        CFBundleDisplayName: httpwav
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleLocalizations: [en, de, es, fr]
@@ -135,10 +135,11 @@ targets:
     info:
       path: yl33ly-music-watch/Info.plist
       properties:
-        CFBundleDisplayName: yl33ly Music
+        CFBundleDisplayName: httpwav
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleLocalizations: [en, de, es, fr]
+        UIBackgroundModes: [audio]
         WKApplication: true
         WKCompanionAppBundleIdentifier: dev.yl33ly.Music
 
@@ -162,7 +163,7 @@ targets:
     info:
       path: yl33ly-music-watch-widgets/Info.plist
       properties:
-        CFBundleDisplayName: yl33ly Music
+        CFBundleDisplayName: httpwav
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleLocalizations: [en, de, es, fr]
@@ -193,20 +194,22 @@ targets:
       Release: Config/Mac.xcconfig
     settings:
       base:
-        PRODUCT_NAME: "yl33ly Music"
+        PRODUCT_NAME: "httpwav"
     info:
       path: yl33ly-music-mac/Info.plist
       properties:
-        CFBundleDisplayName: yl33ly Music
+        CFBundleDisplayName: httpwav
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.music
-        NSLocalNetworkUsageDescription: yl33ly Music connects to your Navidrome server and to your other devices on your local network.
+        NSLocalNetworkUsageDescription: httpwav connects to your Navidrome server and to your other devices on your local network.
         NSBonjourServices: [_yl33ly-remote._tcp]
         UTExportedTypeDeclarations:
           - UTTypeIdentifier: dev.yl33ly.Music.track
-            UTTypeDescription: yl33ly Music Song
+            UTTypeDescription: httpwav Song
             UTTypeConformsTo: [public.data]
+        TipsServerURL: $(TIPS_SERVER_URL)
+        ApplePayMerchantID: $(APPLE_PAY_MERCHANT_ID)
         SUFeedURL: $(SPARKLE_FEED_URL)
         SUPublicEDKey: $(SPARKLE_PUBLIC_KEY)
         SUEnableAutomaticChecks: true

@@ -2,10 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>ApplePayMerchantID</key>
+	<string>$(APPLE_PAY_MERCHANT_ID)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>yl33ly Music</string>
+	<string>httpwav</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -32,13 +34,15 @@
 		<string>_yl33ly-remote._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>yl33ly Music connects to your Navidrome server and to your other devices on your local network.</string>
+	<string>httpwav connects to your Navidrome server and to your other devices on your local network.</string>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>
 	<string>$(SPARKLE_FEED_URL)</string>
 	<key>SUPublicEDKey</key>
 	<string>$(SPARKLE_PUBLIC_KEY)</string>
+	<key>TipsServerURL</key>
+	<string>$(TIPS_SERVER_URL)</string>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>
@@ -47,7 +51,7 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>yl33ly Music Song</string>
+			<string>httpwav Song</string>
 			<key>UTTypeIdentifier</key>
 			<string>dev.yl33ly.Music.track</string>
 		</dict>

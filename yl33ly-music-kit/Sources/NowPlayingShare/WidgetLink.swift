@@ -3,6 +3,7 @@ import Foundation
 public enum WidgetLink: Hashable, Sendable {
     case nowPlaying
     case mostPlayed
+    case statistics
     case album(String)
 
     public static let scheme = "yl33ly-music"
@@ -15,6 +16,8 @@ public enum WidgetLink: Hashable, Sendable {
             components.host = Host.nowPlaying
         case .mostPlayed:
             components.host = Host.mostPlayed
+        case .statistics:
+            components.host = Host.statistics
         case .album(let id):
             components.host = Host.album
             components.queryItems = [URLQueryItem(name: Self.idItem, value: id)]
@@ -31,6 +34,8 @@ public enum WidgetLink: Hashable, Sendable {
             self = .nowPlaying
         case Host.mostPlayed:
             self = .mostPlayed
+        case Host.statistics:
+            self = .statistics
         case Host.album:
             guard let id = components.queryItems?.first(where: { $0.name == Self.idItem })?.value, !id.isEmpty else {
                 return nil
@@ -44,6 +49,7 @@ public enum WidgetLink: Hashable, Sendable {
     private enum Host {
         static let nowPlaying = "now-playing"
         static let mostPlayed = "most-played"
+        static let statistics = "statistics"
         static let album = "album"
     }
 

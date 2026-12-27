@@ -57,8 +57,14 @@ struct FavoritesScreen: View {
         .playlistHeroBar(title: SmartList.favorites.title, hasHero: !rows.isEmpty)
         .toolbar {
             if !rows.isEmpty {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     SortMenu(selection: $storedOrder, options: Order.self)
+                    KeepOfflineButton(
+                        isKept: session.downloads.isKept(smartList: .favorites), trackIDs: rows.map(\.id), downloads: session.downloads
+                    ) { kept in
+                        session.downloads.setKept(kept, smartList: .favorites)
+                    }
+                    CollectionMenu(trackIDs: shown.map(\.id), playback: session.playback) {}
                 }
             }
         }
@@ -99,9 +105,10 @@ struct FavoritesScreen: View {
     private func hero(_ shown: [TrackRow]) -> some View {
         PlaylistHero(
             title: SmartList.favorites.title, details: summary(shown), coverIDs: PlaylistArtwork.coverIDs(of: rows),
-            trackIDs: shown.map(\.id), session: session, accent: Palette.favorite,
+            trackIDs: shown.map(\.id), session: session,
             bottomInset: offersFilters ? Spacing.s : Spacing.l
         )
+        .environment(\.playButtonTint, .neutral)
     }
 }
 #endif

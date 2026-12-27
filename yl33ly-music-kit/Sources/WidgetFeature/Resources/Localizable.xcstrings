@@ -523,24 +523,24 @@
         }
       }
     },
-    "Open yl33ly Music to see your listening time." : {
+    "Open httpwav to see your listening time." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne yl33ly Music, um deine Hörzeit zu sehen."
+            "value" : "Öffne httpwav, um deine Hörzeit zu sehen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre yl33ly Music para ver tu tiempo de escucha."
+            "value" : "Abre httpwav para ver tu tiempo de escucha."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvre yl33ly Music pour voir ton temps d’écoute."
+            "value" : "Ouvre httpwav pour voir ton temps d’écoute."
           }
         }
       }
@@ -758,46 +758,46 @@
         }
       }
     },
-    "The song yl33ly Music is playing on your iPhone." : {
+    "The song httpwav is playing on your iPhone." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Titel, den yl33ly Music gerade auf deinem iPhone spielt."
+            "value" : "Der Titel, den httpwav gerade auf deinem iPhone spielt."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La canción que yl33ly Music está reproduciendo en tu iPhone."
+            "value" : "La canción que httpwav está reproduciendo en tu iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le morceau que yl33ly Music lit sur ton iPhone."
+            "value" : "Le morceau que httpwav lit sur ton iPhone."
           }
         }
       }
     },
-    "The song yl33ly Music is playing, with the albums you played last." : {
+    "The song httpwav is playing, with the albums you played last." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Titel, den yl33ly Music gerade spielt, und die Alben, die du zuletzt gehört hast."
+            "value" : "Der Titel, den httpwav gerade spielt, und die Alben, die du zuletzt gehört hast."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La canción que yl33ly Music está reproduciendo, con los últimos álbumes que has escuchado."
+            "value" : "La canción que httpwav está reproduciendo, con los últimos álbumes que has escuchado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le morceau que lit yl33ly Music, avec les derniers albums que tu as écoutés."
+            "value" : "Le morceau que lit httpwav, avec les derniers albums que tu as écoutés."
           }
         }
       }

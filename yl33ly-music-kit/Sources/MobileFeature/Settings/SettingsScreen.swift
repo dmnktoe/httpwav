@@ -498,7 +498,7 @@ private enum SettingsPage: CaseIterable, Identifiable {
         case .equalizer: String(localized: "Equalizer")
         case .integrations: String(localized: "Integrations")
         case .storage: String(localized: "Storage")
-        case .about: String(localized: "About yl33ly Music")
+        case .about: String(localized: "About httpwav")
         }
     }
 

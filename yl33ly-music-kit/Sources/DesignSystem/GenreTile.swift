@@ -41,6 +41,31 @@ public struct GenreArtworkView: View {
     }
 }
 
+extension View {
+    public func preparesGenreArtwork(_ genres: [GenreTile]) -> some View {
+        modifier(GenreArtworkPreparation(genres: genres))
+    }
+}
+
+private struct GenreArtworkPreparation: ViewModifier {
+    let genres: [GenreTile]
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    private struct Inputs: Equatable {
+        let genres: [GenreTile]
+        let colorScheme: ColorScheme
+    }
+
+    func body(content: Content) -> some View {
+        content.task(id: Inputs(genres: genres, colorScheme: colorScheme)) {
+            await GenreArtworkStore.shared.prepare(
+                genres.map { GenreArtworkKey(style: GenreStyle(genre: $0.name), isDark: colorScheme == .dark) }
+            )
+        }
+    }
+}
+
 public struct GenreTileView: View {
     let genre: GenreTile
 

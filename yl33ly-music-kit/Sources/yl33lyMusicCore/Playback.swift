@@ -918,11 +918,15 @@ public final class Playback {
         let threshold = row.duration > 0 ? min(Double(row.duration) / 2, 240) : 240
         guard listened >= .seconds(threshold) else { return }
         didSubmit = true
-        let (client, content, scrobbles, startedAt) = (client, content, scrobbles, startedAt)
+        recordPlay(trackID: row.id, at: startedAt)
+    }
+
+    public func recordPlay(trackID: String, at date: Date) {
+        let (client, content, scrobbles) = (client, content, scrobbles)
         Task {
-            await content.recordPlay(trackID: row.id, at: startedAt)
+            await content.recordPlay(trackID: trackID, at: date)
             guard AppProfile.demoTrackCount == nil else { return }
-            let sent = await scrobbles.submit(trackID: row.id, playedAt: startedAt, using: client)
+            let sent = await scrobbles.submit(trackID: trackID, playedAt: date, using: client)
             if !sent { Self.log.info("Play queued, the server is currently unreachable") }
         }
     }

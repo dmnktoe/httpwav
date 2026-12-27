@@ -2,6 +2,7 @@
 import Foundation
 import NowPlayingShare
 import Observation
+import Telemetry
 import UIKit
 import WatchLink
 import WidgetKit
@@ -20,6 +21,8 @@ public final class WatchModel {
     private var prediction: WatchPlayer?
 
     @ObservationIgnored let covers: WatchCovers
+    @ObservationIgnored let songs: WatchSongs
+    @ObservationIgnored let local = WatchLocalPlayer()
     @ObservationIgnored private let link: WatchSessionLink
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var isStarted = false
@@ -31,13 +34,18 @@ public final class WatchModel {
     @ObservationIgnored private var hasShared = false
 
     public init() {
-        let link = WatchSessionLink()
+        let folder = WatchSongFolder(root: .applicationSupportDirectory.appending(path: "Songs", directoryHint: .isDirectory))
+        let link = WatchSessionLink(songFolder: folder)
         self.link = link
         covers = WatchCovers(link: link)
+        songs = WatchSongs(link: link, folder: folder)
         defaults = .standard
     }
 
-    var player: WatchPlayer { prediction ?? snapshot?.player ?? .idle }
+    var player: WatchPlayer { playsOnWatch ? local.player : prediction ?? snapshot?.player ?? .idle }
+    var playsOnWatch: Bool {
+        local.hasItem && (local.player.isPlaying || !isReachable || snapshot?.player.isPlaying != true)
+    }
     var library: WatchLibrary { snapshot?.library ?? .empty }
     var account: WatchAccount? { snapshot?.account }
 
@@ -46,28 +54,43 @@ public final class WatchModel {
     public func start() {
         guard !isStarted else { return }
         isStarted = true
+        local.onChange = { [weak self] in self?.localPlayerChanged() }
+        local.onPlay = { [weak self] in self?.songs.reportPlay(trackID: $0, at: $1) }
         if let data = defaults.data(forKey: Self.snapshotKey), let stored = WatchWire.decode(WatchSnapshot.self, from: data) {
             snapshot = stored
+            songs.open(stored.account)
             updateArtwork()
+            updateTelemetry()
         }
         PlaybackRemote.handler = { [weak self] command in
             await self?.run(command)
         }
         link.activate(
             onSnapshot: { [weak self] in self?.accept($0) },
-            onReachability: { [weak self] in self?.setReachable($0) }
+            onReachability: { [weak self] in self?.setReachable($0) },
+            onSong: { [weak self] in self?.receiveSong($0, bytes: $1) }
         )
+    }
+
+    private func receiveSong(_ delivery: WatchSongDelivery, bytes: Int) {
+        songs.receive(delivery, bytes: bytes)
+        guard let cover = songs.cover(of: delivery.trackID) else { return }
+        Task { _ = await covers.cover(id: cover, pixels: WatchWire.artworkPixels) }
     }
 
     private func setReachable(_ isReachable: Bool) {
         guard isReachable != self.isReachable else { return }
         self.isReachable = isReachable
+        if local.hasItem { localPlayerChanged() }
         guard isReachable else { return }
         if artwork == nil {
             artworkID = nil
             updateArtwork()
         }
-        Task { await refresh() }
+        Task {
+            await refresh()
+            await songs.update()
+        }
     }
 
     // MARK: - Requests
@@ -78,6 +101,10 @@ public final class WatchModel {
 
     @discardableResult
     func perform(_ request: WatchRequest) async -> Bool {
+        if playsOnWatch, request.isTransport {
+            local.perform(request)
+            return true
+        }
         if request.changesPlayback {
             prediction = player.predicting(request, at: Date())
         }
@@ -90,6 +117,32 @@ public final class WatchModel {
             return false
         }
         accept(new)
+        switch request {
+        case .play, .playStation: local.stop()
+        case .setFavorite: local.perform(request)
+        default: break
+        }
+        return true
+    }
+
+    func play(_ collection: WatchCollection, startAt index: Int?, shuffled: Bool, onWatch: Bool) async -> Bool {
+        let isKept = songs.shelf.list(for: collection) != nil
+        var playsHere = isKept && onWatch
+        if isKept, !onWatch { playsHere = await !WatchSessionLink.waitUntilReachable() }
+        guard playsHere else {
+            return await perform(.play(collection, startAt: index, shuffled: shuffled))
+        }
+        if playsOnWatch, local.collection == collection, index == nil, !shuffled {
+            local.perform(.togglePlayPause)
+            return true
+        }
+        guard let order = songs.order(of: collection, startAt: index, shuffled: shuffled) else {
+            WatchHaptics.failure()
+            return false
+        }
+        let pausesPhone = isReachable && snapshot?.player.isPlaying == true
+        local.play(collection, order: order, file: songs.file)
+        if pausesPhone, case .snapshot(let new) = await link.send(.togglePlayPause) { accept(new) }
         return true
     }
 
@@ -103,6 +156,7 @@ public final class WatchModel {
     }
 
     func queue() async -> WatchQueue? {
+        if playsOnWatch { return local.queue }
         guard case .queue(let queue) = await link.send(.queue) else { return nil }
         return queue
     }
@@ -112,7 +166,7 @@ public final class WatchModel {
         case .togglePlayPause: await perform(.togglePlayPause)
         case .next: await perform(.next)
         case .playAlbum(let id): await perform(.play(.album(id), startAt: nil, shuffled: false))
-        case .playSong: break
+        case .resume, .playSong, .playMix, .playCurrentMix, .shuffleFavorites, .continueListening: break
         }
     }
 
@@ -120,17 +174,32 @@ public final class WatchModel {
 
     private func accept(_ new: WatchSnapshot) {
         guard new.replaces(snapshot) else { return }
+        if new.account?.serverID != snapshot?.account?.serverID { local.stop() }
         snapshot = new
+        songs.open(new.account)
         if pending == 0 { prediction = nil }
         if let data = WatchWire.encode(new) {
             defaults.set(data, forKey: Self.snapshotKey)
         }
         updateArtwork()
         share()
+        updateTelemetry()
+    }
+
+    private func updateTelemetry() {
+        let isEnabled = snapshot?.sharesUsageData ?? false
+        Task { await Telemetry.shared.setEnabled(isEnabled) }
+    }
+
+    private var settledPlayer: WatchPlayer? { playsOnWatch ? local.player : snapshot?.player }
+
+    private func localPlayerChanged() {
+        updateArtwork()
+        share()
     }
 
     private func updateArtwork() {
-        let id = snapshot?.player.item?.cover
+        let id = settledPlayer?.item?.cover
         guard id != artworkID else { return }
         artworkID = id
         artworkTask?.cancel()
@@ -157,6 +226,7 @@ public final class WatchModel {
 
     private func show(_ cover: WatchCovers.Cover, id: String) {
         artwork = Artwork(id: id, image: cover.image, tint: cover.tint)
+        local.show(cover.image, cover: id)
         let key = NowPlayingShare.coverKey(id: id, size: .thumbnail)
         if !NowPlayingShare.hasCover(key) {
             NowPlayingShare.writeCover(cover.jpeg, key: key)
@@ -166,7 +236,7 @@ public final class WatchModel {
     }
 
     private func share() {
-        let player = snapshot?.player
+        let player = settledPlayer
         let new = player?.item.map {
             NowPlayingSnapshot(
                 trackID: $0.id, albumID: $0.albumID, title: $0.title, artist: $0.subtitle, isPlaying: player?.isPlaying ?? false,

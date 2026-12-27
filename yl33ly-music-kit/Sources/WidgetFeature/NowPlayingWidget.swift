@@ -11,7 +11,7 @@ public struct NowPlayingWidget: Widget {
             NowPlayingWidgetView(entry: entry)
         }
         .configurationDisplayName(String(localized: "Now Playing", bundle: .module))
-        .description(String(localized: "The song yl33ly Music is playing, with the albums you played last.", bundle: .module))
+        .description(String(localized: "The song httpwav is playing, with the albums you played last.", bundle: .module))
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }
@@ -57,7 +57,14 @@ extension WidgetShelf {
             recentlyPlayed: (1...WidgetShelf.recentlyPlayedLimit).map { WidgetItem(id: "album-\($0)", title: album, subtitle: artist) },
             mostPlayed: (1...WidgetShelf.mostPlayedLimit).map {
                 WidgetItem(id: "song-\($0)", title: song, subtitle: artist, playCount: (WidgetShelf.mostPlayedLimit + 1 - $0) * 12)
-            }
+            },
+            favorites: WidgetFavorites(count: 248, latest: song),
+            mixes: [
+                WidgetMix(
+                    startHour: 0, id: "mix", title: String(localized: "Mix Title", bundle: .module), systemImage: "sunset",
+                    count: 40, tint: WidgetTint(red: 0.85, green: 0.33, blue: 0.43)
+                ),
+            ]
         )
     }
 }

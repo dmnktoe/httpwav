@@ -1,0 +1,92 @@
+:root {
+  --ground: var(--canvas);
+  --size: 280px;
+  --veil: 9%;
+  --mirror: 74%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: var(--surface-black);
+    --veil: 14%;
+    --mirror: 70%;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --size: 250px;
+  }
+
+  .cover--last {
+    display: none;
+  }
+}
+
+body {
+  position: relative;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.cover {
+  position: absolute;
+  z-index: calc(4 - var(--step));
+  top: 44px;
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+  transform:
+    translateX(calc(var(--side) * var(--size) * (0.88 + var(--step) * 0.24)))
+    perspective(calc(var(--size) * 4))
+    rotateY(calc(var(--side) * -60deg))
+    scale(0.88);
+  transform-origin: 50% var(--size);
+}
+
+.cover--front {
+  z-index: 5;
+  transform: none;
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: var(--size);
+}
+
+.cover > img {
+  outline: 1px solid transparent;
+}
+
+.cover:not(.cover--front)::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--size);
+  background: var(--ground);
+  opacity: calc(var(--veil) * (var(--step) + 1));
+  content: "";
+}
+
+.cover > div {
+  position: relative;
+  height: calc(var(--size) * 0.36);
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.cover > div img {
+  transform: scaleY(-1);
+}
+
+.cover > div::after {
+  position: absolute;
+  inset: 0 0 -1px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--ground) var(--mirror), transparent),
+    color-mix(in srgb, var(--ground) 92%, transparent) 50%,
+    var(--ground) 96%
+  );
+  content: "";
+}

@@ -70,6 +70,11 @@ struct NowPlayingScreen: View {
                     .minimumScaleFactor(Self.titleScale)
                 HStack(spacing: Spacing.xs) {
                     if item.isLive { LiveBadge() }
+                    if model.playsOnWatch {
+                        Image(systemName: "applewatch")
+                            .font(.caption2)
+                            .accessibilityLabel(Text(WatchCopy.onThisWatch))
+                    }
                     Text(item.subtitle)
                         .font(.footnote)
                         .foregroundStyle(.white.opacity(Emphasis.secondaryOnArtwork))
@@ -77,7 +82,8 @@ struct NowPlayingScreen: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            CompanionVolume()
+            PlayerVolume(playsOnWatch: model.playsOnWatch)
+                .id(model.playsOnWatch)
                 .frame(width: Self.volume, height: Self.volume)
                 .accessibilityLabel(Text(WatchCopy.volume))
         }

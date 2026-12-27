@@ -17,11 +17,27 @@ struct PlaylistHero: View {
     let coverIDs: [String]
     let trackIDs: [String]
     let session: AppModel.Session
-    var accent: Color?
+    var summary: String?
     var bottomInset = Spacing.l
 
     var body: some View {
-        DetailHero(title: title, coverID: coverIDs.first, covers: session.covers, accent: accent) {
+        VStack(spacing: Spacing.l) {
+            hero
+            if let summary {
+                Text(verbatim: summary)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, DetailHeroMetrics.margin)
+                    .transition(.opacity)
+            }
+        }
+        .padding(.bottom, bottomInset)
+    }
+
+    private var hero: some View {
+        DetailHero(title: title, coverID: coverIDs.first, backdrop: .covers(coverIDs), covers: session.covers) {
             PlaylistArtwork(coverIDs: CompilationMosaic.tiles(coverIDs), covers: session.covers)
                 .clipShape(.rect(cornerRadius: Radius.artwork))
         } details: {
@@ -36,7 +52,6 @@ struct PlaylistHero: View {
         } buttons: { tint in
             TrackListPlayButtons(playback: session.playback, trackIDs: trackIDs, emphasis: .tinted(tint))
         }
-        .padding(.bottom, bottomInset)
     }
 }
 
@@ -46,9 +61,10 @@ private struct PlaylistHeroBar: ViewModifier {
 
     @State private var isPastHero = false
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.usesCompactHeaders) private var usesCompactHeaders
 
     func body(content: Content) -> some View {
-        let threshold = DetailHeroMetrics.coverSide(verticalSizeClass) + Spacing.xl
+        let threshold = DetailHeroMetrics.coverSide(verticalSizeClass, isCompact: usesCompactHeaders) + Spacing.xl
         content
             .scrollEdgeEffectStyle(.soft, for: .top)
             .onScrollGeometryChange(for: Bool.self) { geometry in

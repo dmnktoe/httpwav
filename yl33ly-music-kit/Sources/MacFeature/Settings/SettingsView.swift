@@ -107,6 +107,9 @@ private struct GeneralSettings: View {
                 Button("Release Notes") { openWindow(id: ReleaseNotesWindow.id) }
                     .buttonStyle(.accentLink)
             }
+            if let service = TipService.shared {
+                TipSection(service: service)
+            }
         }
         .formStyle(.grouped)
     }
@@ -119,7 +122,9 @@ private struct AppearanceSettings: View {
     @AppStorage(SettingsKey.pureBlack, store: AppProfile.defaults) private var pureBlack = false
     @AppStorage(SettingsKey.toolbarCoverColors, store: AppProfile.defaults) private var toolbarCoverColors = false
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var headerCoverColors = false
+    @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.neutral
     @AppStorage(SettingsKey.showsPodium, store: AppProfile.defaults) private var showsPodium = false
+    @AppStorage(SettingsKey.showsPlaylistSummaries, store: AppProfile.defaults) private var showsPlaylistSummaries = true
     @AppStorage(SettingsKey.toolbarShowsTimes, store: AppProfile.defaults) private var toolbarShowsTimes = false
 
     private enum HeaderStyle {
@@ -162,7 +167,28 @@ private struct AppearanceSettings: View {
             } header: {
                 Text("Headers")
             } footer: {
-                Text("“Cover” shows a large cover behind the title of playlists, albums and genres and colours the Play button to match. “Off” hides the header above playlists and genres; albums keep theirs.")
+                Text("“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Off” hides the header above playlists and genres; albums keep theirs.")
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if PlaylistSummaries.isSupported {
+                Section {
+                    Toggle("Playlist Summaries", isOn: $showsPlaylistSummaries)
+                } footer: {
+                    Text("Apple Intelligence describes playlists with at least five songs in one sentence. This happens on your device and can be inaccurate.")
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Section {
+                Picker("Colour", selection: $playButtonTint) {
+                    Text("Automatic").tag(PlayButtonTint.automatic)
+                    Text("Cover").tag(PlayButtonTint.cover)
+                    Text("Blue").tag(PlayButtonTint.blue)
+                    Text("Neutral").tag(PlayButtonTint.neutral)
+                }
+            } header: {
+                Text("Play Buttons")
+            } footer: {
+                Text("“Automatic” colours the Play button from the cover while the headers use “Cover”. Artist and genre pages have no cover to take a colour from.")
                     .fixedSize(horizontal: false, vertical: true)
             }
             Section {
@@ -188,11 +214,11 @@ private struct LibrarySettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Check for Changes When Switching to yl33ly Music", isOn: $syncOnActivate)
+                Toggle("Check for Changes When Switching to httpwav", isOn: $syncOnActivate)
             } header: {
                 Text("Synchronization")
             } footer: {
-                Text("At most every five minutes. yl33ly Music always syncs at launch.")
+                Text("At most every five minutes. httpwav always syncs at launch.")
                     .fixedSize(horizontal: false, vertical: true)
             }
             Section {
@@ -224,7 +250,7 @@ private struct NotificationSettings: View {
                 Toggle("Notify Me About Problems in the Background", isOn: $backgroundNotifications)
                 Toggle("Show a Notification When the Song Changes", isOn: $songNotifications)
             } footer: {
-                Text("Only while yl33ly Music isn’t the active app. A failed sync or download shows a notification, and so does each new song, with a button for the next one.")
+                Text("Only while httpwav isn’t the active app. A failed sync or download shows a notification, and so does each new song, with a button for the next one.")
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -280,7 +306,7 @@ private struct PlaybackSettings: View {
             } header: {
                 Text("Remote Control")
             } footer: {
-                Text("yl33ly Music on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect.")
+                Text("httpwav on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect.")
                     .fixedSize(horizontal: false, vertical: true)
             }
             Section {
@@ -419,7 +445,7 @@ private struct StorageSettings: View {
             } header: {
                 Text("Covers")
             } footer: {
-                Text(app.coverPrefetchNote ?? String(localized: "After every sync, yl33ly Music downloads the artwork of all albums instead of waiting until you browse. The album grid and Cover Flow are complete right away, even without a connection."))
+                Text(app.coverPrefetchNote ?? String(localized: "After every sync, httpwav downloads the artwork of all albums instead of waiting until you browse. The album grid and Cover Flow are complete right away, even without a connection."))
                     .fixedSize(horizontal: false, vertical: true)
             }
             Section {

@@ -10,13 +10,13 @@ public struct ServerConfiguration: Sendable {
     public var credentials: Credentials
     public var clientName: String
 
-    public init(baseURL: URL, credentials: Credentials, clientName: String = "yl33ly Music") {
+    public init(baseURL: URL, credentials: Credentials, clientName: String = "httpwav") {
         self.baseURL = baseURL
         self.credentials = credentials
         self.clientName = clientName
     }
 
-    public init(baseURL: URL, username: String, password: String, clientName: String = "yl33ly Music") {
+    public init(baseURL: URL, username: String, password: String, clientName: String = "httpwav") {
         self.init(
             baseURL: baseURL,
             credentials: .password(username: username, password: password),

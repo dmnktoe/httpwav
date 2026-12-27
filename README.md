@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/icon-dark.png">
-  <img src="docs/icon.png" width="144" alt="yl33ly music icon">
+  <img src="docs/icon.png" width="144" alt="httpwav icon">
 </picture>
 
-# ⇝yl33ly music
+# ⇝httpwav
 
 ･ﾟ⋆ ♪ ♫ ･ﾟ⋆
 
@@ -14,8 +14,8 @@
 native [navidrome](https://www.navidrome.org) client for mac, iphone, ipad and apple watch.<br>
 your own library on the device: instant, offline, gapless.
 
-[![ci](https://img.shields.io/github/actions/workflow/status/dmnktoe/yl33ly-music-player/ci.yml?branch=main&logo=github&logoColor=fff&label=ci&labelColor=000&style=plastic)](https://github.com/dmnktoe/yl33ly-music-player/actions/workflows/ci.yml)
-[![release](https://img.shields.io/github/v/release/dmnktoe/yl33ly-music-player?logo=semanticrelease&logoColor=fff&label=release&labelColor=000&color=0066cc&style=plastic)](https://github.com/dmnktoe/yl33ly-music-player/releases/latest)
+[![ci](https://img.shields.io/github/actions/workflow/status/dmnktoe/httpwav/ci.yml?branch=main&logo=github&logoColor=fff&label=ci&labelColor=000&style=plastic)](https://github.com/dmnktoe/httpwav/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/dmnktoe/httpwav?logo=semanticrelease&logoColor=fff&label=release&labelColor=000&color=0066cc&style=plastic)](https://github.com/dmnktoe/httpwav/releases/latest)
 [![translations](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fbadges.crowdin.net%2Fyl33ly-music-player%2Flocalized.svg&query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D&label=translations&logo=crowdin&logoColor=fff&labelColor=000&color=fff&style=plastic)](https://crowdin.com/project/yl33ly-music-player)<br>
 [![swift](https://img.shields.io/badge/swift-6.2-f05138?logo=swift&logoColor=fff&labelColor=000&style=plastic)](yl33ly-music-kit/Package.swift)
 [![xcode](https://img.shields.io/badge/xcode-27-fff?logo=xcode&logoColor=fff&labelColor=000&style=plastic)](#building)
@@ -27,7 +27,12 @@ your own library on the device: instant, offline, gapless.
 
 ▰▰▰▱▱▱▰▰▰▱▱▱▰▰▰
 
-<img src="docs/overview.webp" alt="yl33ly music at a glance: cover flow, crossfade, the iphone remote, genres, statistics, synced lyrics, apple watch, widgets, the offline library, iphone, iphone duo, the equalizer, smart playlists and the miniplayer">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/overview-dark.webp">
+  <img src="docs/overview-light.webp" alt="httpwav at a glance: cover flow, crossfade, the iphone remote, genres, statistics, synced lyrics, apple watch, widgets, the offline library, iphone, iphone duo, the equalizer, smart playlists and the miniplayer">
+</picture>
+
+▰▰▰▱▱▱▰▰▰▱▱▱▰▰▰
 
 </div>
 
@@ -165,12 +170,13 @@ the pictures show the [demo library](#demo-library). its artists, albums and cov
 | ✦ **library** | local mirror with background sync, search that ignores case and accents, ratings, favourites, playlists, smart playlists with rules, several servers, offline downloads, listening statistics from the server's play history, undo |
 | ☆ **home** | a mix for the time of day and more mixes from your server, new and upcoming releases, artists you don't have yet |
 | ♪ **playback** | gapless, crossfade, replaygain, ten-band equalizer, queue shared with the server, lyrics, internet radio, endless mix with similar songs, scrobbling to navidrome |
-| ◆ **mac** | track table, column browser, album grid, cover flow, mini player, menu bar player, get info, duplicate and gap checks, a shortcut for everything, updates through [sparkle](https://sparkle-project.org) |
-| ♥ **iphone and ipad** | tabs and home sections you arrange yourself, full player, a queue you can reorder, background audio, airplay, home screen quick actions, now playing and most played widgets, a remote for the mac in the same network that also moves playback between the two. not part of a release yet |
-| ◎ **apple watch** | now playing with artwork, the queue, shuffle and repeat, favourites, iphone volume on the digital crown, albums, mixes, playlists and radio from your library, complications and a smart stack widget. the music plays on the iphone. not part of a release yet |
+| ◆ **mac** | track table, column browser, album grid, cover flow, mini player, menu bar player, get info, duplicate and gap checks, a shortcut for everything, spotlight search, updates through [sparkle](https://sparkle-project.org) |
+| ♥ **iphone and ipad** | tabs and home sections you arrange yourself, full player, a queue you can reorder, background audio, airplay, home screen quick actions, spotlight search, siri and shortcuts, control center controls, widgets for now playing, most played, the mix for the time of day, favourites and the albums you played last, your listening time on the lock screen, a remote for the mac in the same network that also moves playback between the two. not part of a release yet |
+| ◎ **apple watch** | now playing with artwork, the queue, shuffle and repeat, favourites, iphone volume on the digital crown, albums, mixes, playlists and radio from your library, complications and a smart stack widget. the music plays on the iphone, or on the watch itself from the playlists and albums you keep there. not part of a release yet |
 | ◇ **outside services** | missing album tracks, artist details and pictures of suggested artists from [musicbrainz](https://musicbrainz.org) and wikimedia commons, similar artists and moods for the playlist filters from [listenbrainz](https://listenbrainz.org), station icons. each one has its own switch, listenbrainz is off until you turn it on |
+| ○ **usage data** | the apps send a hashed device id, technical details about the app and the device, and when they are opened to [telemetrydeck](https://telemetrydeck.com). nothing about your music, your server or your account, and one switch in the settings turns it off. [privacy policy](https://httpwav.yl33ly.dev/privacy.html) |
 
-▰▱▰▱▰▱ english, with a german translation. more languages are welcome on [crowdin](https://crowdin.com/project/yl33ly-music-player)
+▰▱▰▱▰▱ english, with translations into german, spanish and french. more languages are welcome on [crowdin](https://crowdin.com/project/yl33ly-music-player)
 
 ## ⇝building
 

@@ -183,7 +183,7 @@ struct PlayerPopup: View {
         ) {
             PopupBarText(text: player.track?.title ?? String(localized: "Not Playing"))
         } subtitle: {
-            PopupBarText(text: remoteSubtitle(device), color: UIColor(named: "ControlColor") ?? .secondaryLabel)
+            PopupBarText(text: remoteSubtitle(device), color: Self.remoteColor)
         } buttons: {
             ToolbarItemGroup(placement: .popupBar) {
                 let isLoading = player.status == .loading
@@ -226,6 +226,7 @@ struct PlayerPopup: View {
         return placeholder
     }
 
+    private static let remoteColor = UIColor(named: "ControlColor") ?? .secondaryLabel
     private static var placeholders: [ColorScheme: Image] = [:]
     private static let progressInterval: Duration = .milliseconds(500)
 
@@ -287,9 +288,13 @@ private struct PopupBarButton: View {
             Label {
                 Text(title)
             } icon: {
-                Image(uiImage: UIImage(systemName: systemImage, withConfiguration: Self.symbol) ?? UIImage())
+                Image(uiImage: image)
             }
         }
+    }
+
+    private var image: UIImage {
+        UIImage(systemName: systemImage, withConfiguration: Self.symbol) ?? UIImage()
     }
 
     private static let symbol = UIImage.SymbolConfiguration(pointSize: 12, weight: .semibold)

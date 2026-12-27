@@ -12,6 +12,19 @@ struct PureBlackBackdrop: ViewModifier {
     }
 }
 
+struct PureBlackList: ViewModifier {
+    @AppStorage(SettingsKey.pureBlack, store: AppProfile.defaults) private var pureBlack = false
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var isBlack: Bool { pureBlack && colorScheme == .dark }
+
+    func body(content: Content) -> some View {
+        content
+            .scrollContentBackground(isBlack ? .hidden : .automatic)
+            .background(isBlack ? Color.black : .clear)
+    }
+}
+
 private struct WindowBackground: NSViewRepresentable {
     let color: NSColor
 

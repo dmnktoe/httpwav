@@ -5,6 +5,7 @@ import NavidromeKit
 public nonisolated enum Notice: Hashable, Sendable {
     case trackUnplayable(title: String, reason: String)
     case playbackStopped
+    case remotePlaybackFailed(device: String)
     case stationUnplayable(name: String, stationID: String)
     case stationWithoutStream(name: String)
     case serverUnreachable(reason: String)
@@ -17,7 +18,7 @@ public nonisolated enum Notice: Hashable, Sendable {
     case favoriteChanged(added: Bool, item: String)
     case smartPlaylistsNotSaved
     case addedToQueue(count: Int, placement: QueuePlacement)
-    case addedToPlaylist(name: String, count: Int)
+    case addedToPlaylist(id: String, name: String, count: Int)
     case noSimilarSongs
     case playlistExportFailed(reason: String)
     case playlistFileUnreadable(reason: String)
@@ -34,6 +35,7 @@ public nonisolated enum Notice: Hashable, Sendable {
         case retrySync
         case signIn
         case retryStation(id: String)
+        case showPlaylist(id: String)
     }
 
     public enum PlaylistEdit: Hashable, Sendable {
@@ -55,7 +57,7 @@ public nonisolated enum Notice: Hashable, Sendable {
 
     public var key: Key {
         switch self {
-        case .trackUnplayable, .playbackStopped: .playback
+        case .trackUnplayable, .playbackStopped, .remotePlaybackFailed: .playback
         case .stationUnplayable, .stationWithoutStream: .station
         case .serverUnreachable, .signInRejected: .connection
         case .syncFailed: .sync
@@ -78,7 +80,7 @@ public nonisolated enum Notice: Hashable, Sendable {
         case .noSimilarSongs: .info
         case .serverUnreachable, .passwordNotSaved, .stationWithoutStream, .playlistFileEmpty, .playlistFileUnmatched:
             .warning
-        case .trackUnplayable, .playbackStopped, .stationUnplayable, .signInRejected, .syncFailed, .downloadsFailed,
+        case .trackUnplayable, .playbackStopped, .remotePlaybackFailed, .stationUnplayable, .signInRejected, .syncFailed, .downloadsFailed,
              .playlistEditFailed, .libraryEditFailed, .smartPlaylistsNotSaved, .playlistExportFailed,
              .playlistFileUnreadable:
             .error
@@ -89,6 +91,7 @@ public nonisolated enum Notice: Hashable, Sendable {
         switch self {
         case .trackUnplayable: "play.slash.fill"
         case .playbackStopped: "stop.circle.fill"
+        case .remotePlaybackFailed: "macbook.and.iphone"
         case .stationUnplayable, .stationWithoutStream: "antenna.radiowaves.left.and.right.slash"
         case .serverUnreachable: "wifi.slash"
         case .signInRejected: "lock.trianglebadge.exclamationmark.fill"
@@ -113,6 +116,7 @@ public nonisolated enum Notice: Hashable, Sendable {
         switch self {
         case .trackUnplayable: String(localized: "Can’t Play Song")
         case .playbackStopped: String(localized: "Playback Stopped")
+        case .remotePlaybackFailed: String(localized: "Can’t Play on Mac")
         case .stationUnplayable, .stationWithoutStream: String(localized: "Can’t Play Station")
         case .serverUnreachable: String(localized: "Server Unreachable")
         case .signInRejected: String(localized: "Sign-In Failed")
@@ -126,7 +130,7 @@ public nonisolated enum Notice: Hashable, Sendable {
         case .smartPlaylistsNotSaved: String(localized: "Smart Playlists Not Saved")
         case .addedToQueue(_, .next): String(localized: "Playing Next")
         case .addedToQueue(_, .later): String(localized: "Added to Queue")
-        case .addedToPlaylist(let name, _): String(localized: "Added to “\(name)”")
+        case .addedToPlaylist(_, let name, _): String(localized: "Added to “\(name)”")
         case .noSimilarSongs: String(localized: "No Similar Songs")
         case .playlistExportFailed: String(localized: "Export Failed")
         case .playlistFileUnreadable, .playlistFileEmpty, .playlistFileUnmatched: String(localized: "Import Failed")
@@ -139,6 +143,8 @@ public nonisolated enum Notice: Hashable, Sendable {
             String(localized: "“\(title)” can’t be played. \(reason)")
         case .playbackStopped:
             String(localized: "Several songs in a row couldn’t be played.")
+        case .remotePlaybackFailed(let device):
+            String(localized: "“\(device)” couldn’t play this. The connection may be gone, or the song may be missing from its library.")
         case .stationUnplayable(let name, _):
             String(localized: "“\(name)” can’t be played right now.")
         case .stationWithoutStream(let name):
@@ -164,7 +170,7 @@ public nonisolated enum Notice: Hashable, Sendable {
             String(localized: "The smart playlists couldn’t be saved on this device.")
         case .addedToQueue(let count, _):
             count == 1 ? String(localized: "1 song") : String(localized: "\(count.formatted()) songs")
-        case .addedToPlaylist(_, let count):
+        case .addedToPlaylist(_, _, let count):
             count == 1 ? String(localized: "1 song") : String(localized: "\(count.formatted()) songs")
         case .noSimilarSongs:
             String(localized: "There’s nothing like this song in your library yet.")
@@ -184,6 +190,7 @@ public nonisolated enum Notice: Hashable, Sendable {
         case .serverUnreachable, .syncFailed: .retrySync
         case .signInRejected: .signIn
         case .stationUnplayable(_, let id): .retryStation(id: id)
+        case .addedToPlaylist(let id, _, _): .showPlaylist(id: id)
         default: nil
         }
     }
@@ -201,13 +208,14 @@ nonisolated extension Notice.Action {
         switch self {
         case .retrySync, .retryStation: String(localized: "Retry")
         case .signIn: String(localized: "Sign In")
+        case .showPlaylist: String(localized: "Show")
         }
     }
 
     public var systemImage: String? {
         switch self {
         case .retrySync, .retryStation: "arrow.clockwise"
-        case .signIn: nil
+        case .signIn, .showPlaylist: nil
         }
     }
 }

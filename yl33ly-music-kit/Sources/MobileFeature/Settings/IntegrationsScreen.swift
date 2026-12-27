@@ -1,5 +1,6 @@
 #if os(iOS)
 import SwiftUI
+import Telemetry
 import Tokens
 import yl33lyMusicCore
 
@@ -10,6 +11,7 @@ struct IntegrationsScreen: View {
     @AppStorage(SettingsKey.showsArtistSuggestions, store: AppProfile.defaults) private var showsArtistSuggestions = true
     @AppStorage(SettingsKey.usesMoodTags, store: AppProfile.defaults) private var usesMoodTags = false
     @AppStorage(SettingsKey.showsNewReleases, store: AppProfile.defaults) private var showsNewReleases = false
+    @AppStorage(SettingsKey.sharesUsageData, store: AppProfile.defaults) private var sharesUsageData = true
 
     var body: some View {
         Form {
@@ -33,7 +35,7 @@ struct IntegrationsScreen: View {
             } header: {
                 Text("Outside Services")
             } footer: {
-                Text("Everything else in yl33ly Music works without these services. Turning one off stops its requests right away.")
+                Text("Everything else in httpwav works without these services. Turning one off stops its requests right away.")
             }
             Section {
                 Toggle("Show New Releases on Home", isOn: $showsNewReleases)
@@ -73,6 +75,14 @@ struct IntegrationsScreen: View {
                 Text("Needs ListenBrainz. Adds moods to the filters in playlists and favorites. Sends the MusicBrainz IDs of the songs in the playlists you open and in your favorites to listenbrainz.org. Without it, the filters use the tags of your files.")
             }
             .disabled(!usesListenBrainz)
+            Section {
+                Toggle("Share Usage Data", isOn: $sharesUsageData)
+                Link("Privacy Policy", destination: AppProfile.privacyURL)
+            } header: {
+                Text("Usage Data")
+            } footer: {
+                Text("Sends a hashed device ID, technical details about the app and this device, and when the app is opened to TelemetryDeck. Nothing about your music, your server or your account is sent.")
+            }
         }
         .navigationTitle("Integrations")
         .navigationBarTitleDisplayMode(.inline)
@@ -80,6 +90,10 @@ struct IntegrationsScreen: View {
         .onChange(of: usesListenBrainz) { app.session?.artistSuggestions.settingsChanged() }
         .onChange(of: showsNewReleases) { app.session?.newReleases.settingsChanged() }
         .onChange(of: usesMusicBrainz) { app.session?.newReleases.settingsChanged() }
+        .onChange(of: sharesUsageData) {
+            Task { await Telemetry.shared.setEnabled(sharesUsageData) }
+            WatchBridge.shared.usageSharingChanged()
+        }
     }
 
     private func state(of capability: ServerCapability) -> String {

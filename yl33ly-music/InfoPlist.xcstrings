@@ -23,24 +23,24 @@
         }
       }
     },
-    "yl33ly Music Song" : {
+    "httpwav Song" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "yl33ly-Music-Titel"
+            "value" : "httpwav-Titel"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Canción de yl33ly Music"
+            "value" : "Canción de httpwav"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Morceau yl33ly Music"
+            "value" : "Morceau httpwav"
           }
         }
       }

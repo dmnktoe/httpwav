@@ -10,10 +10,12 @@ struct PlaylistHeader<Accessory: View>: View {
     let trackIDs: [String]
     let session: AppModel.Session
     var details: String?
-    var accent: Color?
+    var collection: HeaderDownloadButton.Collection?
+    var note: String?
     @ViewBuilder let accessory: Accessory
 
     @State private var artworkAccent = HeaderAccentState()
+    @Environment(\.playButtonTint) private var playButtonTint
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
 
     private var rows: [TrackRow] { session.content.rows(for: trackIDs) }
@@ -30,22 +32,27 @@ struct PlaylistHeader<Accessory: View>: View {
 
     var body: some View {
         let coverIDs = coverIDs
-        let coverAccent = usesCoverColors ? artworkAccent.value(for: coverIDs.first, covers: session.covers) : nil
+        let coverAccent = usesCoverColors || playButtonTint == .cover ? artworkAccent.value(for: coverIDs.first, covers: session.covers) : nil
         HStack(spacing: Spacing.xxl) {
             PlaylistArtwork(coverIDs: CompilationMosaic.tiles(coverIDs), covers: session.covers)
                 .frame(width: HeaderMetrics.artworkSide, height: HeaderMetrics.artworkSide)
                 .clipShape(.rect(cornerRadius: Radius.artwork))
                 .elevation(.tile)
             PlaylistHeaderText(
-                title: title, details: details ?? summary, accent: accent ?? HeaderAccents.color(coverAccent),
-                trackIDs: rows.map(\.id), playback: session.playback
-            )
+                title: title, details: details ?? summary, accent: HeaderAccents.color(coverAccent),
+                trackIDs: rows.map(\.id), playback: session.playback, note: note
+            ) {
+                if let collection {
+                    HeaderDownloadButton(collection: collection, trackIDs: rows.map(\.id), downloads: session.downloads)
+                        .id(collection)
+                }
+            }
             .layoutPriority(1)
             Spacer(minLength: 0)
             accessory
         }
         .modifier(DetailHeaderInsets())
-        .coverHeader(coverIDs, covers: session.covers)
+        .coverHeader(.covers(coverIDs), covers: session.covers)
         .task(id: coverIDs.first) {
             let resolved = await HeaderAccents.accent(of: coverIDs.first, covers: session.covers)
             guard !Task.isCancelled else { return }
@@ -55,63 +62,56 @@ struct PlaylistHeader<Accessory: View>: View {
 }
 
 extension PlaylistHeader where Accessory == EmptyView {
-    init(title: String, trackIDs: [String], session: AppModel.Session, details: String? = nil, accent: Color? = nil) {
-        self.init(title: title, trackIDs: trackIDs, session: session, details: details, accent: accent) { EmptyView() }
+    init(
+        title: String, trackIDs: [String], session: AppModel.Session, details: String? = nil,
+        collection: HeaderDownloadButton.Collection? = nil, note: String? = nil
+    ) {
+        self.init(
+            title: title, trackIDs: trackIDs, session: session, details: details, collection: collection, note: note
+        ) { EmptyView() }
     }
 }
 
 enum HeaderMetrics {
     static let artworkSide: CGFloat = 188
     static let buttonsWidth: CGFloat = 280
+    static let noteWidth: CGFloat = 520
     static let height = artworkSide + DetailHeaderInsets.top + DetailHeaderInsets.bottom
     static let sampledRows = 60
 }
 
 private struct CoverHeader: ViewModifier {
-    let coverIDs: [String]
+    let source: HeaderBackdrop.Source
     let covers: CoverArtCache
+    let bleed: CGFloat
 
-    @State private var resolved: HeaderBackdrop?
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
 
-    private var backdrop: HeaderBackdrop? {
-        if let cached = HeaderAccents.cachedBackdrop(of: coverIDs, covers: covers) { return cached }
-        return resolved?.coverIDs.first == coverIDs.first ? resolved : nil
-    }
-
     func body(content: Content) -> some View {
-        let backdrop = usesCoverColors ? backdrop : nil
         content
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: HeaderMetrics.height)
             .background {
                 ZStack {
-                    if let backdrop, let wash = backdrop.washes.first {
-                        TintMesh(wash, second: backdrop.washes.dropFirst().first)
+                    if usesCoverColors {
+                        HeaderBackdrop(source, covers: covers, edge: .trailing)
                             .transition(.opacity)
                     }
                 }
-                .animation(Motion.standard, value: backdrop)
-            }
-            .task(id: coverIDs) {
-                let loaded = await HeaderAccents.backdrop(of: coverIDs, covers: covers)
-                guard !Task.isCancelled else { return }
-                resolved = loaded
+                .padding(.horizontal, -bleed)
+                .animation(Motion.standard, value: usesCoverColors)
             }
     }
 }
 
-struct HeaderBackdrop: Equatable {
-    let coverIDs: [String]
-    let washes: [Color]
-}
-
-struct PlaylistHeaderText: View {
+struct PlaylistHeaderText<Accessory: View>: View {
     let title: String
     let details: String
     let accent: Color
     let trackIDs: [String]
     let playback: Playback
+    var note: String?
+    @ViewBuilder let accessory: Accessory
 
     var body: some View {
         let isSource = playback.isPlaying(fromAnyOrderOf: trackIDs)
@@ -121,16 +121,29 @@ struct PlaylistHeaderText: View {
                     .foregroundStyle(.secondary)
                     .detailHeaderMetadata()
             }
+            if let note {
+                Text(verbatim: note)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .frame(maxWidth: HeaderMetrics.noteWidth, alignment: .leading)
+                    .padding(.top, Spacing.xs)
+                    .help(note)
+                    .transition(.opacity)
+            }
         } buttons: {
-            PlayShuffleButtons(
-                emphasis: .tinted(accent),
-                isPlaying: isSource && playback.isPlaying,
-                play: { isSource ? playback.togglePlayPause() : PagePlayback.play(trackIDs, with: playback) },
-                shuffle: { PagePlayback.shuffle(trackIDs, with: playback) }
-            )
-            .animation(Motion.quick, value: accent)
-            .frame(width: HeaderMetrics.buttonsWidth)
-            .disabled(trackIDs.isEmpty)
+            HStack(spacing: Spacing.m) {
+                PlayShuffleButtons(
+                    emphasis: .tinted(accent),
+                    isPlaying: isSource && playback.isPlaying,
+                    play: { isSource ? playback.togglePlayPause() : PagePlayback.play(trackIDs, with: playback) },
+                    shuffle: { PagePlayback.shuffle(trackIDs, with: playback) }
+                )
+                .animation(Motion.quick, value: accent)
+                .frame(width: HeaderMetrics.buttonsWidth)
+                .disabled(trackIDs.isEmpty)
+
+                accessory
+            }
         }
     }
 }
@@ -188,51 +201,13 @@ enum HeaderAccents {
         let coverID: String
     }
 
-    private struct WashKey: Hashable {
-        let cache: ObjectIdentifier
-        let coverIDs: [String]
-    }
-
     private static var known: [Key: CoverAccent] = [:]
-    private static var knownWashes: [WashKey: [Color]] = [:]
     private static var pending: [Key: Task<CoverAccent?, Never>] = [:]
 
     static func color(_ accent: CoverAccent?) -> Color {
-        if case .color(let color, _) = accent { return color }
-        return .primary
-    }
-
-    static func cachedBackdrop(of coverIDs: [String], covers: CoverArtCache) -> HeaderBackdrop? {
-        knownWashes[WashKey(cache: ObjectIdentifier(covers), coverIDs: coverIDs)]
-            .map { HeaderBackdrop(coverIDs: coverIDs, washes: $0) }
-    }
-
-    static func backdrop(of coverIDs: [String], covers: CoverArtCache) async -> HeaderBackdrop {
-        async let washes = washes(of: coverIDs, covers: covers)
-        if let first = coverIDs.first { _ = await image(of: first, size: .large, covers: covers) }
-        return HeaderBackdrop(coverIDs: coverIDs, washes: await washes)
-    }
-
-    private static func washes(of coverIDs: [String], covers: CoverArtCache) async -> [Color] {
-        if let known = cachedBackdrop(of: coverIDs, covers: covers) { return known.washes }
-        let size: CoverSize = coverIDs.count == 4 ? .grid : .large
-        let unique = Set(coverIDs)
-        let images = await withTaskGroup(of: CGImage?.self) { group in
-            for id in unique {
-                group.addTask { await image(of: id, size: size, covers: covers) }
-            }
-            var images: [CGImage] = []
-            for await image in group {
-                if let image { images.append(image) }
-            }
-            return images
-        }
-        let washes = await CoverAccent.washes(from: images)
-        if images.count == unique.count {
-            if knownWashes.count >= 256, let oldest = knownWashes.keys.first { knownWashes.removeValue(forKey: oldest) }
-            knownWashes[WashKey(cache: ObjectIdentifier(covers), coverIDs: coverIDs)] = washes
-        }
-        return washes
+        guard case .color(let color, _) = accent else { return .primary }
+        let hue = NSColor(color).usingColorSpace(.sRGB)?.hueComponent ?? 0
+        return CoverAccent.muddyHues.contains(hue) ? .primary : color
     }
 
     private static func image(of coverID: String, size: CoverSize, covers: CoverArtCache) async -> CGImage? {
@@ -272,8 +247,8 @@ extension View {
             .frame(minHeight: DetailHeaderInsets.metadataHeight)
     }
 
-    func coverHeader(_ coverIDs: [String], covers: CoverArtCache) -> some View {
-        modifier(CoverHeader(coverIDs: coverIDs, covers: covers))
+    func coverHeader(_ source: HeaderBackdrop.Source, covers: CoverArtCache, bleed: CGFloat = 0) -> some View {
+        modifier(CoverHeader(source: source, covers: covers, bleed: bleed))
     }
 
     func collapsible(isShown: Bool, height: CGFloat) -> some View {

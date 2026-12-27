@@ -67,6 +67,7 @@ struct QueueList: View {
                     }
                 }
                 .listStyle(.inset)
+                .modifier(PureBlackList())
                 .contextMenu(forSelectionType: Int.self) { ids in
                     Group {
                         if ids.count == 1, let id = ids.first {

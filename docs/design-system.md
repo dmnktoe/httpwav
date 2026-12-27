@@ -1,6 +1,6 @@
 # Design system
 
-The values and shared views that give yl33ly Music one look on the Mac, iPhone and iPad, and on its website.
+The values and shared views that give httpwav one look on the Mac, iPhone and iPad, and on its website.
 
 | Layer | Where | Contents |
 | --- | --- | --- |

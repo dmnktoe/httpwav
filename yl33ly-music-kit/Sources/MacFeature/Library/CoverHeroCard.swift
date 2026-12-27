@@ -19,6 +19,7 @@ struct CoverHeroCard: View {
     var isPlaying = false
     var play: (() -> Void)?
 
+    @Environment(\.playButtonTint) private var playButtonTint
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -80,11 +81,11 @@ struct CoverHeroCard: View {
             PlayPauseLabel(isPlaying: isPlaying)
                 .labelStyle(HeroPlayLabelStyle())
                 .font(.body.weight(.semibold))
-                .foregroundStyle(Palette.onAccent)
+                .foregroundStyle(playButtonTint.ink)
                 .padding(.leading, Self.playLeading)
                 .padding(.trailing, Self.playTrailing)
                 .frame(height: Self.playHeight)
-                .background(Palette.accent, in: .capsule)
+                .background(playButtonTint.fill, in: .capsule)
                 .animation(reduceMotion ? nil : Motion.standard, value: isPlaying)
                 .contentShape(.capsule)
         }

@@ -90,6 +90,8 @@ public struct ArtistChip: View {
                 .underline(isHovered)
                 .font(CardFont.title)
                 .foregroundStyle(.primary)
+                .lineLimit(Self.nameLines)
+                .multilineTextAlignment(.center)
             Text(verbatim: detail)
                 .font(CardFont.detail)
                 .foregroundStyle(.secondary)
@@ -103,4 +105,6 @@ public struct ArtistChip: View {
         #endif
         .accessibilityElement(children: .combine)
     }
+
+    private static let nameLines = 2
 }

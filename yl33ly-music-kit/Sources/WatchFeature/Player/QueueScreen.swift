@@ -14,6 +14,7 @@ struct QueueScreen: View {
         let upcomingCount: Int
         let isShuffled: Bool
         let isReachable: Bool
+        let playsOnWatch: Bool
     }
 
     var body: some View {
@@ -40,7 +41,7 @@ struct QueueScreen: View {
         .navigationTitle(WatchCopy.upNext)
         .task(id: Trigger(
             itemID: player.item?.id, upcomingCount: player.upcomingCount, isShuffled: player.isShuffled,
-            isReachable: model.isReachable
+            isReachable: model.isReachable, playsOnWatch: model.playsOnWatch
         )) {
             await load()
         }

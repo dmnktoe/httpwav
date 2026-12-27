@@ -1,4 +1,4 @@
-const repository = "dmnktoe/yl33ly-music-player";
+const repository = "dmnktoe/httpwav";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 document.documentElement.classList.add("js");
@@ -389,6 +389,23 @@ function wireCopy(button) {
   });
 }
 
+const translationBadge =
+  "https://img.shields.io/badge/dynamic/xml.json?url=https%3A%2F%2Fbadges.crowdin.net%2Fyl33ly-music-player%2Flocalized.svg&query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D";
+
+async function showTranslationProgress() {
+  try {
+    const response = await fetch(translationBadge);
+    if (!response.ok) return;
+    const { value } = await response.json();
+    if (!/^\d{1,3}%$/.test(value)) return;
+    const translated = document.querySelector("[data-translated]");
+    translated.textContent = ` (${value} translated)`;
+    translated.hidden = false;
+  } catch {
+    return;
+  }
+}
+
 async function linkLatestRelease() {
   try {
     const response = await fetch(`https://api.github.com/repos/${repository}/releases/latest`, {
@@ -410,6 +427,120 @@ async function linkLatestRelease() {
   }
 }
 
+function tipCents(text) {
+  const match = /^(\d{1,3})(?:[.,](\d{1,2}))?$/.exec(text.trim());
+  if (!match) return null;
+  const cents = Number(match[1]) * 100 + Number((match[2] ?? "").padEnd(2, "0"));
+  return cents >= 100 && cents <= 50000 ? cents : null;
+}
+
+function loadStripe() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://js.stripe.com/endive/stripe.js";
+    script.onload = () => resolve(window.Stripe);
+    script.onerror = reject;
+    document.head.append(script);
+  });
+}
+
+function wireTip(section) {
+  const { tipServer: server, tipKey: key } = section.dataset;
+  if (!server || !key) return;
+  section.hidden = false;
+
+  const form = section.querySelector("[data-tip-form]");
+  const own = section.querySelector("[data-tip-own]");
+  const ownInput = own.querySelector("input");
+  const pay = section.querySelector("[data-tip-pay]");
+  const status = section.querySelector("[data-tip-status]");
+  let elements;
+
+  function amount() {
+    const choice = new FormData(form).get("amount");
+    return choice === "own" ? tipCents(ownInput.value) : Number(choice);
+  }
+
+  function refresh() {
+    own.hidden = new FormData(form).get("amount") !== "own";
+    const cents = amount();
+    pay.inert = cents === null;
+    if (cents !== null) elements?.update({ amount: cents });
+  }
+
+  async function confirm(stripe, event) {
+    status.textContent = "";
+    const cents = amount();
+    try {
+      const { error: submitError } = await elements.submit();
+      if (submitError) throw submitError;
+      const response = await fetch(new URL("/payments", server), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: cents }),
+      });
+      if (!response.ok) throw new Error();
+      const { clientSecret } = await response.json();
+      const { error } = await stripe.confirmPayment({
+        elements,
+        clientSecret,
+        confirmParams: { return_url: window.location.href },
+        redirect: "if_required",
+      });
+      if (error) throw error;
+      status.textContent = "Thank you for your tip.";
+    } catch (error) {
+      event.paymentFailed?.({ reason: "fail" });
+      status.textContent = error.message || "The payment didn’t go through. Please try again later.";
+    }
+  }
+
+  async function start() {
+    try {
+      const stripe = (await loadStripe())(key);
+      elements = stripe.elements({
+        mode: "payment",
+        amount: amount() ?? 500,
+        currency: "eur",
+        allowedPaymentMethodTypes: ["card"],
+        appearance: { variables: { borderRadius: "22px" } },
+      });
+      const button = elements.create("expressCheckout", {
+        billingAddressRequired: false,
+        buttonHeight: 44,
+        buttonType: { applePay: "tip" },
+        paymentMethods: { applePay: "always" },
+      });
+      button.on("availablepaymentmethodschange", ({ paymentMethods }) => {
+        status.textContent = paymentMethods ? "" : "Apple Pay isn’t available in this browser.";
+      });
+      button.on("loaderror", () => {
+        status.textContent = "Apple Pay couldn’t be loaded.";
+      });
+      button.on("confirm", (event) => confirm(stripe, event));
+      button.mount(pay);
+      refresh();
+    } catch {
+      status.textContent = "Apple Pay couldn’t be loaded.";
+    }
+  }
+
+  form.addEventListener("input", refresh);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  refresh();
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      start();
+    },
+    { rootMargin: "400px 0px" },
+  );
+  observer.observe(section);
+}
+
+document.querySelectorAll("[data-tip]").forEach(wireTip);
 revealOnScroll();
 followScroll();
 trackScroll();
@@ -421,4 +552,5 @@ document.querySelectorAll("[data-marquee]").forEach(runMarquee);
 document.querySelectorAll("[data-wall]").forEach(runWall);
 document.querySelectorAll("[data-spectrum]").forEach(startSpectrum);
 document.querySelectorAll("[data-copy]").forEach(wireCopy);
+showTranslationProgress();
 linkLatestRelease();

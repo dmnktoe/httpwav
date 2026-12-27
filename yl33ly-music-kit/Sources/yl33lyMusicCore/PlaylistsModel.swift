@@ -211,7 +211,7 @@ public final class PlaylistsModel {
         enqueue(failure: .addSongs, refreshing: id) { [self] in
             result = try await library.addToPlaylist(id: id, trackIDs: trackIDs, using: client)
             Self.log.info("\(trackIDs.count) tracks added")
-            notices.post(.addedToPlaylist(name: name, count: trackIDs.count))
+            notices.post(.addedToPlaylist(id: id, name: name, count: trackIDs.count))
         } finally: { [self] in confirm(id, result: result) }
     }
 

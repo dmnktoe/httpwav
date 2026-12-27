@@ -1,4 +1,5 @@
 #if os(macOS)
+import DesignSystem
 import yl33lyMusicCore
 import SwiftUI
 import Tokens
@@ -7,6 +8,7 @@ public struct MacScenes: Scene {
     let app: AppModel
 
     @AppStorage(SettingsKey.showsMenuBarPlayer, store: AppProfile.defaults) private var showsMenuBarPlayer = true
+    @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.neutral
     @AppStorage(SettingsKey.miniPlayerFloats, store: AppProfile.defaults) private var miniPlayerFloats = true
 
     public init(app: AppModel) {
@@ -14,9 +16,10 @@ public struct MacScenes: Scene {
     }
 
     public var body: some Scene {
-        Window("yl33ly Music", id: "main") {
+        Window("httpwav", id: "main") {
             RootView()
                 .environment(app)
+                .environment(\.playButtonTint, playButtonTint)
                 .tint(Palette.accent)
         }
         .defaultAppStorage(AppProfile.defaults)
@@ -105,7 +108,7 @@ public struct MacScenes: Scene {
         .defaultLaunchBehavior(.suppressed)
         .commandsRemoved()
 
-        Window("About yl33ly Music", id: AboutWindow.id) {
+        Window("About httpwav", id: AboutWindow.id) {
             AboutWindow()
                 .tint(Palette.accent)
         }

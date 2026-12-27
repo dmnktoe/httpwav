@@ -304,8 +304,8 @@ struct MostPlayedWidgetView: View {
     private static let accessoryRowSpacing: CGFloat = 0
     private static let accessoryTitleTracking: CGFloat = -0.4
     private static let accessoryRankWidth: CGFloat = 11
-    private static let accessoryMarkHeight: CGFloat = 11
-    private static let glyphHeight: CGFloat = 14
+    private static let accessoryMarkHeight: CGFloat = 9
+    private static let glyphHeight: CGFloat = 12
     private static let headerMinimumScale: CGFloat = 0.8
     private static let hairlineOpacity = 0.08
     private static let compactSkeletonCount = 2

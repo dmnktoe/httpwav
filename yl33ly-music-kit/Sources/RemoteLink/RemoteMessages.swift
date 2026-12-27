@@ -127,6 +127,19 @@ public struct RemoteHandoff: Codable, Sendable, Equatable {
         self.init(trackIDs: Array(trackIDs[start..<end]), index: index - start, seconds: max(0, seconds))
     }
 
+    public init?(shuffling trackIDs: [String], limit: Int = RemoteHandoff.limit) {
+        var generator = SystemRandomNumberGenerator()
+        self.init(shuffling: trackIDs, limit: limit, using: &generator)
+    }
+
+    public init?(shuffling trackIDs: [String], limit: Int, using generator: inout some RandomNumberGenerator) {
+        let picked = trackIDs.count > limit
+            ? trackIDs.indices.shuffled(using: &generator).prefix(limit).sorted().map { trackIDs[$0] }
+            : trackIDs
+        guard let index = picked.indices.randomElement(using: &generator) else { return nil }
+        self.init(trackIDs: picked, index: index, seconds: 0)
+    }
+
     public func keeping(_ isKnown: (String) -> Bool) -> RemoteHandoff? {
         guard trackIDs.indices.contains(index), isKnown(trackIDs[index]) else { return nil }
         var kept: [String] = []

@@ -45,7 +45,7 @@ struct MiniPlayerView: View {
             if let session {
                 MiniPlayerPanel(session: session, palette: tint.palette)
             } else {
-                MiniPlayerHeading(title: "yl33ly Music", titleID: "", isScrolling: false) {
+                MiniPlayerHeading(title: "httpwav", titleID: "", isScrolling: false) {
                     Text("Not Signed In")
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -150,7 +150,7 @@ private struct MiniPlayerPanel: View {
                 )
             }
         } else {
-            MiniPlayerHeading(title: "yl33ly Music", titleID: "", isScrolling: false) {
+            MiniPlayerHeading(title: "httpwav", titleID: "", isScrolling: false) {
                 Text("Not Playing")
             }
         }
@@ -412,7 +412,7 @@ struct MiniPlayerCommands: Commands {
             let state = WindowState.shared
             let _ = (state.openMainWindow = { openWindow(id: "main") })
             let _ = (state.openMiniPlayer = { openWindow(id: "mini") })
-            Button("yl33ly Music") { openWindow(id: "main") }
+            Button("httpwav") { openWindow(id: "main") }
                 .keyboardShortcut("0")
 
             Button(state.miniPlayerIsOpen ? String(localized: "Hide MiniPlayer") : String(localized: "Show MiniPlayer")) {

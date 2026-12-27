@@ -55,15 +55,11 @@ struct GenrePageView: View {
             PlaylistHeaderText(
                 title: genre, details: summary.isReady ? counts : " ",
                 accent: .primary, trackIDs: summary.trackIDs, playback: playback
-            )
+            ) { EmptyView() }
             Spacer(minLength: 0)
         }
         .modifier(DetailHeaderInsets())
-        .coverHeader(coverIDs, covers: session.covers)
-    }
-
-    private var coverIDs: [String] {
-        PlaylistArtwork.coverIDs(of: session.content.rows(for: Array(summary.trackIDs.prefix(HeaderMetrics.sampledRows))))
+        .coverHeader(.genre(genre), covers: session.covers)
     }
 
     private var counts: String {

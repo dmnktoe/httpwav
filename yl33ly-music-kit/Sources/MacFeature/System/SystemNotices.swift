@@ -165,6 +165,7 @@ final class SystemNotices: NSObject, UNUserNotificationCenterDelegate {
         switch action {
         case .retrySync, .retryStation: "notice.retry"
         case .signIn: "notice.signIn"
+        case .showPlaylist: "notice.showPlaylist"
         }
     }
 

@@ -84,7 +84,7 @@ struct TopSongsScreen: View {
         ForEach(rows.indices, id: \.self) { index in
             let track = rows[index]
             Button {
-                playback.play(trackIDs: rows.map(\.id), startAt: index)
+                playback.playOnSelectedDevice(rows.map(\.id), startAt: index)
             } label: {
                 TopSongRow(
                     rank: index + 1, track: track, session: session,
@@ -167,7 +167,7 @@ struct TopSongsScreen: View {
                 covers: session.covers, side: side, medal: medal
             )
         } primaryAction: {
-            playback.play(trackIDs: ids, startAt: rank - 1)
+            playback.playOnSelectedDevice(ids, startAt: rank - 1)
         }
         .menuStyle(.button)
         .buttonStyle(PressStyle())

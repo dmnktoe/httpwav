@@ -1,17 +1,19 @@
 import Foundation
 
 public enum AppProfile {
-    public static let bundleID = "dev.yl33ly.Music"
+    public nonisolated static let bundleID = "dev.yl33ly.Music"
+
+    public static let privacyURL = URL(string: "https://httpwav.yl33ly.dev/privacy.html")!
 
     public static let version = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "0.0.0"
 
     public static let build = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "1"
 
-    public static let repositoryURL = URL(string: "https://github.com/dmnktoe/yl33ly-music-player")!
+    public static let repositoryURL = URL(string: "https://github.com/dmnktoe/httpwav")!
 
-    public static let issuesURL = URL(string: "https://github.com/dmnktoe/yl33ly-music-player/issues")!
+    public static let issuesURL = URL(string: "https://github.com/dmnktoe/httpwav/issues")!
 
-    public static let releasesURL = URL(string: "https://github.com/dmnktoe/yl33ly-music-player/releases")!
+    public static let releasesURL = URL(string: "https://github.com/dmnktoe/httpwav/releases")!
 
     public static let name: String? = {
         #if DEBUG
@@ -22,6 +24,10 @@ public enum AppProfile {
     }()
 
     public static let defaults: UserDefaults = name.flatMap { UserDefaults(suiteName: "\(bundleID).\($0)") } ?? .standard
+
+    public static var sharesUsageData: Bool {
+        defaults.object(forKey: SettingsKey.sharesUsageData) as? Bool ?? true
+    }
 
     public static let keychainService = name.map { "\(bundleID).\($0)" } ?? bundleID
 
@@ -69,6 +75,7 @@ public enum SettingsKey {
     public static let activeAccount = "activeAccount"
     public static let accountNames = "accountNames"
     public static let syncOnActivate = "syncOnActivate"
+    public static let sharesUsageData = "sharesUsageData"
     public static let historyStart = "historyStart"
     public static let whatsNewVersion = "whatsNewVersion"
     public static let resumePoint = "resumePoint"
@@ -89,8 +96,10 @@ public enum SettingsKey {
     public static let toolbarCoverColors = "toolbarCoverColors"
     public static let toolbarShowsTimes = "toolbarShowsTimes"
     public static let headerCoverColors = "headerCoverColors"
+    public static let playButtonTint = "playButtonTint"
     public static let showsPodium = "showsPodium"
     public static let showsFavoriteFilters = "showsFavoriteFilters"
+    public static let showsPlaylistSummaries = "showsPlaylistSummaries"
     public static let statisticsPeriod = "statisticsPeriod"
     public static let madeForYouPlaylists = "madeForYouPlaylists"
     public static let columnBrowserHeight = "columnBrowserHeight"
@@ -110,6 +119,7 @@ public enum SettingsKey {
     public static let albumViewMode = "albumViewMode"
     public static let mobileAlbumLayout = "mobileAlbumLayout"
     public static let mobilePlaylistLayout = "mobilePlaylistLayout"
+    public static let mobilePlaylistOrder = "mobilePlaylistOrder"
     public static let mobileArtistLayout = "mobileArtistLayout"
     public static let mobileGenreLayout = "mobileGenreLayout"
     public static let mobileRowDensity = "mobileRowDensity"
@@ -128,6 +138,7 @@ public enum SettingsKey {
     public static let mobilePlayerProgress = "mobilePlayerProgress"
     public static let mobileShowsRemaining = "mobileShowsRemaining"
     public static let mobileAppearance = "mobileAppearance"
+    public static let mobileCompactHeaders = "mobileCompactHeaders"
     public static let mobileStillArtwork = "mobileStillArtwork"
     public static let mobileTabs = "mobileTabs"
     public static let mobileAlbumOrder = "mobileAlbumOrder"

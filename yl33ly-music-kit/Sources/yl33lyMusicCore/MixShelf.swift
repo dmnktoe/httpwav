@@ -38,6 +38,8 @@ public enum MixShelf {
         arrange(playlists, at: now).first
     }
 
+    public static let slotHours = [5, 11, 17, 23]
+
     static func timeSlot(at date: Date) -> String {
         switch Calendar.current.component(.hour, from: date) {
         case 5..<11: "morning"

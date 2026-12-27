@@ -14,9 +14,10 @@ struct TrackFacetBar: View {
                     chip(facet)
                 }
             }
-            .padding(.vertical, Spacing.xs)
+            .padding(.vertical, Spacing.s)
         }
         .scrollIndicators(.hidden)
+        .scrollClipDisabled()
         .contentMargins(.horizontal, DetailHeroMetrics.margin, for: .scrollContent)
         .sensoryFeedback(.selection, trigger: filter.selection)
     }
@@ -38,10 +39,13 @@ struct TrackFacetBar: View {
             }
             .font(.subheadline.weight(.medium))
             .lineLimit(1)
-            .foregroundStyle(isSelected ? Palette.onAccent : Color.primary)
+            .foregroundStyle(isSelected ? Color.white : Color.primary)
             .padding(.horizontal, Spacing.l)
             .frame(minHeight: Self.height)
-            .background(isSelected ? Color.primary : Color.primary.opacity(Self.fill), in: .capsule)
+            .background {
+                Color.clear
+                    .glassEffect(.regular.tint(Palette.favorite.opacity(isSelected ? 1 : Self.restingTint)), in: .capsule)
+            }
             .contentShape(.capsule)
         }
         .buttonStyle(PressStyle())
@@ -50,6 +54,6 @@ struct TrackFacetBar: View {
     }
 
     private static let height: CGFloat = 36
-    private static let fill = 0.1
+    private static let restingTint = 0.18
 }
 #endif

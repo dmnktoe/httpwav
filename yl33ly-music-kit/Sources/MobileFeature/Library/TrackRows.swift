@@ -20,6 +20,7 @@ struct TrackRowView: View {
             isCurrent: session.playback.track?.id == track.id,
             isDownloaded: isDownloaded
         ) {
+            TrackDownloadRing(trackID: track.id, downloads: session.downloads)
             Menu {
                 TrackMenu(track: track, session: session)
             } label: {
@@ -57,7 +58,7 @@ struct TrackRows: View {
         ForEach(rows.indices, id: \.self) { index in
             let track = rows[index]
             Button {
-                session.playback.play(trackIDs: (queue ?? rows).map(\.id), startAt: offset + index)
+                session.playback.playOnSelectedDevice((queue ?? rows).map(\.id), startAt: offset + index)
             } label: {
                 TrackRowView(track: track, session: session, number: numbered ? track.trackNumber : nil)
             }
@@ -198,21 +199,9 @@ struct TrackListPlayButtons: View {
         PlayShuffleButtons(
             emphasis: emphasis,
             isPlaying: isCurrent && playback.isPlaying,
-            play: { if isCurrent { playback.togglePlayPause() } else { playback.playInOrder(trackIDs) } },
+            play: { playback.playOrPause(trackIDs, isCurrent: isCurrent) },
             shuffle: { playback.playShuffled(trackIDs) }
         )
-    }
-}
-
-extension Playback {
-    func playInOrder(_ trackIDs: [String]) {
-        setShuffled(false)
-        play(trackIDs: trackIDs, startAt: 0)
-    }
-
-    func playShuffled(_ trackIDs: [String]) {
-        setShuffled(true)
-        play(trackIDs: trackIDs)
     }
 }
 #endif

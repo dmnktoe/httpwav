@@ -56,7 +56,7 @@ final class Feeder: @unchecked Sendable {
         condition.unlock()
         guard shouldStart else { return }
         let thread = Thread { [self] in run() }
-        thread.name = "yl33ly Music Mixdown"
+        thread.name = "httpwav Mixdown"
         thread.qualityOfService = .userInitiated
         thread.start()
     }

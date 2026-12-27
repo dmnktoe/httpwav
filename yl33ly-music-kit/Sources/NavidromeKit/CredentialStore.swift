@@ -78,7 +78,7 @@ public struct KeychainCredentialStore: CredentialStore {
 
         var attributes = query(for: key)
         attributes[kSecValueData] = Data(password.utf8)
-        attributes[kSecAttrLabel] = "yl33ly Music (\(key.baseURL.host() ?? key.baseURL.absoluteString))"
+        attributes[kSecAttrLabel] = "httpwav (\(key.baseURL.host() ?? key.baseURL.absoluteString))"
         #if !os(macOS)
         attributes.merge(Self.accessibility) { $1 }
         #endif

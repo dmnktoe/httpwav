@@ -81,9 +81,13 @@ struct AlbumDetailScreen: View {
             }
     }
 
+    private var isSplit: Bool { sizeClass == .regular || verticalSizeClass == .compact }
+
+    private var backdrop: HeaderBackdrop.Source { .covers(album?.coverArt.map { [$0] } ?? []) }
+
     @ViewBuilder
     private var layout: some View {
-        if sizeClass == .regular || verticalSizeClass == .compact {
+        if isSplit {
             HStack(alignment: .top, spacing: 0) {
                 ScrollView {
                     header
@@ -91,7 +95,13 @@ struct AlbumDetailScreen: View {
                 }
                 .frame(width: coverMaximum + 2 * Spacing.xxl)
                 trackList(showsHeader: false)
+                    .scrollContentBackground(.hidden)
             }
+            .background(alignment: .top) {
+                DetailHeroBackdrop(source: backdrop, covers: session.covers)
+                    .ignoresSafeArea(edges: .horizontal)
+            }
+            .environment(\.usesCompactHeaders, false)
         } else {
             trackList(showsHeader: true)
         }
@@ -133,6 +143,7 @@ struct AlbumDetailScreen: View {
                 }
             }
             .listSectionSeparator(.hidden, edges: .bottom)
+            .listRowBackground(showsHeader ? nil : Color.clear)
         }
         .listStyle(.plain)
         .environment(\.defaultMinListRowHeight, 0)
@@ -140,7 +151,7 @@ struct AlbumDetailScreen: View {
 
     private func trackRow(_ track: TrackRow, at index: Int, number: Int) -> some View {
         Button {
-            playback.play(trackIDs: tracks.map(\.id), startAt: index)
+            playback.playOnSelectedDevice(tracks.map(\.id), startAt: index)
         } label: {
             TrackRowView(track: track, session: session, number: number)
         }
@@ -156,7 +167,7 @@ struct AlbumDetailScreen: View {
     }
 
     private var albumMenu: some View {
-        Menu("More", systemImage: "ellipsis") {
+        CollectionMenu(trackIDs: tracks.map(\.id), playback: session.playback) {
             Toggle("Show Missing Album Tracks", isOn: Binding(
                 get: { missingTracks.isAvailable && missingTracks.isShown(byDefault: showMissingAlbumTracks) },
                 set: { missingTracks.choice = $0 }
@@ -198,7 +209,6 @@ struct AlbumDetailScreen: View {
             } label: {
                 Text(album.artist)
                     .foregroundStyle(.tint)
-                    .multilineTextAlignment(.center)
             }
             .menuIndicator(.hidden)
         }
@@ -207,7 +217,10 @@ struct AlbumDetailScreen: View {
     }
 
     private var header: some View {
-        DetailHero(title: album?.name ?? "", coverID: album?.coverArt, covers: session.covers) {
+        DetailHero(
+            title: album?.name ?? "", coverID: album?.coverArt,
+            backdrop: isSplit ? nil : backdrop, covers: session.covers
+        ) {
             Button { isShowingCover = true } label: {
                 CoverView(id: album?.coverArt, size: .large, covers: session.covers)
                     .clipShape(.rect(cornerRadius: Radius.artwork))
@@ -226,11 +239,7 @@ struct AlbumDetailScreen: View {
                 emphasis: .tinted(tint),
                 isPlaying: playback.track?.albumID == albumID && playback.isPlaying,
                 play: {
-                    if playback.track?.albumID == albumID {
-                        playback.togglePlayPause()
-                    } else {
-                        playback.playInOrder(tracks.map(\.id))
-                    }
+                    playback.playOrPause(tracks.map(\.id), isCurrent: playback.track?.albumID == albumID)
                 },
                 shuffle: { playback.playShuffled(tracks.map(\.id)) }
             )

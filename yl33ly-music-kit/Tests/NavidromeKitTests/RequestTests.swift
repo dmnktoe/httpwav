@@ -31,7 +31,7 @@ struct RequestTests {
         #expect(parameters["t"] == ["26719a1196d2a940705a59634eb18eab"])
         #expect(parameters["s"] == ["c19b2d"])
         #expect(parameters["v"] == ["1.16.1"])
-        #expect(parameters["c"] == ["yl33ly Music"])
+        #expect(parameters["c"] == ["httpwav"])
         #expect(parameters["f"] == ["json"])
         #expect(request.url?.absoluteString.contains("sesame") == false)
     }

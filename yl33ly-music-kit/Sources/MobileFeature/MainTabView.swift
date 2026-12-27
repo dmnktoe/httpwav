@@ -15,6 +15,7 @@ struct MainTabView: View {
     @Query(sort: [SortDescriptor(\LibraryPlaylist.sortName), SortDescriptor(\LibraryPlaylist.id)])
     private var playlists: [LibraryPlaylist]
 
+    @Environment(AppModel.self) private var app
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var tab = Tabs.home
     @State private var quickActions = HomeScreenActions.shared
@@ -98,6 +99,7 @@ struct MainTabView: View {
         .task(id: session.content.revision) {
             await smartLists.update(from: session.content)
             await session.smartPlaylists.update()
+            ShortcutLibrary.didChange?()
         }
         .task(id: quickActions.pending) {
             guard let request = quickActions.pending, quickActions.claim(request) else { return }
@@ -108,6 +110,15 @@ struct MainTabView: View {
             guard let link else { return }
             widgetLink = nil
             open(link)
+        }
+        .onChange(of: app.requestedItem, initial: true) { _, item in
+            switch item {
+            case .album(let id): showInLibrary(.album(id))
+            case .artist(let key, let name): showInLibrary(.artist(key: key, name: name))
+            case .playlist(let id): showInLibrary(.playlist(id))
+            case nil: return
+            }
+            app.requestedItem = nil
         }
         .onChange(of: session.hasPlayer) { _, hasPlayer in
             guard hasPlayer, awaitsPlayer else { return }
@@ -120,10 +131,12 @@ struct MainTabView: View {
             awaitsPlayer = false
         }
         .onChange(of: session.playback.notices.pendingAction, initial: true) { _, action in
-            guard action == .signIn else { return }
+            switch action {
+            case .signIn: showInLibrary(.settings)
+            case .showPlaylist(let id): showInLibrary(.playlist(id))
+            case .retrySync, .retryStation, nil: return
+            }
             session.playback.notices.pendingAction = nil
-            isPlayerOpen = false
-            showInLibrary(.settings)
         }
         .onChange(of: homeLayout.shown.contains(.madeForYou), initial: true) { _, isShown in
             session.playlists.showsMixShelf = isShown
@@ -262,6 +275,8 @@ struct MainTabView: View {
             }
         case .mostPlayed:
             showInLibrary(.smartList(.mostPlayed))
+        case .statistics:
+            showInLibrary(.statistics)
         case .album(let id):
             showInLibrary(.album(id))
         }
@@ -313,7 +328,9 @@ struct TabStack<Root: View>: View {
         @Bindable var navigator = navigator
 
         NavigationStack(path: $navigator.path) {
-            root.mobileDestinations(session: session, smartLists: smartLists)
+            root
+                .remoteToolbarButton(session: session)
+                .mobileDestinations(session: session, smartLists: smartLists)
         }
         .environment(navigator)
     }

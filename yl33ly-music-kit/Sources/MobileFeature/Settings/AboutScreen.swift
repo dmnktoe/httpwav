@@ -12,6 +12,7 @@ struct AboutScreen: View {
     @State private var server: ServerInfo?
     @State private var isServerUnreachable = false
     @State private var stats = LibraryStats()
+    @State private var translated: String?
 
     var body: some View {
         List {
@@ -53,8 +54,16 @@ struct AboutScreen: View {
                     destination: AppProfile.issuesURL
                 )
                 ExternalLinkRow(
+                    title: String(localized: "Help Translate"), systemImage: "character.bubble.fill", color: .green,
+                    value: translated, destination: TranslationProgress.projectURL
+                )
+                ExternalLinkRow(
                     title: String(localized: "Source Code"), systemImage: "chevron.left.forwardslash.chevron.right",
                     color: .black, destination: AppProfile.repositoryURL
+                )
+                ExternalLinkRow(
+                    title: String(localized: "Privacy Policy"), systemImage: "hand.raised.fill", color: .blue,
+                    destination: AppProfile.privacyURL
                 )
                 ExternalLinkRow(
                     title: "Navidrome", systemImage: "server.rack", color: .indigo,
@@ -81,7 +90,7 @@ struct AboutScreen: View {
             } header: {
                 Text("Acknowledgements")
             } footer: {
-                Text("yl33ly Music is an independent client for Navidrome and other Subsonic servers. It isn’t affiliated with the Navidrome project.")
+                Text("httpwav is an independent client for Navidrome and other Subsonic servers. It isn’t affiliated with the Navidrome project.")
             }
         }
         .listStyle(.insetGrouped)
@@ -94,6 +103,7 @@ struct AboutScreen: View {
                 isServerUnreachable = true
             }
         }
+        .task { translated = await TranslationProgress.load() }
         .task(id: session.content.revision) {
             stats = LibraryStats(content: session.content)
         }
@@ -174,6 +184,10 @@ private struct Acknowledgement: Identifiable {
             name: "MarqueeLabel", author: "Charles Powell", license: "MIT",
             url: URL(string: "https://github.com/cbpowell/MarqueeLabel")!
         ),
+        Acknowledgement(
+            name: "TelemetryDeck", author: "Daniel Jilg", license: "MIT",
+            url: URL(string: "https://github.com/TelemetryDeck/SwiftSDK")!
+        ),
     ]
 }
 
@@ -188,7 +202,7 @@ private struct AboutHero: View {
                 .elevation(.artwork)
                 .accessibilityHidden(true)
             VStack(spacing: Spacing.xxs) {
-                Text(verbatim: "yl33ly Music")
+                Text(verbatim: "httpwav")
                     .font(.title2.weight(.bold))
                 Text("Version \(AppProfile.version) (\(AppProfile.build))")
                     .font(.subheadline)
@@ -217,7 +231,7 @@ struct AppSignature: View {
                 .clipShape(.rect(cornerRadius: Self.iconSide * Self.iconRounding, style: .continuous))
                 .opacity(Self.iconOpacity)
                 .accessibilityHidden(true)
-            Text(verbatim: "yl33ly Music \(AppProfile.version) (\(AppProfile.build))")
+            Text(verbatim: "httpwav \(AppProfile.version) (\(AppProfile.build))")
                 .font(.caption)
                 .monospacedDigit()
         }
@@ -236,6 +250,7 @@ struct ExternalLinkRow: View {
     let title: String
     let systemImage: String
     let color: Color
+    var value: String?
     let destination: URL
 
     var body: some View {
@@ -243,6 +258,11 @@ struct ExternalLinkRow: View {
             HStack {
                 SettingsRowLabel(title: title, systemImage: systemImage, color: color)
                 Spacer(minLength: Spacing.s)
+                if let value {
+                    Text(verbatim: value)
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                }
                 OutboundArrow()
             }
         }

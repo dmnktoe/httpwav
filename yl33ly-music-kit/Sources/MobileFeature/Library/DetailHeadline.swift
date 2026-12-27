@@ -4,10 +4,11 @@ import Tokens
 
 struct DetailHeadline<Details: View>: View {
     let title: String
+    var isCompact = false
     @ViewBuilder let details: Details
 
     var body: some View {
-        VStack(spacing: Spacing.xs) {
+        VStack(alignment: isCompact ? .leading : .center, spacing: Spacing.xs) {
             Text(title)
                 .sectionHeading()
                 .accessibilityAddTraits(.isHeader)
@@ -15,7 +16,8 @@ struct DetailHeadline<Details: View>: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
-        .multilineTextAlignment(.center)
+        .multilineTextAlignment(isCompact ? .leading : .center)
+        .frame(maxWidth: isCompact ? .infinity : nil, alignment: .leading)
     }
 }
 #endif

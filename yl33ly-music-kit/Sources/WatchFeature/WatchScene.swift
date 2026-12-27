@@ -41,8 +41,12 @@ struct WatchRootView: View {
                         PlaylistsScreen()
                     case .stations:
                         StationsScreen()
+                    case .kept:
+                        KeptScreen()
                     case .collection(let collection, let title):
                         CollectionScreen(collection: collection, title: title)
+                    case .keptCollection(let collection, let title):
+                        CollectionScreen(collection: collection, title: title, onWatch: true)
                     }
                 }
         }

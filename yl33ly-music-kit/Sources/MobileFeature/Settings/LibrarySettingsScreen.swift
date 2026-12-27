@@ -13,7 +13,7 @@ struct LibrarySettingsScreen: View {
             } header: {
                 Text("Synchronization")
             } footer: {
-                Text("At most every five minutes. yl33ly Music always syncs at launch.")
+                Text("At most every five minutes. httpwav always syncs at launch.")
             }
             Section {
                 Toggle("Show Missing Album Tracks", isOn: $showMissingAlbumTracks)

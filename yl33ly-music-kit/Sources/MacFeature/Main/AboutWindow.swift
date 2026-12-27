@@ -7,6 +7,7 @@ import yl33lyMusicCore
 struct AboutWindow: View {
     @State private var updater = AppUpdater.shared
     @State private var isRevealed = false
+    @State private var translated: String?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.openWindow) private var openWindow
@@ -20,7 +21,7 @@ struct AboutWindow: View {
             emblem
                 .padding(.top, Spacing.xl)
             VStack(spacing: Spacing.xs) {
-                Text(verbatim: "yl33ly Music")
+                Text(verbatim: "httpwav")
                     .font(.title.weight(.bold))
                 Text("Version \(AppProfile.version) (\(build))")
                     .font(.callout)
@@ -49,6 +50,19 @@ struct AboutWindow: View {
                 .font(.callout.weight(.medium))
                 .foregroundStyle(Palette.accent)
                 .pointerStyle(.link)
+                Link(destination: TranslationProgress.projectURL) {
+                    HStack(spacing: Spacing.xs) {
+                        Text("Help Translate")
+                        if let translated {
+                            Text(verbatim: translated)
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .font(.callout)
+                .foregroundStyle(Palette.accent)
+                .pointerStyle(.link)
                 Text(verbatim: "© 2026 Domenik Töfflinger · MIT License")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
@@ -57,6 +71,7 @@ struct AboutWindow: View {
         }
         .padding(.horizontal, Spacing.xxl)
         .frame(width: Self.width)
+        .task { translated = await TranslationProgress.load() }
         .onAppear {
             updater.lookForUpdate()
             guard !isRevealed else { return }
@@ -130,7 +145,7 @@ struct AboutCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .appInfo) {
-            Button("About yl33ly Music") { openWindow(id: AboutWindow.id) }
+            Button("About httpwav") { openWindow(id: AboutWindow.id) }
             Button("Check for Updates…") { updater.checkForUpdates() }
                 .disabled(!updater.canCheck)
         }

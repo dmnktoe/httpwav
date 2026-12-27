@@ -385,6 +385,97 @@ h1 {
   margin-top: var(--spacing-xxl);
 }
 
+.tip {
+  display: grid;
+  gap: var(--spacing-l);
+  width: min(24rem, 100%);
+  margin-top: var(--spacing-xxl);
+}
+
+.tip__amounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-s);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tip__legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tip__amount {
+  position: relative;
+  cursor: pointer;
+}
+
+.tip__amount input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tip__amount span {
+  display: grid;
+  place-items: center;
+  min-height: var(--cover-row);
+  border-radius: var(--radius-pill);
+  background: var(--canvas);
+}
+
+.tip__amount input:checked + span {
+  background: var(--palette-control);
+  color: var(--on-accent);
+}
+
+.tip__amount input:focus-visible + span {
+  outline: 2px solid var(--palette-control-focus);
+  outline-offset: 3px;
+}
+
+.tip__own {
+  display: grid;
+  gap: var(--spacing-s);
+  color: var(--ink-secondary);
+  font-size: var(--type-caption);
+  text-align: start;
+}
+
+.tip__own[hidden] {
+  display: none;
+}
+
+.tip__own input {
+  min-height: var(--cover-row);
+  padding: 0 var(--spacing-l);
+  border: 0;
+  border-radius: var(--radius-tile);
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--type-body);
+}
+
+.tip__pay {
+  min-height: var(--cover-row);
+  transition: opacity var(--motion-quick);
+}
+
+.tip__pay[inert] {
+  opacity: 0.36;
+}
+
+.tip .fine {
+  margin-top: 0;
+}
+
 .fine {
   margin-top: var(--spacing-xl);
   color: var(--ink-secondary);
@@ -1015,8 +1106,6 @@ h1 {
 }
 
 .bento {
-  --bento-blue: linear-gradient(160deg, var(--surface-sky-top), var(--surface-sky-bottom));
-  --bento-graphite: linear-gradient(var(--surface-graphite-top), var(--surface-graphite-bottom));
   background: var(--canvas-parchment);
 }
 
@@ -1041,15 +1130,6 @@ h1 {
   background: var(--canvas);
 }
 
-.bento__tile--blue {
-  background: var(--bento-blue);
-}
-
-.bento__tile--dark {
-  background: var(--bento-graphite);
-  color: var(--on-dark);
-}
-
 .bento__tile h3 {
   margin: 0;
   font-size: var(--type-body);
@@ -1064,14 +1144,6 @@ h1 {
   font-size: var(--type-caption);
   line-height: 1.4;
   text-wrap: pretty;
-}
-
-.bento__tile--blue .bento__caption p {
-  color: var(--ink-on-sky);
-}
-
-.bento__tile--dark .bento__caption p {
-  color: var(--on-dark-secondary);
 }
 
 .bento__art {
@@ -1123,14 +1195,12 @@ h1 {
 }
 
 .bento__tile--remote .bento__art,
-.bento__tile--duo .bento__art,
-.bento__tile--genres .bento__art {
+.bento__tile--duo .bento__art {
   justify-content: center;
 }
 
 .bento__tile--remote .bento__art img,
-.bento__tile--duo .bento__art img,
-.bento__tile--genres .bento__art img {
+.bento__tile--duo .bento__art img {
   max-width: 100%;
   height: 100%;
   object-fit: contain;
@@ -1180,24 +1250,21 @@ h1 {
   stroke-width: 3.5;
 }
 
-.bento__wave .a {
-  stroke: var(--ink);
+.bento__wave path {
+  stroke: var(--palette-control);
 }
 
 .bento__wave .b {
-  stroke: var(--waveform);
-  mix-blend-mode: multiply;
+  opacity: 0.45;
 }
 
 .bento__widget {
   align-self: stretch;
   width: 100%;
   padding: 1.125rem 1.25rem;
-  border-radius: var(--radius-widget);
-  background: var(--surface-glass-bright);
-  -webkit-backdrop-filter: blur(24px) saturate(1.6);
-  backdrop-filter: blur(24px) saturate(1.6);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(255, 255, 255, 0.4), 0 16px 36px rgba(44, 82, 130, 0.18);
+  border-radius: var(--radius-widget) var(--radius-widget) 0 0;
+  background: var(--canvas);
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.1);
 }
 
 .bento__widget strong {
@@ -1207,7 +1274,7 @@ h1 {
 
 .bento__widget ol {
   display: grid;
-  gap: var(--spacing-s);
+  gap: var(--spacing-m);
   margin: var(--spacing-m) 0 0;
   padding: 0;
   list-style: none;
@@ -1225,8 +1292,8 @@ h1 {
 }
 
 .bento__widget img {
-  width: 2.5rem;
-  border-radius: 7px;
+  width: 3rem;
+  border-radius: var(--radius-thumbnail);
 }
 
 .bento__widget em {
@@ -1238,11 +1305,11 @@ h1 {
 }
 
 .bento__tile--widgets {
-  background: url("media/bento/wall.webp") top / 100% 160%;
+  padding-bottom: 0;
 }
 
-.bento__tile--widgets .bento__caption p {
-  color: var(--ink-on-wallpaper);
+.bento__tile--widgets .bento__art {
+  margin: var(--spacing-l) 0 0;
 }
 
 .bento__widget span {
@@ -1261,21 +1328,35 @@ h1 {
   font-weight: 400;
 }
 
-.bento__tile--flow {
-  background: var(--surface-black);
-}
-
 .bento__tile--flow .bento__art {
   align-items: flex-start;
   margin: calc(-1 * var(--spacing-xl)) calc(-1 * var(--spacing-xl)) var(--spacing-l);
 }
 
+.bento__tile--flow picture {
+  width: 100%;
+  height: 100%;
+}
+
 .bento__tile--flow img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+.bento__tile--genres .bento__art {
+  align-items: flex-start;
+  margin: calc(-1 * var(--spacing-xl)) calc(-1 * var(--spacing-xl)) var(--spacing-l);
+  overflow: hidden;
   -webkit-mask-image: linear-gradient(#000000 80%, transparent);
   mask-image: linear-gradient(#000000 80%, transparent);
+}
+
+.bento__tile--genres .bento__art img {
+  flex: none;
+  width: 106%;
+  max-width: none;
+  margin: -6% 0 0 -2%;
 }
 
 .bento__tile--lyrics .bento__art {
@@ -1405,6 +1486,10 @@ h1 {
     padding: 0;
   }
 
+  .bento__tile--widgets {
+    padding-bottom: 0;
+  }
+
   .bento__tile--remote,
   .bento__tile--duo,
   .bento__tile--genres {
@@ -1413,8 +1498,7 @@ h1 {
   }
 
   .bento__tile--remote .bento__art img,
-  .bento__tile--duo .bento__art img,
-  .bento__tile--genres .bento__art img {
+  .bento__tile--duo .bento__art img {
     height: auto;
   }
 
@@ -1422,7 +1506,8 @@ h1 {
     height: 20rem;
   }
 
-  .bento__tile--flow .bento__art {
+  .bento__tile--flow .bento__art,
+  .bento__tile--genres .bento__art {
     margin: -1.25rem -1.25rem var(--spacing-l);
   }
 
@@ -1603,6 +1688,37 @@ h1 {
   width: var(--cover-shelf);
   height: var(--cover-shelf);
   margin-bottom: var(--spacing-xl);
+}
+
+.legal {
+  width: 100%;
+  max-width: calc(44rem + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 8rem var(--gutter) 6rem;
+}
+
+.legal h2 {
+  margin-top: var(--spacing-xxl);
+  font-size: var(--type-tagline);
+  font-weight: 600;
+  line-height: 1.19;
+}
+
+.legal p,
+.legal address,
+.legal ul {
+  margin-top: var(--spacing-m);
+  font-style: normal;
+  text-wrap: pretty;
+}
+
+.legal ul {
+  padding-inline-start: var(--spacing-xl);
+  list-style: disc;
+}
+
+.legal li + li {
+  margin-top: var(--spacing-s);
 }
 
 .footer {

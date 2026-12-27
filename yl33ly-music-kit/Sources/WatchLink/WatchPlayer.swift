@@ -126,7 +126,7 @@ public struct WatchPlayer: Codable, Sendable, Equatable {
             player.isShuffled = isShuffled
         case .setRepeatMode(let mode):
             player.repeatMode = mode
-        case .refresh, .next, .previous, .play, .playStation, .jump, .tracks, .queue, .cover:
+        case .refresh, .next, .previous, .play, .playStation, .jump, .tracks, .queue, .cover, .songs:
             break
         }
         return player

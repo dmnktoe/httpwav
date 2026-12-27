@@ -86,6 +86,7 @@ struct TopSongsView: View {
             }
         }
         .listStyle(.inset)
+        .modifier(PureBlackList())
     }
 
     private func list(_ rows: [TrackRow]) -> some View {
@@ -101,6 +102,7 @@ struct TopSongsView: View {
             }
         }
         .listStyle(.inset)
+        .modifier(PureBlackList())
         .symbolContextMenu(forSelectionType: TrackRow.ID.self) { ids in
             PageTrackMenu(rows: rows.filter { ids.contains($0.id) }, session: session, pages: pages) { play(ids, in: rows) }
         } primaryAction: { ids in
@@ -160,14 +162,20 @@ private struct TopSongsHeader: View {
 
     var body: some View {
         if showsPodium {
-            PlaylistHeader(title: SmartList.mostPlayed.title, trackIDs: ids, session: session, details: details) {
+            PlaylistHeader(
+                title: SmartList.mostPlayed.title, trackIDs: ids, session: session, details: details,
+                collection: .smartList(.mostPlayed)
+            ) {
                 ViewThatFits(in: .horizontal) {
                     podium
                     Color.clear.frame(width: 0, height: 0)
                 }
             }
         } else {
-            PlaylistHeader(title: SmartList.mostPlayed.title, trackIDs: ids, session: session, details: details)
+            PlaylistHeader(
+                title: SmartList.mostPlayed.title, trackIDs: ids, session: session, details: details,
+                collection: .smartList(.mostPlayed)
+            )
         }
     }
 
