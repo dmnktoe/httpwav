@@ -9,6 +9,7 @@ struct AppearanceScreen: View {
     @AppStorage(SettingsKey.mobileStillArtwork) private var holdsArtworkStill = false
 
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
+    @AppStorage(SettingsKey.mobileCompactHeaders) private var usesCompactHeaders = false
     @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.cover
     @AppStorage(SettingsKey.showsPodium, store: AppProfile.defaults) private var showsPodium = false
     @AppStorage(SettingsKey.showsFavoriteFilters, store: AppProfile.defaults) private var showsFavoriteFilters = true
@@ -29,6 +30,7 @@ struct AppearanceScreen: View {
                 Text("Cover").tag(true)
                 Text("Plain").tag(false)
             }
+            Toggle("Compact Headers", isOn: $usesCompactHeaders)
             Toggle("Podium in Most Played", isOn: $showsPodium)
             Toggle("Moods and Genres in Favorites", isOn: $showsFavoriteFilters)
         } header: {

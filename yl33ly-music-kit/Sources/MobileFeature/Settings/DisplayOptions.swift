@@ -13,7 +13,9 @@ struct DisplayOptions: ViewModifier {
     @AppStorage(SettingsKey.mobileRowSeparators) private var showsSeparators = true
     @AppStorage(SettingsKey.mobileTileTitles) private var showsTileTitles = true
     @AppStorage(SettingsKey.mobileAppearance) private var appearance = Appearance.system
+    @AppStorage(SettingsKey.mobileCompactHeaders) private var usesCompactHeaders = false
     @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.cover
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     func body(content: Content) -> some View {
         content
@@ -28,12 +30,14 @@ struct DisplayOptions: ViewModifier {
             )
             .environment(\.showsRowSeparators, showsSeparators)
             .environment(\.showsTileTitles, showsTileTitles)
+            .environment(\.usesCompactHeaders, usesCompactHeaders && !dynamicTypeSize.isAccessibilitySize)
             .environment(\.playButtonTint, playButtonTint)
     }
 }
 
 extension EnvironmentValues {
     @Entry var showsRowSeparators = true
+    @Entry var usesCompactHeaders = false
 }
 
 nonisolated enum CollectionLayout: String, CaseIterable, Identifiable, Sendable {
