@@ -425,7 +425,15 @@ open yl33ly-music.xcodeproj</code></pre>
             <div><dt><code>yl33ly-music</code></dt><dd>iPhone and iPad, with the watch app inside</dd></div>
             <div><dt><code>yl33ly-music-watch</code></dt><dd>the watch app alone</dd></div>
           </dl>
-          <p class="fine">English, with translations into German, Spanish and French<span data-translated hidden></span>. More languages are welcome on <a class="link" href="https://crowdin.com/project/yl33ly-music-player">Crowdin</a>.</p>
+        </div>
+        <div class="card card--parchment card--plain card--wide">
+          <h3>In your language</h3>
+          <p>httpwav speaks English, German, Spanish and French. More languages and better wording are welcome.</p>
+          <div class="progress" data-translated hidden>
+            <div class="progress__bar" aria-hidden="true"></div>
+            <span data-translated-value></span>
+          </div>
+          <a class="link" href="https://crowdin.com/project/yl33ly-music-player">Help translate on Crowdin</a>
         </div>
         <div class="card card--parchment card--plain card--wide">
           <h3>One package, one direction</h3>
@@ -444,26 +452,14 @@ open yl33ly-music.xcodeproj</code></pre>
       </div>
     </section>
 
-    <section class="tile tile--parchment" id="tip" data-tone="page" data-tip data-tip-server="" data-tip-key="" hidden>
+    <section class="tile tile--parchment" id="tip" data-tone="page">
       <div class="wrap wrap--center">
         <p class="eyebrow" data-reveal>Support</p>
         <h2 class="headline headline--center" data-reveal style="--i: 1">Leave a tip.</h2>
         <p class="intro" data-reveal style="--i: 2">httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing.</p>
-        <form class="tip" data-tip-form>
-          <fieldset class="tip__amounts">
-            <legend class="tip__legend">Amount</legend>
-            <label class="tip__amount"><input type="radio" name="amount" value="300"><span>€3</span></label>
-            <label class="tip__amount"><input type="radio" name="amount" value="500" checked><span>€5</span></label>
-            <label class="tip__amount"><input type="radio" name="amount" value="1000"><span>€10</span></label>
-            <label class="tip__amount"><input type="radio" name="amount" value="own"><span>Other</span></label>
-          </fieldset>
-          <label class="tip__own" data-tip-own hidden>
-            <span>Your amount in euros, from 1 to 500</span>
-            <input type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="20">
-          </label>
-          <div class="tip__pay" data-tip-pay></div>
-          <p class="fine" role="status" data-tip-status></p>
-        </form>
+        <div class="actions" data-reveal style="--i: 3">
+          <a class="button" href="https://buy.stripe.com/6oU5kE0pS2xO8jH9lU9bO00">Leave a tip</a>
+        </div>
       </div>
     </section>
 
