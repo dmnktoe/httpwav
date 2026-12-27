@@ -60,7 +60,7 @@ enum ListeningTime {
         let text = Duration.seconds(seconds).formatted(.units(allowed: [.hours, .minutes], width: .narrow))
         return text.reduce(into: AttributedString()) { figure, character in
             var piece = AttributedString(String(character))
-            piece.font = character.isNumber ? EditorialText.figure(size: size) : EditorialText.italic(size: size * unitShare)
+            piece.font = EditorialText.figure(size: character.isNumber ? size : size * unitShare)
             figure.append(piece)
         }
     }
@@ -71,10 +71,6 @@ enum ListeningTime {
 enum EditorialText {
     static func figure(size: CGFloat) -> Font {
         .system(size: size, weight: .regular, design: .serif).monospacedDigit()
-    }
-
-    static func italic(size: CGFloat) -> Font {
-        .system(size: size, weight: .regular, design: .serif).italic()
     }
 }
 #endif

@@ -72,7 +72,7 @@ struct ListeningTodayWidgetView: View {
                     .tracking(Self.figureTracking)
                     .contentTransition(.numericText())
                 Text("today", bundle: .module)
-                    .font(EditorialText.italic(size: Self.labelSize))
+                    .font(.system(size: Self.labelSize, weight: .medium))
                     .foregroundStyle(.secondary)
             }
             .lineLimit(1)
@@ -88,7 +88,7 @@ struct ListeningTodayWidgetView: View {
     private static let trackOpacity = 0.6
     private static let figureSize: CGFloat = 22
     private static let figureTracking: CGFloat = -0.5
-    private static let labelSize: CGFloat = 11
+    private static let labelSize: CGFloat = 10
     private static let textScale: CGFloat = 0.6
     private static let markHeight: CGFloat = 20
 }

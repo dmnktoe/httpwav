@@ -60,8 +60,9 @@ struct ContinueListeningWidgetView: View {
             VStack(alignment: .leading, spacing: Spacing.s) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(title)
-                        .font(EditorialText.italic(size: Self.titleSize))
+                        .font(.headline)
                         .lineLimit(1)
+                        .widgetAccentable()
                     Spacer(minLength: Spacing.s)
                     LogoMark(height: Self.markHeight)
                         .foregroundStyle(WidgetText.secondary)
@@ -99,7 +100,6 @@ struct ContinueListeningWidgetView: View {
         CollectionHint(text: String(localized: "Albums you play appear here.", bundle: .module))
     }
 
-    private static let titleSize: CGFloat = 18
     private static let markHeight: CGFloat = 14
     private static let accessoryCover: CGFloat = 44
 }

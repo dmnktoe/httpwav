@@ -31,7 +31,7 @@ struct CollectionCard<PlayIntent: AppIntent, Badge: View>: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
                 Text(eyebrow)
-                    .font(EditorialText.italic(size: Self.eyebrowSize))
+                    .font(.caption.weight(.semibold))
                     .foregroundStyle(WidgetText.secondary)
                 Spacer(minLength: 0)
                 badge
@@ -40,8 +40,7 @@ struct CollectionCard<PlayIntent: AppIntent, Badge: View>: View {
             }
             .lineLimit(1)
             Text(title)
-                .font(EditorialText.figure(size: Self.titleSize))
-                .tracking(Self.titleTracking)
+                .font(.title3.weight(.semibold))
                 .lineLimit(2)
                 .minimumScaleFactor(Self.titleScale)
                 .padding(.top, Spacing.xxs)
@@ -59,10 +58,7 @@ struct CollectionCard<PlayIntent: AppIntent, Badge: View>: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private static var eyebrowSize: CGFloat { 14 }
-    private static var titleSize: CGFloat { 28 }
-    private static var titleTracking: CGFloat { -0.6 }
-    private static var titleScale: CGFloat { 0.6 }
+    private static var titleScale: CGFloat { 0.8 }
     private static var controlHeight: CGFloat { 28 }
 }
 
@@ -101,11 +97,10 @@ struct AccessoryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(eyebrow)
-                .font(EditorialText.italic(size: Self.eyebrowSize))
+                .font(.caption2.weight(.semibold))
                 .foregroundStyle(.secondary)
             Text(title)
-                .font(EditorialText.figure(size: Self.titleSize))
-                .tracking(Self.titleTracking)
+                .font(.headline)
                 .minimumScaleFactor(Self.titleScale)
                 .widgetAccentable()
             Spacer(minLength: 0)
@@ -119,10 +114,7 @@ struct AccessoryCard: View {
         .accessibilityElement(children: .combine)
     }
 
-    private static let eyebrowSize: CGFloat = 13
-    private static let titleSize: CGFloat = 28
-    private static let titleTracking: CGFloat = -0.6
-    private static let titleScale: CGFloat = 0.6
+    private static let titleScale: CGFloat = 0.8
 }
 
 struct CollectionHint: View {
@@ -130,12 +122,11 @@ struct CollectionHint: View {
 
     var body: some View {
         Text(text)
-            .font(EditorialText.italic(size: Self.size))
+            .font(.footnote)
             .minimumScaleFactor(Self.scale)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
 
-    private static let size: CGFloat = 15
     private static let scale: CGFloat = 0.7
 }
 

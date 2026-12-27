@@ -51,7 +51,7 @@ struct FavoritesWidgetView: View {
                     .font(.caption)
                     .widgetAccentable()
                 Text(favorites?.count ?? 0, format: .number.notation(.compactName))
-                    .font(EditorialText.figure(size: Self.countSize))
+                    .font(.headline.monospacedDigit())
                     .lineLimit(1)
                     .minimumScaleFactor(Self.countScale)
             }
@@ -100,7 +100,6 @@ struct FavoritesWidgetView: View {
     private var title: String { String(localized: "Favorites", bundle: .module) }
     private var shuffleTitle: String { String(localized: "Shuffle", bundle: .module) }
 
-    private static let countSize: CGFloat = 22
     private static let countScale: CGFloat = 0.6
     private static let lineOpacity = 0.6
 }

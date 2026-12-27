@@ -36,7 +36,7 @@ struct ListeningWeekWidgetView: View {
 
     private var empty: some View {
         Text("Open yl33ly Music to see your listening time.", bundle: .module)
-            .font(EditorialText.italic(size: Self.emptySize))
+            .font(.caption)
             .lineLimit(3)
     }
 
@@ -44,7 +44,7 @@ struct ListeningWeekWidgetView: View {
         HStack(alignment: .bottom, spacing: Spacing.m) {
             VStack(alignment: .leading, spacing: 0) {
                 Text("Last seven days", bundle: .module)
-                    .font(EditorialText.italic(size: Self.labelSize))
+                    .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Text(ListeningTime.figure(week.seconds, size: Self.figureSize))
                     .tracking(Self.figureTracking)
@@ -120,8 +120,6 @@ struct ListeningWeekWidgetView: View {
         return max(Self.barWidth, available * CGFloat(day.seconds) / CGFloat(week.longestDay))
     }
 
-    private static let labelSize: CGFloat = 13
-    private static let emptySize: CGFloat = 15
     private static let figureSize: CGFloat = 32
     private static let figureTracking: CGFloat = -0.8
     private static let figureScale: CGFloat = 0.6
