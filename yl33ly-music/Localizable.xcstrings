@@ -1,13 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "“%@” couldn’t play this. The connection may be gone, or the song may be missing from its library." : {
+
+    },
     "“Automatic” colours the Play button from the cover while the headers use “Cover”. Artist and genre pages have no cover to take a colour from." : {
 
     },
     "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Off” hides the header above playlists and genres; albums keep theirs." : {
 
     },
-    "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres." : {
+    "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Compact” puts a smaller cover beside the title." : {
 
     },
     "“Cover” takes the colour from the artwork of the album or playlist. Artist and genre pages have no cover to take a colour from." : {
@@ -2596,6 +2599,9 @@
         }
       }
     },
+    "Can’t Play on Mac" : {
+
+    },
     "Checking album metadata…" : {
       "localizations" : {
         "de" : {
@@ -2666,9 +2672,6 @@
       }
     },
     "Colour" : {
-
-    },
-    "Compact Headers" : {
 
     },
     "Compact List" : {
@@ -3835,6 +3838,9 @@
           }
         }
       }
+    },
+    "Lists" : {
+
     },
     "Load Moods for Filters" : {
 
@@ -17136,6 +17142,9 @@
           }
         }
       }
+    },
+    "The podium shows your top three songs. Moods and genres filter your favorites and appear once at least three songs, but not all of them, share one." : {
+
     },
     "The queue and the position move along, and the Mac pauses." : {
       "localizations" : {
