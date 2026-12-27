@@ -45,6 +45,11 @@ nonisolated final class WatchSessionLink: NSObject, WCSessionDelegate, @unchecke
         return WatchWire.decode(WatchReply.self, from: reply) ?? .failed(.outdated)
     }
 
+    func report(_ play: WatchPlay) {
+        guard WCSession.default.activationState == .activated, let userInfo = WatchWire.userInfo(for: play) else { return }
+        WCSession.default.transferUserInfo(userInfo)
+    }
+
     @concurrent
     static func waitUntilReachable() async -> Bool {
         for _ in 0..<attempts {
