@@ -8,41 +8,56 @@ struct GenrePaint {
     let deep: Color
     let dark: Color
     let edge: Color
+    let shade: Color
 
-    init(style: GenreStyle) {
+    init(style: GenreStyle, isPastel: Bool = false) {
         let depth = style.isWarm ? 1 : 0.94
         let intensity = (0.13..<0.5).contains(style.hue) ? 0.86 : 1
         glare = style.color(shift: style.lift, saturation: 0.42 * depth, brightness: 1)
         light = style.color(shift: style.lift, saturation: 0.72 * depth, brightness: 0.96 * intensity)
         bright = style.color(shift: style.lift * 0.35, saturation: 0.9 * depth, brightness: 0.9 * intensity)
-        deep = style.color(shift: 0, saturation: 0.92 * depth, brightness: 0.6 * intensity)
-        dark = style.color(shift: 0, saturation: 0.84 * depth, brightness: 0.5 * intensity)
+        deep = style.color(shift: 0, saturation: (isPastel ? 0.82 : 0.92) * depth, brightness: (isPastel ? 0.86 : 0.6) * intensity)
+        dark = style.color(shift: 0, saturation: 0.84 * depth, brightness: (isPastel ? 0.74 : 0.5) * intensity)
         edge = style.color(shift: style.lift * 0.6, saturation: 0.6 * depth, brightness: intensity)
+        shade = isPastel ? dark.opacity(0.4) : .black.opacity(0.45)
     }
 
     static let ground = Color(white: 0.09)
+    static let lightGround = Color(white: 0.97)
 }
 
 struct GenreArtwork: View {
     let style: GenreStyle
+
+    @Environment(\.colorScheme) private var colorScheme
 
     private static let accentPose = GenrePose(
         share: 0.42, anchor: UnitPoint(x: 0.17, y: 0.29), tilt: .degrees(10), focus: UnitPoint(x: 0.8, y: 0.45)
     )
 
     var body: some View {
-        let paint = GenrePaint(style: style)
+        let paint = GenrePaint(style: style, isPastel: colorScheme == .light)
         GeometryReader { proxy in
             ZStack {
-                GenrePaint.ground
-                light(paint.dark, at: .topLeading, reach: 0.75, in: proxy.size)
-                light(paint.dark.opacity(0.6), at: .topTrailing, reach: 0.55, in: proxy.size)
+                if colorScheme == .dark {
+                    GenrePaint.ground
+                    light(paint.dark, at: .topLeading, reach: 0.75, in: proxy.size)
+                    light(paint.dark.opacity(0.6), at: .topTrailing, reach: 0.55, in: proxy.size)
+                } else {
+                    GenrePaint.lightGround
+                    paint.light.opacity(0.14)
+                    light(paint.light.opacity(0.22), at: .topLeading, reach: 1.1, in: proxy.size)
+                }
                 symbol(style.accent, pose: Self.accentPose, paint: paint, in: proxy.size)
                 symbol(style.symbol, pose: GenreDrawing(rawValue: style.symbol)?.pose ?? GenrePose(), paint: paint, in: proxy.size)
-                light(paint.light.opacity(0.7), at: .bottomTrailing, reach: 0.55, in: proxy.size)
-                light(paint.light.opacity(0.4), at: .bottomLeading, reach: 0.45, in: proxy.size)
+                if colorScheme == .dark {
+                    light(paint.light.opacity(0.7), at: .bottomTrailing, reach: 0.55, in: proxy.size)
+                    light(paint.light.opacity(0.4), at: .bottomLeading, reach: 0.45, in: proxy.size)
+                } else {
+                    light(GenrePaint.lightGround.opacity(0.95), at: .bottomLeading, reach: 0.95, in: proxy.size)
+                }
                 RoundedRectangle(cornerRadius: Radius.artwork, style: .continuous)
-                    .strokeBorder(paint.bright.opacity(Self.rimStrength), lineWidth: Stroke.hairline * 2)
+                    .strokeBorder(paint.bright.opacity(colorScheme == .dark ? Self.rimStrength : Self.lightRimStrength), lineWidth: Stroke.hairline * 2)
             }
         }
         .drawingGroup()
@@ -65,6 +80,7 @@ struct GenreArtwork: View {
     }
 
     private static let rimStrength = 0.45
+    private static let lightRimStrength = 0.25
 }
 
 struct GenreSymbol: View {
@@ -128,7 +144,7 @@ private struct GenreGlyph: View {
                 ForEach(layers.indices, id: \.self) { index in
                     GenreLayerShape(path: layers[index])
                         .fill(fill(lift: layers.count == 1 ? 0 : CGFloat(index) / CGFloat(layers.count - 1)))
-                        .shadow(color: .black.opacity(index == 0 ? 0 : 0.45), radius: side * 0.045, x: side * 0.02, y: side * 0.01)
+                        .shadow(color: index == 0 ? .clear : paint.shade, radius: side * 0.045, x: side * 0.02, y: side * 0.01)
                 }
             }
             .frame(width: side, height: side)
