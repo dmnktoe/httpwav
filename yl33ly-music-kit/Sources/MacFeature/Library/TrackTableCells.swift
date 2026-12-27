@@ -591,6 +591,11 @@ final class FavoriteCell: NSTableCellView {
         fatalError("Created in code only")
     }
 
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        control.endHover()
+    }
+
     override var backgroundStyle: NSView.BackgroundStyle {
         didSet { control.isEmphasized = backgroundStyle == .emphasized }
     }
@@ -728,8 +733,7 @@ final class FavoriteControl: NSControl {
         addCursorRect(bounds, cursor: .pointingHand)
     }
 
-    override func viewDidMoveToSuperview() {
-        super.viewDidMoveToSuperview()
+    func endHover() {
         isHovering = false
     }
 
@@ -761,6 +765,11 @@ final class PlayCell: NSTableCellView {
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError("Created in code only")
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        control.endHover()
     }
 
     override var backgroundStyle: NSView.BackgroundStyle {
@@ -821,8 +830,7 @@ final class PlayControl: NSControl {
         addCursorRect(bounds, cursor: .pointingHand)
     }
 
-    override func viewDidMoveToSuperview() {
-        super.viewDidMoveToSuperview()
+    func endHover() {
         isHovering = false
     }
 
