@@ -48,6 +48,7 @@ struct WhatsNewSheet: View {
                 .font(.largeTitle)
                 .tracking(-0.4)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             Text("Version \(notes.version)")
                 .font(.callout)
                 .monospacedDigit()
