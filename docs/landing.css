@@ -1690,6 +1690,37 @@ h1 {
   margin-bottom: var(--spacing-xl);
 }
 
+.legal {
+  width: 100%;
+  max-width: calc(44rem + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 8rem var(--gutter) 6rem;
+}
+
+.legal h2 {
+  margin-top: var(--spacing-xxl);
+  font-size: var(--type-tagline);
+  font-weight: 600;
+  line-height: 1.19;
+}
+
+.legal p,
+.legal address,
+.legal ul {
+  margin-top: var(--spacing-m);
+  font-style: normal;
+  text-wrap: pretty;
+}
+
+.legal ul {
+  padding-inline-start: var(--spacing-xl);
+  list-style: disc;
+}
+
+.legal li + li {
+  margin-top: var(--spacing-s);
+}
+
 .footer {
   padding-block: 4rem;
   background: var(--canvas-parchment);
