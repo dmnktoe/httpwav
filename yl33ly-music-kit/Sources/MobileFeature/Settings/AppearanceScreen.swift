@@ -19,24 +19,37 @@ struct AppearanceScreen: View {
             appearanceSection
             headerSection
             playButtonSection
+            listSection
         }
         .navigationTitle("Appearance")
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    private enum HeaderStyle: Hashable {
+        case cover, plain, compact
+    }
+
+    private var headerStyle: Binding<HeaderStyle> {
+        Binding {
+            if usesCompactHeaders { return .compact }
+            return usesCoverColors ? .cover : .plain
+        } set: { style in
+            usesCompactHeaders = style == .compact
+            usesCoverColors = style == .cover
+        }
+    }
+
     private var headerSection: some View {
         Section {
-            Picker("Style", selection: $usesCoverColors) {
-                Text("Cover").tag(true)
-                Text("Plain").tag(false)
+            Picker("Style", selection: headerStyle) {
+                Text("Cover").tag(HeaderStyle.cover)
+                Text("Plain").tag(HeaderStyle.plain)
+                Text("Compact").tag(HeaderStyle.compact)
             }
-            Toggle("Compact Headers", isOn: $usesCompactHeaders)
-            Toggle("Podium in Most Played", isOn: $showsPodium)
-            Toggle("Moods and Genres in Favorites", isOn: $showsFavoriteFilters)
         } header: {
             Text("Headers")
         } footer: {
-            Text("“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres.")
+            Text("“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Compact” puts a smaller cover beside the title.")
         }
     }
 
@@ -51,6 +64,17 @@ struct AppearanceScreen: View {
             Text("Play Buttons")
         } footer: {
             Text("“Cover” takes the colour from the artwork of the album or playlist. Artist and genre pages have no cover to take a colour from.")
+        }
+    }
+
+    private var listSection: some View {
+        Section {
+            Toggle("Podium in Most Played", isOn: $showsPodium)
+            Toggle("Moods and Genres in Favorites", isOn: $showsFavoriteFilters)
+        } header: {
+            Text("Lists")
+        } footer: {
+            Text("The podium shows your top three songs. Moods and genres filter your favorites and appear once at least three songs, but not all of them, share one.")
         }
     }
 
