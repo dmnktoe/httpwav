@@ -185,7 +185,7 @@ struct BandControlLabel<Content: View>: View {
             .foregroundStyle(.primary)
             .frame(width: CoverPlayButton.large, height: CoverPlayButton.large)
             .contentShape(.circle)
-            .glassEffect(.regular.interactive(), in: .circle)
+            .glassEffect(.regular, in: .circle)
             .hoverFade(in: .circle)
     }
 

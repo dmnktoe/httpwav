@@ -356,11 +356,8 @@ struct ArtistPageView: View {
                                 .minimumScaleFactor(0.8)
                                 .frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(.glass)
-                        .controlSize(.large)
+                        .buttonStyle(GlassCapsuleButtonStyle())
                         .frame(width: (Self.buttonsWidth - Spacing.m) / 2)
-                        .tint(Color.primary)
-                        .pointerStyle(page.trackIDs.isEmpty ? .default : .link)
                         .disabled(page.trackIDs.isEmpty)
                         .help("Start Endless Mix")
                     }
@@ -758,6 +755,7 @@ private struct ArtistLinkMenu: View {
                 .frame(width: Self.side, height: Self.side)
                 .background(isHovered ? Palette.hoverFill : .clear, in: .circle)
                 .animation(Motion.hover, value: isHovered)
+                .pointerStyle(.link)
                 .contentShape(.circle)
         }
         .menuStyle(.button)

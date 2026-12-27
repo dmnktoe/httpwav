@@ -20,7 +20,7 @@ Views use a token instead of a raw number unless the value is genuinely one-off.
 
 | Group in `tokens.json` | Goes to |
 | --- | --- |
-| `color`, `spacing`, `radius`, `cover`, `duration` | the apps and the website |
+| `color`, `spacing`, `radius`, `cover`, `duration`, `easing` | the apps and the website |
 | `app` | the apps |
 | `web` | the website |
 
@@ -55,8 +55,8 @@ The accent is neutral on purpose. Colour belongs to the content, to favourites a
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `Palette.hoverFill` | primary at 8 % | a row or tile under the pointer |
-| `Palette.selectedFill` | primary at 14 % | a selected tile |
+| `Palette.hoverFill` | primary at 8 % | a row, tile or button under the pointer |
+| `Palette.selectedFill` | primary at 14 % | a selected tile, sidebar item or toolbar button |
 
 ### Accents with a meaning
 
@@ -126,7 +126,8 @@ Every animation steps aside for Reduce Motion.
 
 | Token | Curve | Used for |
 | --- | --- | --- |
-| `Motion.quick` | snappy, 0.2 s | hover and press feedback |
+| `Motion.hover` | ease-out, 0.15 s | the highlight under the pointer |
+| `Motion.quick` | snappy, 0.2 s | press feedback and small changes |
 | `Motion.standard` | smooth, 0.35 s | content that changes in place |
 | `Motion.notice` | spring, response 0.48, damping 0.78 | notices that enter or leave |
 

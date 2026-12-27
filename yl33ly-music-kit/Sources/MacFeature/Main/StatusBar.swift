@@ -70,6 +70,7 @@ struct StatusBar: View {
                                     .contentShape(.rect)
                             }
                             .buttonStyle(ToolbarSelectionStyle(selected: presenter.isShown))
+                            .pointerStyle(.link)
                             .foregroundStyle(.primary)
                             .accessibilityAddTraits(presenter.isShown ? .isSelected : [])
                             .help("View Options (⌘J)")
@@ -122,6 +123,7 @@ struct StatusBar: View {
                 .contentShape(.rect)
         }
         .buttonStyle(ToolbarSelectionStyle(selected: active))
+        .pointerStyle(.link)
         .foregroundStyle(active ? Color.primary : Color.secondary)
         .help(title)
         .accessibilityLabel(title)
@@ -139,6 +141,7 @@ struct StatusBar: View {
                 .contentShape(.rect)
         }
         .buttonStyle(ToolbarSelectionStyle(selected: showHeader))
+        .pointerStyle(.link)
         .foregroundStyle(showHeader ? Color.primary : Color.secondary)
         .help(title)
         .accessibilityLabel(title)
@@ -156,6 +159,7 @@ struct StatusBar: View {
                 .contentShape(.rect)
         }
         .buttonStyle(ToolbarSelectionStyle(selected: showBrowser))
+        .pointerStyle(.link)
         .foregroundStyle(showBrowser ? Color.primary : Color.secondary)
         .help(title)
         .accessibilityLabel(title)
@@ -199,6 +203,7 @@ private struct FilterField: View {
                     Image(systemName: "xmark.circle.fill")
                 }
                 .buttonStyle(.plain)
+                .pointerStyle(.link)
                 .foregroundStyle(.secondary)
                 .accessibilityLabel("Clear")
             }
@@ -253,6 +258,7 @@ private struct CoverSizeSlider: View {
             .accessibilityLabel("Larger Artwork")
         }
         .buttonStyle(.plain)
+        .pointerStyle(.link)
         .foregroundStyle(.secondary)
         .help("Artwork size")
     }

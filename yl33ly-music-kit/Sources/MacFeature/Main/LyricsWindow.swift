@@ -148,6 +148,7 @@ private struct LyricsLineButton: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .pointerStyle(.link)
         .animation(Motion.quick, value: isCurrent)
         .help("Play from Here")
     }
