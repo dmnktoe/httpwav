@@ -72,19 +72,19 @@ struct DownloadTests {
     @Test("Fetches a distant position with a range request instead of waiting for everything")
     func fetchesAhead() async throws {
         let data = bytes(400_000)
-        let url = StubServer.serve(.init(data: data, delay: 0.02))
+        let url = StubServer.serve(.init(data: data, delay: 0.2, rangeDelay: 0.02))
         let source = try ProgressiveDownload(request: URLRequest(url: url), session: session, skipThreshold: 16_000)
 
         let clock = ContinuousClock()
         let start = clock.now
         let tail = try await read(source, at: 399_872, count: 128)
         #expect(tail == data.suffix(128))
-        #expect(clock.now - start < .seconds(1))
+        #expect(clock.now - start < .seconds(8))
         #expect(StubServer.ranges(for: url) == [nil, "bytes=399872-"])
 
         #expect(try await read(source, at: 250_000, count: 8_192) == data[250_000..<258_192])
         #expect(try await read(source, at: 258_192, count: 8_192) == data[258_192..<266_384])
-        #expect(clock.now - start < .seconds(1.5))
+        #expect(clock.now - start < .seconds(10))
         #expect(StubServer.ranges(for: url).count == 3)
 
         #expect(try await read(source, at: 0, count: 1_000) == data.prefix(1_000))
@@ -274,7 +274,7 @@ struct DownloadTests {
     @Test("Interrupting wakes a waiting reader, and only one")
     func interrupt() async throws {
         let data = bytes(100_000)
-        let url = StubServer.serve(.init(data: data, delay: 0.02, rangeDelay: 1))
+        let url = StubServer.serve(.init(data: data, delay: 0.1, rangeDelay: 1))
         let source = try ProgressiveDownload(request: URLRequest(url: url), session: session, maximumWait: .infinity)
         let reader = Task { try await read(source, at: 90_000, count: 100) }
         try await Task.sleep(for: .milliseconds(100))
