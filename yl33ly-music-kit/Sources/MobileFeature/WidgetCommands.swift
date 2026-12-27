@@ -22,7 +22,9 @@ enum WidgetCommands {
         let radio = session.radio
         if radio.isActive, handle(command, radio: radio) { return }
         switch command {
-        case .togglePlayPause:
+        case .resume where playback.isPlaying:
+            break
+        case .togglePlayPause, .resume:
             if playback.track == nil { await waitForRestoredQueue(playback) }
             let recent = playback.track == nil
                 ? BuiltInSmartListRules.recentlyPlayed(in: session.content.tracks, since: session.content.historyStart)
@@ -46,6 +48,10 @@ enum WidgetCommands {
         case .playMix(let playlistID):
             let trackIDs = trackIDs(ofPlaylist: playlistID, session: session)
             if !trackIDs.isEmpty { playback.playInOrder(trackIDs) }
+        case .playCurrentMix:
+            if let mix = MixShelf.featured(ShortcutLibrary.playlists(in: session)) {
+                await run(.playMix(mix.id), app: app)
+            }
         case .shuffleFavorites:
             let favorites = BuiltInSmartListRules.favorites(in: session.content.tracks)
             if !favorites.isEmpty { playback.playShuffled(favorites) }
@@ -67,8 +73,9 @@ enum WidgetCommands {
     private static func handle(_ command: PlaybackRemoteCommand, radio: RadioPlayer) -> Bool {
         switch command {
         case .togglePlayPause: radio.togglePlayPause()
+        case .resume: if !radio.isPlaying { radio.togglePlayPause() }
         case .next: radio.playAdjacentStation(by: 1)
-        case .playAlbum, .playSong, .playMix, .shuffleFavorites, .continueListening: return false
+        case .playAlbum, .playSong, .playMix, .playCurrentMix, .shuffleFavorites, .continueListening: return false
         }
         return true
     }

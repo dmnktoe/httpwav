@@ -40,9 +40,8 @@ public struct ContinueListeningShortcut: AudioPlaybackIntent {
 
     @MainActor
     public func perform() async throws -> some IntentResult {
-        let session = try await ShortcutLibrary.session()
-        let isPlaying = session.radio.isActive ? session.radio.isPlaying : session.playback.isPlaying
-        if !isPlaying { await PlaybackRemote.handler?(.togglePlayPause) }
+        _ = try await ShortcutLibrary.session()
+        await PlaybackRemote.handler?(.resume)
         return .result()
     }
 }
