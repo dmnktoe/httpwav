@@ -85,7 +85,7 @@ struct PlaylistDetailScreen: View {
             Section {
                 if isEditable {
                     rows
-                        .onMove(perform: order == .playlist ? move : nil)
+                        .onMove(perform: moveAction)
                         .onDelete { offsets in remove(offsets) }
                 } else {
                     rows
@@ -235,6 +235,11 @@ struct PlaylistDetailScreen: View {
     private func play(from entry: Entry) {
         let index = entries.firstIndex { $0.position == entry.position }
         playback.playOnSelectedDevice(entryTrackIDs, startAt: index)
+    }
+
+    private var moveAction: ((IndexSet, Int) -> Void)? {
+        guard order == .playlist else { return nil }
+        return { offsets, destination in move(offsets, to: destination) }
     }
 
     private func move(_ offsets: IndexSet, to destination: Int) {
