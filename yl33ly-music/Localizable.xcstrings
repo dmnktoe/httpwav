@@ -2509,6 +2509,9 @@
         }
       }
     },
+    "Apple Intelligence describes playlists with at least five songs in one sentence. This happens on your device and can be inaccurate." : {
+
+    },
     "Artist and Album" : {
       "localizations" : {
         "de" : {
@@ -4907,6 +4910,9 @@
         }
       }
     },
+    "Open yl33ly Music and sign in first." : {
+
+    },
     "Opens MusicBrainz" : {
       "localizations" : {
         "de" : {
@@ -5082,6 +5088,12 @@
           }
         }
       }
+    },
+    "Play Playlist" : {
+
+    },
+    "Play the Mix for Now" : {
+
     },
     "Playback couldn’t be moved. The song may be missing from the other library." : {
       "localizations" : {
@@ -13289,6 +13301,9 @@
         }
       }
     },
+    "Playlist Summaries" : {
+
+    },
     "Playlists" : {
       "localizations" : {
         "de" : {
@@ -15467,6 +15482,9 @@
         }
       }
     },
+    "Shuffle Artist" : {
+
+    },
     "Shuffle Favorites" : {
       "localizations" : {
         "de" : {
@@ -17557,6 +17575,9 @@
         }
       }
     },
+    "The library couldn’t be loaded. Open yl33ly Music and try again." : {
+
+    },
     "The library on this device couldn’t be read. %@" : {
       "localizations" : {
         "de" : {
@@ -18150,6 +18171,9 @@
           }
         }
       }
+    },
+    "There are no songs to play." : {
+
     },
     "There’s nothing like this song in your library yet." : {
       "localizations" : {
