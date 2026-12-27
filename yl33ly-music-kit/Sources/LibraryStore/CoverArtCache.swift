@@ -95,6 +95,25 @@ public actor CoverArtCache {
         return image
     }
 
+    public nonisolated func isStored(id: String, size: CoverSize) -> Bool {
+        FileManager.default.fileExists(atPath: directory.appending(path: Self.key(id: id, size: size)).path)
+    }
+
+    public nonisolated func storedThumbnail(id: String, size: CoverSize, pixels: Int) -> Data? {
+        let file = directory.appending(path: Self.key(id: id, size: size))
+        let options = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: pixels,
+        ] as CFDictionary
+        guard let source = CGImageSourceCreateWithURL(file as CFURL, nil),
+              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options) else { return nil }
+        let data = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(data, "public.jpeg" as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(destination, image, nil)
+        return CGImageDestinationFinalize(destination) ? data as Data : nil
+    }
+
     private static func read(_ file: URL) -> Data? {
         guard let data = try? Data(contentsOf: file), !data.isEmpty else { return nil }
         try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: file.path)

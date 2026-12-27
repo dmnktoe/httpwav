@@ -8,7 +8,7 @@ struct yl33lyMusicApp: App {
     @State private var app = AppModel()
 
     var body: some Scene {
-        MobileScene(app: app)
+        MobileScene(app: app, updateShortcuts: MusicShortcuts.updateAppShortcutParameters)
     }
 }
 
