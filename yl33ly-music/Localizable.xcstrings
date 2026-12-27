@@ -2378,10 +2378,48 @@
       }
     },
     "Amount" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betrag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montant"
+          }
+        }
+      }
     },
     "Amount in Euros" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betrag in Euro"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importe en euros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montant en euros"
+          }
+        }
+      }
     },
     "An administrator can add internet radio stations in Navidrome’s web interface." : {
       "localizations" : {
@@ -2516,7 +2554,26 @@
       }
     },
     "Apple Intelligence describes playlists with at least five songs in one sentence. This happens on your device and can be inaccurate." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence beschreibt Playlists mit mindestens fünf Titeln in einem Satz. Das geschieht auf deinem Gerät und kann ungenau sein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence describe en una frase las playlists con al menos cinco canciones. Esto se hace en tu dispositivo y puede ser inexacto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence décrit en une phrase les playlists d’au moins cinq morceaux. Cela se fait sur ton appareil et peut être inexact."
+          }
+        }
+      }
     },
     "Artist and Album" : {
       "localizations" : {
@@ -3795,7 +3852,26 @@
       }
     },
     "Help Translate" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Übersetzen helfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayudar a traducir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aider à traduire"
+          }
+        }
+      }
     },
     "Hide Playlist Header" : {
       "localizations" : {
@@ -3908,7 +3984,26 @@
       }
     },
     "httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing. Enter an amount from 1 to 500 euros under “Other”." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav ist kostenlos, und jede Funktion bleibt kostenlos. Ein Trinkgeld ist freiwillig und schaltet nichts frei. Unter „Andere“ kannst du einen Betrag von 1 bis 500 Euro eingeben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav es gratis y todas las funciones seguirán siéndolo. La propina es voluntaria y no desbloquea nada. En «Otros» puedes introducir un importe de 1 a 500 euros."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav est gratuit, et toutes les fonctions le resteront. Le pourboire est facultatif et ne débloque rien. Sous « Autres », tu peux saisir un montant de 1 à 500 euros."
+          }
+        }
+      }
     },
     "httpwav on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect." : {
       "localizations" : {
@@ -4967,7 +5062,26 @@
       }
     },
     "Open httpwav and sign in first." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne zuerst httpwav und melde dich an."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero abre httpwav e inicia sesión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre d’abord httpwav et connecte-toi."
+          }
+        }
+      }
     },
     "Opens MusicBrainz" : {
       "localizations" : {
@@ -5124,10 +5238,48 @@
       }
     },
     "Play Playlist" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playlist wiedergeben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir playlist"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire la playlist"
+          }
+        }
+      }
     },
     "Play the Mix for Now" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mix für jetzt wiedergeben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir el mix para ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire le mix du moment"
+          }
+        }
+      }
     },
     "Playback couldn’t be moved. The song may be missing from the other library." : {
       "localizations" : {
@@ -5284,7 +5436,26 @@
       }
     },
     "Privacy Policy" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzerklärung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        }
+      }
     },
     "Progress in Player Bar" : {
       "localizations" : {
@@ -5683,7 +5854,26 @@
       }
     },
     "Sends a hashed device ID, technical details about the app and this device, and when the app is opened to TelemetryDeck. Nothing about your music, your server or your account is sent." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet eine gehashte Geräte-ID, technische Angaben zur App und zu diesem Gerät sowie den Zeitpunkt, zu dem die App geöffnet wird, an TelemetryDeck. Über deine Musik, deinen Server oder dein Konto wird nichts gesendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía a TelemetryDeck un ID de dispositivo con hash, datos técnicos sobre la app y este dispositivo, y cuándo se abre la app. No se envía nada sobre tu música, tu servidor ni tu cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoie à TelemetryDeck un identifiant d’appareil haché, des détails techniques sur l’app et cet appareil, ainsi que le moment où l’app est ouverte. Rien n’est envoyé sur ta musique, ton serveur ou ton compte."
+          }
+        }
+      }
     },
     "Separators" : {
       "localizations" : {
@@ -5708,7 +5898,26 @@
       }
     },
     "Share Usage Data" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsdaten teilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir datos de uso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager les données d’utilisation"
+          }
+        }
+      }
     },
     "Show Cover" : {
       "localizations" : {
@@ -6107,7 +6316,26 @@
       }
     },
     "Apple Pay isn’t available on this Mac." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Pay ist auf diesem Mac nicht verfügbar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Pay no está disponible en este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Pay n’est pas disponible sur ce Mac."
+          }
+        }
+      }
     },
     "Artist" : {
       "localizations" : {
@@ -10334,7 +10562,26 @@
       }
     },
     "Leave a Tip" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trinkgeld geben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar una propina"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laisser un pourboire"
+          }
+        }
+      }
     },
     "Library" : {
       "localizations" : {
@@ -13329,7 +13576,26 @@
       }
     },
     "Playlist Summaries" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playlist-Zusammenfassungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resúmenes de playlists"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résumés des playlists"
+          }
+        }
+      }
     },
     "Playlists" : {
       "localizations" : {
@@ -15510,7 +15776,26 @@
       }
     },
     "Shuffle Artist" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Künstler zufällig wiedergeben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir artista aleatoriamente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire l’artiste en aléatoire"
+          }
+        }
+      }
     },
     "Shuffle Favorites" : {
       "localizations" : {
@@ -17493,7 +17778,26 @@
       }
     },
     "Thank you for your tip." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke für dein Trinkgeld."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gracias por tu propina."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci pour ton pourboire."
+          }
+        }
+      }
     },
     "The cover limit has been reached; not all album covers are downloaded." : {
       "localizations" : {
@@ -17606,7 +17910,26 @@
       }
     },
     "The library couldn’t be loaded. Open httpwav and try again." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Mediathek konnte nicht geladen werden. Öffne httpwav und versuche es noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido cargar la biblioteca. Abre httpwav y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La bibliothèque n’a pas pu être chargée. Ouvre httpwav et réessaie."
+          }
+        }
+      }
     },
     "The library on this device couldn’t be read. %@" : {
       "localizations" : {
@@ -17763,10 +18086,48 @@
       }
     },
     "The payment couldn’t be confirmed. Check your card before you try again." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zahlung konnte nicht bestätigt werden. Prüfe deine Karte, bevor du es noch einmal versuchst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido confirmar el pago. Revisa tu tarjeta antes de volver a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le paiement n’a pas pu être confirmé. Vérifie ta carte avant de réessayer."
+          }
+        }
+      }
     },
     "The payment couldn’t be started. Try again later." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zahlung konnte nicht gestartet werden. Versuche es später noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido iniciar el pago. Vuelve a intentarlo más tarde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le paiement n’a pas pu être lancé. Réessaie plus tard."
+          }
+        }
+      }
     },
     "The playlist couldn’t be changed." : {
       "localizations" : {
@@ -18209,7 +18570,26 @@
       }
     },
     "There are no songs to play." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt keine Titel zum Wiedergeben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay canciones para reproducir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n’y a aucun morceau à lire."
+          }
+        }
+      }
     },
     "There’s nothing like this song in your library yet." : {
       "localizations" : {
@@ -19246,7 +19626,26 @@
       }
     },
     "Usage Data" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsdaten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de uso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données d’utilisation"
+          }
+        }
+      }
     },
     "Use Pure Black in Dark Mode" : {
       "localizations" : {
@@ -19777,7 +20176,26 @@
       }
     },
     "Your card was declined." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Karte wurde abgelehnt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu tarjeta ha sido rechazada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta carte a été refusée."
+          }
+        }
+      }
     },
     "Your music on the server, by file format." : {
       "localizations" : {
