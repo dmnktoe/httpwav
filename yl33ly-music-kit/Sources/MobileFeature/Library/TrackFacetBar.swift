@@ -41,11 +41,11 @@ struct TrackFacetBar: View {
             }
             .font(.subheadline.weight(.medium))
             .lineLimit(1)
-            .foregroundStyle(isSelected ? Palette.onAccent : Color.primary)
+            .foregroundStyle(isSelected ? Color.black : Color.primary)
             .padding(.horizontal, Spacing.l)
             .frame(minHeight: Self.height)
             .contentShape(.capsule)
-            .glassEffect(.regular.tint(isSelected ? Color.primary : nil).interactive(), in: .capsule)
+            .glassEffect(.regular.tint(Palette.favorite.opacity(isSelected ? 1 : Self.restingTint)).interactive(), in: .capsule)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: facet.title))
@@ -53,5 +53,6 @@ struct TrackFacetBar: View {
     }
 
     private static let height: CGFloat = 36
+    private static let restingTint = 0.18
 }
 #endif
