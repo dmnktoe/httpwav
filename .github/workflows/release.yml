@@ -92,13 +92,16 @@ jobs:
       - name: Notarize
         if: env.DEVELOPER_ID_NAME != ''
         env:
-          NOTARY_APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
-          NOTARY_TEAM_ID: ${{ secrets.NOTARY_TEAM_ID }}
-          NOTARY_PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
+          NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
         run: |
+          key="$RUNNER_TEMP/notary.p8"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s\n' "$NOTARY_KEY" > "$key")
           app="build/Build/Products/Release/httpwav.app"
           xcrun notarytool submit "dist/updates/httpwav-$VERSION.zip" --wait \
-            --apple-id "$NOTARY_APPLE_ID" --team-id "$NOTARY_TEAM_ID" --password "$NOTARY_PASSWORD"
+            --key "$key" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID"
           xcrun stapler staple "$app"
           rm "dist/updates/httpwav-$VERSION.zip" "dist/httpwav-$VERSION.dmg"
           rm -rf "dist/dmg/httpwav.app"
