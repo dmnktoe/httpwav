@@ -8,11 +8,12 @@ struct TipServiceTests {
     private static let payment = TipPayment(amount: 500, token: "{}", transaction: "abc", network: "Visa", instrument: nil)
 
     private func service(status: Int, body: String = "{}") throws -> TipService {
-        try #require(TipService(server: "https://tips.example", merchantID: "merchant.example") { request in
+        let service = TipService(server: "https://tips.example", merchantID: "merchant.example") { request in
             let url = try #require(request.url)
             let response = try #require(HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil))
             return (Data(body.utf8), response)
-        })
+        }
+        return try #require(service)
     }
 
     @Test("Own amounts take a point or a comma", arguments: [
