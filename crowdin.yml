@@ -6,6 +6,9 @@ files:
   - source: /yl33ly-music/Localizable.xcstrings
     translation: /yl33ly-music/Localizable.xcstrings
     multilingual: true
+  - source: /yl33ly-music/AppShortcuts.xcstrings
+    translation: /yl33ly-music/AppShortcuts.xcstrings
+    multilingual: true
   - source: /yl33ly-music/InfoPlist.xcstrings
     translation: /yl33ly-music/InfoPlist.xcstrings
     multilingual: true

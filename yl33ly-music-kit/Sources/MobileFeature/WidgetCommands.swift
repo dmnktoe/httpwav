@@ -7,6 +7,7 @@ import SwiftData
 
 enum WidgetCommands {
     static func install(app: AppModel) {
+        ShortcutLibrary.app = app
         PlaybackRemote.handler = { [weak app] command in
             guard let app else { return }
             await run(command, app: app)
@@ -75,7 +76,7 @@ enum WidgetCommands {
     static func loadedSession(_ app: AppModel) async -> AppModel.Session? {
         for _ in 0..<attempts {
             if let session = app.session, session.content.isLoaded { return session }
-            if app.stage != .ready { return nil }
+            if app.stage == .needsSetup { return nil }
             try? await Task.sleep(for: interval)
         }
         return nil
