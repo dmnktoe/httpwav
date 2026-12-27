@@ -1,0 +1,21 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Continue listening in ${applicationName}" : {},
+    "Next song in ${applicationName}" : {},
+    "Play a playlist in ${applicationName}" : {},
+    "Play an album in ${applicationName}" : {},
+    "Play my favorites in ${applicationName}" : {},
+    "Play my mix in ${applicationName}" : {},
+    "Play or pause ${applicationName}" : {},
+    "Play the album ${album} in ${applicationName}" : {},
+    "Play the mix for now in ${applicationName}" : {},
+    "Play the playlist ${playlist} in ${applicationName}" : {},
+    "Resume ${applicationName}" : {},
+    "Shuffle an artist in ${applicationName}" : {},
+    "Shuffle my favorites in ${applicationName}" : {},
+    "Shuffle the artist ${artist} in ${applicationName}" : {},
+    "Skip this song in ${applicationName}" : {}
+  },
+  "version" : "1.0"
+}
