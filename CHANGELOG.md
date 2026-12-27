@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.26.0](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.25.0...v1.26.0) (2026-12-27)
+
+
+### What’s New
+
+* **ios:** show a grainy gradient in the cover colours behind the header ([#576](https://github.com/dmnktoe/yl33ly-music-player/issues/576)) ([dcfc15d](https://github.com/dmnktoe/yl33ly-music-player/commit/dcfc15d1a695c243ab281d15c6fe709cb21a7d8b))
+* **macos:** show a grainy gradient in the cover colours behind the header ([#575](https://github.com/dmnktoe/yl33ly-music-player/issues/575)) ([da44037](https://github.com/dmnktoe/yl33ly-music-player/commit/da440370e9292c661d1c040cfc6f6a14f8abb8b4))
+
 ## [1.25.0](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.24.3...v1.25.0) (2026-12-27)
 
 
