@@ -27,7 +27,12 @@ your own library on the device: instant, offline, gapless.
 
 ▰▰▰▱▱▱▰▰▰▱▱▱▰▰▰
 
-<img src="docs/overview.webp" alt="yl33ly music at a glance: cover flow, crossfade, the iphone remote, genres, statistics, synced lyrics, apple watch, widgets, the offline library, iphone, iphone duo, the equalizer, smart playlists and the miniplayer">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/overview-dark.webp">
+  <img src="docs/overview-light.webp" alt="yl33ly music at a glance: cover flow, crossfade, the iphone remote, genres, statistics, synced lyrics, apple watch, widgets, the offline library, iphone, iphone duo, the equalizer, smart playlists and the miniplayer">
+</picture>
+
+▰▰▰▱▱▱▰▰▰▱▱▱▰▰▰
 
 </div>
 

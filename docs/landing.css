@@ -1015,8 +1015,6 @@ h1 {
 }
 
 .bento {
-  --bento-blue: linear-gradient(160deg, var(--surface-sky-top), var(--surface-sky-bottom));
-  --bento-graphite: linear-gradient(var(--surface-graphite-top), var(--surface-graphite-bottom));
   background: var(--canvas-parchment);
 }
 
@@ -1041,15 +1039,6 @@ h1 {
   background: var(--canvas);
 }
 
-.bento__tile--blue {
-  background: var(--bento-blue);
-}
-
-.bento__tile--dark {
-  background: var(--bento-graphite);
-  color: var(--on-dark);
-}
-
 .bento__tile h3 {
   margin: 0;
   font-size: var(--type-body);
@@ -1064,14 +1053,6 @@ h1 {
   font-size: var(--type-caption);
   line-height: 1.4;
   text-wrap: pretty;
-}
-
-.bento__tile--blue .bento__caption p {
-  color: var(--ink-on-sky);
-}
-
-.bento__tile--dark .bento__caption p {
-  color: var(--on-dark-secondary);
 }
 
 .bento__art {
@@ -1123,14 +1104,12 @@ h1 {
 }
 
 .bento__tile--remote .bento__art,
-.bento__tile--duo .bento__art,
-.bento__tile--genres .bento__art {
+.bento__tile--duo .bento__art {
   justify-content: center;
 }
 
 .bento__tile--remote .bento__art img,
-.bento__tile--duo .bento__art img,
-.bento__tile--genres .bento__art img {
+.bento__tile--duo .bento__art img {
   max-width: 100%;
   height: 100%;
   object-fit: contain;
@@ -1180,24 +1159,21 @@ h1 {
   stroke-width: 3.5;
 }
 
-.bento__wave .a {
-  stroke: var(--ink);
+.bento__wave path {
+  stroke: var(--palette-control);
 }
 
 .bento__wave .b {
-  stroke: var(--waveform);
-  mix-blend-mode: multiply;
+  opacity: 0.45;
 }
 
 .bento__widget {
   align-self: stretch;
   width: 100%;
   padding: 1.125rem 1.25rem;
-  border-radius: var(--radius-widget);
-  background: var(--surface-glass-bright);
-  -webkit-backdrop-filter: blur(24px) saturate(1.6);
-  backdrop-filter: blur(24px) saturate(1.6);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(255, 255, 255, 0.4), 0 16px 36px rgba(44, 82, 130, 0.18);
+  border-radius: var(--radius-widget) var(--radius-widget) 0 0;
+  background: var(--canvas);
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.1);
 }
 
 .bento__widget strong {
@@ -1207,7 +1183,7 @@ h1 {
 
 .bento__widget ol {
   display: grid;
-  gap: var(--spacing-s);
+  gap: var(--spacing-m);
   margin: var(--spacing-m) 0 0;
   padding: 0;
   list-style: none;
@@ -1225,8 +1201,8 @@ h1 {
 }
 
 .bento__widget img {
-  width: 2.5rem;
-  border-radius: 7px;
+  width: 3rem;
+  border-radius: var(--radius-thumbnail);
 }
 
 .bento__widget em {
@@ -1238,11 +1214,11 @@ h1 {
 }
 
 .bento__tile--widgets {
-  background: url("media/bento/wall.webp") top / 100% 160%;
+  padding-bottom: 0;
 }
 
-.bento__tile--widgets .bento__caption p {
-  color: var(--ink-on-wallpaper);
+.bento__tile--widgets .bento__art {
+  margin: var(--spacing-l) 0 0;
 }
 
 .bento__widget span {
@@ -1261,21 +1237,35 @@ h1 {
   font-weight: 400;
 }
 
-.bento__tile--flow {
-  background: var(--surface-black);
-}
-
 .bento__tile--flow .bento__art {
   align-items: flex-start;
   margin: calc(-1 * var(--spacing-xl)) calc(-1 * var(--spacing-xl)) var(--spacing-l);
 }
 
+.bento__tile--flow picture {
+  width: 100%;
+  height: 100%;
+}
+
 .bento__tile--flow img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+.bento__tile--genres .bento__art {
+  align-items: flex-start;
+  margin: calc(-1 * var(--spacing-xl)) calc(-1 * var(--spacing-xl)) var(--spacing-l);
+  overflow: hidden;
   -webkit-mask-image: linear-gradient(#000000 80%, transparent);
   mask-image: linear-gradient(#000000 80%, transparent);
+}
+
+.bento__tile--genres .bento__art img {
+  flex: none;
+  width: 106%;
+  max-width: none;
+  margin: -6% 0 0 -2%;
 }
 
 .bento__tile--lyrics .bento__art {
@@ -1405,6 +1395,10 @@ h1 {
     padding: 0;
   }
 
+  .bento__tile--widgets {
+    padding-bottom: 0;
+  }
+
   .bento__tile--remote,
   .bento__tile--duo,
   .bento__tile--genres {
@@ -1413,8 +1407,7 @@ h1 {
   }
 
   .bento__tile--remote .bento__art img,
-  .bento__tile--duo .bento__art img,
-  .bento__tile--genres .bento__art img {
+  .bento__tile--duo .bento__art img {
     height: auto;
   }
 
@@ -1422,7 +1415,8 @@ h1 {
     height: 20rem;
   }
 
-  .bento__tile--flow .bento__art {
+  .bento__tile--flow .bento__art,
+  .bento__tile--genres .bento__art {
     margin: -1.25rem -1.25rem var(--spacing-l);
   }
 
