@@ -102,6 +102,7 @@ struct GapsView: View {
         List(items, selection: $selection) { item in
             GapRow(item: item)
         }
+        .modifier(PureBlackList())
         .contextMenu(forSelectionType: String.self) { ids in
             Button("Show Album") { showAlbum(ids) }
                 .disabled(ids.count != 1)

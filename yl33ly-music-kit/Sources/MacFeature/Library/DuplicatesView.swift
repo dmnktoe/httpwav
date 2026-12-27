@@ -81,6 +81,7 @@ struct DuplicatesView: View {
                 }
             }
         }
+        .modifier(PureBlackList())
         .contextMenu(forSelectionType: String.self) { ids in
             TrackMenuItems(context: LibraryTools.menuContext(trackIDs: ordered(ids), session: session))
         } primaryAction: { ids in

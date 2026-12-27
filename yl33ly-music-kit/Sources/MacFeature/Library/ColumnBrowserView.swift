@@ -86,6 +86,7 @@ struct ColumnBrowserView: View {
                 .listRowSeparator(.hidden)
             }
             .listStyle(.plain)
+            .modifier(PureBlackList())
             .environment(\.defaultMinListRowHeight, 20)
             .accessibilityLabel(title)
         }

@@ -72,6 +72,7 @@ struct AlbumPageView: View {
             }
         }
         .listStyle(.plain)
+        .modifier(PureBlackList())
         .contentMargins(.top, 0, for: .scrollContent)
         .tint(accentColor)
         .onChange(of: usesMusicBrainz, initial: true) { _, isOn in missingTracks.isAllowed = isOn }

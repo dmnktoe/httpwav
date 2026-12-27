@@ -151,7 +151,7 @@ struct SearchView: View {
         case .all:
             overview
         case .songs:
-            trackMenu(List(selection: $selection) { songRows(found.tracks) }.listStyle(.inset))
+            trackMenu(List(selection: $selection) { songRows(found.tracks) }.listStyle(.inset).modifier(PureBlackList()))
         case .artists:
             grid { ForEach(found.artists) { artistTile($0) } }
         case .albums:
@@ -199,6 +199,7 @@ struct SearchView: View {
                 }
             }
             .listStyle(.inset)
+            .modifier(PureBlackList())
         )
     }
 

@@ -111,6 +111,7 @@ struct CategoryView: View {
                     }
                 }
                 .listStyle(.inset)
+                .modifier(PureBlackList())
                 .remembersFirstItem(in: scrollMemory, layout: .table(leadingRows: 1), ids: items.map(\.id))
                 .symbolContextMenu(forSelectionType: String.self) { ids in
                     if let key = artistKey(ids) {
