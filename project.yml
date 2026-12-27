@@ -180,6 +180,7 @@ targets:
       - path: yl33ly-music-mac
         excludes:
           - Info.plist
+          - "*.entitlements"
       - path: yl33ly-music/cd.icon
       - path: yl33ly-music/Assets.xcassets
       - path: yl33ly-music/Localizable.xcstrings

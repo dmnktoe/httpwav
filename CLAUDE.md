@@ -77,7 +77,9 @@ The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widge
 
 ## Stored data
 
-- Passwords live only in the keychain.
+- Passwords live only in the keychain. Every device keeps its own copy; `SharedSignIns` puts a second one, with address, username and name, into iCloud Keychain. Signing out never removes the shared one, or the other devices would lose the offer.
+- `SettingsSync` keeps the settings listed in `SettingsSync.entries` the same through the iCloud key-value store. Add a key there only if it isn't about the device: volume, window sizes, downloads, streaming quality and the resume point stay local. Where the Mac and iOS use different keys for the same setting, both name one cloud key. Never rename a cloud key. What is synced has to match `docs/privacy.html`.
+- iCloud needs an entitlement. iOS always has it; the Mac app only in a release signed with a Developer ID certificate and the profile in the secret `DEVELOPER_ID_PROFILE`. `CloudAccess` checks for it, and without it the Mac app hides the switches.
 - The library mirror is disposable: when a SwiftData model changes, raise `LibraryLocation.schemaVersion` and the next sync rebuilds it. Accounts, the saved queue, downloads and the scrobble backlog are not disposable and must survive an update.
 - Genre artwork is drawn once and kept as an image in the caches folder: when its look changes (`GenreCanvas`, `GenreDrawing`), raise `GenreArtworkStore.edition`.
 - Keys in `SettingsKey` are stored on users' devices. Don't rename one without reading the old value.

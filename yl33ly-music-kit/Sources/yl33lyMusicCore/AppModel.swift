@@ -76,11 +76,13 @@ public final class AppModel {
     public enum SignInError: LocalizedError {
         case invalidAddress
         case missingFields
+        case offerGone
 
         public var errorDescription: String? {
             switch self {
             case .invalidAddress: String(localized: "This isn’t a valid server address.")
             case .missingFields: String(localized: "Enter a server, username and password.")
+            case .offerGone: String(localized: "This sign-in is no longer in iCloud Keychain.")
             }
         }
     }
@@ -88,6 +90,8 @@ public final class AppModel {
     private static let log = Logger(subsystem: AppProfile.bundleID, category: "App")
 
     public let notices: NoticeCenter
+    public let settingsSync: SettingsSync
+    public let sharedSignIns: SharedSignIns
 
     public private(set) var stage: Stage = .launching
     public private(set) var session: Session?
@@ -137,11 +141,15 @@ public final class AppModel {
     public init(
         credentials: any CredentialStore = AppModel.defaultCredentials,
         defaults: UserDefaults = AppProfile.defaults,
-        notices: NoticeCenter = NoticeCenter()
+        notices: NoticeCenter = NoticeCenter(),
+        cloudSettings: (any CloudStore)? = CloudAccess.settings,
+        cloudSignIns: (any SharedCredentialStore)? = CloudAccess.signIns
     ) {
         self.credentials = credentials
         self.defaults = defaults
         self.notices = notices
+        settingsSync = SettingsSync(cloud: cloudSettings, defaults: defaults)
+        sharedSignIns = SharedSignIns(store: cloudSignIns, defaults: defaults)
         defaults.register(defaults: [
             SettingsKey.syncOnActivate: true,
             SettingsKey.coverCacheLimit: SettingsKey.defaultCoverCacheLimit,
@@ -150,6 +158,9 @@ public final class AppModel {
             SettingsKey.songNotifications: true,
             SettingsKey.remoteControl: true,
         ])
+        settingsSync.didApply = { [weak self] keys in
+            if keys.contains(SettingsKey.equalizer) { self?.session?.playback.reloadEqualizer() }
+        }
         notices.handler = { [weak self] action in self?.handle(action) ?? false }
     }
 
@@ -166,12 +177,16 @@ public final class AppModel {
             }
         }
 
+        settingsSync.start()
         loadAccounts()
+        updateSignInOffers()
         guard let account = accountList.active else {
             stage = .needsSetup
             return
         }
-        if openStored(account) { refresh() }
+        guard openStored(account) else { return }
+        refresh()
+        sharedSignIns.shareStored(accountList, from: credentials)
     }
 
     private func loadAccounts() {
@@ -200,7 +215,7 @@ public final class AppModel {
     private func openStored(_ account: Account) -> Bool {
         let password: String?
         do {
-            password = try credentials.password(for: account.credentialKey)
+            password = try credentials.password(for: account.credentialKey) ?? adoptSharedPassword(for: account)
         } catch CredentialStoreError.locked {
             Self.log.info("Keychain locked, waiting for the next start")
             didStart = false
@@ -223,6 +238,12 @@ public final class AppModel {
             return false
         }
         return true
+    }
+
+    private func adoptSharedPassword(for account: Account) -> String? {
+        guard let password = sharedSignIns.credential(for: account)?.password else { return nil }
+        store(password, for: account)
+        return password
     }
 
     private func makeSession(_ account: Account, password: String) throws -> Session {
@@ -315,8 +336,52 @@ public final class AppModel {
             accountList.rename(account, to: name)
         }
         store(password, for: account)
+        sharedSignIns.share(account, password: password, name: accountList.names[account])
+        updateSignInOffers()
         connection = .online
         refresh()
+    }
+
+    public func updateSignInOffers() {
+        sharedSignIns.updateOffers(signedIn: accounts)
+    }
+
+    public func signIn(with offer: SharedSignIns.Offer) async throws {
+        guard let credential = sharedSignIns.credential(for: offer.account) else {
+            updateSignInOffers()
+            throw SignInError.offerGone
+        }
+        try await addAccount(
+            address: credential.baseURL.absoluteString, username: credential.username, password: credential.password,
+            name: credential.name ?? ""
+        )
+    }
+
+    public func forget(_ offer: SharedSignIns.Offer) throws {
+        try sharedSignIns.forget(offer.account)
+    }
+
+    public var passwordNote: String {
+        sharesNewSignIns
+            ? String(localized: "The password is saved in the keychain and in iCloud Keychain, for your other devices.")
+            : String(localized: "The password is saved in the keychain.")
+    }
+
+    private var sharesNewSignIns: Bool { sharedSignIns.isAvailable && sharedSignIns.isOn }
+
+    public var signOutMessage: String {
+        if sharesNewSignIns {
+            return String(localized: "The password is removed from this device and stays in iCloud Keychain, so you can sign in again without it. The music on the server isn’t affected.")
+        }
+        return String(localized: "The password is removed from the keychain. The music on the server isn’t affected.")
+    }
+
+    public func setSharesSignIns(_ isOn: Bool) {
+        if isOn {
+            sharedSignIns.turnOn(sharing: accountList, from: credentials)
+        } else {
+            sharedSignIns.turnOff(removing: accounts)
+        }
     }
 
     public func switchTo(_ account: Account) async {
@@ -395,6 +460,8 @@ public final class AppModel {
         if session?.account == account { await closeSession() }
         try? credentials.removePassword(for: account.credentialKey)
         accountList.remove(account)
+        sharedSignIns.signedOut(account)
+        updateSignInOffers()
         spotlight.remove(account.location)
         if deletingData {
             let location = account.location

@@ -10,6 +10,7 @@ public struct MacScenes: Scene {
     @AppStorage(SettingsKey.showsMenuBarPlayer, store: AppProfile.defaults) private var showsMenuBarPlayer = true
     @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.neutral
     @AppStorage(SettingsKey.miniPlayerFloats, store: AppProfile.defaults) private var miniPlayerFloats = true
+    @AppStorage(SettingsKey.appearance, store: AppProfile.defaults) private var appearance = AppAppearance.system
 
     public init(app: AppModel) {
         self.app = app
@@ -24,6 +25,7 @@ public struct MacScenes: Scene {
         }
         .defaultAppStorage(AppProfile.defaults)
         .defaultSize(width: 1120, height: 720)
+        .onChange(of: appearance) { appearance.apply() }
         .commands {
             PlaylistCommands(app: app)
             SearchCommands()

@@ -71,6 +71,7 @@ private struct GeneralSettings: View {
     @AppStorage(SettingsKey.menuBarPlayerIcon, store: AppProfile.defaults) private var menuBarIcon = MenuBarPlayerIcon.cover
     @AppStorage(SettingsKey.menuBarShowsTitle, store: AppProfile.defaults) private var menuBarShowsTitle = true
     @State private var updater = AppUpdater.shared
+    @Environment(AppModel.self) private var app
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
@@ -107,8 +108,39 @@ private struct GeneralSettings: View {
                 Button("Release Notes") { openWindow(id: ReleaseNotesWindow.id) }
                     .buttonStyle(.accentLink)
             }
+            cloudSection
         }
         .formStyle(.grouped)
+    }
+}
+
+extension GeneralSettings {
+    @ViewBuilder
+    private var cloudSection: some View {
+        @Bindable var settings = app.settingsSync
+        let signIns = app.sharedSignIns
+        if settings.isAvailable || signIns.isAvailable {
+            Section {
+                if settings.isAvailable {
+                    Toggle(isOn: $settings.isOn) {
+                        Text("Sync Settings")
+                        Text("Appearance, Home and the equalizer are the same on your devices. When you turn this on, this Mac takes over the settings already in iCloud.")
+                    }
+                }
+                if signIns.isAvailable {
+                    Toggle(isOn: Binding { signIns.isOn } set: { app.setSharesSignIns($0) }) {
+                        Text("Share Sign-Ins")
+                        if signIns.couldNotTurnOff {
+                            Text("The passwords couldn’t be removed from iCloud Keychain. Try again later.")
+                        } else {
+                            Text("Your other devices offer your servers and sign in without the password, which is kept in iCloud Keychain. When you turn this off, the servers on this Mac are removed from iCloud Keychain and their passwords stay on this Mac only. Other devices stay signed in.")
+                        }
+                    }
+                }
+            } header: {
+                Text(verbatim: "iCloud")
+            }
+        }
     }
 }
 
@@ -199,7 +231,6 @@ private struct AppearanceSettings: View {
             }
         }
         .formStyle(.grouped)
-        .onChange(of: appearance) { appearance.apply() }
     }
 }
 
@@ -391,7 +422,7 @@ private struct ServerSettings: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("The password is removed from the keychain. The music on the server is not affected.")
+            Text(app.signOutMessage)
         }
     }
 

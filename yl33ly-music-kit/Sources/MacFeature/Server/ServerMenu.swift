@@ -113,7 +113,7 @@ private struct ServerManagementPresenter: ViewModifier {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: { _ in
-                Text("The password is removed from the keychain. The music on the server is not affected.")
+                Text(app.signOutMessage)
             }
     }
 

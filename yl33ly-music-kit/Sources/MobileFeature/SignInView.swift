@@ -32,10 +32,12 @@ struct SignInView: View {
             ScrollView {
                 VStack(spacing: Spacing.xl) {
                     header
+                    offers
                     VStack(alignment: .leading, spacing: Spacing.m) {
                         fields
-                        Label("The password is saved in the keychain.", systemImage: "key.fill")
+                        Label(app.passwordNote, systemImage: "key.fill")
                             .font(.footnote)
+                            .fixedSize(horizontal: false, vertical: true)
                             .foregroundStyle(.secondary)
                             .padding(.horizontal, Spacing.l)
                         if let message = error ?? (isAdding ? nil : app.launchError) {
@@ -60,6 +62,7 @@ struct SignInView: View {
         .sensoryFeedback(.error, trigger: error) { _, new in new != nil }
         .onSubmit(advance)
         .onAppear(perform: prefill)
+        .task { await watchOffers() }
     }
 
     private var header: some View {
@@ -75,6 +78,30 @@ struct SignInView: View {
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder
+    private var offers: some View {
+        let offers = app.sharedSignIns.offers
+        if !offers.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                Text("From iCloud Keychain")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, Spacing.l)
+                VStack(spacing: 0) {
+                    ForEach(offers) { offer in
+                        if offer != offers.first { Divider().padding(.leading, Self.fieldDividerInset) }
+                        SignInOfferRow(offer: offer, signIn: { connect(offer) }, forget: { forget(offer) })
+                            .frame(minHeight: Self.fieldHeight)
+                            .padding(.leading, Spacing.l)
+                            .padding(.trailing, Spacing.s)
+                    }
+                }
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: Self.fieldRadius, style: .continuous))
+                .disabled(isConnecting)
+            }
+        }
     }
 
     private var fields: some View {
@@ -157,6 +184,30 @@ struct SignInView: View {
     private static let fieldSymbolWidth: CGFloat = 24
     private static let fieldDividerInset: CGFloat = Spacing.l + fieldSymbolWidth + Spacing.m
 
+    private func connect(_ offer: SharedSignIns.Offer) {
+        connect {
+            try await app.signIn(with: offer)
+            onDone?()
+        }
+    }
+
+    private func forget(_ offer: SharedSignIns.Offer) {
+        do {
+            try app.forget(offer)
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    private func watchOffers() async {
+        while !Task.isCancelled {
+            app.updateSignInOffers()
+            try? await Task.sleep(for: Self.offerInterval)
+        }
+    }
+
+    private static let offerInterval: Duration = .seconds(3)
+
     private func advance() {
         switch focus {
         case .address: focus = .username
@@ -182,16 +233,19 @@ struct SignInView: View {
 
     private func connect() {
         guard canConnect else { return }
+        connect {
+            try await app.addAccount(address: address, username: username, password: password, name: name)
+            onDone?()
+        }
+    }
+
+    private func connect(using signIn: @escaping () async throws -> Void) {
+        guard !isConnecting else { return }
         isConnecting = true
         error = nil
         Task {
             do {
-                if isAdding {
-                    try await app.addAccount(address: address, username: username, password: password, name: name)
-                    onDone?()
-                } else {
-                    try await app.signIn(address: address, username: username, password: password, name: name)
-                }
+                try await signIn()
             } catch is CancellationError {
             } catch {
                 self.error = error.localizedDescription
@@ -199,5 +253,38 @@ struct SignInView: View {
             isConnecting = false
         }
     }
+}
+
+private struct SignInOfferRow: View {
+    let offer: SharedSignIns.Offer
+    let signIn: () -> Void
+    let forget: () -> Void
+
+    var body: some View {
+        HStack(spacing: Spacing.m) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(verbatim: offer.title)
+                    .lineLimit(1)
+                Text(verbatim: "\(offer.account.username) · \(offer.account.displayName)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+            .accessibilityElement(children: .combine)
+            Spacer(minLength: 0)
+            Button("Sign In", action: signIn)
+                .buttonStyle(.bordered)
+                .fontWeight(.semibold)
+            Menu("More", systemImage: "ellipsis") {
+                Button("Remove from iCloud Keychain", systemImage: "trash", role: .destructive, action: forget)
+            }
+            .labelStyle(.iconOnly)
+            .frame(minWidth: Self.menuWidth, minHeight: Self.menuWidth)
+        }
+        .padding(.vertical, Spacing.s)
+    }
+
+    private static let menuWidth: CGFloat = 44
 }
 #endif
