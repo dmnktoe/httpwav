@@ -7,7 +7,7 @@
     "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Off” hides the header above playlists and genres; albums keep theirs." : {
 
     },
-    "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres." : {
+    "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Compact” puts a smaller cover beside the title." : {
 
     },
     "“Cover” takes the colour from the artwork of the album or playlist. Artist and genre pages have no cover to take a colour from." : {
@@ -2666,9 +2666,6 @@
       }
     },
     "Colour" : {
-
-    },
-    "Compact Headers" : {
 
     },
     "Compact List" : {

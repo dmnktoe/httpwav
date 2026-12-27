@@ -73,7 +73,7 @@ struct DetailHeroBackdrop: View {
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
 
     var body: some View {
-        if usesCoverColors {
+        if usesCoverColors, !isCompact {
             HeaderBackdrop(source, covers: covers, edge: .top)
                 .frame(height: DetailHeroMetrics.backdropReach + coverHeight + DetailHeroMetrics.backdropFade)
                 .offset(y: -DetailHeroMetrics.backdropReach)
