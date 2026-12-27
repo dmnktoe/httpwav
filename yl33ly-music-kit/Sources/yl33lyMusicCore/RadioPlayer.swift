@@ -97,7 +97,7 @@ public final class RadioPlayer {
         }
         playback?.pause()
         stopPlayer()
-        #if os(iOS)
+        #if os(iOS) || os(visionOS)
         Task {
             do {
                 try await PlaybackSession.activate()

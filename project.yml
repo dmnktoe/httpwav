@@ -4,6 +4,7 @@ options:
     macOS: "27.0"
     iOS: "27.0"
     watchOS: "27.0"
+    visionOS: "27.0"
   createIntermediateGroups: true
   developmentLanguage: en
   fileTypes:
@@ -212,3 +213,47 @@ targets:
         SUEnableAutomaticChecks: true
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+
+  yl33ly-music-vision:
+    type: application
+    scheme: {}
+    platform: visionOS
+    sources:
+      - path: yl33ly-music-vision
+        excludes:
+          - Info.plist
+      - path: yl33ly-music/Assets.xcassets
+      - path: yl33ly-music/Localizable.xcstrings
+      - path: yl33ly-music/InfoPlist.xcstrings
+      - path: CHANGELOG.md
+        buildPhase: resources
+    dependencies:
+      - package: yl33ly-music-kit
+        product: yl33lyMusicCore
+      - package: yl33ly-music-kit
+        product: VisionFeature
+    configFiles:
+      Debug: Config/Vision.xcconfig
+      Release: Config/Vision.xcconfig
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "7"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: yl33ly-music-vision/Info.plist
+      properties:
+        CFBundleDisplayName: yl33ly Music
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.music
+        NSLocalNetworkUsageDescription: yl33ly Music connects to your Navidrome server and to your other devices on your local network.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UIBackgroundModes: [audio]
+        ITSAppUsesNonExemptEncryption: false
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: dev.yl33ly.Music.track
+            UTTypeDescription: yl33ly Music Song
+            UTTypeConformsTo: [public.data]

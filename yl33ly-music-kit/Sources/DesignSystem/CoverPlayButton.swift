@@ -28,13 +28,15 @@ public struct CoverPlayButton: View {
 #if os(macOS)
         .pointerStyle(.link)
 #endif
-        .glassEffect(Self.glass.interactive(), in: .circle)
+        .coverControlGlass()
         .elevation(.control)
     }
 
     public static let regular: CGFloat = 36
     public static let large: CGFloat = 48
+    #if !os(visionOS)
     public static let glass = Glass.clear.tint(.black.opacity(0.55))
+    #endif
 
     private static let symbolShare: CGFloat = 0.39
 }

@@ -164,7 +164,7 @@ public struct ListeningHero: View {
                 .contentShape(.circle)
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.interactive(), in: .circle)
+        .controlGlass()
         #if os(macOS)
         .help(Text("Shuffle", bundle: .module))
         #endif

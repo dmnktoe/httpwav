@@ -22,7 +22,7 @@ public enum Palette {
     public static let onAccent = Color(nsColor: .textBackgroundColor)
     #elseif os(iOS)
     public static let onAccent = Color(uiColor: .systemBackground)
-    #elseif os(watchOS)
+    #elseif os(watchOS) || os(visionOS)
     public static let onAccent = Color.black
     #endif
 }

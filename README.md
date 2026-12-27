@@ -11,7 +11,7 @@
 
 **swiftui · swiftdata · avaudioengine · xcodegen**
 
-native [navidrome](https://www.navidrome.org) client for mac, iphone, ipad and apple watch.<br>
+native [navidrome](https://www.navidrome.org) client for mac, iphone, ipad, apple watch and apple vision pro.<br>
 your own library on the device: instant, offline, gapless.
 
 [![ci](https://img.shields.io/github/actions/workflow/status/dmnktoe/yl33ly-music-player/ci.yml?branch=main&logo=github&logoColor=fff&label=ci&labelColor=000&style=plastic)](https://github.com/dmnktoe/yl33ly-music-player/actions/workflows/ci.yml)
@@ -168,6 +168,7 @@ the pictures show the [demo library](#demo-library). its artists, albums and cov
 | ◆ **mac** | track table, column browser, album grid, cover flow, mini player, menu bar player, get info, duplicate and gap checks, a shortcut for everything, updates through [sparkle](https://sparkle-project.org) |
 | ♥ **iphone and ipad** | tabs and home sections you arrange yourself, full player, a queue you can reorder, background audio, airplay, home screen quick actions, now playing and most played widgets, a remote for the mac in the same network that also moves playback between the two. not part of a release yet |
 | ◎ **apple watch** | now playing with artwork, the queue, shuffle and repeat, favourites, iphone volume on the digital crown, albums, mixes, playlists and radio from your library, complications and a smart stack widget. the music plays on the iphone. not part of a release yet |
+| ❍ **vision pro** | the library in a window, a turntable on your table whose tonearm seeks, and a record room: a wall of albums that moves with the music, the cover projected onto your floor and lyrics in the air. not part of a release yet |
 | ◇ **outside services** | missing album tracks, artist details and pictures of suggested artists from [musicbrainz](https://musicbrainz.org) and wikimedia commons, similar artists and moods for the playlist filters from [listenbrainz](https://listenbrainz.org), station icons. each one has its own switch, listenbrainz is off until you turn it on |
 
 ▰▱▰▱▰▱ english, with a german translation. more languages are welcome on [crowdin](https://crowdin.com/project/yl33ly-music-player)
@@ -188,7 +189,7 @@ debug builds of the mac app are signed to run locally, so the keychain asks for 
 YL33LY_MUSIC_DEVELOPMENT_TEAM=ABCDE12345 scripts/generate.sh
 ```
 
-the schemes are `yl33ly-music-mac` (macos), `yl33ly-music` (iphone and ipad, with the watch app inside) and `yl33ly-music-watch` (the watch app alone). the tests need no network:
+the schemes are `yl33ly-music-mac` (macos), `yl33ly-music` (iphone and ipad, with the watch app inside), `yl33ly-music-watch` (the watch app alone) and `yl33ly-music-vision` (vision pro). the tests need no network:
 
 ```bash
 scripts/test.sh
@@ -210,7 +211,7 @@ the app folders hold an entry point and resources. all real code lives in the lo
 
 | module | contents |
 |---|---|
-| `MacFeature`, `MobileFeature`, `WidgetFeature`, `WatchFeature` | the mac app, the ios app, the widgets and the watch app |
+| `MacFeature`, `MobileFeature`, `WidgetFeature`, `WatchFeature`, `VisionFeature` | the mac app, the ios app, the widgets, the watch app and the vision pro app |
 | `WatchLink`, `NowPlayingShare` | what the iphone exchanges with the watch and with its widgets |
 | `RemoteLink` | what the mac and the iphone exchange in the local network when one controls the other |
 | `yl33lyMusicCore` | app state both apps share: session, library in memory, playback, playlists |
