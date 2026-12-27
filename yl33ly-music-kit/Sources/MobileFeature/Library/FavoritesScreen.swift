@@ -99,9 +99,10 @@ struct FavoritesScreen: View {
     private func hero(_ shown: [TrackRow]) -> some View {
         PlaylistHero(
             title: SmartList.favorites.title, details: summary(shown), coverIDs: PlaylistArtwork.coverIDs(of: rows),
-            trackIDs: shown.map(\.id), session: session, accent: Palette.favorite,
+            trackIDs: shown.map(\.id), session: session,
             bottomInset: offersFilters ? Spacing.s : Spacing.l
         )
+        .environment(\.playButtonTint, .neutral)
     }
 }
 #endif

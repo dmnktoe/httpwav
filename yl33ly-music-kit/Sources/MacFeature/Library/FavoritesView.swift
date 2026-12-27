@@ -25,8 +25,9 @@ struct FavoritesView: View {
         VStack(spacing: 0) {
             if !arrangement.rows.isEmpty {
                 PlaylistHeader(
-                    title: SmartList.favorites.title, trackIDs: ids, session: session, accent: Palette.favorite
+                    title: SmartList.favorites.title, trackIDs: ids, session: session
                 )
+                    .environment(\.playButtonTint, .neutral)
                     .collapsible(isShown: showsHeader, height: HeaderMetrics.height)
             }
             NumberedTrackList(trackIDs: ids, session: session, sort: $sort, editing: nil) {

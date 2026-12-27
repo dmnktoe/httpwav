@@ -17,11 +17,10 @@ struct PlaylistHero: View {
     let coverIDs: [String]
     let trackIDs: [String]
     let session: AppModel.Session
-    var accent: Color?
     var bottomInset = Spacing.l
 
     var body: some View {
-        DetailHero(title: title, coverID: coverIDs.first, backdrop: .covers(coverIDs), covers: session.covers, accent: accent) {
+        DetailHero(title: title, coverID: coverIDs.first, backdrop: .covers(coverIDs), covers: session.covers) {
             PlaylistArtwork(coverIDs: CompilationMosaic.tiles(coverIDs), covers: session.covers)
                 .clipShape(.rect(cornerRadius: Radius.artwork))
         } details: {
