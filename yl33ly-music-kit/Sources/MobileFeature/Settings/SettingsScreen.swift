@@ -77,6 +77,7 @@ struct SettingsScreen: View {
         .onChange(of: crossfade) { playback.playbackSettingsChanged() }
         .onChange(of: crossfadeSeconds) { playback.playbackSettingsChanged() }
         .onChange(of: volumeAdjustment) { playback.playbackSettingsChanged() }
+        .task { await TipJar.shared.load() }
         .sheet(isPresented: $showsTabEditor, onDismiss: applyTabEdits) {
             NavigationStack {
                 TabsScreen(choice: tabChoice, limit: tabLimit) { editedTabs = $0 }
@@ -148,6 +149,9 @@ struct SettingsScreen: View {
     private var aboutSection: some View {
         Section {
             pageRow(.about, value: AppProfile.version)
+            if SettingsPage.available.contains(.tip) {
+                pageRow(.tip)
+            }
             NavigationLink {
                 ReleaseNotesScreen()
             } label: {
@@ -266,6 +270,8 @@ struct SettingsScreen: View {
             StorageScreen(session: session)
         case .about:
             AboutScreen(session: session)
+        case .tip:
+            TipScreen()
         }
     }
 
@@ -476,12 +482,18 @@ struct SettingsScreen: View {
 }
 
 private enum SettingsPage: CaseIterable, Identifiable {
-    case server, appearance, appIcon, lists, nowPlaying, home, tabs, library, playback, equalizer, integrations, storage, about
+    case server, appearance, appIcon, lists, nowPlaying, home, tabs, library, playback, equalizer, integrations, storage, about, tip
 
     var id: Self { self }
 
     static var available: [SettingsPage] {
-        UIApplication.shared.supportsAlternateIcons ? allCases : allCases.filter { $0 != .appIcon }
+        allCases.filter { page in
+            switch page {
+            case .appIcon: UIApplication.shared.supportsAlternateIcons
+            case .tip: !TipJar.shared.products.isEmpty
+            default: true
+            }
+        }
     }
 
     var title: String {
@@ -499,6 +511,7 @@ private enum SettingsPage: CaseIterable, Identifiable {
         case .integrations: String(localized: "Integrations")
         case .storage: String(localized: "Storage")
         case .about: String(localized: "About httpwav")
+        case .tip: String(localized: "Leave a Tip")
         }
     }
 
@@ -517,6 +530,7 @@ private enum SettingsPage: CaseIterable, Identifiable {
         case .integrations: "puzzlepiece.extension.fill"
         case .storage: "internaldrive.fill"
         case .about: "info"
+        case .tip: "heart.fill"
         }
     }
 
@@ -535,6 +549,7 @@ private enum SettingsPage: CaseIterable, Identifiable {
         case .integrations: .purple
         case .storage: .gray
         case .about: .gray
+        case .tip: .pink
         }
     }
 
@@ -571,6 +586,7 @@ private enum SettingsPage: CaseIterable, Identifiable {
             String(localized: "Version"), String(localized: "Release Notes"), String(localized: "Report a Problem"),
             String(localized: "Acknowledgements"), String(localized: "Source Code"),
         ]
+        case .tip: []
         }
     }
 }

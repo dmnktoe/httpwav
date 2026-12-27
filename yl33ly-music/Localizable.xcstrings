@@ -3983,6 +3983,7 @@
         }
       }
     },
+    "httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing." : {},
     "httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing. Enter an amount from 1 to 500 euros under “Other”." : {
       "localizations" : {
         "de" : {
@@ -20175,6 +20176,7 @@
         }
       }
     },
+    "Your tip is waiting for approval." : {},
     "Your card was declined." : {
       "localizations" : {
         "de" : {
