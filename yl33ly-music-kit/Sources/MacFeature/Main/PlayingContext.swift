@@ -10,7 +10,12 @@ struct PlayingContext: Equatable {
 
     static func current(in session: AppModel.Session, smartLists: SmartLists) -> PlayingContext? {
         let contexts = matches(in: session, smartLists: smartLists)
-        let item = PlayingSource.current(among: contexts.map(\.source), started: session.playlists.startedItem)
+        let item = PlayingSource.current(
+            among: contexts.map(\.source), started: session.playlists.startedItem, isRadioActive: session.radio.isActive
+        )
+        if item == .radio {
+            return PlayingContext(item: .radio, title: LibrarySection.radio.title, systemImage: LibrarySection.radio.systemImage)
+        }
         return contexts.first { $0.context.item == item }?.context
     }
 

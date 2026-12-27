@@ -83,7 +83,10 @@ struct Sidebar: View {
                     .sidebarItem(SidebarItem.home, selected: model.selection)
                     .background(OverlayScroller(hidesSelection: true))
                 ForEach(LibrarySection.allCases) { section in
-                    SidebarRow(Text(section.title), systemImage: section.systemImage)
+                    SidebarRow(
+                        Text(section.title), systemImage: section.systemImage,
+                        radio: section == .radio && playing == .radio ? session.radio : nil
+                    )
                         .sidebarItem(section.sidebarItem, selected: model.selection)
                 }
             }
@@ -368,23 +371,25 @@ struct SidebarRow: View {
     let systemImage: String
     var count = 0
     var source: Playback?
+    var radio: RadioPlayer?
 
     @Environment(\.sidebarRowIsSelected) private var isSelected
 
     private static let restingIconOpacity = 0.55
 
-    init(_ title: Text, systemImage: String, count: Int = 0, source: Playback? = nil) {
+    init(_ title: Text, systemImage: String, count: Int = 0, source: Playback? = nil, radio: RadioPlayer? = nil) {
         self.title = title
         self.systemImage = systemImage
         self.count = count
         self.source = source
+        self.radio = radio
     }
 
     var body: some View {
         Label {
             HStack(spacing: Spacing.xs) {
-                if let source {
-                    SourceSpeaker(isPlaying: source.isPlaying)
+                if let isPlaying = source?.isPlaying ?? radio?.isPlaying {
+                    SourceSpeaker(isPlaying: isPlaying)
                 }
                 title.lineLimit(1)
                     .fontWeight(isSelected ? .semibold : .regular)
