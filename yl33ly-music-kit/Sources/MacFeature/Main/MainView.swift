@@ -1,5 +1,6 @@
 #if os(macOS)
 import AppKit
+import CoreSpotlight
 import LibraryStore
 import yl33lyMusicCore
 import SwiftData
@@ -37,6 +38,10 @@ struct RootView: View {
             if isFirstStart, AppProfile.defaults.bool(forKey: SettingsKey.miniPlayerOpen) {
                 openWindow(id: "mini")
             }
+        }
+        .onContinueUserActivity(CSSearchableItemActionType) { activity in
+            guard let identifier = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String else { return }
+            Task { await app.openSearchResult(identifier) }
         }
         .whatsNewSheet(stage: app.stage)
         .background(WindowVisibility { isOpen, _ in WindowState.shared.mainIsOpen = isOpen })
@@ -129,12 +134,30 @@ struct MainView: View {
             case .retrySync, .retryStation, nil: return
             }
             app.notices.pendingAction = nil
-            leaveSearch()
-            if session.playlists.selection == item {
-                WindowState.shared.rootRequests += 1
-            } else {
-                session.playlists.selection = item
+            select(item)
+        }
+        .onChange(of: app.requestedItem, initial: true) { _, item in
+            switch item {
+            case .album(let id): show(.album(id))
+            case .artist(let key, _): show(.artist(key))
+            case .playlist(let id): select(.playlist(id))
+            case nil: return
             }
+            app.requestedItem = nil
+        }
+    }
+
+    private func show(_ page: LibraryPage) {
+        leaveSearch()
+        WindowState.shared.requestedPage = page
+    }
+
+    private func select(_ item: SidebarItem) {
+        leaveSearch()
+        if session.playlists.selection == item {
+            WindowState.shared.rootRequests += 1
+        } else {
+            session.playlists.selection = item
         }
     }
 

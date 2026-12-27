@@ -124,6 +124,7 @@ public final class AppModel {
     private var refreshTask: Task<Void, Never>?
     private var coverPrefetchTask: Task<Void, Never>?
     private var prefetchedRevision: Int?
+    private let spotlight = SpotlightIndex()
 
     public static var defaultCredentials: any CredentialStore {
         if let prefill = AppProfile.prefill {
@@ -324,6 +325,45 @@ public final class AppModel {
         if openStored(account) { refresh() }
     }
 
+    // MARK: - Search Results
+
+    public enum LibraryItem: Hashable {
+        case album(String)
+        case artist(key: String, name: String)
+        case playlist(String)
+    }
+
+    public var requestedItem: LibraryItem?
+
+    public func openSearchResult(_ identifier: String) async {
+        guard let link = SpotlightLink(identifier: identifier) else { return }
+        await start()
+        if let account = accounts.first(where: { $0.location.serverID == link.serverID }), account != session?.account {
+            await switchTo(account)
+        }
+        for _ in 0..<Self.searchResultAttempts {
+            guard let session, session.library.location.serverID == link.serverID else { return }
+            if session.content.isLoaded {
+                requestedItem = item(link, in: session)
+                return
+            }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+    }
+
+    private func item(_ link: SpotlightLink, in session: Session) -> LibraryItem? {
+        switch link.kind {
+        case .album:
+            session.content.albums.contains { $0.id == link.itemID } ? .album(link.itemID) : nil
+        case .artist:
+            session.content.albums.first { $0.artistKey == link.itemID }.map { .artist(key: link.itemID, name: $0.artist) }
+        case .playlist:
+            .playlist(link.itemID)
+        }
+    }
+
+    private static let searchResultAttempts = 150
+
     public func rename(_ account: Account, to name: String) {
         accountList.rename(account, to: name)
     }
@@ -353,6 +393,7 @@ public final class AppModel {
         if session?.account == account { await closeSession() }
         try? credentials.removePassword(for: account.credentialKey)
         accountList.remove(account)
+        spotlight.remove(account.location)
         if deletingData {
             let location = account.location
             Library.removeData(at: location)
@@ -428,6 +469,7 @@ public final class AppModel {
             session.playback.restoreQueue()
             if !Task.isCancelled { prefetchCovers() }
             session.downloads.libraryDidSync()
+            spotlight.update(session)
             await loadCapabilities(using: session.client)
             session.newReleases.checkIfDue()
             session.artistSuggestions.checkIfDue()
@@ -529,6 +571,7 @@ public final class AppModel {
             guard !Task.isCancelled else { return }
 
             if summary.isComplete { prefetchedRevision = revision }
+            if summary.downloaded > 0, let session = self.session { spotlight.update(session) }
             if summary.stoppedAtLimit {
                 coverPrefetchNote = String(localized: "The cover limit has been reached; not all album covers are downloaded.")
             } else if summary.failed == 1 {
