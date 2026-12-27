@@ -9,11 +9,9 @@ struct TrackFacetBar: View {
 
     var body: some View {
         ScrollView(.horizontal) {
-            GlassEffectContainer {
-                HStack(spacing: Spacing.s) {
-                    ForEach(filter.facets.all, id: \.self) { facet in
-                        chip(facet)
-                    }
+            HStack(spacing: Spacing.s) {
+                ForEach(filter.facets.all, id: \.self) { facet in
+                    chip(facet)
                 }
             }
             .padding(.vertical, Spacing.s)
@@ -44,10 +42,13 @@ struct TrackFacetBar: View {
             .foregroundStyle(isSelected ? Color.black : Color.primary)
             .padding(.horizontal, Spacing.l)
             .frame(minHeight: Self.height)
+            .background {
+                Color.clear
+                    .glassEffect(.regular.tint(Palette.favorite.opacity(isSelected ? 1 : Self.restingTint)), in: .capsule)
+            }
             .contentShape(.capsule)
-            .glassEffect(.regular.tint(Palette.favorite.opacity(isSelected ? 1 : Self.restingTint)).interactive(), in: .capsule)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressStyle())
         .accessibilityLabel(Text(verbatim: facet.title))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
