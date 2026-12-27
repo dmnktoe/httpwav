@@ -65,10 +65,13 @@ public enum NowPlayingShare {
     public enum Kind {
         public static let nowPlaying = "NowPlaying"
         public static let mostPlayed = "MostPlayed"
+        public static let listeningWeek = "ListeningWeek"
+        public static let listeningToday = "ListeningToday"
     }
 
     private static let snapshotKey = "nowPlaying"
     private static let shelfKey = "widgetShelf"
+    private static let weekKey = "listeningWeek"
     private static let coversFolder = "WidgetCovers"
     private static let legacyCoverFile = "NowPlayingCover"
 
@@ -86,7 +89,7 @@ public enum NowPlayingShare {
 
     public static var isAvailable: Bool { containerURL != nil }
 
-    // MARK: - Snapshot and Shelf
+    // MARK: - Snapshot, Shelf and Week
 
     public static func read() -> NowPlayingSnapshot? {
         decode(NowPlayingSnapshot.self, key: snapshotKey)
@@ -102,6 +105,14 @@ public enum NowPlayingShare {
 
     public static func write(_ shelf: WidgetShelf?) {
         encode(shelf, key: shelfKey)
+    }
+
+    public static func readWeek() -> ListeningWeek? {
+        decode(ListeningWeek.self, key: weekKey)
+    }
+
+    public static func write(_ week: ListeningWeek?) {
+        encode(week, key: weekKey)
     }
 
     private static func decode<Value: Decodable>(_ type: Value.Type, key: String) -> Value? {

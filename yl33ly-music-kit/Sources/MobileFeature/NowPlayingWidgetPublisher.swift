@@ -2,6 +2,7 @@
 import CoreGraphics
 import Foundation
 import LibraryStore
+import NavidromeKit
 import yl33lyMusicCore
 import NowPlayingShare
 import Observation
@@ -69,6 +70,10 @@ final class NowPlayingWidgetPublisher {
     private var shelfBuilds = 0
     private var observed: Observed?
     private var terminationObserver: (any NSObjectProtocol)?
+    private var activationObserver: (any NSObjectProtocol)?
+    private var weekTask: Task<Void, Never>?
+    private var weekTrackID: String?
+    private var weekDate: Date?
 
     func start(app: AppModel) {
         guard !isStarted else { return }
@@ -81,6 +86,11 @@ final class NowPlayingWidgetPublisher {
             forName: UIApplication.willTerminateNotification, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated { self?.publishStopped() }
+        }
+        activationObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.scheduleWeek() }
         }
         observe()
     }
@@ -115,6 +125,11 @@ final class NowPlayingWidgetPublisher {
         if observed.revision != shelfRevision {
             shelfRevision = observed.revision
             scheduleShelf(content: observed.content, covers: observed.covers)
+            scheduleWeek()
+        }
+        if observed.track?.id != weekTrackID {
+            weekTrackID = observed.track?.id
+            scheduleWeek()
         }
     }
 
@@ -281,6 +296,54 @@ final class NowPlayingWidgetPublisher {
         let tracksByID = Dictionary(tracks.filter { topIDs.contains($0.id) }.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         return (recent, topIDs.compactMap { tracksByID[$0] })
     }
+
+    // MARK: - Listening Time
+
+    private func scheduleWeek() {
+        guard weekTask == nil, let session = app?.session, session.content.isLoaded else { return }
+        weekTask = Task {
+            await publishWeek(of: session)
+            weekTask = nil
+        }
+    }
+
+    private func publishWeek(of session: AppModel.Session) async {
+        let account = session.library.location.serverID
+        let stored = NowPlayingShare.readWeek()
+        let isRecent = weekDate.map { Date().timeIntervalSince($0) < Self.weekInterval } ?? false
+        if isRecent, stored?.account == account { return }
+        guard await Self.showsListeningTime() else { return }
+        let week: ListeningWeek?
+        do {
+            let stats = try await session.listening.week()
+            week = ListeningWeek(
+                account: account,
+                days: stats.timeline.map { ListeningWeek.Day(start: $0.start, seconds: $0.seconds) },
+                previousSeconds: stats.previousSeconds, topArtist: stats.artists.first?.name
+            )
+            weekDate = Date()
+        } catch is PlayHistoryError {
+            week = nil
+        } catch {
+            Self.log.error("Listening time not loaded: \(String(describing: error), privacy: .private)")
+            week = stored?.account == account ? stored : nil
+        }
+        guard app?.session?.library.location.serverID == account, week != stored else { return }
+        NowPlayingShare.write(week)
+        for kind in Self.listeningKinds { WidgetCenter.shared.reloadTimelines(ofKind: kind) }
+    }
+
+    private nonisolated static func showsListeningTime() async -> Bool {
+        await withCheckedContinuation { continuation in
+            WidgetCenter.shared.getCurrentConfigurations { result in
+                let widgets = (try? result.get()) ?? []
+                continuation.resume(returning: widgets.contains { listeningKinds.contains($0.kind) })
+            }
+        }
+    }
+
+    private nonisolated static let listeningKinds = [NowPlayingShare.Kind.listeningWeek, NowPlayingShare.Kind.listeningToday]
+    private static let weekInterval: TimeInterval = 15 * 60
 
     private func pruneCovers() {
         guard shelfBuilds == 0 else { return }

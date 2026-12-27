@@ -262,6 +262,8 @@ struct MainTabView: View {
             }
         case .mostPlayed:
             showInLibrary(.smartList(.mostPlayed))
+        case .statistics:
+            showInLibrary(.statistics)
         case .album(let id):
             showInLibrary(.album(id))
         }

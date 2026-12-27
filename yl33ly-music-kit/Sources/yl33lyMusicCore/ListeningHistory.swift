@@ -17,6 +17,7 @@ public final class ListeningHistory {
     private static let log = Logger(subsystem: AppProfile.bundleID, category: "ListeningHistory")
     private static let lateArrivals: TimeInterval = 30 * 24 * 60 * 60
     private static let refreshInterval: TimeInterval = 60
+    private static let comparedDays = 13
 
     public private(set) var status = Status.idle
     public private(set) var stats = ListeningStats()
@@ -70,6 +71,14 @@ public final class ListeningHistory {
             Self.log.error("Play history not loaded: \(String(describing: error), privacy: .private)")
             if records.isEmpty { status = .failed(error.localizedDescription) }
         }
+    }
+
+    public func week() async throws -> ListeningStats {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        let start = calendar.date(byAdding: .day, value: -Self.comparedDays, to: today)
+        let records = try await client.playHistory(since: start)
+        return await Self.summary(of: records, tracks: content.tracks, period: .week)
     }
 
     private func summarize() async {
