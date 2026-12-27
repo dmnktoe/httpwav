@@ -44,6 +44,8 @@ public struct GenreArtworkView: View {
 public struct GenreTileView: View {
     let genre: GenreTile
 
+    @Environment(\.colorScheme) private var colorScheme
+
     public init(genre: GenreTile) {
         self.genre = genre
     }
@@ -71,8 +73,8 @@ public struct GenreTileView: View {
     private var title: some View {
         Text(genre.name)
             .font(Self.titleFont)
-            .foregroundStyle(.white)
-            .shadow(color: .black.opacity(Self.titleShade), radius: Self.titleShadeRadius)
+            .foregroundStyle(.primary)
+            .shadow(color: colorScheme == .dark ? .black.opacity(Self.titleShade) : .white, radius: Self.titleShadeRadius)
             .lineLimit(2)
             .minimumScaleFactor(Self.titleMinimumScale)
             .padding(.horizontal, Spacing.l)
