@@ -4,7 +4,7 @@ import LibraryStore
 import NowPlayingShare
 import yl33lyMusicCore
 
-nonisolated struct ShuffleFavoritesShortcut: AudioPlaybackIntent {
+struct ShuffleFavoritesShortcut: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Shuffle Favorites"
 
     @MainActor
@@ -15,7 +15,7 @@ nonisolated struct ShuffleFavoritesShortcut: AudioPlaybackIntent {
     }
 }
 
-nonisolated struct PlayCurrentMixShortcut: AudioPlaybackIntent {
+struct PlayCurrentMixShortcut: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Play the Mix for Now"
 
     @MainActor
@@ -27,7 +27,7 @@ nonisolated struct PlayCurrentMixShortcut: AudioPlaybackIntent {
     }
 }
 
-nonisolated struct ContinueListeningShortcut: AudioPlaybackIntent {
+struct ContinueListeningShortcut: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Continue Listening"
 
     @MainActor
@@ -39,7 +39,7 @@ nonisolated struct ContinueListeningShortcut: AudioPlaybackIntent {
     }
 }
 
-nonisolated struct PlayPauseShortcut: AudioPlaybackIntent {
+struct PlayPauseShortcut: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Play or Pause"
 
     @MainActor
@@ -50,7 +50,7 @@ nonisolated struct PlayPauseShortcut: AudioPlaybackIntent {
     }
 }
 
-nonisolated struct NextSongShortcut: AudioPlaybackIntent {
+struct NextSongShortcut: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Next Song"
 
     @MainActor
@@ -61,7 +61,7 @@ nonisolated struct NextSongShortcut: AudioPlaybackIntent {
     }
 }
 
-nonisolated struct PlayAlbumShortcut: AudioPlaybackIntent {
+struct PlayAlbumShortcut: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Play Album"
 
     @Parameter(title: "Album")
@@ -75,7 +75,7 @@ nonisolated struct PlayAlbumShortcut: AudioPlaybackIntent {
     }
 }
 
-nonisolated struct PlayArtistShortcut: AudioPlaybackIntent {
+struct PlayArtistShortcut: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Shuffle Artist"
 
     @Parameter(title: "Artist")
@@ -91,7 +91,7 @@ nonisolated struct PlayArtistShortcut: AudioPlaybackIntent {
     }
 }
 
-nonisolated struct PlayPlaylistShortcut: AudioPlaybackIntent {
+struct PlayPlaylistShortcut: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Play Playlist"
 
     @Parameter(title: "Playlist")
@@ -113,7 +113,7 @@ private enum ShortcutPlayback {
     }
 }
 
-nonisolated struct MusicShortcuts: AppShortcutsProvider {
+struct MusicShortcuts: AppShortcutsProvider {
     static let shortcutTileColor: ShortcutTileColor = .blue
 
     static var appShortcuts: [AppShortcut] {

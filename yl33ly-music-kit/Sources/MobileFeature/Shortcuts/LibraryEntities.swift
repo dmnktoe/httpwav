@@ -9,7 +9,7 @@ private nonisolated enum Suggestions {
 
 // MARK: - Album
 
-nonisolated struct AlbumEntity: AppEntity {
+struct AlbumEntity: AppEntity {
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Album"
     static let defaultQuery = AlbumQuery()
 
@@ -28,7 +28,7 @@ nonisolated struct AlbumEntity: AppEntity {
     }
 }
 
-nonisolated struct AlbumQuery: EntityStringQuery {
+struct AlbumQuery: EntityStringQuery {
     @MainActor
     func entities(for identifiers: [String]) async throws -> [AlbumEntity] {
         let wanted = Set(identifiers)
@@ -52,7 +52,7 @@ nonisolated struct AlbumQuery: EntityStringQuery {
 
 // MARK: - Artist
 
-nonisolated struct ArtistEntity: AppEntity {
+struct ArtistEntity: AppEntity {
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Artist"
     static let defaultQuery = ArtistQuery()
 
@@ -64,7 +64,7 @@ nonisolated struct ArtistEntity: AppEntity {
     }
 }
 
-nonisolated struct ArtistQuery: EntityStringQuery {
+struct ArtistQuery: EntityStringQuery {
     @MainActor
     func entities(for identifiers: [String]) async throws -> [ArtistEntity] {
         let albums = try await ShortcutLibrary.session().content.albums
@@ -95,7 +95,7 @@ nonisolated struct ArtistQuery: EntityStringQuery {
 
 // MARK: - Playlist
 
-nonisolated struct PlaylistEntity: AppEntity {
+struct PlaylistEntity: AppEntity {
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Playlist"
     static let defaultQuery = PlaylistQuery()
 
@@ -107,7 +107,7 @@ nonisolated struct PlaylistEntity: AppEntity {
     }
 }
 
-nonisolated struct PlaylistQuery: EntityStringQuery {
+struct PlaylistQuery: EntityStringQuery {
     @MainActor
     func entities(for identifiers: [String]) async throws -> [PlaylistEntity] {
         let wanted = Set(identifiers)
