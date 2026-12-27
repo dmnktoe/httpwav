@@ -4,7 +4,7 @@
     "“Cover” shows a large cover behind the title of playlists, albums and genres and colours the Play button to match. “Off” hides the header above playlists and genres; albums keep theirs." : {
 
     },
-    "“Cover” shows a large cover behind the title of playlists and genres." : {
+    "“Cover” shows a large picture behind the names of genres." : {
 
     },
     "%@ album covers couldn’t be downloaded." : {

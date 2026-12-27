@@ -31,6 +31,7 @@ public enum CoverMetric {
     public static let tileMaximum: CGFloat = 220
     public static let shelf: CGFloat = 140
     public static let portrait: CGFloat = 180
+    public static let header: CGFloat = 240
     public static let heroMaximum: CGFloat = 340
 }
 

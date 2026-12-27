@@ -8,7 +8,7 @@ struct AppearanceScreen: View {
     @AppStorage(SettingsKey.mobileAppearance) private var appearance = Appearance.system
     @AppStorage(SettingsKey.mobileStillArtwork) private var holdsArtworkStill = false
 
-    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var showsHeaderCovers = true
+    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var showsGenreCovers = true
     @AppStorage(SettingsKey.showsPodium, store: AppProfile.defaults) private var showsPodium = false
     @AppStorage(SettingsKey.showsFavoriteFilters, store: AppProfile.defaults) private var showsFavoriteFilters = true
 
@@ -23,7 +23,7 @@ struct AppearanceScreen: View {
 
     private var headerSection: some View {
         Section {
-            Picker("Style", selection: $showsHeaderCovers) {
+            Picker("Genres", selection: $showsGenreCovers) {
                 Text("Cover").tag(true)
                 Text("Plain").tag(false)
             }
@@ -32,7 +32,7 @@ struct AppearanceScreen: View {
         } header: {
             Text("Headers")
         } footer: {
-            Text("“Cover” shows a large cover behind the title of playlists and genres.")
+            Text("“Cover” shows a large picture behind the names of genres.")
         }
     }
 
