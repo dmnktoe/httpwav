@@ -27,6 +27,7 @@ struct FavoritesView: View {
                 PlaylistHeader(
                     title: SmartList.favorites.title, trackIDs: ids, session: session
                 )
+                    .environment(\.playButtonTint, .neutral)
                     .collapsible(isShown: showsHeader, height: HeaderMetrics.height)
             }
             NumberedTrackList(trackIDs: ids, session: session, sort: $sort, editing: nil) {

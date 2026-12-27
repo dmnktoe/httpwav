@@ -102,6 +102,7 @@ struct FavoritesScreen: View {
             trackIDs: shown.map(\.id), session: session,
             bottomInset: offersFilters ? Spacing.s : Spacing.l
         )
+        .environment(\.playButtonTint, .neutral)
     }
 }
 #endif
