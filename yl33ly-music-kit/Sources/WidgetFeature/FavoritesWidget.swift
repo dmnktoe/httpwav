@@ -47,10 +47,10 @@ struct FavoritesWidgetView: View {
             AccessoryWidgetBackground()
             VStack(spacing: 0) {
                 Image(systemName: "heart.fill")
-                    .font(.title3)
+                    .font(.body)
                     .widgetAccentable()
                 Text(favorites?.count ?? 0, format: .number.notation(.compactName))
-                    .font(.headline.weight(.bold).monospacedDigit())
+                    .font(.title3.weight(.bold).monospacedDigit())
                     .lineLimit(1)
                     .minimumScaleFactor(Self.countScale)
             }

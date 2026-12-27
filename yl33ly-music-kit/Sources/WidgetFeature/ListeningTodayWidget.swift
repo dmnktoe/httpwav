@@ -26,6 +26,8 @@ struct ListeningTodayWidgetView: View {
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
             ZStack {
+                AccessoryWidgetBackground()
+                    .clipShape(.circle)
                 ring
                 center
                     .padding(side * Self.centerInset)
@@ -77,9 +79,9 @@ struct ListeningTodayWidgetView: View {
     }
 
     private static let line: CGFloat = 5
-    private static let centerInset: CGFloat = 0.14
+    private static let centerInset: CGFloat = 0.16
     private static let trackOpacity = 0.25
-    private static let figureSize: CGFloat = 22
+    private static let figureSize: CGFloat = 19
     private static let figureTracking: CGFloat = -0.5
     private static let labelSize: CGFloat = 10
     private static let textScale: CGFloat = 0.6
