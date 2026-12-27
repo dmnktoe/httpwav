@@ -5,8 +5,8 @@ build="$PWD/build/screenshots"
 raw="$build/raw"
 app="$PWD/build/Build/Products/Debug/yl33ly Music.app"
 suite="dev.yl33ly.Music.screenshots"
-width=1504
-height=854
+width=1600
+height=912
 sidebar=320
 mkdir -p "$raw"
 

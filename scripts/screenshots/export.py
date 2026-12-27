@@ -3,9 +3,10 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageStat
 
-MAC_CANVAS = (3200, 1900)
-MAC_CORNER = (95, 59)
+MAC_CANVAS = (3392, 2014)
+MAC_CORNER = (96, 62)
 MAC_PICTURE = (2400, 1425)
+MAC_WEB_PICTURE = (3200, 1900)
 SIZES = {"ios": (540, 1174), "ipad": (1600, 1200), "watch": (416, 496)}
 DUO_HEIGHT = 1002
 ICON_SIZE = (512, 512)
@@ -52,6 +53,7 @@ def export_picture(source, docs):
     if kind == "mac":
         image = on_mac_canvas(image)
         save(scaled(image, MAC_PICTURE), docs, name)
+        image = scaled(image, MAC_WEB_PICTURE)
     else:
         if kind == "ipad" and image.height > image.width:
             image = image.transpose(Image.Transpose.ROTATE_90)
