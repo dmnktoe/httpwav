@@ -14,6 +14,7 @@ public struct MobileScene: Scene {
             UIImpactFeedbackGenerator(style: adding ? .medium : .light).impactOccurred()
         }
         WidgetCommands.install(app: app)
+        BackgroundDownloads.app = app
         WatchBridge.shared.start(app: app)
         RemoteControl.shared.start(app: app)
         PlaybackInterruptions.shared.start { [app] in app.session?.playback }

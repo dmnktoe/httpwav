@@ -44,7 +44,12 @@ public final class DownloadsModel {
         library: Library, client: SubsonicClient, content: LibraryContent, smartPlaylists: SmartPlaylists,
         defaults: UserDefaults = AppProfile.defaults, notices: NoticeCenter = NoticeCenter()
     ) {
-        store = DownloadStore(client: client, location: library.location)
+        #if os(iOS)
+        let transfers: (any SongTransfers)? = BackgroundTransfers.shared(for: library.location)
+        #else
+        let transfers: (any SongTransfers)? = nil
+        #endif
+        store = DownloadStore(client: client, location: library.location, transfers: transfers)
         self.notices = notices
         self.library = library
         self.content = content
@@ -65,6 +70,7 @@ public final class DownloadsModel {
         tasks.append(Task { [weak self] in
             for await update in updates { self?.apply(update) }
         })
+        send { await $0.resume() }
     }
 
     public func shutdown() async {
@@ -308,7 +314,11 @@ public final class DownloadsModel {
             }
             guard !Task.isCancelled else { return }
             isWaitingForWiFi = false
-            let requests = waiting
+            let requests = waiting.map { request in
+                var request = request
+                request.allowsCellular = allowsCellular
+                return request
+            }
             waiting = []
             waitingTask = nil
             send { await $0.enqueue(requests) }
