@@ -2,6 +2,7 @@
 import LibraryStore
 import yl33lyMusicCore
 import NowPlayingShare
+import SwiftData
 
 enum WidgetCommands {
     static func install(app: AppModel) {
@@ -40,14 +41,32 @@ enum WidgetCommands {
             } else {
                 playback.play(trackIDs: [songID])
             }
+        case .playMix(let playlistID):
+            let trackIDs = trackIDs(ofPlaylist: playlistID, session: session)
+            if !trackIDs.isEmpty { playback.playInOrder(trackIDs) }
+        case .shuffleFavorites:
+            let favorites = BuiltInSmartListRules.favorites(in: session.content.tracks)
+            if !favorites.isEmpty { playback.playShuffled(favorites) }
+        case .continueListening(let albumID):
+            if playback.track == nil { await waitForRestoredQueue(playback) }
+            playback.continueListening(to: albumID)
         }
+    }
+
+    private static func trackIDs(ofPlaylist id: String, session: AppModel.Session) -> [String] {
+        var trackIDs = session.playlists.tracks(of: id)
+        if trackIDs.isEmpty {
+            let stored = FetchDescriptor<LibraryPlaylist>(predicate: #Predicate { $0.id == id })
+            trackIDs = (try? session.library.container.mainContext.fetch(stored))?.first?.trackIDs ?? []
+        }
+        return session.content.rows(for: trackIDs).map(\.id)
     }
 
     private static func handle(_ command: PlaybackRemoteCommand, radio: RadioPlayer) -> Bool {
         switch command {
         case .togglePlayPause: radio.togglePlayPause()
         case .next: radio.playAdjacentStation(by: 1)
-        case .playAlbum, .playSong: return false
+        case .playAlbum, .playSong, .playMix, .shuffleFavorites, .continueListening: return false
         }
         return true
     }

@@ -38,7 +38,7 @@ The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widge
 | `yl33lyMusicCore` | app state both apps share: `AppModel`, `LibraryContent`, `Playback`, `PlaylistsModel`, smart lists, navigation values, Now Playing | everything above except `DesignSystem` |
 | `WatchLink` | what the iPhone and the watch exchange: snapshots, requests, replies and their wire format | `NowPlayingShare` |
 | `RemoteLink` | what the Mac and the iPhone exchange in the local network: player state, commands, replies, their wire format, discovery and the encrypted connection | – |
-| `WidgetFeature` | the Now Playing, Most Played and listening time widgets, and the watch complications | `Tokens`, `NowPlayingShare` |
+| `WidgetFeature` | the Now Playing, Most Played, Mix, Favorites, Continue Listening and listening time widgets, and the watch complications | `Tokens`, `NowPlayingShare` |
 | `WatchFeature` | the watch app's screens, its connection to the iPhone, cover cache, publishing to the complications | `Tokens`, `NowPlayingShare`, `WatchLink` |
 | `MacFeature` | the Mac app's windows, menus, views, app delegate, Sparkle, answering the iPhone remote | everything above except `NowPlayingShare`, `WatchLink`, `WidgetFeature` and `WatchFeature` |
 | `MobileFeature` | the iPhone and iPad screens, audio-session handling, publishing to the widgets, answering the watch, controlling a Mac | everything above except the other features |

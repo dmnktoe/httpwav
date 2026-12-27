@@ -188,6 +188,13 @@ struct ServerMixTests {
         #expect(MixShelf.timeSlot(at: try date(hour: hour)) == slot)
     }
 
+    @Test("Every slot hour starts a new time slot")
+    func slotHours() throws {
+        for hour in MixShelf.slotHours {
+            #expect(MixShelf.timeSlot(at: try date(hour: hour)) != MixShelf.timeSlot(at: try date(hour: hour - 1)))
+        }
+    }
+
     @Test("Freshness counts calendar days")
     func freshness() throws {
         let mix = try #require(ServerMix(comment: comment("onrepeat", "onrepeat")))

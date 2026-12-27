@@ -77,6 +77,9 @@
         }
       }
     },
+    "%lld songs" : {
+
+    },
     "A ring that closes once you listened as long as on a usual day." : {
 
     },
@@ -168,6 +171,9 @@
         }
       }
     },
+    "Favorites" : {
+
+    },
     "How long you listened in the last seven days, day by day." : {
 
     },
@@ -201,6 +207,15 @@
           }
         }
       }
+    },
+    "Mix" : {
+
+    },
+    "Mix Title" : {
+
+    },
+    "Mixes from your server appear here." : {
+
     },
     "Most Played" : {
       "localizations" : {
@@ -337,6 +352,9 @@
         }
       }
     },
+    "Pick up the albums you played last where you stopped." : {
+
+    },
     "Play" : {
       "localizations" : {
         "de" : {
@@ -381,6 +399,9 @@
         }
       }
     },
+    "Shuffle" : {
+
+    },
     "Song Title" : {
       "localizations" : {
         "de" : {
@@ -403,6 +424,9 @@
         }
       }
     },
+    "Songs you mark with the heart appear here." : {
+
+    },
     "Songs you play often appear here." : {
       "localizations" : {
         "de" : {
@@ -424,6 +448,9 @@
           }
         }
       }
+    },
+    "The mix that fits the time of day. Tap play to start it." : {
+
     },
     "The song yl33ly Music is playing on your iPhone." : {
       "localizations" : {
@@ -491,7 +518,22 @@
         }
       }
     },
+    "This Afternoon" : {
+
+    },
+    "This Evening" : {
+
+    },
+    "This Morning" : {
+
+    },
     "today" : {
+
+    },
+    "Tonight" : {
+
+    },
+    "Your favorite songs, shuffled with one tap." : {
 
     }
   },

@@ -1,5 +1,6 @@
 #if os(iOS)
 import CoreGraphics
+import DesignSystem
 import Foundation
 import LibraryStore
 import NavidromeKit
@@ -42,13 +43,19 @@ final class NowPlayingWidgetPublisher {
         }
     }
 
+    private struct ShelfInputs: Equatable {
+        var revision: Int
+        var resumeAlbumID: String?
+        var playlists: [PlaylistsModel.Summary]
+    }
+
     private struct Observed {
         var track: TrackRow?
         var station: Station?
         var isPlaying: Bool
         var covers: CoverArtCache?
         var content: LibraryContent?
-        var revision: Int?
+        var shelfInputs: ShelfInputs?
 
         var artworkSource: ArtworkSource? {
             if let station { return .station(station.id, station.image) }
@@ -65,7 +72,7 @@ final class NowPlayingWidgetPublisher {
     private var requested: String?
     private var tints: [String: WidgetTint] = [:]
     private var shelf: WidgetShelf?
-    private var shelfRevision: Int?
+    private var shelfInputs: ShelfInputs?
     private var shelfTask: Task<Void, Never>?
     private var shelfBuilds = 0
     private var observed: Observed?
@@ -113,7 +120,12 @@ final class NowPlayingWidgetPublisher {
                 isPlaying: playback?.isPlaying ?? false,
                 covers: session?.covers,
                 content: session?.content,
-                revision: session?.content.isLoaded == true ? session?.content.revision : nil
+                shelfInputs: session.flatMap {
+                    guard $0.content.isLoaded else { return nil }
+                    return ShelfInputs(
+                        revision: $0.content.revision, resumeAlbumID: $0.playback.resumeAlbumID, playlists: $0.playlists.all
+                    )
+                }
             )
         } onChange: { [weak self] in
             guard let self else { return }
@@ -122,8 +134,8 @@ final class NowPlayingWidgetPublisher {
         self.observed = observed
         updateArtwork(from: observed.artworkSource, covers: observed.covers)
         publishNowPlaying()
-        if observed.revision != shelfRevision {
-            shelfRevision = observed.revision
+        if observed.shelfInputs != shelfInputs {
+            shelfInputs = observed.shelfInputs
             scheduleShelf(content: observed.content, covers: observed.covers)
             scheduleWeek()
         }
@@ -235,12 +247,19 @@ final class NowPlayingWidgetPublisher {
         let tracks = content.tracks
         let albums = content.albums
         let historyStart = content.historyStart
+        let resumePoint = app?.session?.playback.resumePoint
+        let playlists = shelfInputs?.playlists ?? []
         shelfTask = Task {
             try? await Task.sleep(for: Self.shelfDelay)
             guard !Task.isCancelled else { return }
             shelfBuilds += 1
-            let picked = await Self.pick(tracks: tracks, albums: albums, since: historyStart)
-            let new = await buildShelf(albums: picked.albums, tracks: picked.tracks, covers: covers)
+            let picked = await Self.pick(tracks: tracks, albums: albums, since: historyStart, resuming: resumePoint)
+            var new = await buildShelf(albums: picked.albums, tracks: picked.tracks, covers: covers)
+            new.favorites = WidgetFavorites(
+                count: picked.favorites.count, latest: picked.favorites.first?.title,
+                covers: await wall(of: picked.favorites, covers: covers)
+            )
+            new.mixes = await buildMixes(from: playlists, content: content, covers: covers)
             shelfBuilds -= 1
             guard !Task.isCancelled else { return }
             let hasChanged = new != shelf
@@ -268,6 +287,37 @@ final class NowPlayingWidgetPublisher {
         return WidgetShelf(recentlyPlayed: recentlyPlayed, mostPlayed: mostPlayed)
     }
 
+    private func buildMixes(
+        from playlists: [PlaylistsModel.Summary], content: LibraryContent, covers: CoverArtCache
+    ) async -> [WidgetMix] {
+        if playlists.isEmpty, UIApplication.shared.applicationState == .background {
+            return (shelf ?? NowPlayingShare.readShelf())?.mixes ?? []
+        }
+        var mixes: [WidgetMix] = []
+        for hour in MixShelf.slotHours {
+            guard let date = Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: Date()),
+                  let entry = MixShelf.featured(playlists, at: date), let mix = entry.playlist.mix else { continue }
+            let rows = content.rows(for: entry.playlist.trackIDs)
+            let tint = mix.tint.vivid
+            mixes.append(
+                WidgetMix(
+                    startHour: hour, id: entry.id, title: entry.title, systemImage: mix.systemImage, count: rows.count,
+                    tint: WidgetTint(red: tint.red, green: tint.green, blue: tint.blue),
+                    covers: await wall(of: rows, covers: covers)
+                )
+            )
+        }
+        return mixes
+    }
+
+    private func wall(of tracks: [TrackRow], covers: CoverArtCache) async -> [String] {
+        var keys: [String] = []
+        for coverArt in PlaylistArtwork.coverIDs(of: tracks, limit: WidgetShelf.coverWall) {
+            if let key = await thumbnail(for: coverArt, size: .thumbnail, covers: covers) { keys.append(key) }
+        }
+        return keys
+    }
+
     private func thumbnail(for coverArt: String?, size: WidgetCoverSize, covers: CoverArtCache) async -> String? {
         guard let coverArt else { return nil }
         let key = NowPlayingShare.coverKey(id: coverArt, size: size)
@@ -281,20 +331,17 @@ final class NowPlayingWidgetPublisher {
 
     @concurrent
     private nonisolated static func pick(
-        tracks: [TrackRow], albums: [AlbumRow], since start: Date?
-    ) async -> (albums: [AlbumRow], tracks: [TrackRow]) {
-        let albumsByID = Dictionary(albums.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        var seen = Set<String>()
-        var recent: [AlbumRow] = []
-        let played = tracks.filter { ($0.lastPlayed ?? .distantPast) > start ?? .distantPast }.sorted { ($0.lastPlayed ?? .distantPast) > ($1.lastPlayed ?? .distantPast) }
-        for track in played {
-            guard let id = track.albumID, seen.insert(id).inserted, let album = albumsByID[id] else { continue }
-            recent.append(album)
-            if recent.count == WidgetShelf.recentlyPlayedLimit { break }
-        }
+        tracks: [TrackRow], albums: [AlbumRow], since start: Date?, resuming point: ResumePoint?
+    ) async -> (albums: [AlbumRow], tracks: [TrackRow], favorites: [TrackRow]) {
+        let recent = HomeShelves.latestAlbums(
+            tracks: tracks, albums: albums, since: start, resuming: point, limit: WidgetShelf.recentlyPlayedLimit
+        )
         let topIDs = BuiltInSmartListRules.mostPlayed(in: tracks).prefix(WidgetShelf.mostPlayedLimit)
         let tracksByID = Dictionary(tracks.filter { topIDs.contains($0.id) }.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        return (recent, topIDs.compactMap { tracksByID[$0] })
+        let favorites = tracks.filter(\.isStarred).sorted {
+            ($0.dateStarred ?? .distantPast, $0.id) > ($1.dateStarred ?? .distantPast, $1.id)
+        }
+        return (recent, topIDs.compactMap { tracksByID[$0] }, favorites)
     }
 
     // MARK: - Listening Time
@@ -353,6 +400,8 @@ final class NowPlayingWidgetPublisher {
         }
         if let shelf {
             keep.formUnion((shelf.recentlyPlayed + shelf.mostPlayed).compactMap(\.cover))
+            keep.formUnion(shelf.favorites?.covers ?? [])
+            keep.formUnion((shelf.mixes ?? []).flatMap(\.covers))
         }
         guard shelf != nil else { return }
         NowPlayingShare.pruneCovers(keeping: keep)
