@@ -134,7 +134,9 @@ private struct HeaderButtonPointer: ViewModifier {
     @Environment(\.isEnabled) private var isEnabled
 
     func body(content: Content) -> some View {
-        content.pointerStyle(isEnabled ? .link : .default)
+        content
+            .hoverFade(in: .capsule)
+            .pointerStyle(isEnabled ? .link : .default)
     }
 }
 #endif

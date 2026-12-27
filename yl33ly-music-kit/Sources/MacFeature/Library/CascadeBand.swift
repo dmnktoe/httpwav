@@ -186,6 +186,7 @@ struct BandControlLabel<Content: View>: View {
             .frame(width: CoverPlayButton.large, height: CoverPlayButton.large)
             .contentShape(.circle)
             .glassEffect(.regular.interactive(), in: .circle)
+            .hoverFade(in: .circle)
     }
 
     private var glyph: CGFloat { 18 }
