@@ -14,7 +14,7 @@ struct DisplayOptions: ViewModifier {
     @AppStorage(SettingsKey.mobileTileTitles) private var showsTileTitles = true
     @AppStorage(SettingsKey.mobileAppearance) private var appearance = Appearance.system
     @AppStorage(SettingsKey.mobileCompactHeaders) private var usesCompactHeaders = false
-    @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.cover
+    @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.neutral
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     func body(content: Content) -> some View {

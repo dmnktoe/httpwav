@@ -17,5 +17,5 @@ public enum PlayButtonTint: String, CaseIterable, Sendable {
 }
 
 extension EnvironmentValues {
-    @Entry public var playButtonTint = PlayButtonTint.automatic
+    @Entry public var playButtonTint = PlayButtonTint.neutral
 }
