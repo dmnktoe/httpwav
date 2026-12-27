@@ -31,10 +31,14 @@ public actor ScrobbleBacklog {
 
     @discardableResult
     public func submit(trackID: String, playedAt: Date, using client: SubsonicClient) async -> Bool {
+        add(trackID: trackID, playedAt: playedAt)
+        return await flush(using: client)
+    }
+
+    public func add(trackID: String, playedAt: Date) {
         entries.append(Entry(trackID: trackID, playedAt: playedAt))
         if entries.count > Self.capacity { entries.removeFirst(entries.count - Self.capacity) }
         save()
-        return await flush(using: client)
     }
 
     @discardableResult

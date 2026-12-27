@@ -12,6 +12,8 @@ final class WatchLocalPlayer {
     private(set) var collection: WatchCollection?
 
     @ObservationIgnored var onChange: () -> Void = {}
+    @ObservationIgnored var onPlay: (String, Date) -> Void = { _, _ in }
+    @ObservationIgnored private var listen: WatchListen?
     @ObservationIgnored private var order: WatchPlayOrder?
     @ObservationIgnored private var file: (String) -> URL = { URL(filePath: $0) }
     @ObservationIgnored private var audio: AVAudioPlayer?
@@ -71,6 +73,8 @@ final class WatchLocalPlayer {
 
     func stop() {
         guard order != nil else { return }
+        count(isPlaying: false)
+        listen = nil
         start?.cancel()
         audio?.stop()
         audio = nil
@@ -109,6 +113,8 @@ final class WatchLocalPlayer {
 
     private func load(plays: Bool) {
         guard var order else { return }
+        count(isPlaying: false)
+        listen = nil
         start?.cancel()
         audio?.stop()
         audio = nil
@@ -128,7 +134,14 @@ final class WatchLocalPlayer {
             stop()
             return
         }
+        let track = order.current.track
+        listen = WatchListen(trackID: track.id, duration: TimeInterval(track.duration))
         if plays { startAudio() } else { report(.paused) }
+    }
+
+    private func count(isPlaying: Bool) {
+        guard let trackID = listen?.trackID, let date = listen?.update(isPlaying: isPlaying, at: Date()) else { return }
+        onPlay(trackID, date)
     }
 
     private func startAudio() {
@@ -167,6 +180,7 @@ final class WatchLocalPlayer {
         let track = order.current.track
         let status = status ?? player.status
         let duration = audio?.duration ?? 0
+        count(isPlaying: status == .playing)
         player = WatchPlayer(
             item: WatchNowPlaying(
                 id: track.id, title: track.title, subtitle: track.artist,

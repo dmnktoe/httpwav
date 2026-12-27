@@ -80,6 +80,18 @@ struct ScrobbleBacklogTests {
         #expect(await backlog.pending.isEmpty)
     }
 
+    @Test("A play added without a connection goes out before the next one")
+    func sendsAddedPlay() async {
+        let (backlog, server, client, root) = backlog([])
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        await backlog.add(trackID: "watch", playedAt: first)
+        #expect(server.received.isEmpty)
+        #expect(await backlog.pending.map(\.trackID) == ["watch"])
+        #expect(await backlog.submit(trackID: "t2", playedAt: first.addingTimeInterval(300), using: client))
+        #expect(server.received == ["watch", "t2"])
+    }
+
     @Test("A play of a song the server no longer has is dropped and the rest goes out")
     func dropsRejectedPlay() async {
         let (backlog, server, client, root) = backlog([.status(503), .rejected(code: 70)])

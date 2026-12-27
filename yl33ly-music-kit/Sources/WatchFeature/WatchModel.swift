@@ -54,6 +54,7 @@ public final class WatchModel {
         guard !isStarted else { return }
         isStarted = true
         local.onChange = { [weak self] in self?.localPlayerChanged() }
+        local.onPlay = { [weak self] in self?.songs.reportPlay(trackID: $0, at: $1) }
         if let data = defaults.data(forKey: Self.snapshotKey), let stored = WatchWire.decode(WatchSnapshot.self, from: data) {
             snapshot = stored
             songs.open(stored.account)

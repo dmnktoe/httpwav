@@ -45,6 +45,11 @@ final class WatchSongs {
         saveAndRequest()
     }
 
+    func reportPlay(trackID: String, at date: Date) {
+        guard let serverID else { return }
+        link.report(WatchPlay(serverID: serverID, trackID: trackID, playedAt: date))
+    }
+
     func cover(of trackID: String) -> String? {
         shelf.lists.lazy.flatMap(\.tracks).first { $0.id == trackID }?.cover
     }

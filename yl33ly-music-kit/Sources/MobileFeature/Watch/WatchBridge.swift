@@ -53,7 +53,8 @@ final class WatchBridge {
         let receiver = WatchSessionReceiver(
             onChange: { [weak self] in self?.publish(force: true) },
             onRequest: { [weak self] data in await self?.answer(data) ?? WatchBridge.encoded(.failed(.unreachable)) },
-            onTransferEnd: { [weak self] in self?.songs.sendNext() }
+            onTransferEnd: { [weak self] in self?.songs.sendNext() },
+            onPlay: { [weak self] in await self?.record($0) }
         )
         self.receiver = receiver
         let session = WCSession.default
@@ -290,6 +291,16 @@ final class WatchBridge {
             return Self.encoded(.failed(.outdated))
         }
         return Self.encoded(await reply(to: request))
+    }
+
+    private func record(_ play: WatchPlay) async {
+        guard let app else { return }
+        await app.start()
+        if let session = app.session, session.library.location.serverID == play.serverID {
+            session.playback.recordPlay(trackID: play.trackID, at: play.playedAt)
+        } else if let account = app.accounts.first(where: { $0.location.serverID == play.serverID }) {
+            await ScrobbleBacklog(location: account.location).add(trackID: play.trackID, playedAt: play.playedAt)
+        }
     }
 
     private static func encoded(_ reply: WatchReply) -> Data {
