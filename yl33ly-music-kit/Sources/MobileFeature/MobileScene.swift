@@ -8,12 +8,14 @@ import UIKit
 public struct MobileScene: Scene {
     let app: AppModel
 
-    public init(app: AppModel) {
+    public init(app: AppModel, updateShortcuts: @escaping () -> Void) {
         self.app = app
+        ShortcutLibrary.didChange = updateShortcuts
         app.notices.favoriteHaptic = { adding in
             UIImpactFeedbackGenerator(style: adding ? .medium : .light).impactOccurred()
         }
         WidgetCommands.install(app: app)
+        BackgroundDownloads.app = app
         WatchBridge.shared.start(app: app)
         RemoteControl.shared.start(app: app)
         PlaybackInterruptions.shared.start { [app] in app.session?.playback }

@@ -12,5 +12,6 @@ struct yl33lyMusicWidgets: WidgetBundle {
         ContinueListeningWidget()
         ListeningWeekWidget()
         ListeningTodayWidget()
+        PlaybackControls().body
     }
 }

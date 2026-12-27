@@ -77,6 +77,10 @@ public enum NowPlayingShare {
         public static let continueListening = "ContinueListening"
         public static let listeningWeek = "ListeningWeek"
         public static let listeningToday = "ListeningToday"
+        public static let shuffleFavoritesControl = "ShuffleFavoritesControl"
+        public static let currentMixControl = "CurrentMixControl"
+        public static let continueListeningControl = "ContinueListeningControl"
+        public static let playPauseControl = "PlayPauseControl"
     }
 
     private static let snapshotKey = "nowPlaying"

@@ -6,10 +6,7 @@ extension SubsonicClient {
         to destination: URL,
         progress: @escaping @Sendable (_ received: Int64, _ expected: Int64?) -> Void = { _, _ in }
     ) async throws {
-        var request = URLRequest(url: downloadURL(songID: id))
-        request.setValue("*/*", forHTTPHeaderField: "Accept")
-        request.cachePolicy = .reloadIgnoringLocalCacheData
-
+        let request = downloadRequest(songID: id)
         do {
             if let session = transport as? URLSession {
                 try await Self.stream(request, with: session, to: destination, progress: progress)
@@ -25,6 +22,23 @@ extension SubsonicClient {
         }
     }
 
+    public func downloadRequest(songID: String) -> URLRequest {
+        var request = URLRequest(url: downloadURL(songID: songID))
+        request.setValue("*/*", forHTTPHeaderField: "Accept")
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        return request
+    }
+
+    public static func checkDownload(_ response: URLResponse?, file: URL) throws {
+        guard let http = response as? HTTPURLResponse else { throw NavidromeError.transport(.badServerResponse) }
+        guard isSubsonicResponse(http) || !(200..<300).contains(http.statusCode) else { return }
+        let handle = try FileHandle(forReadingFrom: file)
+        defer { try? handle.close() }
+        try check(http, body: try handle.read(upToCount: errorBodyLimit) ?? Data())
+    }
+
+    private static let errorBodyLimit = 64 * 1024
+
     private static func stream(
         _ request: URLRequest,
         with session: URLSession,
@@ -38,7 +52,7 @@ extension SubsonicClient {
             var body = Data()
             for try await byte in bytes {
                 body.append(byte)
-                if body.count > 64 * 1024 { break }
+                if body.count > errorBodyLimit { break }
             }
             try Self.check(http, body: body)
             throw NavidromeError.decoding(endpoint: "download", description: "Unexpected response")
