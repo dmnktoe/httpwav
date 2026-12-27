@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
   <title>httpwav, a native Navidrome client for Mac, iPhone, iPad and Apple Watch</title>
   <meta name="description" content="A native Navidrome client in the spirit of iTunes. Your own library on the device: instant, offline, gapless.">
   <meta property="og:type" content="website">
@@ -58,7 +59,7 @@
   </header>
 
   <main id="main">
-    <section class="tile tile--white hero" id="top" data-tone="light">
+    <section class="tile tile--white hero" id="top" data-tone="page">
       <div class="hero__copy">
         <p class="eyebrow" data-reveal>httpwav</p>
         <h1 data-reveal style="--i: 1">Your own music library, on the device.</h1>
@@ -70,11 +71,12 @@
         <p class="fine" data-reveal style="--i: 4"><span data-version hidden></span> Free and open source. Needs macOS 27 and a Navidrome server.</p>
       </div>
       <picture class="hero__render" data-scroll>
+        <source media="(prefers-color-scheme: dark)" srcset="media/mac-home-dark.webp">
         <img src="media/mac-home-light.webp" width="3200" height="1900" alt="The home page of httpwav on the Mac" fetchpriority="high">
       </picture>
     </section>
 
-    <section class="tile tile--parchment" id="highlights" data-tone="light">
+    <section class="tile tile--parchment" id="highlights" data-tone="page">
       <div class="wrap">
         <h2 class="headline" data-reveal>The highlights.</h2>
       </div>
@@ -82,7 +84,7 @@
         <ul class="gallery__track" data-gallery-track tabindex="0" aria-label="Highlights">
           <li class="card card--white">
             <p class="card__caption">The library lives on the device. Browsing, sorting and searching stay instant, even when the server is gone.</p>
-            <img class="card__media card__media--window" src="media/mac-home-light.webp" width="3200" height="1900" loading="lazy" alt="The home page on the Mac">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="media/mac-grid-dark.webp"><img class="card__media card__media--window" src="media/mac-home-light.webp" width="3200" height="1900" loading="lazy" alt="The library on the Mac"></picture>
           </li>
           <li class="card card--black">
             <p class="card__caption">Cover Flow, in the spirit of iTunes.</p>
@@ -91,8 +93,8 @@
           <li class="card card--white">
             <p class="card__caption">Gapless and crossfaded, through its own audio engine.</p>
             <div class="card__media card__media--phones">
-              <img src="media/ios-album-light.webp" width="540" height="1174" loading="lazy" alt="An album on the iPhone">
-              <img src="media/ios-player-light.webp" width="540" height="1174" loading="lazy" alt="The full player on the iPhone">
+              <picture><source media="(prefers-color-scheme: dark)" srcset="media/ios-album-dark.webp"><img src="media/ios-album-light.webp" width="540" height="1174" loading="lazy" alt="An album on the iPhone"></picture>
+              <picture><source media="(prefers-color-scheme: dark)" srcset="media/ios-player-dark.webp"><img src="media/ios-player-light.webp" width="540" height="1174" loading="lazy" alt="The full player on the iPhone"></picture>
             </div>
           </li>
           <li class="card card--black">
@@ -101,7 +103,7 @@
           </li>
           <li class="card card--white">
             <p class="card__caption">A full library manager, with a track table, a column browser and an album grid.</p>
-            <img class="card__media card__media--window" src="media/mac-songs-light.webp" width="3200" height="1900" loading="lazy" alt="The song list on the Mac">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="media/mac-songs-dark.webp"><img class="card__media card__media--window" src="media/mac-songs-light.webp" width="3200" height="1900" loading="lazy" alt="The song list on the Mac"></picture>
           </li>
         </ul>
         <div class="gallery__controls">
@@ -196,7 +198,7 @@
       </div>
     </section>
 
-    <section class="tile tile--parchment" id="iphone" data-tone="light">
+    <section class="tile tile--parchment" id="iphone" data-tone="page">
       <div class="wrap split">
         <h2 class="headline" data-reveal>The same library in your pocket.</h2>
         <a class="link" href="#build" data-reveal style="--i: 1">Build it from source</a>
@@ -204,33 +206,33 @@
       <div class="rail" data-rail data-scroll>
         <ul class="rail__track" data-rail-track tabindex="0" aria-label="Screens on the iPhone">
           <li class="card card--white card--phone">
-            <img src="media/ios-home-light.webp" width="540" height="1174" loading="lazy" alt="The home page on the iPhone">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="media/ios-home-dark.webp"><img src="media/ios-home-light.webp" width="540" height="1174" loading="lazy" alt="The home page on the iPhone"></picture>
             <h3>Home</h3>
             <p>Tabs and home sections you arrange yourself.</p>
           </li>
           <li class="card card--white card--phone">
-            <img src="media/ios-artist-light.webp" width="540" height="1174" loading="lazy" alt="An artist on the iPhone">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="media/ios-artist-dark.webp"><img src="media/ios-artist-light.webp" width="540" height="1174" loading="lazy" alt="An artist on the iPhone"></picture>
             <h3>Artist</h3>
             <p>A player with the artwork behind everything.</p>
           </li>
           <li class="card card--white card--phone">
-            <img src="media/ios-album-light.webp" width="540" height="1174" loading="lazy" alt="An album on the iPhone">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="media/ios-album-dark.webp"><img src="media/ios-album-light.webp" width="540" height="1174" loading="lazy" alt="An album on the iPhone"></picture>
             <h3>Album</h3>
             <p>Background audio, AirPlay and a queue you can reorder.</p>
           </li>
           <li class="card card--white card--phone">
-            <img src="media/ios-player-light.webp" width="540" height="1174" loading="lazy" alt="The full player on the iPhone">
+            <picture><source media="(prefers-color-scheme: dark)" srcset="media/ios-player-dark.webp"><img src="media/ios-player-light.webp" width="540" height="1174" loading="lazy" alt="The full player on the iPhone"></picture>
             <h3>Now Playing</h3>
             <p>The full player. Its queue is shared with the Mac.</p>
           </li>
           <li class="card card--black card--phone">
-            <img src="media/ios-home-dark.webp" width="540" height="1174" loading="lazy" alt="The home page on the iPhone in the dark appearance">
-            <h3>Home, dark</h3>
+            <picture><source media="(prefers-color-scheme: dark)" srcset="media/ios-home-light.webp"><img src="media/ios-home-dark.webp" width="540" height="1174" loading="lazy" alt="The home page on the iPhone in the other appearance"></picture>
+            <h3>Home, <span class="on-light-page">dark</span><span class="on-dark-page">light</span></h3>
             <p>Quick actions and widgets for Now Playing and Most Played on the Home Screen.</p>
           </li>
           <li class="card card--black card--phone">
-            <img src="media/ios-player-dark.webp" width="540" height="1174" loading="lazy" alt="The full player on the iPhone in the dark appearance">
-            <h3>Now Playing, dark</h3>
+            <picture><source media="(prefers-color-scheme: dark)" srcset="media/ios-player-light.webp"><img src="media/ios-player-dark.webp" width="540" height="1174" loading="lazy" alt="The full player on the iPhone in the other appearance"></picture>
+            <h3>Now Playing, <span class="on-light-page">dark</span><span class="on-dark-page">light</span></h3>
             <p>It also works as a remote for a Mac in the same network.</p>
           </li>
         </ul>
@@ -268,7 +270,7 @@
       </div>
     </section>
 
-    <section class="tile tile--white" id="library" data-tone="light">
+    <section class="tile tile--white" id="library" data-tone="page">
       <div class="wrap wrap--center">
         <p class="eyebrow" data-reveal>Library</p>
         <h2 class="headline headline--center" data-reveal style="--i: 1">It lives on the device.</h2>
@@ -291,7 +293,7 @@
       </div>
     </section>
 
-    <section class="tile bento" id="features" data-tone="light">
+    <section class="tile bento" id="features" data-tone="page">
       <div class="wrap wrap--center">
         <p class="eyebrow" data-reveal>Features</p>
         <h2 class="headline headline--center" data-reveal style="--i: 1">All of it, at a glance.</h2>
@@ -299,7 +301,9 @@
       <ul class="bento__grid">
         <li class="bento__tile bento__tile--name">
           <picture>
+            <source media="(max-width: 36rem) and (prefers-color-scheme: dark)" srcset="media/bento/name-tall-dark.webp" width="860" height="1000">
             <source media="(max-width: 36rem)" srcset="media/bento/name-tall.webp" width="860" height="1000">
+            <source media="(prefers-color-scheme: dark)" srcset="media/bento/name-dark.webp" width="1900" height="1160">
             <img src="media/bento/name.webp" width="1900" height="1160" loading="lazy" decoding="async" alt="httpwav">
           </picture>
         </li>
@@ -308,7 +312,7 @@
           <div class="bento__caption"><h3>Your listening as a sentence</h3><p>The Statistics page puts your month into words.</p></div>
         </li>
         <li class="bento__tile bento__tile--remote">
-          <div class="bento__art" aria-hidden="true"><img src="media/bento/remote.webp" width="1900" height="1073" loading="lazy" decoding="async" alt=""></div>
+          <div class="bento__art" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="media/bento/remote-dark.webp" width="1900" height="1073"><img src="media/bento/remote.webp" width="1900" height="1073" loading="lazy" decoding="async" alt=""></picture></div>
           <div class="bento__caption"><h3>Your iPhone controls the Mac</h3><p>Same network, same account: skip, set the volume, pick a song from the queue.</p></div>
         </li>
         <li class="bento__tile bento__tile--crossfade">
@@ -324,11 +328,11 @@
           <div class="bento__art" aria-hidden="true"><div class="bento__widget"><strong>Most Played</strong><ol><li><b>1</b><img src="media/bento/cover-platform-zero.webp" width="560" height="560" loading="lazy" decoding="async" alt=""><span>Arrivals<small>Night Orchard</small></span><em>212 plays</em></li><li><b>2</b><img src="media/bento/cover-swim-club.webp" width="400" height="400" loading="lazy" decoding="async" alt=""><span>Dive<small>Sunday Motel</small></span><em>186 plays</em></li><li><b>3</b><img src="media/bento/cover-letters-north.webp" width="400" height="400" loading="lazy" decoding="async" alt=""><span>Blue Enamel<small>Ines Halloway</small></span><em>171 plays</em></li><li><b>4</b><img src="media/bento/cover-snow-ferries.webp" width="400" height="400" loading="lazy" decoding="async" alt=""><span>Fog Signal<small>Pale Harbour</small></span><em>158 plays</em></li><li><b>5</b><img src="media/bento/cover-cloud-survey.webp" width="400" height="400" loading="lazy" decoding="async" alt=""><span>Cloud Survey<small>Ines Halloway</small></span><em>140 plays</em></li></ol></div></div>
         </li>
         <li class="bento__tile bento__tile--flow">
-          <div class="bento__art" aria-hidden="true"><picture><source media="(max-width: 833px)" srcset="media/bento/cover-flow-light.webp" width="1720" height="800"><img src="media/bento/cover-flow-wide.webp" width="2200" height="860" loading="lazy" decoding="async" alt=""></picture></div>
+          <div class="bento__art" aria-hidden="true"><picture><source media="(max-width: 833px) and (prefers-color-scheme: dark)" srcset="media/bento/cover-flow-dark.webp" width="1720" height="800"><source media="(max-width: 833px)" srcset="media/bento/cover-flow-light.webp" width="1720" height="800"><source media="(prefers-color-scheme: dark)" srcset="media/bento/cover-flow-wide-dark.webp" width="2200" height="860"><img src="media/bento/cover-flow-wide.webp" width="2200" height="860" loading="lazy" decoding="async" alt=""></picture></div>
           <div class="bento__caption"><h3>Cover Flow</h3><p>Flip through your albums on the Mac.</p></div>
         </li>
         <li class="bento__tile bento__tile--duo">
-          <div class="bento__art" aria-hidden="true"><img src="media/bento/duo.webp" width="1900" height="989" loading="lazy" decoding="async" alt=""></div>
+          <div class="bento__art" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="media/bento/duo-dark.webp" width="1900" height="989"><img src="media/bento/duo.webp" width="1900" height="989" loading="lazy" decoding="async" alt=""></picture></div>
           <div class="bento__caption"><h3>iPhone Duo</h3><p>The library when it is open, the player when it is closed.</p></div>
         </li>
         <li class="bento__tile bento__tile--lyrics">
@@ -351,7 +355,7 @@
       <p class="wrap fine bento__fine">The tiles are illustrations made from the app's interface and an invented demo library. The iPhone, iPad and Apple Watch apps are not part of a release yet; you can build them from source.</p>
     </section>
 
-    <section class="tile tile--parchment" id="together" data-tone="light">
+    <section class="tile tile--parchment" id="together" data-tone="page">
       <div class="wrap">
         <h2 class="headline" data-reveal>One library, every device.</h2>
         <div class="pairs" data-pairs data-scroll>
@@ -399,7 +403,7 @@
       </div>
     </section>
 
-    <section class="tile tile--white" id="build" data-tone="light">
+    <section class="tile tile--white" id="build" data-tone="page">
       <div class="wrap wrap--center">
         <p class="eyebrow" data-reveal>Open source</p>
         <h2 class="headline headline--center" data-reveal style="--i: 1">Build it yourself.</h2>
@@ -440,7 +444,7 @@ open yl33ly-music.xcodeproj</code></pre>
       </div>
     </section>
 
-    <section class="tile tile--parchment" id="tip" data-tone="light" data-tip data-tip-server="" data-tip-key="" hidden>
+    <section class="tile tile--parchment" id="tip" data-tone="page" data-tip data-tip-server="" data-tip-key="" hidden>
       <div class="wrap wrap--center">
         <p class="eyebrow" data-reveal>Support</p>
         <h2 class="headline headline--center" data-reveal style="--i: 1">Leave a tip.</h2>

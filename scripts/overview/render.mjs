@@ -8,10 +8,13 @@ const chrome = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/M
 const docs = fileURLToPath(new URL("../../docs/", import.meta.url));
 const pictures = [
   { file: "media/bento/name.webp", page: "name.html", theme: "light", width: 950, height: 580 },
+  { file: "media/bento/name-dark.webp", page: "name.html", theme: "dark", width: 950, height: 580 },
   { file: "media/bento/name-tall.webp", page: "name.html", theme: "light", width: 430, height: 500 },
+  { file: "media/bento/name-tall-dark.webp", page: "name.html", theme: "dark", width: 430, height: 500 },
   { file: "media/bento/name-wide-light.webp", page: "name.html", theme: "light", width: 496, height: 223 },
   { file: "media/bento/name-wide-dark.webp", page: "name.html", theme: "dark", width: 496, height: 223 },
   { file: "media/bento/cover-flow-wide.webp", page: "cover-flow.html", theme: "light", width: 1100, height: 430 },
+  { file: "media/bento/cover-flow-wide-dark.webp", page: "cover-flow.html", theme: "dark", width: 1100, height: 430 },
   { file: "media/bento/cover-flow-light.webp", page: "cover-flow.html", theme: "light", width: 860, height: 400 },
   { file: "media/bento/cover-flow-dark.webp", page: "cover-flow.html", theme: "dark", width: 860, height: 400 },
   { file: "overview-light.webp", page: "overview.html", theme: "light", width: 1256, height: 694 },
