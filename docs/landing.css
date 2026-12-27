@@ -1593,6 +1593,25 @@ picture source {
   line-height: 1.9;
 }
 
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-l);
+  width: 100%;
+  font-weight: 600;
+}
+
+.progress[hidden] {
+  display: none;
+}
+
+.progress__bar {
+  flex: 1;
+  height: var(--spacing-s);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--control) var(--value), var(--track) 0);
+}
+
 .schemes,
 .modules {
   display: grid;

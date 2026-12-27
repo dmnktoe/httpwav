@@ -399,7 +399,8 @@ async function showTranslationProgress() {
     const { value } = await response.json();
     if (!/^\d{1,3}%$/.test(value)) return;
     const translated = document.querySelector("[data-translated]");
-    translated.textContent = ` (${value} translated)`;
+    translated.style.setProperty("--value", value);
+    translated.querySelector("[data-translated-value]").textContent = `${value} translated`;
     translated.hidden = false;
   } catch {
     return;
