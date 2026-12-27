@@ -3939,6 +3939,7 @@
         }
       }
     },
+    "httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing." : {},
     "httpwav on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect." : {
       "localizations" : {
         "de" : {
@@ -20065,6 +20066,7 @@
         }
       }
     },
+    "Your tip is waiting for approval." : {},
     "Your music on the server, by file format." : {
       "localizations" : {
         "de" : {
