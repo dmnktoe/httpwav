@@ -41,7 +41,9 @@ struct ContinueListeningWidgetView: View {
         if let album = albums.first {
             Button(intent: ContinueListeningIntent(albumID: album.id)) {
                 HStack(spacing: Spacing.s) {
-                    AccessoryCard(eyebrow: title, title: album.title, detail: album.subtitle, systemImage: "play.fill")
+                    AccessoryCard(
+                        eyebrow: title, title: album.title, detail: album.subtitle, systemImage: "play.fill", showsMark: false
+                    )
                     WidgetCover(key: album.cover, cornerRadius: Radius.thumbnail)
                         .frame(width: Self.accessoryCover)
                 }

@@ -49,17 +49,26 @@ struct CollectionCard<PlayIntent: AppIntent, Badge: View>: View {
                 .foregroundStyle(WidgetText.secondary)
                 .lineLimit(1)
             Spacer(minLength: Spacing.xs)
-            Button(intent: intent) {
-                WidgetCapsuleLabel(title: actionTitle, systemImage: actionImage)
-                    .frame(height: Self.controlHeight)
+            HStack(spacing: Spacing.s) {
+                Button(intent: intent) {
+                    WidgetCapsuleLabel(title: actionTitle, systemImage: actionImage)
+                        .frame(height: Self.controlHeight)
+                }
+                .buttonStyle(.plain)
+                if family == .systemMedium {
+                    Spacer(minLength: 0)
+                    LogoMark(height: Self.markHeight)
+                        .foregroundStyle(WidgetText.secondary)
+                        .widgetAccentable()
+                }
             }
-            .buttonStyle(.plain)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private static var titleScale: CGFloat { 0.8 }
     private static var controlHeight: CGFloat { 28 }
+    private static var markHeight: CGFloat { 14 }
 }
 
 struct CoverWall: View {
@@ -93,12 +102,16 @@ struct AccessoryCard: View {
     let title: String
     let detail: String
     let systemImage: String
+    var showsMark = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(eyebrow)
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
+            HStack(spacing: Spacing.xs) {
+                if showsMark { LogoMark(height: Self.markHeight) }
+                Text(eyebrow)
+            }
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(.secondary)
             Text(title)
                 .font(.headline)
                 .minimumScaleFactor(Self.titleScale)
@@ -115,6 +128,7 @@ struct AccessoryCard: View {
     }
 
     private static let titleScale: CGFloat = 0.8
+    private static let markHeight: CGFloat = 11
 }
 
 struct CollectionHint: View {
