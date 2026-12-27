@@ -56,6 +56,7 @@ struct TrackListScreen: View {
     @State private var rows: [TrackRow] = []
     @State private var sections: [LetterSection<TrackRow>] = []
     @State private var isReady = false
+    @State private var isFiltered = false
     @State private var query = ""
 
     private struct Inputs: Equatable {
@@ -165,6 +166,7 @@ struct TrackListScreen: View {
                 }
             }
         }
+        .id(isFiltered)
         .listStyle(.plain)
         .listSectionIndexVisibility(.visible)
         .toolbar {
@@ -201,6 +203,7 @@ struct TrackListScreen: View {
             let order = Order(rawValue: storedOrder) ?? .title
             let arranged = await Self.arranged(session.content.tracks, order: order, query: query)
             guard !Task.isCancelled else { return }
+            isFiltered = !query.isEmpty
             rows = arranged.rows
             sections = arranged.sections
         case .smartList, .smartPlaylist, .selection:
