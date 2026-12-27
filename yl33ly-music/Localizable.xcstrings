@@ -1,7 +1,7 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "“Cover” draws soft shapes in the colours of the covers behind the title of playlists, albums and genres and colours the Play button to match. “Off” hides the header above playlists and genres; albums keep theirs." : {
+    "“Cover” shows a grainy gradient in the colours of the covers behind the title of playlists, albums and genres and colours the Play button to match. “Off” hides the header above playlists and genres; albums keep theirs." : {
 
     },
     "“Cover” shows a large picture behind the names of genres." : {

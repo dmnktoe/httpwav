@@ -11,58 +11,32 @@ static float speck(float2 cell) {
     return float(value) / 4294967295.0;
 }
 
-static float2 turned(float2 point, float angle) {
-    return float2(point.x * cos(angle) - point.y * sin(angle), point.x * sin(angle) + point.y * cos(angle));
-}
-
-static float outline(float2 point, int layer, int form, float shift) {
-    float depth = float(layer);
-    switch (form) {
-        case 0: {
-            float2 middle = float2(-2.5 + 0.56 * depth - shift * 0.5, 0.75 + 0.42 * sin(depth * 2.3 + shift * 5.0));
-            return length(point - middle) - (0.62 + 0.09 * depth);
-        }
-        case 1: {
-            float drop = 1.5 * smoothstep(-0.9 - 0.25 * depth, -3.6, point.x);
-            float crest = 0.08 + 0.19 * depth + 0.15 * sin(point.x * (1.5 - 0.12 * depth) + depth * 1.7 + shift * 6.0);
-            return (crest + drop - point.y) * 0.85;
-        }
-        case 2:
-            return (-2.55 - shift * 0.6 + 0.5 * depth - point.x - 0.42 * (point.y - 0.5)) * 0.92;
-        default: {
-            float2 petal = turned(point - float2(-0.55 - shift, 1.15), 1.15 - 0.42 * depth);
-            petal.y += 0.72;
-            return (length(petal / float2(0.4, 0.86)) - 1.0) * 0.42;
-        }
-    }
-}
-
 [[ stitchable ]] half4 coverGrain(
-    float2 position, half4 color, float2 size, float form, float shift, float light, half4 tint
+    float2 position, half4 color, float2 size, float drift, float light, half4 near, half4 far
 ) {
     float grain = speck(floor(position)) - 0.5;
-    float2 place = float2(position.x - size.x, position.y) / size.y;
-    float gray = dot(float3(tint.rgb), float3(0.2126, 0.7152, 0.0722));
-    float3 full = saturate(mix(float3(gray), float3(tint.rgb), 1.55));
-    float3 low = mix(full * full * 0.3, mix(full, float3(1.0), 0.3), light);
-    float3 high = mix(full * 0.86, mix(full, float3(1.0), 0.84), light);
-    float3 shade = mix(float3(0.25), mix(full, float3(1.0), 0.15), light);
+    float2 place = float2((position.x - size.x) / size.y, position.y / size.y);
+    float across = position.x / size.x;
 
-    float3 result = mix(low, high, mix(0.12, 0.55, light));
-    for (int layer = 0; layer < 5; layer++) {
-        float distance = outline(place, layer, int(form), shift);
-        float cast = outline(place - float2(0.05, 0.09), layer, int(form), shift);
-        float shadow = 1.0 - smoothstep(-0.06, 0.2, cast + grain * 0.05);
-        result *= mix(float3(1.0), shade, shadow * mix(0.75, 0.55, light));
+    float bend = 0.34 * sin(place.y * 2.1 + place.x * 0.55 + drift) + 0.16 * sin(place.y * 3.4 - place.x * 1.1 + drift * 1.7);
+    float flow = place.x + bend + grain * 0.22;
+    float swell = 0.5 + 0.5 * sin(flow * 1.75 + drift * 2.3);
+    float ripple = 0.5 + 0.5 * sin(flow * 3.1 - place.y * 1.3 + drift);
 
-        float inside = saturate(0.5 - distance * size.y);
-        float rounding = exp(min(distance, 0.0) * 4.2);
-        float tone = 0.1 + 0.05 * float(layer) + 0.75 * rounding + grain * 0.12;
-        result = mix(result, mix(low, high, saturate(tone)), inside);
-    }
+    float3 tint = mix(float3(far.rgb), float3(near.rgb), smoothstep(0.1, 0.9, swell * 0.65 + smoothstep(0.35, 1.0, across) * 0.45));
+    float gray = dot(tint, float3(0.2126, 0.7152, 0.0722));
+    tint = saturate(mix(float3(gray), tint, 1.5));
 
-    float3 page = mix(float3(0.118), float3(1.0), light);
-    float presence = smoothstep(0.22, 0.9, position.x / size.x + grain * 0.12) * smoothstep(300.0, 760.0, position.x);
-    result = mix(page, result, presence) + grain * 0.035;
-    return half4(half3(saturate(result)), 1.0h) * color.a;
+    float glow = smoothstep(0.35, 1.0, swell * 0.6 + ripple * 0.4);
+    float3 vivid = saturate(mix(float3(dot(tint, float3(0.2126, 0.7152, 0.0722))), tint, 1.25) * 1.08);
+    float3 dark = mix(tint * 0.44, mix(tint, float3(1.0), 0.16), glow);
+    float3 bright = mix(vivid * 0.94, mix(vivid, float3(1.0), 0.66), glow);
+    tint = mix(dark, bright, light);
+
+    float fade = smoothstep(0.22, mix(0.95, 0.86, light), across + bend * 0.12);
+    float strength = saturate(fade + grain * 0.5 * fade * (1.2 - fade));
+    float dust = pow(speck(floor(position) + 311.0), 1.6) * light * 0.62;
+    float3 paint = saturate(tint + grain * 0.07);
+    paint = mix(paint, paint * mix(float3(0.42), vivid, 0.45), dust);
+    return half4(half3(paint), 1.0h) * half(strength) * color.a;
 }

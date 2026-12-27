@@ -87,7 +87,7 @@ private struct CoverHeader: ViewModifier {
             .background {
                 ZStack {
                     if let backdrop, !backdrop.coverIDs.isEmpty {
-                        CoverGrain(tint: backdrop.washes.first, shape: GrainShape(for: backdrop.coverIDs))
+                        CoverGrain(washes: backdrop.washes, drift: CoverGrain.drift(for: backdrop.coverIDs))
                             .id(backdrop.coverIDs)
                             .transition(.opacity)
                     }

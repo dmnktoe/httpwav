@@ -162,7 +162,7 @@ private struct AppearanceSettings: View {
             } header: {
                 Text("Headers")
             } footer: {
-                Text("“Cover” draws soft shapes in the colours of the covers behind the title of playlists, albums and genres and colours the Play button to match. “Off” hides the header above playlists and genres; albums keep theirs.")
+                Text("“Cover” shows a grainy gradient in the colours of the covers behind the title of playlists, albums and genres and colours the Play button to match. “Off” hides the header above playlists and genres; albums keep theirs.")
                     .fixedSize(horizontal: false, vertical: true)
             }
             Section {
