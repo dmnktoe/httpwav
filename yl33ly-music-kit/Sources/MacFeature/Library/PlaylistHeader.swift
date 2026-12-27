@@ -32,7 +32,7 @@ struct PlaylistHeader<Accessory: View>: View {
         let coverIDs = coverIDs
         let coverAccent = usesCoverColors ? artworkAccent.value(for: coverIDs.first, covers: session.covers) : nil
         HStack(spacing: Spacing.xxl) {
-            PlaylistArtwork(coverIDs: Array(coverIDs.prefix(1)), covers: session.covers)
+            PlaylistArtwork(coverIDs: CompilationMosaic.tiles(coverIDs), covers: session.covers)
                 .frame(width: HeaderMetrics.artworkSide, height: HeaderMetrics.artworkSide)
                 .clipShape(.rect(cornerRadius: Radius.artwork))
                 .elevation(.tile)
