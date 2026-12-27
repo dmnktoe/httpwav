@@ -160,7 +160,7 @@ struct TrackListScreen: View {
             if isLibrary {
                 ToolbarItem(placement: .topBarTrailing) {
                     ShuffleToolbarButton(playback: playback) { rows.map(\.id) }
-                        .disabled(rows.isEmpty)
+                        .disabled(isReady && rows.isEmpty)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     SortMenu(selection: $storedOrder, options: Order.self)

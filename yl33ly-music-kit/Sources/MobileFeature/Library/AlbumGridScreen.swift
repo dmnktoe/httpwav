@@ -127,7 +127,7 @@ struct AlbumGridScreen: View {
                 } else {
                     if searchPrompt != nil {
                         ShuffleToolbarButton(playback: playback, trackIDs: scopeTrackIDs)
-                            .disabled(albums.isEmpty)
+                            .disabled(isReady && albums.isEmpty)
                     }
                     LayoutButton(layout: $layout)
                     SortMenu(selection: $storedOrder, options: Order.self)
