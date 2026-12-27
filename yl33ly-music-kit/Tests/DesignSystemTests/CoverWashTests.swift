@@ -3,9 +3,20 @@ import DesignSystem
 import SwiftUI
 import Testing
 
-struct CoverWashTests {
+@MainActor struct CoverWashTests {
+    @Test func theLeadCoverGivesTheColorOfTheButton() async throws {
+        let lead = try image([(0.1, 0.2, 0.9)])
+        let washes = await CoverAccent.washes(lead: lead, from: [lead, try image([(1, 0, 0)]), try image([(1, 0, 0)])])
+        guard case .color(let accent, _) = await CoverAccent.extract(from: lead) else {
+            Issue.record("The lead cover has a color")
+            return
+        }
+        #expect(washes.count == 2)
+        #expect(washes.first?.resolve(in: EnvironmentValues()) == accent.resolve(in: EnvironmentValues()))
+    }
+
     @Test func twoDistinctColorsGiveTwoWashes() async throws {
-        let washes = await CoverAccent.washes(from: [try image([(1, 0, 0), (1, 0, 0), (0, 0, 1)])])
+        let washes = await CoverAccent.washes(lead: nil, from: [try image([(1, 0, 0), (1, 0, 0), (0, 0, 1)])])
         try #require(washes.count == 2)
         let first = washes[0].resolve(in: EnvironmentValues())
         let second = washes[1].resolve(in: EnvironmentValues())
@@ -14,18 +25,18 @@ struct CoverWashTests {
     }
 
     @Test func colorsAreGatheredAcrossCovers() async throws {
-        let washes = await CoverAccent.washes(from: [try image([(1, 0, 0)]), try image([(0, 1, 0)])])
+        let washes = await CoverAccent.washes(lead: nil, from: [try image([(1, 0, 0)]), try image([(0, 1, 0)])])
         #expect(washes.count == 2)
     }
 
     @Test func similarColorsGiveOneWash() async throws {
-        let washes = await CoverAccent.washes(from: [try image([(1, 0, 0), (1, 0.4, 0)])])
+        let washes = await CoverAccent.washes(lead: nil, from: [try image([(1, 0, 0), (1, 0.4, 0)])])
         #expect(washes.count == 1)
     }
 
     @Test func grayCoversGiveNoWash() async throws {
-        #expect(await CoverAccent.washes(from: [try image([(0.5, 0.5, 0.5)])]).isEmpty)
-        #expect(await CoverAccent.washes(from: []).isEmpty)
+        #expect(await CoverAccent.washes(lead: nil, from: [try image([(0.5, 0.5, 0.5)])]).isEmpty)
+        #expect(await CoverAccent.washes(lead: nil, from: []).isEmpty)
     }
 
     private func image(_ stripes: [(CGFloat, CGFloat, CGFloat)]) throws -> CGImage {

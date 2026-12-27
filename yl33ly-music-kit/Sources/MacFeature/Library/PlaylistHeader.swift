@@ -196,13 +196,12 @@ enum HeaderAccents {
 
     private static var known: [Key: CoverAccent] = [:]
     private static var knownWashes: [WashKey: [Color]] = [:]
-    private static let muddyHues: ClosedRange<CGFloat> = 0.11...0.21
     private static var pending: [Key: Task<CoverAccent?, Never>] = [:]
 
     static func color(_ accent: CoverAccent?) -> Color {
         guard case .color(let color, _) = accent else { return .primary }
         let hue = NSColor(color).usingColorSpace(.sRGB)?.hueComponent ?? 0
-        return muddyHues.contains(hue) ? .primary : color
+        return CoverAccent.muddyHues.contains(hue) ? .primary : color
     }
 
     static func cachedBackdrop(of coverIDs: [String], covers: CoverArtCache) -> HeaderBackdrop? {
@@ -211,15 +210,14 @@ enum HeaderAccents {
     }
 
     static func backdrop(of coverIDs: [String], covers: CoverArtCache) async -> HeaderBackdrop {
-        async let washes = washes(of: coverIDs, covers: covers)
-        if let first = coverIDs.first { _ = await image(of: first, size: .large, covers: covers) }
-        return HeaderBackdrop(coverIDs: coverIDs, washes: await washes)
+        HeaderBackdrop(coverIDs: coverIDs, washes: await washes(of: coverIDs, covers: covers))
     }
 
     private static func washes(of coverIDs: [String], covers: CoverArtCache) async -> [Color] {
         if let known = cachedBackdrop(of: coverIDs, covers: covers) { return known.washes }
         let size: CoverSize = coverIDs.count == 4 ? .grid : .large
         let unique = Set(coverIDs)
+        async let leadImage = loadedImage(of: coverIDs.first, covers: covers)
         let images = await withTaskGroup(of: CGImage?.self) { group in
             for id in unique {
                 group.addTask { await image(of: id, size: size, covers: covers) }
@@ -230,12 +228,18 @@ enum HeaderAccents {
             }
             return images
         }
-        let washes = await CoverAccent.washes(from: images)
-        if images.count == unique.count {
+        let lead = await leadImage
+        let washes = await CoverAccent.washes(lead: lead, from: images)
+        if images.count == unique.count, lead != nil || coverIDs.isEmpty {
             if knownWashes.count >= 256, let oldest = knownWashes.keys.first { knownWashes.removeValue(forKey: oldest) }
             knownWashes[WashKey(cache: ObjectIdentifier(covers), coverIDs: coverIDs)] = washes
         }
         return washes
+    }
+
+    private static func loadedImage(of coverID: String?, covers: CoverArtCache) async -> CGImage? {
+        guard let coverID else { return nil }
+        return await image(of: coverID, size: .large, covers: covers)
     }
 
     private static func image(of coverID: String, size: CoverSize, covers: CoverArtCache) async -> CGImage? {

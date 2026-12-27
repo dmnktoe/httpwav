@@ -25,18 +25,17 @@ static float speck(float2 cell) {
 
     float3 tint = mix(float3(far.rgb), float3(near.rgb), smoothstep(0.1, 0.9, swell * 0.65 + smoothstep(0.35, 1.0, across) * 0.45));
     float gray = dot(tint, float3(0.2126, 0.7152, 0.0722));
-    tint = saturate(mix(float3(gray), tint, 1.5));
+    float3 rich = saturate(mix(float3(gray), tint, 1.3));
 
     float glow = smoothstep(0.35, 1.0, swell * 0.6 + ripple * 0.4);
-    float3 vivid = saturate(mix(float3(dot(tint, float3(0.2126, 0.7152, 0.0722))), tint, 1.25) * 1.08);
-    float3 dark = mix(tint * 0.44, mix(tint, float3(1.0), 0.16), glow);
-    float3 bright = mix(vivid * 0.94, mix(vivid, float3(1.0), 0.66), glow);
+    float3 dark = mix(rich * 0.45, rich, glow);
+    float3 bright = mix(rich * 1.15, saturate(rich * 1.75), glow);
     tint = mix(dark, bright, light);
 
     float fade = smoothstep(0.22, mix(0.95, 0.86, light), across + bend * 0.12);
     float strength = saturate(fade + grain * 0.5 * fade * (1.2 - fade));
     float dust = pow(speck(floor(position) + 311.0), 1.6) * light * 0.62;
     float3 paint = saturate(tint + grain * 0.07);
-    paint = mix(paint, paint * mix(float3(0.42), vivid, 0.45), dust);
+    paint = mix(paint, paint * paint * 0.7, dust);
     return half4(half3(paint), 1.0h) * half(strength) * color.a;
 }
