@@ -51,14 +51,13 @@ run() {
     watcher=$!
     status=0
     TEST_RUNNER_SCREENSHOTS="$orders" xcodebuild test-without-building -xctestrun "$2" -destination "id=$1" \
-        -only-testing "$3" -resultBundlePath "$build/$(basename "$3").xcresult" || status=$?
+        -only-testing "$3" -collect-test-diagnostics never -resultBundlePath "$build/$(basename "$3").xcresult" || status=$?
     kill "$watcher"
     [ "$status" = 0 ] || xcrun simctl io "$1" screenshot ${5:+--display="$5"} "$raw/failed-$(basename "$3").png"
     return "$status"
 }
 
 mobile=$(ls "$products"/yl33ly-music-screenshots_*.xctestrun)
-wrist=$(ls "$products"/yl33ly-music-watch-screenshots_*.xctestrun)
 failed=0
 runtimes=com.apple.CoreSimulator.SimRuntime
 ios=$runtimes.iOS-27-2
@@ -81,6 +80,7 @@ phone_and_watch() {
         SIMCTL_CHILD_NAVIDROME_TEST_USER=demo SIMCTL_CHILD_NAVIDROME_TEST_PASSWORD=demo \
         xcrun simctl launch --terminate-running-process "$phone" dev.yl33ly.Music
     sleep 20
+    wrist=$(ls "$products"/yl33ly-music-watch-screenshots_*.xctestrun)
     run "$watch" "$wrist" yl33ly-music-watch-screenshots/WatchScreens/testWatch plain
 }
 
@@ -98,7 +98,8 @@ duo() {
     run "$duo" "$mobile" yl33ly-music-screenshots/MobileScreens/testDuoClosed masked "$duo_outer_display"
 }
 
-for part in phone_and_watch pad duo; do
+[ $# -gt 0 ] || set -- phone_and_watch pad duo
+for part in "$@"; do
     "$part" || { echo "::error::$part failed"; failed=1; }
     xcrun simctl shutdown all
 done

@@ -46,31 +46,44 @@ jobs:
           path: build/screenshots/raw
 
   simulators:
-    name: iPhone, iPad and Apple Watch
+    name: ${{ matrix.name }}
     runs-on: xcode-27
-    timeout-minutes: 90
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: phone_and_watch
+            name: iPhone and Apple Watch
+          - part: pad
+            name: iPad
+          - part: duo
+            name: iPhone Duo
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - name: Build apps
+      - name: Build iOS app
         run: |
           brew install xcodegen
           scripts/generate.sh
           xcodebuild -quiet -project yl33ly-music.xcodeproj -scheme yl33ly-music-screenshots -configuration Debug \
             -derivedDataPath build -destination "generic/platform=iOS Simulator" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build-for-testing
+
+      - name: Build watch app
+        if: matrix.part == 'phone_and_watch'
+        run: |
           xcodebuild -quiet -project yl33ly-music.xcodeproj -scheme yl33ly-music-watch-screenshots -configuration Debug \
             -derivedDataPath build -destination "generic/platform=watchOS Simulator" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build-for-testing
-          ls build/Build/Products
 
       - name: Pictures
-        run: scripts/screenshots/simulators.sh
+        run: scripts/screenshots/simulators.sh ${{ matrix.part }}
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         if: always()
         with:
-          name: raw-simulators
+          name: raw-${{ matrix.part }}
           path: build/screenshots/raw
 
   publish:
