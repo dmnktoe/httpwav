@@ -154,8 +154,7 @@ struct PlaylistListScreen: View {
 
     private var ownHeader: some View {
         Text("Your Playlists")
-            .font(.title2.weight(.semibold))
-            .tracking(-0.4)
+            .sectionHeading()
             .accessibilityAddTraits(.isHeader)
             .listRowInsets(EdgeInsets(top: Spacing.xl, leading: Self.margin, bottom: Spacing.s, trailing: Self.margin))
             .listRowSeparator(.hidden)
@@ -273,8 +272,7 @@ struct PlaylistListScreen: View {
     private var smartHeader: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.l) {
             Text("Smart Playlists")
-                .font(.title2.weight(.semibold))
-                .tracking(-0.4)
+                .sectionHeading()
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: Spacing.m)
             if smartEntries.count > columnCount {

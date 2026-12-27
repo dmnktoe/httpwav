@@ -210,9 +210,9 @@ private struct MenuBarNowPlaying: View {
     private static let favoriteGlyph: CGFloat = 15
     private static let volumeHeight: CGFloat = 20
     private static let volumeWidth = MenuBarPlayerView.width - 2 * MenuBarPlayerView.inset - PlayerToolbarMetrics.speakerWidth - Spacing.s
-    private static let titleFont = Font.system(size: 15, weight: .semibold)
-    private static let artistFont = Font.system(size: 13)
-    private static let albumFont = Font.system(size: 12)
+    private static let titleFont = Font.title3.weight(.semibold)
+    private static let artistFont = Font.body
+    private static let albumFont = Font.callout
 
     private var playback: Playback { session.playback }
     private var radio: RadioPlayer { session.radio }

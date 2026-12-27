@@ -34,6 +34,13 @@ public enum CoverMetric {
     public static let heroMaximum: CGFloat = 340
 }
 
+public enum TextSize {
+    public static let figure: CGFloat = 34
+    public static let headline: CGFloat = 38
+    public static let statementCompact: CGFloat = 44
+    public static let statement: CGFloat = 68
+}
+
 extension Elevation {
     public static let tile = Elevation(color: .black.opacity(0.18), radius: 6, y: 3)
     public static let artwork = Elevation(color: .black.opacity(0.35), radius: 24, y: 12)

@@ -94,7 +94,7 @@ struct CategoryView: View {
         HStack(spacing: 0) {
             VStack(spacing: 0) {
                 Text(kind.title)
-                    .font(.system(size: 11, weight: .medium))
+                    .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 14)

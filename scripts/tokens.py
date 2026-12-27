@@ -62,6 +62,7 @@ def swift(tokens):
         swift_enum("Spacing", "CGFloat", tokens["spacing"]),
         swift_enum("Radius", "CGFloat", tokens["radius"]),
         swift_enum("CoverMetric", "CGFloat", tokens["cover"]),
+        swift_enum("TextSize", "CGFloat", app["textSize"]),
         swift_elevation(app["elevation"]),
         swift_enum("Emphasis", "Double", app["emphasis"]),
         swift_enum("Stroke", "CGFloat", app["stroke"]),

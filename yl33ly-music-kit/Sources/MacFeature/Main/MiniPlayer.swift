@@ -260,8 +260,8 @@ private struct MiniPlayerHeading<Subtitle: View>: View {
         self.subtitle = subtitle()
     }
 
-    private static var titleFont: Font { .system(size: 14, weight: .semibold) }
-    private static var subtitleFont: Font { .system(size: 12) }
+    private static var titleFont: Font { CardFont.title }
+    private static var subtitleFont: Font { CardFont.detail }
     private static var titleHeight: CGFloat { 18 }
     private static var shift: CGFloat { 4 }
 

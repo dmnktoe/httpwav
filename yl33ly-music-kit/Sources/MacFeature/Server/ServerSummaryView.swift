@@ -87,7 +87,7 @@ struct ServerSummaryView: View {
             VStack(alignment: .leading, spacing: Spacing.s) {
                 TextField("Name", text: $name, prompt: Text(verbatim: session.account.displayName).foregroundStyle(.white))
                     .textFieldStyle(.plain)
-                    .font(.system(size: Self.titleSize, weight: .bold))
+                    .font(.system(size: TextSize.figure, weight: .bold))
                     .tracking(-0.4)
                     .help("Rename this server")
                 Text(verbatim: "\(session.account.username) · \(Self.address(session.account.baseURL))")
@@ -242,7 +242,7 @@ struct ServerSummaryView: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(value.map { $0.formatted() } ?? "–")
-                    .font(.system(size: Self.figureSize, weight: .bold, design: .rounded))
+                    .font(.system(size: TextSize.figure, weight: .bold, design: .rounded))
                     .monospacedDigit()
                     .contentTransition(.numericText())
                 Text(label)
@@ -353,12 +353,10 @@ struct ServerSummaryView: View {
     private static let heroTileSize: CGFloat = 112
     private static let heroTileRadius: CGFloat = 26
     private static let heroSymbolSize: CGFloat = 46
-    private static let titleSize: CGFloat = 30
     private static let statusDotSize: CGFloat = 8
     private static let cardRadius: CGFloat = 22
     private static let figureBadgeSize: CGFloat = 34
     private static let figureSymbolSize: CGFloat = 16
-    private static let figureSize: CGFloat = 30
     private static let passwordWidth: CGFloat = 260
 }
 

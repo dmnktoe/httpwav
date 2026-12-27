@@ -1,5 +1,6 @@
 #if os(macOS)
 import AppKit
+import DesignSystem
 import LibraryStore
 import yl33lyMusicCore
 import SwiftUI
@@ -173,11 +174,11 @@ struct CoverFlowView: View {
     private func caption(_ album: AlbumRow, count: Int) -> some View {
         VStack(spacing: 1) {
             Text(album.name.isEmpty ? String(localized: "Unknown Album") : album.name)
-                .font(.system(size: 13, weight: .semibold))
+                .font(CardFont.title)
                 .foregroundStyle(.white)
                 .transaction(value: album.id) { $0.animation = nil }
             Text(album.artist.isEmpty ? String(localized: "Unknown Artist") : album.artist)
-                .font(.system(size: 11.5))
+                .font(.subheadline)
                 .foregroundStyle(.white.opacity(Emphasis.secondaryOnArtwork))
                 .transaction(value: album.id) { $0.animation = nil }
             if count > 1 {

@@ -36,8 +36,7 @@ struct RadioScreen: View {
     private var stations: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             Text("Stations")
-                .font(.title2.weight(.semibold))
-                .tracking(-0.4)
+                .sectionHeading()
                 .accessibilityAddTraits(.isHeader)
             LazyVGrid(columns: columns, alignment: .leading, spacing: Spacing.xl) {
                 ForEach(radio.stations) { station in

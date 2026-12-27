@@ -28,9 +28,9 @@ struct NowPlayingDisplay: View {
     static let artworkSide = height - 2 * inset
     static let artworkShape = Circle()
     static let timeWidth: CGFloat = 32
-    static let timeFont = Font.system(size: 9, weight: .medium).monospacedDigit()
-    static let titleFont = Font.system(size: 11, weight: .semibold)
-    static let subtitleFont = Font.system(size: 10)
+    static let timeFont = Font.caption2.monospacedDigit()
+    static let titleFont = Font.subheadline.weight(.semibold)
+    static let subtitleFont = Font.caption
     static let glyph: CGFloat = 12
     private static let minimumWidthForTimeLabels: CGFloat = 212
     static let fadeDuration = 0.8
