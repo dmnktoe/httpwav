@@ -6,13 +6,14 @@ struct CoverGrain: View {
     let drift: Double
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.displayScale) private var displayScale
 
     var body: some View {
         let near = washes.first ?? Self.monochrome
         GeometryReader { proxy in
             Rectangle()
                 .colorEffect(ShaderLibrary.bundle(.module).coverGrain(
-                    .float2(proxy.size), .float(drift), .float(colorScheme == .light ? 1 : 0),
+                    .float2(proxy.size), .float(displayScale), .float(drift), .float(colorScheme == .light ? 1 : 0),
                     .color(near), .color(washes.dropFirst().first ?? near)
                 ))
         }

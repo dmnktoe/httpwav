@@ -12,9 +12,10 @@ static float speck(float2 cell) {
 }
 
 [[ stitchable ]] half4 coverGrain(
-    float2 position, half4 color, float2 size, float drift, float light, half4 near, half4 far
+    float2 position, half4 color, float2 size, float scale, float drift, float light, half4 near, half4 far
 ) {
-    float grain = speck(floor(position)) - 0.5;
+    float2 pixel = floor(position * scale);
+    float grain = speck(pixel) - 0.5;
     float2 place = float2((position.x - size.x) / size.y, position.y / size.y);
     float across = position.x / size.x;
 
@@ -23,9 +24,11 @@ static float speck(float2 cell) {
     float swell = 0.5 + 0.5 * sin(flow * 1.75 + drift * 2.3);
     float ripple = 0.5 + 0.5 * sin(flow * 3.1 - place.y * 1.3 + drift);
 
-    float3 tint = mix(float3(far.rgb), float3(near.rgb), smoothstep(0.1, 0.9, swell * 0.65 + smoothstep(0.35, 1.0, across) * 0.45));
+    float mingle = (speck(pixel + 713.0) - 0.5) * 0.45;
+    float blend = smoothstep(0.22, 0.78, swell * 0.65 + smoothstep(0.35, 1.0, across) * 0.45 + mingle);
+    float3 tint = mix(float3(far.rgb), float3(near.rgb), blend);
     float gray = dot(tint, float3(0.2126, 0.7152, 0.0722));
-    float3 rich = saturate(mix(float3(gray), tint, 1.3));
+    float3 rich = saturate(mix(float3(gray), tint, 1.45));
 
     float glow = smoothstep(0.35, 1.0, swell * 0.6 + ripple * 0.4);
     float3 dark = mix(rich * 0.45, rich, glow);
@@ -35,7 +38,7 @@ static float speck(float2 cell) {
 
     float fade = smoothstep(0.22, mix(0.95, 0.86, light), across + bend * 0.12);
     float strength = saturate(fade + grain * 0.5 * fade * (1.2 - fade));
-    float dust = pow(speck(floor(position) + 311.0), 1.6) * light * 0.62;
+    float dust = pow(speck(pixel + 311.0), 1.6) * light * 0.72;
     float3 paint = saturate(tint + grain * 0.07);
     paint = mix(paint, paint * paint * 0.7, dust);
     return half4(half3(paint), 1.0h) * half(strength) * color.a;
