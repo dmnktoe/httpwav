@@ -11,6 +11,8 @@ struct ArtistSpotlightShelf: View {
     let columns: Int
     let pages: LibraryPageStack
 
+    @Environment(\.playButtonTint) private var playButtonTint
+
     private var playback: Playback { session.playback }
 
     var body: some View {
@@ -76,14 +78,14 @@ struct ArtistSpotlightShelf: View {
             } label: {
                 Image(systemName: "shuffle")
                     .font(.body.weight(.bold))
-                    .foregroundStyle(Palette.onAccent)
+                    .foregroundStyle(playButtonTint.ink)
                     .frame(width: Self.shuffleSize, height: Self.shuffleSize)
                     .contentShape(.circle)
             }
             .buttonStyle(.plain)
             .pointerStyle(.link)
-            .glassEffect(.regular.tint(Palette.accent), in: .circle)
-            .hoverFade(in: .circle, color: Palette.onAccent)
+            .glassEffect(.regular.tint(playButtonTint.fill), in: .circle)
+            .hoverFade(in: .circle, color: playButtonTint.ink)
             .padding(Spacing.l)
             .accessibilityLabel(Text("Shuffle \(artist.name)"))
             .help(Text("Shuffle \(artist.name)"))

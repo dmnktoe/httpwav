@@ -119,6 +119,7 @@ private struct AppearanceSettings: View {
     @AppStorage(SettingsKey.pureBlack, store: AppProfile.defaults) private var pureBlack = false
     @AppStorage(SettingsKey.toolbarCoverColors, store: AppProfile.defaults) private var toolbarCoverColors = false
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var headerCoverColors = false
+    @AppStorage(SettingsKey.playButtonTint, store: AppProfile.defaults) private var playButtonTint = PlayButtonTint.automatic
     @AppStorage(SettingsKey.showsPodium, store: AppProfile.defaults) private var showsPodium = false
     @AppStorage(SettingsKey.toolbarShowsTimes, store: AppProfile.defaults) private var toolbarShowsTimes = false
 
@@ -162,7 +163,20 @@ private struct AppearanceSettings: View {
             } header: {
                 Text("Headers")
             } footer: {
-                Text("“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres and colours the Play button to match. “Off” hides the header above playlists and genres; albums keep theirs.")
+                Text("“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Off” hides the header above playlists and genres; albums keep theirs.")
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Section {
+                Picker("Colour", selection: $playButtonTint) {
+                    Text("Automatic").tag(PlayButtonTint.automatic)
+                    Text("Cover").tag(PlayButtonTint.cover)
+                    Text("Blue").tag(PlayButtonTint.blue)
+                    Text("Neutral").tag(PlayButtonTint.neutral)
+                }
+            } header: {
+                Text("Play Buttons")
+            } footer: {
+                Text("“Automatic” colours the Play button from the cover while the headers use “Cover”. Artist and genre pages have no cover to take a colour from.")
                     .fixedSize(horizontal: false, vertical: true)
             }
             Section {
