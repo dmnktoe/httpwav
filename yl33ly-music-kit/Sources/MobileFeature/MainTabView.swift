@@ -98,7 +98,7 @@ struct MainTabView: View {
         .task(id: session.content.revision) {
             await smartLists.update(from: session.content)
             await session.smartPlaylists.update()
-            MusicShortcuts.updateAppShortcutParameters()
+            ShortcutLibrary.didChange?()
         }
         .task(id: quickActions.pending) {
             guard let request = quickActions.pending, quickActions.claim(request) else { return }

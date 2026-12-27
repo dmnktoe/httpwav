@@ -6,6 +6,7 @@ import yl33lyMusicCore
 
 enum ShortcutLibrary {
     static weak var app: AppModel?
+    static var didChange: (() -> Void)?
 
     static func session() async throws -> AppModel.Session {
         guard let app else { throw ShortcutError.libraryUnavailable }
