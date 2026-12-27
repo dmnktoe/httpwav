@@ -107,13 +107,6 @@ private struct GeneralSettings: View {
                 Button("Release Notes") { openWindow(id: ReleaseNotesWindow.id) }
                     .buttonStyle(.accentLink)
             }
-            if let tipURL = AppProfile.tipURL {
-                Section {
-                    Link("Leave a Tip", destination: tipURL)
-                } footer: {
-                    Text("httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing.")
-                }
-            }
         }
         .formStyle(.grouped)
     }
