@@ -357,11 +357,13 @@ final class WatchBridge {
         let trackIDs = Self.trackIDs(of: collection, session: session)
         guard !trackIDs.isEmpty else { return false }
         if shuffled {
-            playback.playShuffled(trackIDs)
+            playback.setShuffled(true)
+            playback.play(trackIDs: trackIDs)
         } else if let startAt, trackIDs.indices.contains(startAt) {
             playback.play(trackIDs: trackIDs, startAt: startAt)
         } else {
-            playback.playInOrder(trackIDs)
+            playback.setShuffled(false)
+            playback.play(trackIDs: trackIDs, startAt: 0)
         }
         return true
     }

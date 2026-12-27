@@ -197,11 +197,7 @@ struct PlaylistListScreen: View {
             open: { navigator?.show(.playlist(playlist.id)) },
             isPlaying: isCurrent && playback.isPlaying,
             play: ids.isEmpty ? nil : {
-                if isCurrent {
-                    playback.togglePlayPause()
-                } else {
-                    playback.playInOrder(ids)
-                }
+                playback.playOrPause(ids, isCurrent: isCurrent)
             }
         ) {
             actions(for: playlist)

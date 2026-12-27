@@ -202,7 +202,7 @@ struct PlaylistDetailScreen: View {
 
     private func play(from entry: Entry) {
         let index = entries.firstIndex { $0.position == entry.position }
-        playback.play(trackIDs: entryTrackIDs, startAt: index)
+        playback.playOnSelectedDevice(entryTrackIDs, startAt: index)
     }
 
     private func move(_ offsets: IndexSet, to destination: Int) {

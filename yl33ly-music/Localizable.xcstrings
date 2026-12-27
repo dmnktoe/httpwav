@@ -1,6 +1,7 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "“%@” couldn’t play this. The connection may be gone, or the song may be missing from its library." : {},
     "“Automatic” colours the Play button from the cover while the headers use “Cover”. Artist and genre pages have no cover to take a colour from." : {
 
     },
@@ -2596,6 +2597,7 @@
         }
       }
     },
+    "Can’t Play on Mac" : {},
     "Checking album metadata…" : {
       "localizations" : {
         "de" : {

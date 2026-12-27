@@ -315,7 +315,9 @@ struct TabStack<Root: View>: View {
         @Bindable var navigator = navigator
 
         NavigationStack(path: $navigator.path) {
-            root.mobileDestinations(session: session, smartLists: smartLists)
+            root
+                .remoteToolbarButton(session: session)
+                .mobileDestinations(session: session, smartLists: smartLists)
         }
         .environment(navigator)
     }
