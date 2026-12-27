@@ -1,4 +1,5 @@
 #if os(iOS)
+import Foundation
 import LibraryStore
 import yl33lyMusicCore
 import NowPlayingShare
