@@ -5,7 +5,7 @@ import NowPlayingShare
 @Suite("Widget links")
 struct WidgetLinkTests {
     @Test("Every link survives the trip through its URL", arguments: [
-        WidgetLink.nowPlaying, .mostPlayed, .album("a1b2c3"), .album("al/bum id&x=1"),
+        WidgetLink.nowPlaying, .mostPlayed, .statistics, .album("a1b2c3"), .album("al/bum id&x=1"),
     ])
     func roundTrip(link: WidgetLink) throws {
         let url = try #require(link.url)

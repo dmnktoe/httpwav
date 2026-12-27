@@ -6,6 +6,9 @@ public enum PlaybackRemoteCommand: Sendable, Equatable {
     case next
     case playAlbum(String)
     case playSong(String)
+    case playMix(String)
+    case shuffleFavorites
+    case continueListening(String)
 }
 
 @MainActor
@@ -79,6 +82,59 @@ public struct PlaySongIntent: AudioPlaybackIntent {
     @MainActor
     public func perform() async throws -> some IntentResult {
         await PlaybackRemote.run(.playSong(songID))
+        return .result()
+    }
+}
+
+public struct PlayMixIntent: AudioPlaybackIntent {
+    public static let title: LocalizedStringResource = "Play Mix"
+    public static let isDiscoverable = false
+
+    @Parameter(title: "Playlist")
+    public var playlistID: String
+
+    public init() {}
+
+    public init(playlistID: String) {
+        self.playlistID = playlistID
+    }
+
+    @MainActor
+    public func perform() async throws -> some IntentResult {
+        await PlaybackRemote.run(.playMix(playlistID))
+        return .result()
+    }
+}
+
+public struct ShuffleFavoritesIntent: AudioPlaybackIntent {
+    public static let title: LocalizedStringResource = "Shuffle Favorites"
+    public static let isDiscoverable = false
+
+    public init() {}
+
+    @MainActor
+    public func perform() async throws -> some IntentResult {
+        await PlaybackRemote.run(.shuffleFavorites)
+        return .result()
+    }
+}
+
+public struct ContinueListeningIntent: AudioPlaybackIntent {
+    public static let title: LocalizedStringResource = "Continue Listening"
+    public static let isDiscoverable = false
+
+    @Parameter(title: "Album")
+    public var albumID: String
+
+    public init() {}
+
+    public init(albumID: String) {
+        self.albumID = albumID
+    }
+
+    @MainActor
+    public func perform() async throws -> some IntentResult {
+        await PlaybackRemote.run(.continueListening(albumID))
         return .result()
     }
 }
