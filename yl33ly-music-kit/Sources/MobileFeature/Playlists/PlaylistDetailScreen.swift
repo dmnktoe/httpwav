@@ -105,7 +105,7 @@ struct PlaylistDetailScreen: View {
         .toolbar {
             if editMode.isEditing {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done", systemImage: "checkmark", role: .confirm) { setEditing(false) }
+                    Button("Done", systemImage: "checkmark") { setEditing(false) }
                 }
             } else {
                 ToolbarItemGroup(placement: .topBarTrailing) {

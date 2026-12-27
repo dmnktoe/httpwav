@@ -18,7 +18,7 @@ public nonisolated enum Notice: Hashable, Sendable {
     case favoriteChanged(added: Bool, item: String)
     case smartPlaylistsNotSaved
     case addedToQueue(count: Int, placement: QueuePlacement)
-    case addedToPlaylist(name: String, count: Int)
+    case addedToPlaylist(id: String, name: String, count: Int)
     case noSimilarSongs
     case playlistExportFailed(reason: String)
     case playlistFileUnreadable(reason: String)
@@ -35,6 +35,7 @@ public nonisolated enum Notice: Hashable, Sendable {
         case retrySync
         case signIn
         case retryStation(id: String)
+        case showPlaylist(id: String)
     }
 
     public enum PlaylistEdit: Hashable, Sendable {
@@ -129,7 +130,7 @@ public nonisolated enum Notice: Hashable, Sendable {
         case .smartPlaylistsNotSaved: String(localized: "Smart Playlists Not Saved")
         case .addedToQueue(_, .next): String(localized: "Playing Next")
         case .addedToQueue(_, .later): String(localized: "Added to Queue")
-        case .addedToPlaylist(let name, _): String(localized: "Added to “\(name)”")
+        case .addedToPlaylist(_, let name, _): String(localized: "Added to “\(name)”")
         case .noSimilarSongs: String(localized: "No Similar Songs")
         case .playlistExportFailed: String(localized: "Export Failed")
         case .playlistFileUnreadable, .playlistFileEmpty, .playlistFileUnmatched: String(localized: "Import Failed")
@@ -169,7 +170,7 @@ public nonisolated enum Notice: Hashable, Sendable {
             String(localized: "The smart playlists couldn’t be saved on this device.")
         case .addedToQueue(let count, _):
             count == 1 ? String(localized: "1 song") : String(localized: "\(count.formatted()) songs")
-        case .addedToPlaylist(_, let count):
+        case .addedToPlaylist(_, _, let count):
             count == 1 ? String(localized: "1 song") : String(localized: "\(count.formatted()) songs")
         case .noSimilarSongs:
             String(localized: "There’s nothing like this song in your library yet.")
@@ -189,6 +190,7 @@ public nonisolated enum Notice: Hashable, Sendable {
         case .serverUnreachable, .syncFailed: .retrySync
         case .signInRejected: .signIn
         case .stationUnplayable(_, let id): .retryStation(id: id)
+        case .addedToPlaylist(let id, _, _): .showPlaylist(id: id)
         default: nil
         }
     }
@@ -206,13 +208,14 @@ nonisolated extension Notice.Action {
         switch self {
         case .retrySync, .retryStation: String(localized: "Retry")
         case .signIn: String(localized: "Sign In")
+        case .showPlaylist: String(localized: "Show")
         }
     }
 
     public var systemImage: String? {
         switch self {
         case .retrySync, .retryStation: "arrow.clockwise"
-        case .signIn: nil
+        case .signIn, .showPlaylist: nil
         }
     }
 }

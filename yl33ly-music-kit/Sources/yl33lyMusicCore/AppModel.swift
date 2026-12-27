@@ -485,7 +485,7 @@ public final class AppModel {
             guard let radio = session?.radio, let station = radio.stations.first(where: { $0.id == id }) else { return false }
             radio.play(station)
             return true
-        case .signIn:
+        case .signIn, .showPlaylist:
             return false
         }
     }

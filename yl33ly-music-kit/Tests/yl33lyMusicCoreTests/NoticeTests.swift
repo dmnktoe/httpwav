@@ -43,7 +43,8 @@ struct NoticeMappingTests {
         #expect(Notice.noSimilarSongs.severity == .info)
         #expect(Notice.remotePlaybackFailed(device: "Mac").severity == .error)
         #expect(Notice.downloads(failed: 0, reason: "x") == .downloadsFailed(count: 1, reason: "x"))
-        #expect(!Notice.addedToPlaylist(name: "Mix", count: 2).isWorthSystemNotification)
+        #expect(Notice.addedToPlaylist(id: "9", name: "Mix", count: 2).action == .showPlaylist(id: "9"))
+        #expect(!Notice.addedToPlaylist(id: "9", name: "Mix", count: 2).isWorthSystemNotification)
         #expect(Notice.syncFailed(reason: "x").isWorthSystemNotification)
     }
 
