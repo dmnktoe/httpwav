@@ -62,6 +62,13 @@ public enum WatchRequest: Codable, Sendable, Equatable {
     case cover(id: String, pixels: Int)
     case songs(serverID: String, trackIDs: [String])
 
+    public var isTransport: Bool {
+        switch self {
+        case .togglePlayPause, .next, .previous, .setShuffled, .setRepeatMode, .jump: true
+        default: false
+        }
+    }
+
     public var changesPlayback: Bool {
         switch self {
         case .refresh, .tracks, .queue, .cover, .songs: false

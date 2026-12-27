@@ -46,7 +46,7 @@ nonisolated final class WatchSessionLink: NSObject, WCSessionDelegate, @unchecke
     }
 
     @concurrent
-    private static func waitUntilReachable() async -> Bool {
+    static func waitUntilReachable() async -> Bool {
         for _ in 0..<attempts {
             if isReachable { return true }
             guard !Task.isCancelled else { return false }

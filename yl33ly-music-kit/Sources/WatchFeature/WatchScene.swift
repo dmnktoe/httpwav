@@ -45,6 +45,8 @@ struct WatchRootView: View {
                         KeptScreen()
                     case .collection(let collection, let title):
                         CollectionScreen(collection: collection, title: title)
+                    case .keptCollection(let collection, let title):
+                        CollectionScreen(collection: collection, title: title, onWatch: true)
                     }
                 }
         }

@@ -7,6 +7,7 @@ import WatchLink
 struct CollectionScreen: View {
     let collection: WatchCollection
     let title: String
+    var onWatch = false
 
     @Environment(WatchModel.self) private var model
     @Environment(WatchNavigator.self) private var navigator
@@ -32,7 +33,9 @@ struct CollectionScreen: View {
                         play(startAt: index, shuffled: false)
                     } label: {
                         TrackLine(track: track, isCurrent: model.player.item?.id == track.id, isPlaying: model.player.isPlaying)
+                            .opacity(isPlayable(track) ? 1 : Self.missingOpacity)
                     }
+                    .disabled(!isPlayable(track))
                 }
                 if list.hiddenCount > 0 {
                     Text(WatchCopy.more(list.hiddenCount))
@@ -69,7 +72,14 @@ struct CollectionScreen: View {
         }
     }
 
+    private var playsHere: Bool { onWatch || (!model.isReachable && model.songs.shelf.list(for: collection) != nil) }
+
+    private func isPlayable(_ track: WatchTrack) -> Bool {
+        !playsHere || model.songs.shelf.sizes[track.id] != nil
+    }
+
     private var isPlayingAlbum: Bool {
+        if model.playsOnWatch { return playsHere && model.player.isPlaying && model.local.collection == collection }
         guard case .album(let id) = collection else { return false }
         return model.player.isPlaying && model.player.item?.albumID == id
     }
@@ -113,12 +123,16 @@ struct CollectionScreen: View {
         let pauses = isPlayingAlbum && index == nil && !shuffled
         WatchHaptics.start()
         Task {
-            let didPlay = await model.perform(.play(collection, startAt: index, shuffled: shuffled))
+            let didPlay = await model.play(collection, startAt: index, shuffled: shuffled, onWatch: onWatch)
             if didPlay, !pauses { navigator.showPlayer() }
         }
     }
 
     private func load() async {
+        if onWatch, let kept = model.songs.shelf.list(for: collection) {
+            list = kept
+            return
+        }
         if let loaded = await model.tracks(of: collection) {
             list = loaded
             didFail = false
@@ -130,6 +144,7 @@ struct CollectionScreen: View {
 
     private static let cover: CGFloat = 84
     private static let backdropOpacity = 0.6
+    private static let missingOpacity = 0.4
 }
 
 private struct HeaderButton: View {
