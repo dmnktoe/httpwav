@@ -1,7 +1,7 @@
 import Foundation
 
 public enum AppProfile {
-    public static let bundleID = "dev.yl33ly.Music"
+    public nonisolated static let bundleID = "dev.yl33ly.Music"
 
     public static let version = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "0.0.0"
 
