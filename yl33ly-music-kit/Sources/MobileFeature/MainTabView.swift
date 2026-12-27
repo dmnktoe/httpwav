@@ -15,6 +15,7 @@ struct MainTabView: View {
     @Query(sort: [SortDescriptor(\LibraryPlaylist.sortName), SortDescriptor(\LibraryPlaylist.id)])
     private var playlists: [LibraryPlaylist]
 
+    @Environment(AppModel.self) private var app
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var tab = Tabs.home
     @State private var quickActions = HomeScreenActions.shared
@@ -108,6 +109,15 @@ struct MainTabView: View {
             guard let link else { return }
             widgetLink = nil
             open(link)
+        }
+        .onChange(of: app.requestedItem, initial: true) { _, item in
+            switch item {
+            case .album(let id): showInLibrary(.album(id))
+            case .artist(let key, let name): showInLibrary(.artist(key: key, name: name))
+            case .playlist(let id): showInLibrary(.playlist(id))
+            case nil: return
+            }
+            app.requestedItem = nil
         }
         .onChange(of: session.hasPlayer) { _, hasPlayer in
             guard hasPlayer, awaitsPlayer else { return }

@@ -1,4 +1,5 @@
 #if os(iOS)
+import CoreSpotlight
 import Foundation
 import NowPlayingShare
 import yl33lyMusicCore
@@ -33,6 +34,10 @@ struct MobileRootView: View {
         }
         .onOpenURL { url in
             widgetLink = WidgetLink(url: url)
+        }
+        .onContinueUserActivity(CSSearchableItemActionType) { activity in
+            guard let identifier = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String else { return }
+            Task { await app.openSearchResult(identifier) }
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             RemoteControl.shared.setForeground(phase != .background, scene: sceneID)
