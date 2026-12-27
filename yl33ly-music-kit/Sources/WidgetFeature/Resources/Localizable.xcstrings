@@ -209,6 +209,9 @@
         }
       }
     },
+    "Continues where you stopped." : {
+
+    },
     "Favorites" : {
       "localizations" : {
         "de" : {
@@ -362,6 +365,9 @@
           }
         }
       }
+    },
+    "Mix for Now" : {
+
     },
     "Mix Title" : {
       "localizations" : {
@@ -605,6 +611,15 @@
         }
       }
     },
+    "Play or Pause" : {
+
+    },
+    "Plays the mix that fits the time of day." : {
+
+    },
+    "Plays your favorite songs in random order." : {
+
+    },
     "Recently Played" : {
       "localizations" : {
         "de" : {
@@ -648,6 +663,9 @@
           }
         }
       }
+    },
+    "Shuffle Favorites" : {
+
     },
     "Song Title" : {
       "localizations" : {
@@ -714,6 +732,9 @@
           }
         }
       }
+    },
+    "Starts or pauses the music." : {
+
     },
     "The mix that fits the time of day. Tap play to start it." : {
       "localizations" : {
