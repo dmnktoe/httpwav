@@ -1,6 +1,6 @@
 import Foundation
 
-public struct GenreStyle: Sendable, Equatable {
+public struct GenreStyle: Sendable, Hashable {
     public let symbol: String
     public let accent: String
     public let hue: Double

@@ -30,16 +30,60 @@ struct GenreArtwork: View {
     let style: GenreStyle
 
     @Environment(\.colorScheme) private var colorScheme
+    @State private var loaded: Loaded?
+
+    private struct Loaded {
+        let key: GenreArtworkKey
+        let image: CGImage
+    }
+
+    var body: some View {
+        let key = GenreArtworkKey(style: style, isDark: colorScheme == .dark)
+        let image = loaded?.key == key ? loaded?.image : GenreArtworkStore.shared.cached(key)
+        ZStack {
+            if let image {
+                Image(decorative: image, scale: GenreArtworkStore.scale)
+                    .resizable()
+            } else {
+                GenreCanvas(style: style, isDark: key.isDark, showsSymbols: false)
+            }
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: Radius.artwork, style: .continuous)
+                .strokeBorder(
+                    GenrePaint(style: style, isPastel: !key.isDark).bright.opacity(key.isDark ? Self.rimStrength : Self.lightRimStrength),
+                    lineWidth: Stroke.hairline * 2
+                )
+        }
+        .task(id: key) {
+            guard loaded?.key != key else { return }
+            if let cached = GenreArtworkStore.shared.cached(key) {
+                loaded = Loaded(key: key, image: cached)
+                return
+            }
+            guard let image = await GenreArtworkStore.shared.image(for: key), !Task.isCancelled else { return }
+            withAnimation(Motion.quick) { loaded = Loaded(key: key, image: image) }
+        }
+    }
+
+    private static let rimStrength = 0.45
+    private static let lightRimStrength = 0.25
+}
+
+struct GenreCanvas: View {
+    let style: GenreStyle
+    let isDark: Bool
+    let showsSymbols: Bool
 
     private static let accentPose = GenrePose(
         share: 0.42, anchor: UnitPoint(x: 0.17, y: 0.29), tilt: .degrees(10), focus: UnitPoint(x: 0.8, y: 0.45)
     )
 
     var body: some View {
-        let paint = GenrePaint(style: style, isPastel: colorScheme == .light)
+        let paint = GenrePaint(style: style, isPastel: !isDark)
         GeometryReader { proxy in
             ZStack {
-                if colorScheme == .dark {
+                if isDark {
                     GenrePaint.ground
                     light(paint.dark, at: .topLeading, reach: 0.75, in: proxy.size)
                     light(paint.dark.opacity(0.6), at: .topTrailing, reach: 0.55, in: proxy.size)
@@ -48,19 +92,18 @@ struct GenreArtwork: View {
                     paint.light.opacity(0.14)
                     light(paint.light.opacity(0.22), at: .topLeading, reach: 1.1, in: proxy.size)
                 }
-                symbol(style.accent, pose: Self.accentPose, paint: paint, in: proxy.size)
-                symbol(style.symbol, pose: GenreDrawing(rawValue: style.symbol)?.pose ?? GenrePose(), paint: paint, in: proxy.size)
-                if colorScheme == .dark {
+                if showsSymbols {
+                    symbol(style.accent, pose: Self.accentPose, paint: paint, in: proxy.size)
+                    symbol(style.symbol, pose: GenreDrawing(rawValue: style.symbol)?.pose ?? GenrePose(), paint: paint, in: proxy.size)
+                }
+                if isDark {
                     light(paint.light.opacity(0.7), at: .bottomTrailing, reach: 0.55, in: proxy.size)
                     light(paint.light.opacity(0.4), at: .bottomLeading, reach: 0.45, in: proxy.size)
                 } else {
                     light(GenrePaint.lightGround.opacity(0.95), at: .bottomLeading, reach: 0.95, in: proxy.size)
                 }
-                RoundedRectangle(cornerRadius: Radius.artwork, style: .continuous)
-                    .strokeBorder(paint.bright.opacity(colorScheme == .dark ? Self.rimStrength : Self.lightRimStrength), lineWidth: Stroke.hairline * 2)
             }
         }
-        .drawingGroup()
     }
 
     private func symbol(_ name: String, pose: GenrePose, paint: GenrePaint, in size: CGSize) -> some View {
@@ -78,9 +121,6 @@ struct GenreArtwork: View {
             center: corner, startRadius: 0, endRadius: size.height * reach
         )
     }
-
-    private static let rimStrength = 0.45
-    private static let lightRimStrength = 0.25
 }
 
 struct GenreSymbol: View {

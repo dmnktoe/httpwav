@@ -49,6 +49,7 @@ struct GenreTilesView: View {
                     )
                     .padding(PageHeadline.pageInset)
                 }
+                .preparesGenreArtwork(tiles)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
