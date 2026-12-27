@@ -10,6 +10,3 @@ ENABLE_APP_SANDBOX = NO
 SPARKLE_FEED_URL =
 SPARKLE_FEED_URL[config=Release] = https:/$()/github.com/dmnktoe/httpwav/releases/latest/download/appcast.xml
 SPARKLE_PUBLIC_KEY = gxNmaeCPi8fURiL6/sV9o66NstNRtjk9b2SIv2PiO94=
-
-TIPS_SERVER_URL =
-APPLE_PAY_MERCHANT_ID =

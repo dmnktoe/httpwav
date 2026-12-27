@@ -2377,50 +2377,6 @@
         }
       }
     },
-    "Amount" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Betrag"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importe"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Montant"
-          }
-        }
-      }
-    },
-    "Amount in Euros" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Betrag in Euro"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importe en euros"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Montant en euros"
-          }
-        }
-      }
-    },
     "An administrator can add internet radio stations in Navidrome’s web interface." : {
       "localizations" : {
         "de" : {
@@ -3983,28 +3939,7 @@
         }
       }
     },
-    "httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing. Enter an amount from 1 to 500 euros under “Other”." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "httpwav ist kostenlos, und jede Funktion bleibt kostenlos. Ein Trinkgeld ist freiwillig und schaltet nichts frei. Unter „Andere“ kannst du einen Betrag von 1 bis 500 Euro eingeben."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "httpwav es gratis y todas las funciones seguirán siéndolo. La propina es voluntaria y no desbloquea nada. En «Otros» puedes introducir un importe de 1 a 500 euros."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "httpwav est gratuit, et toutes les fonctions le resteront. Le pourboire est facultatif et ne débloque rien. Sous « Autres », tu peux saisir un montant de 1 à 500 euros."
-          }
-        }
-      }
-    },
+    "httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing." : {},
     "httpwav on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect." : {
       "localizations" : {
         "de" : {
@@ -6311,28 +6246,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apparaît sur"
-          }
-        }
-      }
-    },
-    "Apple Pay isn’t available on this Mac." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Pay ist auf diesem Mac nicht verfügbar."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Pay no está disponible en este Mac."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple Pay n’est pas disponible sur ce Mac."
           }
         }
       }
@@ -17777,28 +17690,6 @@
         }
       }
     },
-    "Thank you for your tip." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Danke für dein Trinkgeld."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gracias por tu propina."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Merci pour ton pourboire."
-          }
-        }
-      }
-    },
     "The cover limit has been reached; not all album covers are downloaded." : {
       "localizations" : {
         "de" : {
@@ -18081,50 +17972,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le mot de passe est conservé dans le trousseau."
-          }
-        }
-      }
-    },
-    "The payment couldn’t be confirmed. Check your card before you try again." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Zahlung konnte nicht bestätigt werden. Prüfe deine Karte, bevor du es noch einmal versuchst."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se ha podido confirmar el pago. Revisa tu tarjeta antes de volver a intentarlo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le paiement n’a pas pu être confirmé. Vérifie ta carte avant de réessayer."
-          }
-        }
-      }
-    },
-    "The payment couldn’t be started. Try again later." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Zahlung konnte nicht gestartet werden. Versuche es später noch einmal."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se ha podido iniciar el pago. Vuelve a intentarlo más tarde."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le paiement n’a pas pu être lancé. Réessaie plus tard."
           }
         }
       }
@@ -20171,28 +20018,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oui"
-          }
-        }
-      }
-    },
-    "Your card was declined." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Karte wurde abgelehnt."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu tarjeta ha sido rechazada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ta carte a été refusée."
           }
         }
       }

@@ -9,6 +9,8 @@ public enum AppProfile {
 
     public static let build = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "1"
 
+    public static let tipURL: URL? = nil
+
     public static let repositoryURL = URL(string: "https://github.com/dmnktoe/httpwav")!
 
     public static let issuesURL = URL(string: "https://github.com/dmnktoe/httpwav/issues")!

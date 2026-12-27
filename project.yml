@@ -208,8 +208,6 @@ targets:
           - UTTypeIdentifier: dev.yl33ly.Music.track
             UTTypeDescription: httpwav Song
             UTTypeConformsTo: [public.data]
-        TipsServerURL: $(TIPS_SERVER_URL)
-        ApplePayMerchantID: $(APPLE_PAY_MERCHANT_ID)
         SUFeedURL: $(SPARKLE_FEED_URL)
         SUPublicEDKey: $(SPARKLE_PUBLIC_KEY)
         SUEnableAutomaticChecks: true
