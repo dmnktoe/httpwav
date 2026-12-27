@@ -13,7 +13,10 @@ public struct PlayingSource: Equatable {
         return (closest.first { $0.item == selection } ?? closest.first)?.item
     }
 
-    public static func current(among sources: [PlayingSource], started: SidebarItem?) -> SidebarItem? {
-        sources.first { $0.item == started }?.item ?? atStart(among: sources, selection: nil)
+    public static func current(
+        among sources: [PlayingSource], started: SidebarItem?, isRadioActive: Bool = false
+    ) -> SidebarItem? {
+        if isRadioActive { return .radio }
+        return sources.first { $0.item == started }?.item ?? atStart(among: sources, selection: nil)
     }
 }
