@@ -22,13 +22,23 @@ struct WatchWireTests {
             playlists: [WatchItem(id: "p1", title: "Playlist", count: 12)],
             stations: [WatchItem(id: "s1", title: "Station", cover: WatchNowPlaying.stationItemID("s1"))],
             smartLists: [WatchSmartListSummary(list: .favorites, count: 3)]
-        )
+        ),
+        sharesUsageData: false
     )
 
     @Test("A snapshot survives the trip through the application context")
     func contextRoundTrip() throws {
         let context = try #require(WatchWire.context(for: Self.snapshot))
         #expect(WatchWire.snapshot(in: context) == Self.snapshot)
+    }
+
+    @Test("A snapshot from an iPhone that doesn't know about usage data leaves it open")
+    func readsOlderSnapshot() throws {
+        var older = Self.snapshot
+        older.sharesUsageData = nil
+        let data = try #require(WatchWire.encode(older))
+        #expect(!String(decoding: data, as: UTF8.self).contains("sharesUsageData"))
+        #expect(WatchWire.decode(WatchSnapshot.self, from: data) == older)
     }
 
     @Test("A context without a snapshot, or with one that can't be read, yields nothing")

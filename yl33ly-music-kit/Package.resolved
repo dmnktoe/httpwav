@@ -1,5 +1,5 @@
 {
-  "originHash" : "eae891b42f5b78adc218c6888c96303074d1e3ff2e045ee9222a012aa794f7eb",
+  "originHash" : "7eca70c7dcaa5308edce77dae1af173fb54ff2f00917b11211fa4957b850e3a0",
   "pins" : [
     {
       "identity" : "lnpopupcontroller",
@@ -53,6 +53,15 @@
       "state" : {
         "revision" : "bef2743ccad93e1c04e70c44cd80252d90d2637f",
         "version" : "2.11.0"
+      }
+    },
+    {
+      "identity" : "swiftsdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/TelemetryDeck/SwiftSDK",
+      "state" : {
+        "revision" : "619802c17e8419b4951f92490bbff31fd06df8d1",
+        "version" : "3.0.2"
       }
     }
   ],

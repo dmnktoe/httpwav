@@ -57,6 +57,10 @@ struct AboutScreen: View {
                     color: .black, destination: AppProfile.repositoryURL
                 )
                 ExternalLinkRow(
+                    title: String(localized: "Privacy Policy"), systemImage: "hand.raised.fill", color: .blue,
+                    destination: AppProfile.privacyURL
+                )
+                ExternalLinkRow(
                     title: "Navidrome", systemImage: "server.rack", color: .indigo,
                     destination: Self.navidromeURL
                 )
@@ -173,6 +177,10 @@ private struct Acknowledgement: Identifiable {
         Acknowledgement(
             name: "MarqueeLabel", author: "Charles Powell", license: "MIT",
             url: URL(string: "https://github.com/cbpowell/MarqueeLabel")!
+        ),
+        Acknowledgement(
+            name: "TelemetryDeck", author: "Daniel Jilg", license: "MIT",
+            url: URL(string: "https://github.com/TelemetryDeck/SwiftSDK")!
         ),
     ]
 }

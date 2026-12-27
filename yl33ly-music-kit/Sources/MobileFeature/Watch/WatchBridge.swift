@@ -32,6 +32,7 @@ final class WatchBridge {
         var account: WatchAccount?
         var player: WatchPlayer
         var library: WatchLibrary
+        var sharesUsageData = AppProfile.sharesUsageData
     }
 
     private weak var app: AppModel?
@@ -61,6 +62,10 @@ final class WatchBridge {
         session.delegate = receiver
         session.activate()
         observe()
+    }
+
+    func usageSharingChanged() {
+        publish()
     }
 
     private var hasWatchApp: Bool {
@@ -117,7 +122,7 @@ final class WatchBridge {
         sent = content
         return WatchSnapshot(
             stamp: WatchStamp(epoch: epoch, serial: serial), account: content.account, player: content.player,
-            library: content.library
+            library: content.library, sharesUsageData: content.sharesUsageData
         )
     }
 

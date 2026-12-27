@@ -3,6 +3,8 @@ import Foundation
 public enum AppProfile {
     public nonisolated static let bundleID = "dev.yl33ly.Music"
 
+    public static let privacyURL = URL(string: "https://httpwav.yl33ly.dev/privacy.html")!
+
     public static let version = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "0.0.0"
 
     public static let build = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "1"
@@ -22,6 +24,10 @@ public enum AppProfile {
     }()
 
     public static let defaults: UserDefaults = name.flatMap { UserDefaults(suiteName: "\(bundleID).\($0)") } ?? .standard
+
+    public static var sharesUsageData: Bool {
+        defaults.object(forKey: SettingsKey.sharesUsageData) as? Bool ?? true
+    }
 
     public static let keychainService = name.map { "\(bundleID).\($0)" } ?? bundleID
 
@@ -69,6 +75,7 @@ public enum SettingsKey {
     public static let activeAccount = "activeAccount"
     public static let accountNames = "accountNames"
     public static let syncOnActivate = "syncOnActivate"
+    public static let sharesUsageData = "sharesUsageData"
     public static let historyStart = "historyStart"
     public static let whatsNewVersion = "whatsNewVersion"
     public static let resumePoint = "resumePoint"

@@ -1,5 +1,6 @@
 #if os(macOS)
 import SwiftUI
+import Telemetry
 import Tokens
 import yl33lyMusicCore
 
@@ -9,6 +10,7 @@ struct IntegrationSettings: View {
     @AppStorage(SettingsKey.usesListenBrainz, store: AppProfile.defaults) private var usesListenBrainz = false
     @AppStorage(SettingsKey.showsArtistSuggestions, store: AppProfile.defaults) private var showsArtistSuggestions = true
     @AppStorage(SettingsKey.showsNewReleases, store: AppProfile.defaults) private var showsNewReleases = false
+    @AppStorage(SettingsKey.sharesUsageData, store: AppProfile.defaults) private var sharesUsageData = true
 
     var body: some View {
         Form {
@@ -68,12 +70,22 @@ struct IntegrationSettings: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             .disabled(!usesListenBrainz)
+            Section {
+                Toggle("Share Usage Data", isOn: $sharesUsageData)
+                Link("Privacy Policy", destination: AppProfile.privacyURL)
+            } header: {
+                Text("Usage Data")
+            } footer: {
+                Text("Sends a hashed device ID, technical details about the app and this device, and when the app is opened to TelemetryDeck. Nothing about your music, your server or your account is sent.")
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .formStyle(.grouped)
         .onChange(of: showsArtistSuggestions) { app.session?.artistSuggestions.settingsChanged() }
         .onChange(of: usesListenBrainz) { app.session?.artistSuggestions.settingsChanged() }
         .onChange(of: showsNewReleases) { app.session?.newReleases.settingsChanged() }
         .onChange(of: usesMusicBrainz) { app.session?.newReleases.settingsChanged() }
+        .onChange(of: sharesUsageData) { Task { await Telemetry.shared.setEnabled(sharesUsageData) } }
     }
 
     private func state(of capability: ServerCapability) -> String {

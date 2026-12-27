@@ -2,6 +2,7 @@
 import Foundation
 import NowPlayingShare
 import Observation
+import Telemetry
 import UIKit
 import WatchLink
 import WidgetKit
@@ -59,6 +60,7 @@ public final class WatchModel {
             snapshot = stored
             songs.open(stored.account)
             updateArtwork()
+            updateTelemetry()
         }
         PlaybackRemote.handler = { [weak self] command in
             await self?.run(command)
@@ -181,6 +183,12 @@ public final class WatchModel {
         }
         updateArtwork()
         share()
+        updateTelemetry()
+    }
+
+    private func updateTelemetry() {
+        let isEnabled = snapshot?.sharesUsageData ?? false
+        Task { await Telemetry.shared.setEnabled(isEnabled) }
     }
 
     private var settledPlayer: WatchPlayer? { playsOnWatch ? local.player : snapshot?.player }

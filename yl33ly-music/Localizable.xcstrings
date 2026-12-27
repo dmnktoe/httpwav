@@ -4568,6 +4568,9 @@
         }
       }
     },
+    "Privacy Policy" : {
+
+    },
     "Progress in Player Bar" : {
       "localizations" : {
         "de" : {
@@ -4869,6 +4872,9 @@
         }
       }
     },
+    "Sends a hashed device ID, technical details about the app and this device, and when the app is opened to TelemetryDeck. Nothing about your music, your server or your account is sent." : {
+
+    },
     "Separators" : {
       "localizations" : {
         "de" : {
@@ -4890,6 +4896,9 @@
           }
         }
       }
+    },
+    "Share Usage Data" : {
+
     },
     "Show Cover" : {
       "localizations" : {
@@ -18196,6 +18205,9 @@
           }
         }
       }
+    },
+    "Usage Data" : {
+
     },
     "Use Pure Black in Dark Mode" : {
       "localizations" : {
