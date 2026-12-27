@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.27.0](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.26.1...v1.27.0) (2026-12-27)
+
+
+### What’s New
+
+* choose the colour of the Play buttons ([#583](https://github.com/dmnktoe/yl33ly-music-player/issues/583)) ([952761f](https://github.com/dmnktoe/yl33ly-music-player/commit/952761f86d23730f3fc1b1ba9c356130d67ee45b))
+* **ios:** add compact headers ([#584](https://github.com/dmnktoe/yl33ly-music-player/issues/584)) ([061ec30](https://github.com/dmnktoe/yl33ly-music-player/commit/061ec30c6d298d25ad292b26a6d00e38774fb836))
+* **ios:** add widgets for mixes, favorites, recent albums and listening time ([#582](https://github.com/dmnktoe/yl33ly-music-player/issues/582)) ([b86791a](https://github.com/dmnktoe/yl33ly-music-player/commit/b86791a0a47445d8088f0fa3af25a416deb51007))
+* **ios:** make compact a header style and tidy the appearance settings ([#590](https://github.com/dmnktoe/yl33ly-music-player/issues/590)) ([d805819](https://github.com/dmnktoe/yl33ly-music-player/commit/d80581953a49c4b1e58a387fec44f3e4b63a46cb))
+* **ios:** play songs directly on the Mac while controlling it ([#589](https://github.com/dmnktoe/yl33ly-music-player/issues/589)) ([f5ab206](https://github.com/dmnktoe/yl33ly-music-player/commit/f5ab206a696ff37438968be125f60e6bb5067183))
+* use Liquid Glass filters and a black play button in Favorites ([#591](https://github.com/dmnktoe/yl33ly-music-player/issues/591)) ([18bf378](https://github.com/dmnktoe/yl33ly-music-player/commit/18bf378b3f1a9ac89e9fcbc272d1dd6749aacc80))
+
+
+### Fixes
+
+* leave the Play buttons untinted by default ([#586](https://github.com/dmnktoe/yl33ly-music-player/issues/586)) ([61fc8bf](https://github.com/dmnktoe/yl33ly-music-player/commit/61fc8bf2739b88ab62e7edfe6ea90516fbf11ca1))
+* **macos:** show the album page and all lists in pure black ([#587](https://github.com/dmnktoe/yl33ly-music-player/issues/587)) ([00b4eee](https://github.com/dmnktoe/yl33ly-music-player/commit/00b4eeeed35ae3a2ca2798628903dd6efc7c6acb))
+
 ## [1.26.1](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.26.0...v1.26.1) (2026-12-27)
 
 
