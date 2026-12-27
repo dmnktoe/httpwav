@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.26.1](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.26.0...v1.26.1) (2026-12-27)
+
+
+### Fixes
+
+* **macos:** mark Radio in the sidebar while a station plays ([#579](https://github.com/dmnktoe/yl33ly-music-player/issues/579)) ([a950cb5](https://github.com/dmnktoe/yl33ly-music-player/commit/a950cb561cf45ee4d2e5b64107eb4eefcae45e23))
+
 ## [1.26.0](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.25.0...v1.26.0) (2026-12-27)
 
 
