@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.29.0](https://github.com/dmnktoe/httpwav/compare/v1.28.0...v1.29.0) (2026-12-27)
+
+
+### What’s New
+
+* **ios:** keep only the httpwav and 33 app icons ([#626](https://github.com/dmnktoe/httpwav/issues/626)) ([52e27a1](https://github.com/dmnktoe/httpwav/commit/52e27a19d0c37b839e7e527295237691b81104e6))
+* rename the app to httpwav ([#624](https://github.com/dmnktoe/httpwav/issues/624)) ([68a48db](https://github.com/dmnktoe/httpwav/commit/68a48db7e7ba25c69fef69a0747fd20a9c347c6c))
+* share usage data through TelemetryDeck ([#630](https://github.com/dmnktoe/httpwav/issues/630)) ([dbb903c](https://github.com/dmnktoe/httpwav/commit/dbb903cf1acc11f51513b34ff0d820a774a8c2fa))
+* show the translation progress from Crowdin ([#631](https://github.com/dmnktoe/httpwav/issues/631)) ([2ea169b](https://github.com/dmnktoe/httpwav/commit/2ea169b55483c8eafa1b98fbc5cf6c831b13ded2))
+
 ## [1.28.0](https://github.com/dmnktoe/httpwav/compare/v1.27.0...v1.28.0) (2026-12-27)
 
 
