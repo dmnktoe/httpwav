@@ -107,6 +107,9 @@ private struct GeneralSettings: View {
                 Button("Release Notes") { openWindow(id: ReleaseNotesWindow.id) }
                     .buttonStyle(.accentLink)
             }
+            if let service = TipService.shared {
+                TipSection(service: service)
+            }
         }
         .formStyle(.grouped)
     }

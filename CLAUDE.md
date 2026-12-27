@@ -23,6 +23,7 @@ A native client for [Navidrome](https://www.navidrome.org) (Subsonic / OpenSubso
 | `scripts/test.sh` | run the kit tests; extra arguments go to `swift test` |
 | `python3 scripts/tokens.py` | write the design tokens from `design-tokens/tokens.json` into Swift, the colour sets and `docs/tokens.css`; `--check` only compares |
 | `node scripts/overview/render.mjs` | draw the README's feature overview (`docs/overview-light.webp`, `docs/overview-dark.webp`) and the name and Cover Flow pictures in `docs/media/bento/` from `scripts/overview/` and the design tokens; needs Node 22 and Google Chrome (`CHROME` sets another path) |
+| `npm test --prefix tips-server` | test the server that takes tips through Stripe; needs Node 22. `tips-server/README.md` has its setup |
 
 The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widgets, with the watch app embedded) and `yl33ly-music-watch` (the watch app and its complications alone); `.github/workflows/ci.yml` has the full `xcodebuild` calls. Building and testing need a Mac. Without one, leave both to CI and say what you couldn't verify.
 
