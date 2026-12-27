@@ -79,7 +79,7 @@ struct KeptScreen: View {
                         .listRowBackground(Color.clear)
                 }
                 ForEach(shelf.lists, id: \.collection) { list in
-                    NavigationLink(value: WatchRoute.collection(list.collection, title: list.title)) {
+                    NavigationLink(value: WatchRoute.keptCollection(list.collection, title: list.title)) {
                         row(list, progress: shelf.progress(of: list.collection))
                     }
                 }

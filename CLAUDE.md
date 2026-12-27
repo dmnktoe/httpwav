@@ -4,7 +4,7 @@
 
 ## What this is
 
-A native client for [Navidrome](https://www.navidrome.org) (Subsonic / OpenSubsonic) on the Mac, iPhone, iPad and Apple Watch. The Mac app is the full library manager; the iOS app shares account, library mirror and playback with it, adds Home Screen widgets and controls a Mac in the same network. The watch app is a companion to the iPhone app: it browses the library and controls playback, and the music plays on the iPhone.
+A native client for [Navidrome](https://www.navidrome.org) (Subsonic / OpenSubsonic) on the Mac, iPhone, iPad and Apple Watch. The Mac app is the full library manager; the iOS app shares account, library mirror and playback with it, adds Home Screen widgets and controls a Mac in the same network. The watch app is a companion to the iPhone app: it browses the library and controls playback; the music plays on the iPhone, or on the watch from the lists kept there.
 
 ## Stack
 
@@ -51,7 +51,7 @@ The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widge
 
 **Platforms.** `MacFeature` files sit inside `#if os(macOS)`, `MobileFeature` files inside `#if os(iOS)`, `WatchFeature` files inside `#if os(watchOS)` and `WidgetFeature` files inside the platform they draw for, so `swift test` builds the whole package on a Mac. The watch app compiles only `Tokens`, `NowPlayingShare`, `WatchLink`, `WidgetFeature` and `WatchFeature`; everything else compiles for the Mac and iOS.
 
-**Watch.** The iPhone owns the session, the library and the player. `WatchBridge` in `MobileFeature` publishes a `WatchSnapshot` whenever they change and answers each `WatchRequest`; the watch keeps the last snapshot and asks for track lists, the queue and covers when a screen needs them. A new capability is a new case in `WatchRequest`, answered in `WatchBridge`. Songs kept on the watch: the watch decides which lists it keeps and sends the ids it is missing (`WatchSongs`); `WatchSongSender` loads them from the server as small MP3 files and hands them over with `transferFile`. Every request replaces the one before.
+**Watch.** The iPhone owns the session, the library and the player. `WatchBridge` in `MobileFeature` publishes a `WatchSnapshot` whenever they change and answers each `WatchRequest`; the watch keeps the last snapshot and asks for track lists, the queue and covers when a screen needs them. A new capability is a new case in `WatchRequest`, answered in `WatchBridge`. Songs kept on the watch: the watch decides which lists it keeps and sends the ids it is missing (`WatchSongs`); `WatchSongSender` loads them from the server as small MP3 files and hands them over with `transferFile`. Every request replaces the one before. `WatchLocalPlayer` plays them without the iPhone: always from On This Watch, elsewhere only while the iPhone is out of reach.
 
 **Remote.** A Mac advertises itself in the local network and keeps its own library and player; `RemoteHost` in `MacFeature` pushes a `RemotePlayer` whenever they change, sends sound levels while a controller follows them and answers each `RemoteCommand`. `RemoteControl` in `MobileFeature` finds the Macs and shows the one it controls in the popup player. Both derive the connection key from the account, so only devices signed in with the same account connect, and nothing but that key protects the connection. A new capability is a new case in `RemoteCommand`, answered in `RemoteHost`.
 

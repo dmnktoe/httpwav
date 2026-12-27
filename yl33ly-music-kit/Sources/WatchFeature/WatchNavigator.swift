@@ -9,6 +9,7 @@ enum WatchRoute: Hashable {
     case stations
     case kept
     case collection(WatchCollection, title: String)
+    case keptCollection(WatchCollection, title: String)
 }
 
 @Observable

@@ -139,6 +139,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleLocalizations: [en, de, es, fr]
+        UIBackgroundModes: [audio]
         WKApplication: true
         WKCompanionAppBundleIdentifier: dev.yl33ly.Music
 
