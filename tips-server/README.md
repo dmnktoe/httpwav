@@ -15,7 +15,7 @@ Until the steps below are done, the website and the Mac app show no tip button.
 ## Website
 
 1. Deploy with `npx wrangler deploy`, then store the key with `npx wrangler secret put STRIPE_SECRET_KEY`. Start with a test key.
-2. Register `dmnktoe.github.io` under [payment method domains](https://dashboard.stripe.com/settings/payment_method_domains) in Stripe.
+2. Register `httpwav.yl33ly.dev` under [payment method domains](https://dashboard.stripe.com/settings/payment_method_domains) in Stripe.
 3. Put the address of the worker into `data-tip-server` and the publishable key into `data-tip-key` in `docs/index.html`.
 
 ## Mac app

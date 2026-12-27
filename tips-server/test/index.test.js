@@ -9,7 +9,7 @@ let replies;
 
 function environment(changes = {}) {
   return {
-    ALLOWED_ORIGINS: "https://dmnktoe.github.io",
+    ALLOWED_ORIGINS: "https://httpwav.yl33ly.dev",
     APPLE_MERCHANT_ID: "merchant.example",
     APPLE_TEAM_ID: "ABCDE12345",
     STRIPE_SECRET_KEY: "secret",
@@ -45,9 +45,9 @@ afterEach(() => {
 
 test("the website gets a client secret for the chosen amount", async () => {
   replies = [[200, { client_secret: "pi_secret" }]];
-  const response = await post("/payments", { amount: 500 }, { origin: "https://dmnktoe.github.io" });
+  const response = await post("/payments", { amount: 500 }, { origin: "https://httpwav.yl33ly.dev" });
   assert.equal(response.status, 200);
-  assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://dmnktoe.github.io");
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://httpwav.yl33ly.dev");
   assert.deepEqual(await response.json(), { clientSecret: "pi_secret" });
   assert.equal(calls[0].url, "https://api.stripe.com/v1/payment_intents");
   assert.equal(calls[0].form.amount, "500");
@@ -72,7 +72,7 @@ test("other origins, paths, methods and bodies are refused", async () => {
 });
 
 test("a browser may ask before it sends", async () => {
-  const response = await post("/payments", null, { method: "OPTIONS", origin: "https://dmnktoe.github.io" });
+  const response = await post("/payments", null, { method: "OPTIONS", origin: "https://httpwav.yl33ly.dev" });
   assert.equal(response.status, 204);
   assert.equal(response.headers.get("Access-Control-Allow-Headers"), "Content-Type");
 });
