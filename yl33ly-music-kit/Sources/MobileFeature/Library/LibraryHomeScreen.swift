@@ -302,7 +302,7 @@ struct LibraryHomeScreen: View {
                 header("Recently Played")
                 shelf {
                     if isPlaceholder {
-                        ForEach(0..<Self.placeholderCount, id: \.self) { _ in
+                        ForEach(0..<(Self.pinnedCount - 1), id: \.self) { _ in
                             PinnedTile(title: Self.placeholderAlbum, artist: Self.placeholderArtist, coverID: nil, covers: session.covers)
                                 .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 6, span: isCompact ? 4 : 1, spacing: Spacing.m)
                         }
@@ -385,13 +385,13 @@ struct LibraryHomeScreen: View {
         if isPlaceholder || !recent.isEmpty {
             VStack(alignment: .leading, spacing: Spacing.l) {
                 header("Recently Added")
-                LazyVGrid(columns: columns(isCompact ? 2 : 4), alignment: .leading, spacing: Spacing.xl) {
+                LazyVGrid(columns: columns(recentColumns), alignment: .leading, spacing: Spacing.xl) {
                     if isPlaceholder {
-                        ForEach(0..<Self.placeholderCount, id: \.self) { _ in
+                        ForEach(0..<recentCount, id: \.self) { _ in
                             TilePlaceholder(title: Self.placeholderAlbum, detail: Self.placeholderArtist, covers: session.covers)
                         }
                     } else {
-                        ForEach(recent.prefix(isCompact ? Self.recentCount : Self.recentCount * 2)) { album in
+                        ForEach(recent.prefix(recentCount)) { album in
                             NavigationLink(value: MobileRoute.album(album.id)) {
                                 AlbumTile(album: album, covers: session.covers)
                             }
@@ -413,7 +413,7 @@ struct LibraryHomeScreen: View {
                 header("Artists You Might Like")
                 shelf {
                     if isPlaceholder {
-                        ForEach(0..<Self.placeholderCount, id: \.self) { _ in
+                        ForEach(0..<placeholderCount, id: \.self) { _ in
                             SuggestedArtistTile(name: Self.placeholderArtist, basis: Self.placeholderDetail, covers: session.covers)
                                 .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 6, span: isCompact ? 3 : 1, spacing: Spacing.m)
                         }
@@ -435,7 +435,7 @@ struct LibraryHomeScreen: View {
                 header("New Releases")
                 shelf {
                     if isPlaceholder {
-                        ForEach(0..<Self.placeholderCount, id: \.self) { _ in
+                        ForEach(0..<placeholderCount, id: \.self) { _ in
                             ReleaseTile(
                                 title: Self.placeholderAlbum, artist: Self.placeholderArtist, detail: Self.placeholderDetail,
                                 badge: nil, coverID: nil, covers: session.covers
@@ -474,6 +474,10 @@ struct LibraryHomeScreen: View {
         Button("Shuffle", systemImage: "shuffle") { playback.playShuffled(playback.albumTrackIDs(album.id)) }
     }
 
+    private var placeholderCount: Int { isCompact ? 4 : 6 }
+    private var recentColumns: Int { isCompact ? 2 : 4 }
+    private var recentCount: Int { recentColumns * Self.recentRows }
+
     private func columns(_ count: Int) -> [GridItem] {
         Array(repeating: GridItem(.flexible(), spacing: Spacing.m, alignment: .top), count: count)
     }
@@ -495,7 +499,7 @@ struct LibraryHomeScreen: View {
                 }
                 shelf {
                     if isPlaceholder, playlists.regular.isEmpty {
-                        ForEach(0..<Self.placeholderCount, id: \.self) { _ in
+                        ForEach(0..<placeholderCount, id: \.self) { _ in
                             PlaylistCard(
                                 name: Self.placeholderPlaylist, detail: Self.placeholderDetail, coverIDs: [],
                                 covers: session.covers
@@ -668,7 +672,6 @@ struct LibraryHomeScreen: View {
 
     private static let margin = LibraryHomeMetric.margin
     private static let sectionSpacing: CGFloat = Spacing.xxl + Spacing.s
-    private static let placeholderCount = 4
     private static let refreshHold: Duration = .milliseconds(700)
     private static let refreshSettle: Duration = .milliseconds(500)
     private static let spinnerMinimum: Duration = .milliseconds(800)
@@ -676,7 +679,7 @@ struct LibraryHomeScreen: View {
     private static let badgeMorph: Animation = .bouncy(duration: 0.5)
     private static let pinnedCount = 6
     private static let minimumSpotlight = 3
-    private static let recentCount = 8
+    private static let recentRows = 2
     private static let placeholderArtist = "Artist Name"
     private static let mixCovers = 12
     private static let placeholderAlbum = "Album Title"
@@ -684,7 +687,7 @@ struct LibraryHomeScreen: View {
     private static let placeholderDetail = "24 songs"
     private static let placeholderTracks = (0..<randomColumnRows * 3).map { index in
         TrackRow(
-            id: "placeholder-\(index)", title: "Song Title", artist: placeholderArtist, album: placeholderAlbum, albumID: nil,
+            id: "placeholder-\(index)", title: "Song Title", artist: placeholderArtist, album: "", albumID: nil,
             albumArtist: placeholderArtist, albumArtistID: nil, duration: 200
         )
     }

@@ -513,7 +513,7 @@ struct HomeView: View {
     private static func placeholderTracks(_ count: Int) -> [TrackRow] {
         (0..<count).map { index in
             TrackRow(
-                id: "placeholder-\(index)", title: "Song Title", artist: placeholderArtist, album: placeholderAlbum, albumID: nil,
+                id: "placeholder-\(index)", title: "Song Title", artist: placeholderArtist, album: "", albumID: nil,
                 albumArtist: placeholderArtist, albumArtistID: nil, duration: 200
             )
         }

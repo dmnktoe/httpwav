@@ -10,6 +10,7 @@ public struct CoverCascade: View {
     let isSpread: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.redactionReasons) private var redactionReasons
 
     public init(
         coverIDs: [String?], covers: CoverArtCache, side: CGFloat, step: CGFloat = 0.22, isSpread: Bool = false
@@ -23,8 +24,14 @@ public struct CoverCascade: View {
 
     public var body: some View {
         ZStack(alignment: .leading) {
-            ForEach(Array(coverIDs.enumerated()).reversed(), id: \.offset) { index, coverID in
-                cover(coverID, at: index)
+            if redactionReasons.contains(.placeholder) {
+                RoundedRectangle(cornerRadius: side * Self.rounding, style: .continuous)
+                    .fill(.primary.opacity(Self.placeholderStrength))
+                    .frame(width: side, height: side)
+            } else {
+                ForEach(Array(coverIDs.enumerated()).reversed(), id: \.offset) { index, coverID in
+                    cover(coverID, at: index)
+                }
             }
         }
         .frame(width: edge(of: coverIDs.count - 1, step: step), height: side, alignment: .leading)
@@ -59,4 +66,5 @@ public struct CoverCascade: View {
     private static let shade = 0.08
     private static let spread: CGFloat = 1.12
     private static let edgeOpacity = 0.18
+    private static let placeholderStrength = 0.1
 }

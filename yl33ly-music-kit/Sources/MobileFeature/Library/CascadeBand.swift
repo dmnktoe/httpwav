@@ -93,7 +93,6 @@ struct CascadeBand: View {
         switch artwork {
         case .cascade:
             PressableCascade(coverIDs: shownCoverIDs, covers: covers, side: side)
-                .opacity(isPlaceholder ? Self.placeholderOpacity : 1)
         case .wall:
             Color.clear.frame(height: isCompact ? Self.compactWall : side)
         }
@@ -148,7 +147,6 @@ struct CascadeBand: View {
     private static let compactHeight: CGFloat = 300
     private static let regularCover: CGFloat = 264
     private static let regularHeight: CGFloat = 336
-    private static let placeholderOpacity = 0.4
 }
 
 // MARK: - Control

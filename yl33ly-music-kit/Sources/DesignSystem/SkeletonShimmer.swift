@@ -22,13 +22,9 @@ struct SkeletonShimmer: ViewModifier {
                             .truncatingRemainder(dividingBy: Self.period) / Self.period
                         GeometryReader { proxy in
                             LinearGradient(
-                                stops: [
-                                    .init(color: .black.opacity(Self.restingOpacity), location: Self.bandStart),
-                                    .init(color: .black, location: 0.5),
-                                    .init(color: .black.opacity(Self.restingOpacity), location: 1 - Self.bandStart)
-                                ],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
+                                stops: Self.band,
+                                startPoint: .leading,
+                                endPoint: .trailing
                             )
                             .frame(width: proxy.size.width * Self.sweep, height: proxy.size.height)
                             .offset(x: proxy.size.width * (cycle * (Self.sweep - 1) - (Self.sweep - 1)))
@@ -42,7 +38,16 @@ struct SkeletonShimmer: ViewModifier {
     }
 
     private static let restingOpacity = 0.45
-    private static let bandStart = 0.38
+    private static let bandReach = 0.16
+    private static let bandSteps = 12
+    private static let band = (0...bandSteps).map { step in
+        let position = Double(step) / Double(bandSteps)
+        let strength = (1 - cos(position * 2 * .pi)) / 2
+        return Gradient.Stop(
+            color: .black.opacity(restingOpacity + (1 - restingOpacity) * strength),
+            location: 0.5 + (position * 2 - 1) * bandReach
+        )
+    }
     private static let sweep: CGFloat = 3
     private static let period: TimeInterval = 1.6
 }
