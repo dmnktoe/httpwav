@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.25.0](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.24.3...v1.25.0) (2026-12-27)
+
+
+### What’s New
+
+* show light genre cards in light mode ([#566](https://github.com/dmnktoe/yl33ly-music-player/issues/566)) ([e8226b3](https://github.com/dmnktoe/yl33ly-music-player/commit/e8226b3fea933020a6aa5ee1dfff39d2fee5cf50))
+
+
+### Fixes
+
+* **ios:** give albums and playlists the same plain header ([#565](https://github.com/dmnktoe/yl33ly-music-player/issues/565)) ([f322d84](https://github.com/dmnktoe/yl33ly-music-player/commit/f322d84370c03abd94487091bae4cd58a2e63706))
+* **macos:** give albums, playlists and Favorites the same plain header ([#562](https://github.com/dmnktoe/yl33ly-music-player/issues/562)) ([f21f52e](https://github.com/dmnktoe/yl33ly-music-player/commit/f21f52e5df32cbdcaadb29be7c3e18ceeb89c7f8))
+* **macos:** mark only the list that is playing in the sidebar ([#570](https://github.com/dmnktoe/yl33ly-music-player/issues/570)) ([689bf9d](https://github.com/dmnktoe/yl33ly-music-player/commit/689bf9de3109cd338c57d972d4a5eea315bd880a))
+* **macos:** remove play symbols left behind in the track list ([#568](https://github.com/dmnktoe/yl33ly-music-player/issues/568)) ([30447a2](https://github.com/dmnktoe/yl33ly-music-player/commit/30447a265537440e18ecef741b15ba3d73dabf5f))
+* **macos:** show the full title in the update window ([#564](https://github.com/dmnktoe/yl33ly-music-player/issues/564)) ([cd0f07e](https://github.com/dmnktoe/yl33ly-music-player/commit/cd0f07eb695a62c9750ad046919459882c2f1a33))
+* **macos:** use one hover fade and highlight across the app ([#569](https://github.com/dmnktoe/yl33ly-music-player/issues/569)) ([970835f](https://github.com/dmnktoe/yl33ly-music-player/commit/970835f97f0ce489623e0233717e8c8447439eb4))
+* match the Home placeholders to the loaded page ([#567](https://github.com/dmnktoe/yl33ly-music-player/issues/567)) ([be7ba22](https://github.com/dmnktoe/yl33ly-music-player/commit/be7ba22a946f8f27e6aabd3d719b70a22da228ff))
+
 ## [1.24.3](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.24.2...v1.24.3) (2026-12-26)
 
 
