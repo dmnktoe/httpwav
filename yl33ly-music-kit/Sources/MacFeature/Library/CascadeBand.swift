@@ -105,7 +105,6 @@ struct CascadeBand: View {
 
     private var cascade: some View {
         CoverCascade(coverIDs: shownCoverIDs, covers: covers, side: Self.coverSide, isSpread: isHovered)
-        .opacity(isPlaceholder ? Self.placeholderOpacity : 1)
     }
 
     private var controlButton: some View {
@@ -140,7 +139,6 @@ struct CascadeBand: View {
     private static let coverSide: CGFloat = 264
     private static let wallColumns: CGFloat = 6.5
     private static let coverCount = 5
-    private static let placeholderOpacity = 0.4
 }
 
 private struct CascadeBandButtonStyle: ButtonStyle {

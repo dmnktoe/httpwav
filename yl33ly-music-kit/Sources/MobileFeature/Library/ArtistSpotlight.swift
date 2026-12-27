@@ -20,7 +20,7 @@ struct ArtistSpotlightShelf: View {
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: Spacing.m) {
                     if isPlaceholder {
-                        ForEach(0..<Self.placeholderCount, id: \.self) { _ in
+                        ForEach(0..<placeholderCount, id: \.self) { _ in
                             ArtistSpotlightCard(name: Self.placeholderName, detail: Self.placeholderDetail, coverID: nil, covers: session.covers)
                                 .containerRelativeFrame(.horizontal, count: columns, span: span, spacing: Spacing.m)
                         }
@@ -115,8 +115,8 @@ struct ArtistSpotlightShelf: View {
 
     private var columns: Int { isCompact ? 4 : 3 }
     private var span: Int { isCompact ? 3 : 1 }
+    private var placeholderCount: Int { isCompact ? 2 : 3 }
 
-    private static let placeholderCount = 2
     private static let placeholderName = "Artist Name"
     private static let placeholderDetail = "24 songs"
     private static let shuffleSize: CGFloat = 40
