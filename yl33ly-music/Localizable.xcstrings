@@ -1,10 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres and colours the Play button to match. “Off” hides the header above playlists and genres; albums keep theirs." : {
+    "“Automatic” colours the Play button from the cover while the headers use “Cover”. Artist and genre pages have no cover to take a colour from." : {
+
+    },
+    "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Off” hides the header above playlists and genres; albums keep theirs." : {
 
     },
     "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres." : {
+
+    },
+    "“Cover” takes the colour from the artwork of the album or playlist. Artist and genre pages have no cover to take a colour from." : {
 
     },
     "%@ album covers couldn’t be downloaded." : {
@@ -2543,6 +2549,9 @@
         }
       }
     },
+    "Blue" : {
+
+    },
     "Blurred Cover" : {
       "localizations" : {
         "de" : {
@@ -2655,6 +2664,12 @@
           }
         }
       }
+    },
+    "Colour" : {
+
+    },
+    "Compact Headers" : {
+
     },
     "Compact List" : {
       "localizations" : {
@@ -4166,6 +4181,9 @@
         }
       }
     },
+    "Neutral" : {
+
+    },
     "New" : {
       "localizations" : {
         "de" : {
@@ -4522,6 +4540,9 @@
       }
     },
     "Plain" : {
+
+    },
+    "Play Buttons" : {
 
     },
     "Playback couldn’t be moved. The song may be missing from the other library." : {
