@@ -4,10 +4,10 @@ import RemoteLink
 import yl33lyMusicCore
 
 extension Playback {
-    func playOnSelectedDevice(_ trackIDs: [String], startAt index: Int) {
+    func playOnSelectedDevice(_ trackIDs: [String], startAt index: Int?) {
         let remote = RemoteControl.shared
         if let device = remote.active {
-            remote.play(RemoteHandoff(order: trackIDs, index: index, seconds: 0), shuffled: nil, on: device, pausing: self)
+            remote.play(RemoteHandoff(order: trackIDs, index: index ?? 0, seconds: 0), shuffled: nil, on: device, pausing: self)
         } else {
             play(trackIDs: trackIDs, startAt: index)
         }
