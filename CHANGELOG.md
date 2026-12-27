@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.28.0](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.27.0...v1.28.0) (2026-12-27)
+
+
+### What’s New
+
+* describe playlists in one sentence with apple intelligence ([#617](https://github.com/dmnktoe/yl33ly-music-player/issues/617)) ([6b6128f](https://github.com/dmnktoe/yl33ly-music-player/commit/6b6128f9eba49b549d3ea9faf0b0e9505ee9e31d))
+* download albums and playlists on the Mac, show download progress and use compact headers on iPhone ([#598](https://github.com/dmnktoe/yl33ly-music-player/issues/598)) ([f22efec](https://github.com/dmnktoe/yl33ly-music-player/commit/f22efec9d56cc3109cf00bd22f977753760bb571))
+* find albums, artists and playlists in Spotlight ([#612](https://github.com/dmnktoe/yl33ly-music-player/issues/612)) ([3463900](https://github.com/dmnktoe/yl33ly-music-player/commit/3463900912995247c5d1b01aff5d5851214df72a))
+* **ios:** add controls for Control Center, Lock Screen and Action button ([#611](https://github.com/dmnktoe/yl33ly-music-player/issues/611)) ([3b38c4f](https://github.com/dmnktoe/yl33ly-music-player/commit/3b38c4f936d2314899e45baf725be2db15cae093))
+* **ios:** continue downloads while the app is closed ([#610](https://github.com/dmnktoe/yl33ly-music-player/issues/610)) ([e9cc2b9](https://github.com/dmnktoe/yl33ly-music-player/commit/e9cc2b9ef1b0fb65f836e20d517ccabfc7f5740d))
+* **ios:** count songs played on the apple watch ([#615](https://github.com/dmnktoe/yl33ly-music-player/issues/615)) ([3b97945](https://github.com/dmnktoe/yl33ly-music-player/commit/3b9794526cfda09b279af6e8489724726865a866))
+* **ios:** keep playlists and albums on the apple watch ([#613](https://github.com/dmnktoe/yl33ly-music-player/issues/613)) ([92a8195](https://github.com/dmnktoe/yl33ly-music-player/commit/92a8195a35a80485aa33186a3ccaf703ee103c80))
+* **ios:** play kept songs on the apple watch without the iphone ([#614](https://github.com/dmnktoe/yl33ly-music-player/issues/614)) ([6699c70](https://github.com/dmnktoe/yl33ly-music-player/commit/6699c70c5105cf441164290623aa08fcc3cdce6f))
+* **ios:** play music with Siri and Shortcuts ([#608](https://github.com/dmnktoe/yl33ly-music-player/issues/608)) ([ee70f8c](https://github.com/dmnktoe/yl33ly-music-player/commit/ee70f8cc6802508f9436069564034f36e378f259))
+* keep smart lists offline, sort playlists and pause the iPhone when switching to a Mac ([#594](https://github.com/dmnktoe/yl33ly-music-player/issues/594)) ([425a652](https://github.com/dmnktoe/yl33ly-music-player/commit/425a65264ebd14ed372748cff667cc7d98fe8dc3))
+
+
+### Fixes
+
+* build the apps again after adding offline smart lists ([#596](https://github.com/dmnktoe/yl33ly-music-player/issues/596)) ([5638658](https://github.com/dmnktoe/yl33ly-music-player/commit/5638658f52323d51f216d0155b344290020806d1))
+
+
+### Faster
+
+* scroll genre cards smoothly ([#618](https://github.com/dmnktoe/yl33ly-music-player/issues/618)) ([380ec85](https://github.com/dmnktoe/yl33ly-music-player/commit/380ec85a0c9d2e326a9d6d2e3d3549fd2acd46f1))
+
 ## [1.27.0](https://github.com/dmnktoe/yl33ly-music-player/compare/v1.26.1...v1.27.0) (2026-12-27)
 
 
