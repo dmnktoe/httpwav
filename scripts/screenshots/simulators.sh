@@ -61,9 +61,9 @@ mobile=$(ls "$products"/yl33ly-music-screenshots_*.xctestrun)
 wrist=$(ls "$products"/yl33ly-music-watch-screenshots_*.xctestrun)
 failed=0
 runtimes=com.apple.CoreSimulator.SimRuntime
-ios=$runtimes.iOS-27-3
-duo_ios=$runtimes.iOS-27-3-iPhone19-4
-watchos=$runtimes.watchOS-27-3
+ios=$runtimes.iOS-27-2
+duo_ios=$runtimes.iOS-27-2-iPhone19-4
+watchos=$runtimes.watchOS-27-2
 duo_outer_display=1
 duo_inner_display=3
 
