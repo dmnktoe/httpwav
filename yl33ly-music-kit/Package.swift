@@ -27,6 +27,7 @@ let package = Package(
         .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.11.0"),
         .package(url: "https://github.com/cbpowell/MarqueeLabel", from: "4.5.3"),
         .package(url: "https://github.com/LeoNatan/LNPopupUI", from: "4.0.6"),
+        .package(url: "https://github.com/TelemetryDeck/SwiftSDK", from: "3.0.2"),
     ],
     targets: [
         // MARK: - Foundation
@@ -51,6 +52,8 @@ let package = Package(
 
         .target(name: "RemoteLink"),
 
+        .target(name: "Telemetry", dependencies: [.product(name: "TelemetryDeck", package: "SwiftSDK")]),
+
         // MARK: - App layers
 
         .target(
@@ -63,6 +66,7 @@ let package = Package(
             name: "MacFeature",
             dependencies: [
                 "yl33lyMusicCore", "DesignSystem", "Tokens", "LibraryStore", "NavidromeKit", "AudioEngine", "RemoteLink",
+                "Telemetry",
                 .product(name: "Sparkle", package: "Sparkle", condition: .when(platforms: [.macOS])),
             ],
             swiftSettings: appLayer
@@ -72,7 +76,7 @@ let package = Package(
             name: "MobileFeature",
             dependencies: [
                 "yl33lyMusicCore", "DesignSystem", "Tokens", "LibraryStore", "NavidromeKit", "AudioEngine", "NowPlayingShare",
-                "WatchLink", "RemoteLink",
+                "WatchLink", "RemoteLink", "Telemetry",
                 .product(name: "MarqueeLabel", package: "MarqueeLabel", condition: .when(platforms: [.iOS])),
                 .product(name: "LNPopupUI-Static", package: "LNPopupUI", condition: .when(platforms: [.iOS])),
             ],
@@ -87,7 +91,7 @@ let package = Package(
 
         .target(
             name: "WatchFeature",
-            dependencies: ["Tokens", "NowPlayingShare", "WatchLink"],
+            dependencies: ["Tokens", "NowPlayingShare", "WatchLink", "Telemetry"],
             resources: [.process("Resources")],
             swiftSettings: appLayer
         ),
@@ -111,6 +115,10 @@ let package = Package(
         .testTarget(name: "NowPlayingShareTests", dependencies: ["NowPlayingShare"]),
         .testTarget(name: "WatchLinkTests", dependencies: ["WatchLink", "NowPlayingShare"]),
         .testTarget(name: "RemoteLinkTests", dependencies: ["RemoteLink"]),
+        .testTarget(
+            name: "TelemetryTests",
+            dependencies: ["Telemetry", .product(name: "TelemetryDeck", package: "SwiftSDK")]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )

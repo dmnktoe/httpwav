@@ -3,6 +3,7 @@ import AudioEngine
 import yl33lyMusicCore
 import OSLog
 import SwiftUI
+import Telemetry
 import UIKit
 
 public struct MobileScene: Scene {
@@ -18,6 +19,7 @@ public struct MobileScene: Scene {
         BackgroundDownloads.app = app
         WatchBridge.shared.start(app: app)
         RemoteControl.shared.start(app: app)
+        Task { await Telemetry.shared.setEnabled(AppProfile.sharesUsageData) }
         PlaybackInterruptions.shared.start { [app] in app.session?.playback }
         do {
             try PlaybackSession.configure()

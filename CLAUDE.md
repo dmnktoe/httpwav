@@ -13,7 +13,7 @@ A native client for [Navidrome](https://www.navidrome.org) (Subsonic / OpenSubso
 - **XcodeGen**: `project.yml` is the source of truth for targets and `Info.plist` values; the `.xcodeproj` is generated and not checked in
 - **xcconfig** build settings in `Config/` (`Shared`, `Mac`, `iOS`, `Widgets`, `Watch`, `WatchWidgets`)
 - SwiftUI everywhere, AppKit where SwiftUI falls short on the Mac (the track table is an `NSTableView`), SwiftData for the library mirror, `AVAudioEngine` for playback
-- Few dependencies, at most ten: Sparkle (Mac updates), MarqueeLabel (scrolling titles on iOS) and LNPopupUI (the iOS popup player bar)
+- Few dependencies, at most ten: Sparkle (Mac updates), MarqueeLabel (scrolling titles on iOS), LNPopupUI (the iOS popup player bar) and TelemetryDeck (usage data)
 
 ## Commands
 
@@ -39,8 +39,9 @@ The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widge
 | `yl33lyMusicCore` | app state both apps share: `AppModel`, `LibraryContent`, `Playback`, `PlaylistsModel`, smart lists, navigation values, Now Playing | everything above except `DesignSystem` |
 | `WatchLink` | what the iPhone and the watch exchange: snapshots, requests, replies and their wire format | `NowPlayingShare` |
 | `RemoteLink` | what the Mac and the iPhone exchange in the local network: player state, commands, replies, their wire format, discovery and the encrypted connection | – |
+| `Telemetry` | usage data through TelemetryDeck, and its switch | – |
 | `WidgetFeature` | the Now Playing, Most Played, Mix, Favorites, Continue Listening and listening time widgets, and the watch complications | `Tokens`, `NowPlayingShare` |
-| `WatchFeature` | the watch app's screens, its connection to the iPhone, cover cache, publishing to the complications | `Tokens`, `NowPlayingShare`, `WatchLink` |
+| `WatchFeature` | the watch app's screens, its connection to the iPhone, cover cache, publishing to the complications | `Tokens`, `NowPlayingShare`, `WatchLink`, `Telemetry` |
 | `MacFeature` | the Mac app's windows, menus, views, app delegate, Sparkle, answering the iPhone remote | everything above except `NowPlayingShare`, `WatchLink`, `WidgetFeature` and `WatchFeature` |
 | `MobileFeature` | the iPhone and iPad screens, audio-session handling, publishing to the widgets, answering the watch, controlling a Mac | everything above except the other features |
 
@@ -50,9 +51,11 @@ The schemes are `yl33ly-music-mac` (Mac), `yl33ly-music` (iPhone, iPad and widge
 
 **App folders.** `yl33ly-music/`, `yl33ly-music-mac/`, `yl33ly-music-widgets/`, `yl33ly-music-watch/` and `yl33ly-music-watch-widgets/` hold an `@main` struct, `Info.plist`, entitlements and resources, nothing else. The one exception is `MusicShortcuts.swift`: Xcode finds the phrases for Siri only in the app target. `yl33ly-music/` also holds what the apps share: the app icon `cd.icon`, `Assets.xcassets` and the String Catalogs. `Icons/` belongs to the iOS app alone: the earlier icon people can choose in the settings, one per case of `AppIcon`. iOS can't draw them inside the app, so the picker uses the pictures in `IconPreviews.xcassets`.
 
-**Platforms.** `MacFeature` files sit inside `#if os(macOS)`, `MobileFeature` files inside `#if os(iOS)`, `WatchFeature` files inside `#if os(watchOS)` and `WidgetFeature` files inside the platform they draw for, so `swift test` builds the whole package on a Mac. The watch app compiles only `Tokens`, `NowPlayingShare`, `WatchLink`, `WidgetFeature` and `WatchFeature`; everything else compiles for the Mac and iOS.
+**Platforms.** `MacFeature` files sit inside `#if os(macOS)`, `MobileFeature` files inside `#if os(iOS)`, `WatchFeature` files inside `#if os(watchOS)` and `WidgetFeature` files inside the platform they draw for, so `swift test` builds the whole package on a Mac. The watch app compiles only `Tokens`, `NowPlayingShare`, `WatchLink`, `Telemetry`, `WidgetFeature` and `WatchFeature`; everything else compiles for the Mac and iOS.
 
 **Watch.** The iPhone owns the session, the library and the player. `WatchBridge` in `MobileFeature` publishes a `WatchSnapshot` whenever they change and answers each `WatchRequest`; the watch keeps the last snapshot and asks for track lists, the queue and covers when a screen needs them. A new capability is a new case in `WatchRequest`, answered in `WatchBridge`. Songs kept on the watch: the watch decides which lists it keeps and sends the ids it is missing (`WatchSongs`); `WatchSongSender` loads them from the server as small MP3 files and hands them over with `transferFile`. Every request replaces the one before. `WatchLocalPlayer` plays them without the iPhone: always from On This Watch, elsewhere only while the iPhone is out of reach. What was played goes to the iPhone with `transferUserInfo`, which waits for it, and into the scrobble backlog there.
+
+**Usage data.** `Telemetry` sends only the events TelemetryDeck sends by itself: a new installation and the start of a session. Titles, names, server addresses and anything else about the library or the account never go into an event. The switch is `SettingsKey.sharesUsageData`; the watch follows the iPhone and sends nothing until it knows its setting. What is sent has to match `docs/privacy.html`.
 
 **Remote.** A Mac advertises itself in the local network and keeps its own library and player; `RemoteHost` in `MacFeature` pushes a `RemotePlayer` whenever they change, sends sound levels while a controller follows them and answers each `RemoteCommand`. `RemoteControl` in `MobileFeature` finds the Macs and shows the one it controls in the popup player. Both derive the connection key from the account, so only devices signed in with the same account connect, and nothing but that key protects the connection. A new capability is a new case in `RemoteCommand`, answered in `RemoteHost`.
 

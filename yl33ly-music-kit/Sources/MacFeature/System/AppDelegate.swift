@@ -1,5 +1,6 @@
 #if os(macOS)
 import AppKit
+import Telemetry
 import yl33lyMusicCore
 
 public final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -18,6 +19,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     public func applicationDidFinishLaunching(_ notification: Notification) {
         HitchMonitor.startIfRequested()
         SpaceKeyGuard.install()
+        Task { await Telemetry.shared.setEnabled(AppProfile.sharesUsageData) }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
             let hasMain = NSApp.windows.contains { $0.identifier?.rawValue == "main" }
             if !hasMain { WindowState.shared.openMainWindow?() }
