@@ -389,6 +389,23 @@ function wireCopy(button) {
   });
 }
 
+const translationBadge =
+  "https://img.shields.io/badge/dynamic/xml.json?url=https%3A%2F%2Fbadges.crowdin.net%2Fyl33ly-music-player%2Flocalized.svg&query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D";
+
+async function showTranslationProgress() {
+  try {
+    const response = await fetch(translationBadge);
+    if (!response.ok) return;
+    const { value } = await response.json();
+    if (!/^\d{1,3}%$/.test(value)) return;
+    const translated = document.querySelector("[data-translated]");
+    translated.textContent = ` (${value} translated)`;
+    translated.hidden = false;
+  } catch {
+    return;
+  }
+}
+
 async function linkLatestRelease() {
   try {
     const response = await fetch(`https://api.github.com/repos/${repository}/releases/latest`, {
@@ -421,4 +438,5 @@ document.querySelectorAll("[data-marquee]").forEach(runMarquee);
 document.querySelectorAll("[data-wall]").forEach(runWall);
 document.querySelectorAll("[data-spectrum]").forEach(startSpectrum);
 document.querySelectorAll("[data-copy]").forEach(wireCopy);
+showTranslationProgress();
 linkLatestRelease();
