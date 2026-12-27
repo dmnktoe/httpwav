@@ -158,17 +158,21 @@ struct TrackListScreen: View {
         .listSectionIndexVisibility(.visible)
         .toolbar {
             if isLibrary {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     ShuffleToolbarButton(playback: playback) { rows.map(\.id) }
                         .disabled(isReady && rows.isEmpty)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
                     SortMenu(selection: $storedOrder, options: Order.self)
                 }
-            }
-            if let id = smartPlaylistID {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Edit", systemImage: "slider.horizontal.3") { session.smartPlaylists.edit(id) }
+            } else if !rows.isEmpty || smartPlaylistID != nil {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    if !rows.isEmpty {
+                        downloadButton
+                    }
+                    CollectionMenu(trackIDs: rows.map(\.id), playback: playback) {
+                        if let id = smartPlaylistID {
+                            Button("Edit", systemImage: "slider.horizontal.3") { session.smartPlaylists.edit(id) }
+                        }
+                    }
                 }
             }
         }
@@ -181,6 +185,23 @@ struct TrackListScreen: View {
             } else if rows.isEmpty {
                 emptyState
             }
+        }
+    }
+
+    @ViewBuilder
+    private var downloadButton: some View {
+        let downloads = session.downloads
+        switch source {
+        case .smartList(let list, _):
+            KeepOfflineButton(isKept: downloads.isKept(smartList: list), trackIDs: rows.map(\.id), downloads: downloads) { kept in
+                downloads.setKept(kept, smartList: list)
+            }
+        case .smartPlaylist(let id):
+            KeepOfflineButton(isKept: downloads.isKept(smartPlaylist: id), trackIDs: rows.map(\.id), downloads: downloads) { kept in
+                downloads.setKept(kept, smartPlaylist: id)
+            }
+        case .library, .selection:
+            EmptyView()
         }
     }
 

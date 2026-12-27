@@ -230,7 +230,10 @@ public final class AppModel {
         let covers = CoverArtCache(client: client, location: library.location)
         let content = LibraryContent(library: library, client: client, notices: notices)
         let playback = Playback(client: client, library: library, content: content, covers: covers, notices: notices)
-        let downloads = DownloadsModel(library: library, client: client, content: content, notices: notices)
+        let smartPlaylists = SmartPlaylists(location: library.location, content: content, notices: notices)
+        let downloads = DownloadsModel(
+            library: library, client: client, content: content, smartPlaylists: smartPlaylists, notices: notices
+        )
         let downloadStore = downloads.store
         playback.localFile = { downloadStore.localURL(for: $0) }
         return Session(
@@ -238,7 +241,7 @@ public final class AppModel {
             playlists: PlaylistsModel(library: library, client: client, notices: notices),
             radio: RadioPlayer(client: client, playback: playback, notices: notices),
             lyrics: LyricsModel(client: client, playback: playback),
-            smartPlaylists: SmartPlaylists(location: library.location, content: content, notices: notices),
+            smartPlaylists: smartPlaylists,
             downloads: downloads,
             newReleases: NewReleases(client: client, content: content, location: library.location),
             artistSuggestions: ArtistSuggestions(client: client, content: content, location: library.location),

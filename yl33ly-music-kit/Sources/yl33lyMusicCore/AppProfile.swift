@@ -111,6 +111,7 @@ public enum SettingsKey {
     public static let albumViewMode = "albumViewMode"
     public static let mobileAlbumLayout = "mobileAlbumLayout"
     public static let mobilePlaylistLayout = "mobilePlaylistLayout"
+    public static let mobilePlaylistOrder = "mobilePlaylistOrder"
     public static let mobileArtistLayout = "mobileArtistLayout"
     public static let mobileGenreLayout = "mobileGenreLayout"
     public static let mobileRowDensity = "mobileRowDensity"

@@ -33,6 +33,19 @@ nonisolated extension TrackListScreen.Order: SortOption {
     }
 }
 
+nonisolated extension PlaylistDetailScreen.Order: SortOption {
+    var systemImage: String {
+        switch self {
+        case .playlist: "music.note.list"
+        case .title: "music.note"
+        case .artist: "music.mic"
+        case .album: "square.stack"
+        case .dateAdded: "clock"
+        case .playCount: "chart.bar"
+        }
+    }
+}
+
 nonisolated extension FavoritesArrangement.Order: SortOption {
     var systemImage: String {
         switch self {
@@ -67,6 +80,28 @@ struct SortMenu<Option: SortOption>: View {
     var body: some View {
         Menu("Sort", systemImage: Self.systemImage) {
             SortPicker(selection: $selection, options: options)
+        }
+    }
+}
+
+struct CollectionMenu<Actions: View>: View {
+    let trackIDs: [String]
+    let playback: Playback
+    @ViewBuilder var actions: Actions
+
+    var body: some View {
+        Menu("More", systemImage: "ellipsis") {
+            if !trackIDs.isEmpty {
+                Section {
+                    Button("Play Next", systemImage: "text.line.first.and.arrowtriangle.forward") {
+                        playback.playNext(trackIDs)
+                    }
+                    Button("Play Last", systemImage: "text.line.last.and.arrowtriangle.forward") {
+                        playback.enqueue(trackIDs)
+                    }
+                }
+            }
+            actions
         }
     }
 }

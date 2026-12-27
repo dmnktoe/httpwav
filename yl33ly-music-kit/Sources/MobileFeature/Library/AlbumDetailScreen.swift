@@ -167,7 +167,7 @@ struct AlbumDetailScreen: View {
     }
 
     private var albumMenu: some View {
-        Menu("More", systemImage: "ellipsis") {
+        CollectionMenu(trackIDs: tracks.map(\.id), playback: session.playback) {
             Toggle("Show Missing Album Tracks", isOn: Binding(
                 get: { missingTracks.isAvailable && missingTracks.isShown(byDefault: showMissingAlbumTracks) },
                 set: { missingTracks.choice = $0 }

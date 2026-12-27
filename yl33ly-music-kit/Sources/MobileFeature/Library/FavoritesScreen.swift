@@ -57,8 +57,14 @@ struct FavoritesScreen: View {
         .playlistHeroBar(title: SmartList.favorites.title, hasHero: !rows.isEmpty)
         .toolbar {
             if !rows.isEmpty {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     SortMenu(selection: $storedOrder, options: Order.self)
+                    KeepOfflineButton(
+                        isKept: session.downloads.isKept(smartList: .favorites), trackIDs: rows.map(\.id), downloads: session.downloads
+                    ) { kept in
+                        session.downloads.setKept(kept, smartList: .favorites)
+                    }
+                    CollectionMenu(trackIDs: shown.map(\.id), playback: session.playback) {}
                 }
             }
         }
