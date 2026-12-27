@@ -17,9 +17,13 @@ public struct WatchStamp: Codable, Sendable, Hashable, Comparable {
 
 public struct WatchAccount: Codable, Sendable, Equatable {
     public var name: String
+    public var serverID: String?
+    public var knownServerIDs: [String]?
 
-    public init(name: String) {
+    public init(name: String, serverID: String? = nil, knownServerIDs: [String]? = nil) {
         self.name = name
+        self.serverID = serverID
+        self.knownServerIDs = knownServerIDs
     }
 }
 
@@ -56,10 +60,11 @@ public enum WatchRequest: Codable, Sendable, Equatable {
     case tracks(WatchCollection)
     case queue
     case cover(id: String, pixels: Int)
+    case songs(serverID: String, trackIDs: [String])
 
     public var changesPlayback: Bool {
         switch self {
-        case .refresh, .tracks, .queue, .cover: false
+        case .refresh, .tracks, .queue, .cover, .songs: false
         default: true
         }
     }
@@ -87,6 +92,7 @@ public enum WatchReply: Codable, Sendable, Equatable {
     case tracks(WatchTrackList)
     case queue(WatchQueue)
     case cover(WatchCoverImage)
+    case accepted
     case failed(WatchFailure)
 }
 

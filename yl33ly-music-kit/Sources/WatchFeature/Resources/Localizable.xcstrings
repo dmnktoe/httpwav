@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld of %lld songs" : {
+
+    },
     "%lld songs" : {
       "localizations" : {
         "de" : {
@@ -186,6 +189,9 @@
           }
         }
       }
+    },
+    "Keep on Watch" : {
+
     },
     "Library" : {
       "localizations" : {
@@ -429,6 +435,9 @@
         }
       }
     },
+    "On This Watch" : {
+
+    },
     "Open yl33ly Music on your iPhone to get started." : {
       "localizations" : {
         "de" : {
@@ -649,6 +658,9 @@
         }
       }
     },
+    "Remove from Watch" : {
+
+    },
     "Repeat: All" : {
       "localizations" : {
         "de" : {
@@ -846,6 +858,9 @@
           }
         }
       }
+    },
+    "Waiting for iPhone" : {
+
     },
     "Your library appears here after the first sync." : {
       "localizations" : {

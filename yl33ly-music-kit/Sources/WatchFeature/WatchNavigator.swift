@@ -7,6 +7,7 @@ enum WatchRoute: Hashable {
     case queue
     case playlists
     case stations
+    case kept
     case collection(WatchCollection, title: String)
 }
 
