@@ -6,7 +6,8 @@ import Testing
 struct PlaylistFactsTests {
     private func track(_ id: String, artist: String, genre: String = "Ambient", year: Int = 0) -> TrackRow {
         TrackRow(
-            id: id, title: id, artist: artist, album: "Album", albumID: "album", albumArtist: artist, genre: genre, year: year
+            id: id, title: id, artist: artist, album: "Album", albumID: "album", albumArtist: artist, albumArtistID: artist,
+            genre: genre, year: year
         )
     }
 
