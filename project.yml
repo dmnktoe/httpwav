@@ -23,14 +23,12 @@ fileGroups:
 targets:
   yl33ly-music:
     type: application
-    scheme:
-      storeKitConfiguration: yl33ly-music/Tips.storekit
+    scheme: {}
     platform: iOS
     sources:
       - path: yl33ly-music
         excludes:
           - Info.plist
-          - Tips.storekit
       - path: CHANGELOG.md
         buildPhase: resources
     dependencies:

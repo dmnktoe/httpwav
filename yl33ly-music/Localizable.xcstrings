@@ -3939,7 +3939,6 @@
         }
       }
     },
-    "httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing." : {},
     "httpwav on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect." : {
       "localizations" : {
         "de" : {
@@ -10470,28 +10469,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernière synchronisation : %@"
-          }
-        }
-      }
-    },
-    "Leave a Tip" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trinkgeld geben"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dejar una propina"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Laisser un pourboire"
           }
         }
       }
@@ -17690,28 +17667,6 @@
         }
       }
     },
-    "Thank you for your tip." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Danke für dein Trinkgeld."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gracias por tu propina."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Merci pour ton pourboire."
-          }
-        }
-      }
-    },
     "The cover limit has been reached; not all album covers are downloaded." : {
       "localizations" : {
         "de" : {
@@ -17994,28 +17949,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le mot de passe est conservé dans le trousseau."
-          }
-        }
-      }
-    },
-    "The payment couldn’t be started. Try again later." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Zahlung konnte nicht gestartet werden. Versuche es später noch einmal."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se ha podido iniciar el pago. Vuelve a intentarlo más tarde."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le paiement n’a pas pu être lancé. Réessaie plus tard."
           }
         }
       }
@@ -20066,7 +19999,6 @@
         }
       }
     },
-    "Your tip is waiting for approval." : {},
     "Your music on the server, by file format." : {
       "localizations" : {
         "de" : {
