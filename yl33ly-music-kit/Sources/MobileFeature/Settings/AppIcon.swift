@@ -4,9 +4,6 @@ import UIKit
 enum AppIcon: String, CaseIterable, Identifiable {
     case wave = "cd"
     case threes = "Threes"
-    case glassDisc = "GlassDisc"
-    case drive = "Drive"
-    case pinkPlay = "PinkPlay"
 
     static let standard = AppIcon.wave
 
@@ -24,9 +21,6 @@ enum AppIcon: String, CaseIterable, Identifiable {
         switch self {
         case .wave: "httpwav"
         case .threes: "33"
-        case .glassDisc: String(localized: "Glass Disc")
-        case .drive: String(localized: "Record Drive")
-        case .pinkPlay: String(localized: "Pink Play")
         }
     }
 }

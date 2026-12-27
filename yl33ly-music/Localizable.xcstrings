@@ -3325,28 +3325,6 @@
     "Focus" : {
 
     },
-    "Glass Disc" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gläserne Disc"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disco de cristal"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disque de verre"
-          }
-        }
-      }
-    },
     "Grids" : {
       "localizations" : {
         "de" : {
@@ -4438,28 +4416,6 @@
         }
       }
     },
-    "Pink Play" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pinkes Play"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Play rosa"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lecture rose"
-          }
-        }
-      }
-    },
     "Plain" : {
 
     },
@@ -4687,28 +4643,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prêt"
-          }
-        }
-      }
-    },
-    "Record Drive" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plattenlaufwerk"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unidad de vinilos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lecteur de disques"
           }
         }
       }
