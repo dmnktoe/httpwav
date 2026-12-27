@@ -278,7 +278,7 @@ public actor DownloadStore {
 
     private static func prepare(_ directory: URL) throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        #if os(iOS)
+        #if os(iOS) || os(visionOS)
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         var url = directory

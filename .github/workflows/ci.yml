@@ -62,6 +62,10 @@ jobs:
             scheme: yl33ly-music
             destination: generic/platform=iOS Simulator
             options: CODE_SIGNING_ALLOWED=NO
+          - name: Vision App
+            scheme: yl33ly-music-vision
+            destination: generic/platform=visionOS Simulator
+            options: CODE_SIGNING_ALLOWED=NO
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 

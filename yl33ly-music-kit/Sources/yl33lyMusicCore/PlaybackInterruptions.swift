@@ -1,10 +1,9 @@
-#if os(iOS)
+#if os(iOS) || os(visionOS)
 import AVFAudio
 import Foundation
-import yl33lyMusicCore
 
-final class PlaybackInterruptions {
-    static let shared = PlaybackInterruptions()
+public final class PlaybackInterruptions {
+    public static let shared = PlaybackInterruptions()
 
     private var observers: [any NSObjectProtocol] = []
     private var playback: () -> Playback? = { nil }
@@ -15,7 +14,7 @@ final class PlaybackInterruptions {
         case outputLost
     }
 
-    func start(playback: @escaping () -> Playback?) {
+    public func start(playback: @escaping () -> Playback?) {
         self.playback = playback
         guard observers.isEmpty else { return }
         observers = Self.observe { [weak self] signal in self?.handle(signal) }

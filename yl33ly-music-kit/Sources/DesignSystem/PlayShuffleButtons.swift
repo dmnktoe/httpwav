@@ -132,9 +132,9 @@ private extension View {
         buttonStyle(GlassCapsuleButtonStyle(tint: tint, hover: hover))
         #else
         if let tint {
-            buttonStyle(.glassProminent).tint(tint)
+            prominentGlassButton().tint(tint)
         } else {
-            buttonStyle(.glass)
+            glassButton()
         }
         #endif
     }

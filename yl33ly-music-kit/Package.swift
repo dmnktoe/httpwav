@@ -10,7 +10,7 @@ let appLayer: [SwiftSetting] = [
 let package = Package(
     name: "yl33ly-music-kit",
     defaultLocalization: "en",
-    platforms: [.macOS("27.0"), .iOS("27.0"), .watchOS("27.0")],
+    platforms: [.macOS("27.0"), .iOS("27.0"), .watchOS("27.0"), .visionOS("27.0")],
     products: [
         .library(name: "Tokens", targets: ["Tokens"]),
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
@@ -20,6 +20,7 @@ let package = Package(
         .library(name: "yl33lyMusicCore", targets: ["yl33lyMusicCore"]),
         .library(name: "MacFeature", targets: ["MacFeature"]),
         .library(name: "MobileFeature", targets: ["MobileFeature"]),
+        .library(name: "VisionFeature", targets: ["VisionFeature"]),
         .library(name: "WidgetFeature", targets: ["WidgetFeature"]),
         .library(name: "WatchFeature", targets: ["WatchFeature"]),
     ],
@@ -76,6 +77,12 @@ let package = Package(
                 .product(name: "MarqueeLabel", package: "MarqueeLabel", condition: .when(platforms: [.iOS])),
                 .product(name: "LNPopupUI-Static", package: "LNPopupUI", condition: .when(platforms: [.iOS])),
             ],
+            swiftSettings: appLayer
+        ),
+
+        .target(
+            name: "VisionFeature",
+            dependencies: ["yl33lyMusicCore", "DesignSystem", "Tokens", "LibraryStore", "NavidromeKit", "AudioEngine"],
             swiftSettings: appLayer
         ),
 

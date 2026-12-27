@@ -6588,6 +6588,9 @@
         }
       }
     },
+    "Close Turntable" : {
+
+    },
     "Closing the player ends playback and empties the queue. Clearing Recently Played empties the list, Continue Listening and the widgets on this device; play counts on the server stay." : {
       "localizations" : {
         "de" : {
@@ -8172,6 +8175,9 @@
         }
       }
     },
+    "Enter Record Room" : {
+
+    },
     "Enter the password again under “Server”." : {
       "localizations" : {
         "de" : {
@@ -8920,6 +8926,9 @@
         }
       }
     },
+    "Hang Other Albums" : {
+
+    },
     "Hide Artwork" : {
       "localizations" : {
         "de" : {
@@ -9623,6 +9632,9 @@
           }
         }
       }
+    },
+    "Leave Record Room" : {
+
     },
     "Library" : {
       "localizations" : {
@@ -10881,6 +10893,9 @@
         }
       }
     },
+    "No Favorites" : {
+
+    },
     "No Genre" : {
       "localizations" : {
         "de" : {
@@ -11738,6 +11753,9 @@
           }
         }
       }
+    },
+    "Open Turntable" : {
+
     },
     "Open yl33ly Music" : {
       "localizations" : {
@@ -17998,6 +18016,9 @@
           }
         }
       }
+    },
+    "Turntable" : {
+
     },
     "Unavailable" : {
       "localizations" : {

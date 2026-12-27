@@ -63,14 +63,14 @@ public struct NoticeLabel: View {
                 #if os(macOS)
                 .buttonStyle(.plain)
                 #else
-                .buttonStyle(.glass)
+                .glassButton()
                 .buttonBorderShape(.circle)
                 #endif
                 .help(actionTitle)
             } else if let actionTitle {
                 Button(actionTitle, action: action)
                     .font(.footnote.weight(.semibold))
-                    .buttonStyle(.glass)
+                    .glassButton()
                     .buttonBorderShape(.capsule)
             }
         }

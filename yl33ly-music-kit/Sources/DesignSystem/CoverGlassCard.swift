@@ -22,7 +22,7 @@ public struct CoverGlassCard: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .foregroundStyle(text, text.opacity(Emphasis.secondaryOnArtwork))
-            .glassEffect(.clear.tint(shade.opacity(Self.glassShade)), in: shape)
+            .clearGlass(shade: shade.opacity(Self.glassShade), in: shape)
             .background { backdrop.clipShape(shape) }
             .contentShape(shape)
     }
@@ -97,7 +97,7 @@ public struct GlassPlayButton: View {
         .pointerStyle(.link)
         .help(label)
 #endif
-        .glassEffect(.regular.interactive(), in: .circle)
+        .controlGlass()
         .accessibilityLabel(label)
     }
 
