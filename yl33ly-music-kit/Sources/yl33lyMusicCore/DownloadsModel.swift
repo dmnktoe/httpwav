@@ -109,8 +109,8 @@ public final class DownloadsModel {
         let playlists = playlistTrackIDs()
         keptAlbumIDs.subtract(albums)
         keptPlaylistIDs = keptPlaylistIDs.filter { ids.isDisjoint(with: playlists[$0] ?? []) }
-        keptSmartLists = keptSmartLists.filter { ids.isDisjoint(with: trackIDs(in: $0)) }
-        keptSmartPlaylistIDs = keptSmartPlaylistIDs.filter { ids.isDisjoint(with: trackIDs(inSmartPlaylist: $0)) }
+        keptSmartLists = keptSmartLists.filter { ids.isDisjoint(with: smartListTrackIDs(for: $0)) }
+        keptSmartPlaylistIDs = keptSmartPlaylistIDs.filter { ids.isDisjoint(with: smartPlaylistTrackIDs(for: $0)) }
         saveKept()
         waiting.removeAll { ids.contains($0.trackID) }
         send { await $0.remove(ids) }
@@ -181,14 +181,14 @@ public final class DownloadsModel {
     public func setKept(_ kept: Bool, smartList list: SmartList) {
         if kept { keptSmartLists.insert(list) } else { keptSmartLists.remove(list) }
         saveKept()
-        let ids = trackIDs(in: list)
+        let ids = smartListTrackIDs(for: list)
         if kept { download(trackIDs: ids) } else { release(ids) }
     }
 
     public func setKept(_ kept: Bool, smartPlaylist playlistID: String) {
         if kept { keptSmartPlaylistIDs.insert(playlistID) } else { keptSmartPlaylistIDs.remove(playlistID) }
         saveKept()
-        let ids = trackIDs(inSmartPlaylist: playlistID)
+        let ids = smartPlaylistTrackIDs(for: playlistID)
         if kept { download(trackIDs: ids) } else { release(ids) }
     }
 
@@ -243,16 +243,16 @@ public final class DownloadsModel {
         for playlistID in keptPlaylistIDs {
             ids.formUnion(playlists[playlistID] ?? [])
         }
-        for list in keptSmartLists { ids.formUnion(trackIDs(in: list)) }
-        for playlistID in keptSmartPlaylistIDs { ids.formUnion(trackIDs(inSmartPlaylist: playlistID)) }
+        for list in keptSmartLists { ids.formUnion(smartListTrackIDs(for: list)) }
+        for playlistID in keptSmartPlaylistIDs { ids.formUnion(smartPlaylistTrackIDs(for: playlistID)) }
         return ids
     }
 
-    private func trackIDs(in list: SmartList) -> [String] {
+    private func smartListTrackIDs(for list: SmartList) -> [String] {
         list.trackIDs(in: content.tracks, playedSince: content.historyStart)
     }
 
-    private func trackIDs(inSmartPlaylist playlistID: String) -> [String] {
+    private func smartPlaylistTrackIDs(for playlistID: String) -> [String] {
         smartPlaylists.definition(playlistID)?.trackIDs(in: content.tracks, now: Date()) ?? []
     }
 
