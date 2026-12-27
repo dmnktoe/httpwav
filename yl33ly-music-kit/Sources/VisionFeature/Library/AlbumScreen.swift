@@ -18,7 +18,7 @@ struct AlbumScreen: View {
             VStack(alignment: .leading, spacing: Spacing.l) {
                 PeekingRecord(coverID: album.coverArt, covers: session.covers, isOut: playback.isPlaying(albumID: album.id))
                 Text(verbatim: album.name)
-                    .font(.title.weight(.semibold))
+                    .headlineText(size: TextSize.headline)
                 NavigationLink(value: LibraryRoute.artist(id: album.artistKey, name: album.artist)) {
                     Text(verbatim: album.artist)
                 }
@@ -54,7 +54,7 @@ private struct PeekingRecord: View {
         CoverView(id: coverID, size: .large, covers: covers)
             .clipShape(.rect(cornerRadius: Radius.artwork, style: .continuous))
             .elevation(.artwork)
-            .offset(z: Self.lift)
+            .offset(z: Spacing.xl)
             .background(alignment: .trailing) {
                 Circle()
                     .fill(RadialGradient(
@@ -69,7 +69,6 @@ private struct PeekingRecord: View {
             .padding(.trailing, Self.peek)
     }
 
-    private static let lift: CGFloat = 24
     private static let peek: CGFloat = 48
     private static let duration = 0.7
 }

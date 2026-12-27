@@ -14,7 +14,7 @@ struct PlayerBar: View {
     var body: some View {
         HStack(spacing: Spacing.xl) {
             CoverView(id: playback.coverID, size: .grid, covers: session.covers)
-                .frame(width: Self.cover, height: Self.cover)
+                .frame(width: CoverMetric.listItem, height: CoverMetric.listItem)
                 .clipShape(.rect(cornerRadius: Radius.tile, style: .continuous))
             NowPlayingTitle(playback: playback)
                 .frame(width: Self.title, alignment: .leading)
@@ -39,7 +39,6 @@ struct PlayerBar: View {
         .glassBackgroundEffect()
     }
 
-    private static let cover: CGFloat = 60
     private static let title: CGFloat = 200
     private static let scrubber: CGFloat = 320
 }

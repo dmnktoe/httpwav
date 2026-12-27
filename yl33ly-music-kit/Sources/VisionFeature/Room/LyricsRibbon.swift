@@ -1,4 +1,5 @@
 #if os(visionOS)
+import DesignSystem
 import NavidromeKit
 import SwiftUI
 import Tokens
@@ -28,7 +29,7 @@ struct LyricsRibbon: View {
 
     private func row(_ line: Lyrics.Line, distance: Int) -> some View {
         Text(verbatim: line.text)
-            .font(.system(size: Self.fontSize, weight: .bold, design: .rounded))
+            .headlineText(size: TextSize.statementCompact)
             .multilineTextAlignment(.center)
             .lineLimit(1)
             .minimumScaleFactor(0.5)
@@ -42,7 +43,6 @@ struct LyricsRibbon: View {
     private static let interval: TimeInterval = 0.2
     private static let reach = 2
     private static let dimmed = 0.45
-    private static let fontSize: CGFloat = 44
     private static let spacing: CGFloat = 64
     private static let recession: CGFloat = 90
     private static let width: CGFloat = 1100
