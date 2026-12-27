@@ -14,7 +14,7 @@ struct PlaylistHeader<Accessory: View>: View {
     @ViewBuilder let accessory: Accessory
 
     @State private var artworkAccent = HeaderAccentState()
-    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = true
+    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
 
     private var rows: [TrackRow] { session.content.rows(for: trackIDs) }
 
@@ -35,7 +35,7 @@ struct PlaylistHeader<Accessory: View>: View {
             PlaylistArtwork(coverIDs: CompilationMosaic.tiles(coverIDs), covers: session.covers)
                 .frame(width: HeaderMetrics.artworkSide, height: HeaderMetrics.artworkSide)
                 .clipShape(.rect(cornerRadius: Radius.artwork))
-                .elevation(.artwork)
+                .elevation(.tile)
             PlaylistHeaderText(
                 title: title, details: details ?? summary, accent: accent ?? HeaderAccents.color(coverAccent),
                 trackIDs: rows.map(\.id), playback: session.playback
@@ -45,7 +45,7 @@ struct PlaylistHeader<Accessory: View>: View {
             accessory
         }
         .modifier(DetailHeaderInsets())
-        .coverHeader(coverIDs, covers: session.covers, showsStage: Accessory.self == EmptyView.self)
+        .coverHeader(coverIDs, covers: session.covers)
         .task(id: coverIDs.first) {
             let resolved = await HeaderAccents.accent(of: coverIDs.first, covers: session.covers)
             guard !Task.isCancelled else { return }
@@ -70,13 +70,9 @@ enum HeaderMetrics {
 private struct CoverHeader: ViewModifier {
     let coverIDs: [String]
     let covers: CoverArtCache
-    let showsStage: Bool
 
     @State private var resolved: HeaderBackdrop?
-    @State private var shownCover = 0
-    @Environment(\.appearsActive) private var appearsActive
-    @AppStorage(SettingsKey.showPlaylistHeader, store: AppProfile.defaults) private var isShown = true
-    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = true
+    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
 
     private var backdrop: HeaderBackdrop? {
         if let cached = HeaderAccents.cachedBackdrop(of: coverIDs, covers: covers) { return cached }
@@ -89,27 +85,14 @@ private struct CoverHeader: ViewModifier {
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: HeaderMetrics.height)
             .background {
-                ZStack(alignment: .trailing) {
-                    if let backdrop {
-                        if let wash = backdrop.washes.first {
-                            TintMesh(wash, second: backdrop.washes.dropFirst().first)
-                                .transition(.opacity)
-                        }
-                        if showsStage, !backdrop.coverIDs.isEmpty {
-                            GeometryReader { proxy in
-                                PlaylistStage(
-                                    coverIDs: backdrop.coverIDs, step: shownCover, covers: covers, availableWidth: proxy.size.width
-                                )
-                                .frame(maxWidth: .infinity, alignment: .trailing)
-                            }
+                ZStack {
+                    if let backdrop, let wash = backdrop.washes.first {
+                        TintMesh(wash, second: backdrop.washes.dropFirst().first)
                             .transition(.opacity)
-                        }
                     }
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
                 .animation(Motion.standard, value: backdrop)
             }
-            .coverCycle($shownCover, of: coverIDs, isRunning: usesCoverColors && showsStage && isShown && appearsActive)
             .task(id: coverIDs) {
                 let loaded = await HeaderAccents.backdrop(of: coverIDs, covers: covers)
                 guard !Task.isCancelled else { return }
@@ -121,57 +104,6 @@ private struct CoverHeader: ViewModifier {
 struct HeaderBackdrop: Equatable {
     let coverIDs: [String]
     let washes: [Color]
-}
-
-private struct PlaylistStage: View {
-    let coverIDs: [String]
-    let step: Int
-    let covers: CoverArtCache
-    let availableWidth: CGFloat
-
-    var body: some View {
-        ZStack {
-            artwork
-            artwork
-                .blur(radius: Self.meltRadius, opaque: true)
-                .mask {
-                    LinearGradient(
-                        stops: [
-                            .init(color: .black, location: Self.meltEnd),
-                            .init(color: .clear, location: Self.meltStart)
-                        ],
-                        startPoint: .leading, endPoint: .trailing
-                    )
-                }
-        }
-        .frame(width: min(Self.width, availableWidth * Self.widthShare), height: HeaderMetrics.height)
-        .clipped()
-        .mask {
-            LinearGradient(
-                stops: [
-                    .init(color: .clear, location: 0),
-                    .init(color: .black.opacity(Self.fadeMiddleShare), location: Self.fadeMiddle),
-                    .init(color: .black, location: Self.fadeEnd)
-                ],
-                startPoint: .leading, endPoint: .trailing
-            )
-        }
-        .accessibilityHidden(true)
-        .allowsHitTesting(false)
-    }
-
-    private var artwork: some View {
-        CoverCrossfade(coverIDs: coverIDs, step: step, covers: covers)
-    }
-
-    private static let width: CGFloat = 560
-    private static let widthShare: CGFloat = 0.5
-    private static let meltRadius: CGFloat = 28
-    private static let meltEnd: CGFloat = 0.28
-    private static let meltStart: CGFloat = 0.55
-    private static let fadeMiddle: CGFloat = 0.25
-    private static let fadeMiddleShare = 0.45
-    private static let fadeEnd: CGFloat = 0.55
 }
 
 struct PlaylistHeaderText: View {
@@ -340,8 +272,8 @@ extension View {
             .frame(minHeight: DetailHeaderInsets.metadataHeight)
     }
 
-    func coverHeader(_ coverIDs: [String], covers: CoverArtCache, showsStage: Bool = true) -> some View {
-        modifier(CoverHeader(coverIDs: coverIDs, covers: covers, showsStage: showsStage))
+    func coverHeader(_ coverIDs: [String], covers: CoverArtCache) -> some View {
+        modifier(CoverHeader(coverIDs: coverIDs, covers: covers))
     }
 
     func collapsible(isShown: Bool, height: CGFloat) -> some View {

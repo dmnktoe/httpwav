@@ -118,7 +118,7 @@ private struct AppearanceSettings: View {
     @AppStorage(SettingsKey.appearance, store: AppProfile.defaults) private var appearance = AppAppearance.system
     @AppStorage(SettingsKey.pureBlack, store: AppProfile.defaults) private var pureBlack = false
     @AppStorage(SettingsKey.toolbarCoverColors, store: AppProfile.defaults) private var toolbarCoverColors = false
-    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var headerCoverColors = true
+    @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var headerCoverColors = false
     @AppStorage(SettingsKey.showsPodium, store: AppProfile.defaults) private var showsPodium = false
     @AppStorage(SettingsKey.toolbarShowsTimes, store: AppProfile.defaults) private var toolbarShowsTimes = false
 
