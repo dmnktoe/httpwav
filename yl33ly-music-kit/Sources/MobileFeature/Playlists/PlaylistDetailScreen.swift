@@ -6,15 +6,50 @@ import SwiftUI
 import Tokens
 
 struct PlaylistDetailScreen: View {
+    nonisolated enum Order: String, CaseIterable, Identifiable, Sendable {
+        case playlist, title, artist, album, dateAdded, playCount
+
+        var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .playlist: String(localized: "Playlist Order")
+            case .title: String(localized: "Title")
+            case .artist: String(localized: "Artist")
+            case .album: String(localized: "Album")
+            case .dateAdded: String(localized: "Recently Added")
+            case .playCount: String(localized: "Most Played")
+            }
+        }
+
+        var sort: TrackSort? {
+            switch self {
+            case .playlist: nil
+            case .title: TrackSort(.title)
+            case .artist: TrackSort(.artist)
+            case .album: TrackSort(.album)
+            case .dateAdded: TrackSort(.dateAdded, order: .reverse)
+            case .playCount: TrackSort(.playCount, order: .reverse)
+            }
+        }
+    }
+
     let session: AppModel.Session
     let playlistID: String
 
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
+    @AppStorage private var storedOrder: String
     @State private var entries: [Entry] = []
     @State private var editMode = EditMode.inactive
     @State private var isRenaming = false
     @State private var newName = ""
+
+    init(session: AppModel.Session, playlistID: String) {
+        self.session = session
+        self.playlistID = playlistID
+        _storedOrder = AppStorage(wrappedValue: Order.playlist.rawValue, "\(SettingsKey.mobilePlaylistOrder).\(playlistID)")
+    }
 
     private struct Entry: Identifiable {
         let position: Int
@@ -26,6 +61,7 @@ struct PlaylistDetailScreen: View {
     private struct Inputs: Equatable {
         var revision: Int
         var trackIDs: [String]
+        var order: Order
     }
 
     private var playlists: PlaylistsModel { session.playlists }
@@ -33,6 +69,7 @@ struct PlaylistDetailScreen: View {
     private var summary: PlaylistsModel.Summary? { playlists.all.first { $0.id == playlistID } }
     private var isEditable: Bool { summary?.isReadOnly == false && summary?.mix == nil }
     private var trackIDs: [String] { playlists.tracks(of: playlistID) }
+    private var order: Order { editMode.isEditing ? .playlist : Order(rawValue: storedOrder) ?? .playlist }
 
     var body: some View {
         List {
@@ -48,7 +85,7 @@ struct PlaylistDetailScreen: View {
             Section {
                 if isEditable {
                     rows
-                        .onMove { offsets, destination in move(offsets, to: destination) }
+                        .onMove(perform: order == .playlist ? move : nil)
                         .onDelete { offsets in remove(offsets) }
                 } else {
                     rows
@@ -68,11 +105,12 @@ struct PlaylistDetailScreen: View {
         .toolbar {
             if editMode.isEditing {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done", systemImage: "checkmark", role: .confirm) { setEditing(false) }
+                    Button("Done", systemImage: "checkmark") { setEditing(false) }
                 }
             } else {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if !entries.isEmpty {
+                        SortMenu(selection: $storedOrder, options: Order.self)
                         downloadButton
                     }
                     if isEditable || !entries.isEmpty {
@@ -81,8 +119,8 @@ struct PlaylistDetailScreen: View {
                 }
             }
         }
-        .task(id: Inputs(revision: session.content.revision, trackIDs: trackIDs)) {
-            entries = makeEntries()
+        .task(id: Inputs(revision: session.content.revision, trackIDs: trackIDs, order: order)) {
+            entries = makeEntries(in: order)
         }
         .overlay {
             if entries.isEmpty {
@@ -115,7 +153,7 @@ struct PlaylistDetailScreen: View {
         PlaylistHero(
             title: title,
             badge: summary?.mix == nil ? nil : PlaylistHero.Badge(title: "Made for You", systemImage: "wand.and.stars"),
-            details: details, coverIDs: PlaylistArtwork.coverIDs(of: entries.lazy.map(\.row)),
+            details: details, coverIDs: PlaylistArtwork.coverIDs(of: session.content.rows(for: trackIDs)),
             trackIDs: entryTrackIDs, session: session
         )
     }
@@ -131,17 +169,7 @@ struct PlaylistDetailScreen: View {
     }
 
     private var playlistMenu: some View {
-        Menu("More", systemImage: "ellipsis") {
-            if !entries.isEmpty {
-                Section {
-                    Button("Play Next", systemImage: "text.line.first.and.arrowtriangle.forward") {
-                        playback.playNext(entryTrackIDs)
-                    }
-                    Button("Play Last", systemImage: "text.line.last.and.arrowtriangle.forward") {
-                        playback.enqueue(entryTrackIDs)
-                    }
-                }
-            }
+        CollectionMenu(trackIDs: entryTrackIDs, playback: playback) {
             if isEditable {
                 Section {
                     if !entries.isEmpty {
@@ -157,7 +185,10 @@ struct PlaylistDetailScreen: View {
     }
 
     private func setEditing(_ isEditing: Bool) {
-        withAnimation { editMode = isEditing ? .active : .inactive }
+        withAnimation {
+            editMode = isEditing ? .active : .inactive
+            entries = makeEntries(in: order)
+        }
     }
 
     private var rows: some DynamicViewContent {
@@ -189,7 +220,7 @@ struct PlaylistDetailScreen: View {
             : String(localized: "This playlist is empty.")
     }
 
-    private func makeEntries() -> [Entry] {
+    private func makeEntries(in order: Order) -> [Entry] {
         let content = session.content
         var result: [Entry] = []
         for (position, id) in trackIDs.enumerated() {
@@ -197,7 +228,8 @@ struct PlaylistDetailScreen: View {
                 result.append(Entry(position: position, row: row))
             }
         }
-        return result
+        guard let sort = order.sort else { return result }
+        return result.sorted { sort.compare($0.row, $1.row) == .orderedAscending }
     }
 
     private func play(from entry: Entry) {

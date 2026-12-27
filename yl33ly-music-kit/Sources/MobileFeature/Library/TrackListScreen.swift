@@ -56,6 +56,7 @@ struct TrackListScreen: View {
     @State private var rows: [TrackRow] = []
     @State private var sections: [LetterSection<TrackRow>] = []
     @State private var isReady = false
+    @State private var isFiltered = false
     @State private var query = ""
 
     private struct Inputs: Equatable {
@@ -90,22 +91,15 @@ struct TrackListScreen: View {
         if case .library = source { true } else { false }
     }
 
-    private var isPlaylist: Bool {
-        switch source {
-        case .smartList, .smartPlaylist: true
-        case .library, .selection: false
-        }
-    }
-
     var body: some View {
-        if isPlaylist {
+        if isLibrary {
+            list
+                .librarySearch($query, prompt: "Search Songs")
+                .navigationTitle(shownTitle)
+        } else {
             list
                 .scrollContentBackground(.hidden)
                 .playlistHeroBar(title: shownTitle, hasHero: !rows.isEmpty)
-        } else {
-            list
-                .librarySearch($query, prompt: isLibrary ? "Search Songs" : nil)
-                .navigationTitle(shownTitle)
         }
     }
 
@@ -127,23 +121,17 @@ struct TrackListScreen: View {
         List {
             if !rows.isEmpty, !isLibrary {
                 Section {
-                    if isPlaylist {
-                        hero
-                            .listRowInsets(EdgeInsets())
-                            .listRowSeparator(.hidden)
-                            .listRowBackground(Color.clear)
-                    } else {
-                        TrackListPlayButtons(playback: playback, trackIDs: rows.map(\.id))
-                            .listRowSeparator(.hidden)
-                            .listRowBackground(Color.clear)
-                    }
+                    hero
+                        .listRowInsets(EdgeInsets())
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
                 }
-                .listSectionSeparator(isPlaylist ? .hidden : .automatic)
+                .listSectionSeparator(.hidden)
             }
             if sections.isEmpty {
                 Section {
                     TrackRows(rows: rows, session: session)
-                        .listRowBackground(isPlaylist ? Color.clear : nil)
+                        .listRowBackground(isLibrary ? nil : Color.clear)
                 } footer: {
                     if !rows.isEmpty {
                         ListFooter(tracks: rows)
@@ -165,21 +153,26 @@ struct TrackListScreen: View {
                 }
             }
         }
+        .id(isFiltered)
         .listStyle(.plain)
         .listSectionIndexVisibility(.visible)
         .toolbar {
             if isLibrary {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     ShuffleToolbarButton(playback: playback) { rows.map(\.id) }
-                        .disabled(rows.isEmpty)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
+                        .disabled(isReady && rows.isEmpty)
                     SortMenu(selection: $storedOrder, options: Order.self)
                 }
-            }
-            if let id = smartPlaylistID {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Edit", systemImage: "slider.horizontal.3") { session.smartPlaylists.edit(id) }
+            } else if !rows.isEmpty || smartPlaylistID != nil {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    if !rows.isEmpty {
+                        downloadButton
+                    }
+                    CollectionMenu(trackIDs: rows.map(\.id), playback: playback) {
+                        if let id = smartPlaylistID {
+                            Button("Edit", systemImage: "slider.horizontal.3") { session.smartPlaylists.edit(id) }
+                        }
+                    }
                 }
             }
         }
@@ -195,12 +188,30 @@ struct TrackListScreen: View {
         }
     }
 
+    @ViewBuilder
+    private var downloadButton: some View {
+        let downloads = session.downloads
+        switch source {
+        case .smartList(let list, _):
+            KeepOfflineButton(isKept: downloads.isKept(smartList: list), trackIDs: rows.map(\.id), downloads: downloads) { kept in
+                downloads.setKept(kept, smartList: list)
+            }
+        case .smartPlaylist(let id):
+            KeepOfflineButton(isKept: downloads.isKept(smartPlaylist: id), trackIDs: rows.map(\.id), downloads: downloads) { kept in
+                downloads.setKept(kept, smartPlaylist: id)
+            }
+        case .library, .selection:
+            EmptyView()
+        }
+    }
+
     private func arrange() async {
         switch source {
         case .library:
             let order = Order(rawValue: storedOrder) ?? .title
             let arranged = await Self.arranged(session.content.tracks, order: order, query: query)
             guard !Task.isCancelled else { return }
+            isFiltered = !query.isEmpty
             rows = arranged.rows
             sections = arranged.sections
         case .smartList, .smartPlaylist, .selection:

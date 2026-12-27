@@ -23,6 +23,7 @@ struct RemoteDevicesSheet: View {
     var body: some View {
         NavigationStack {
             List {
+                nowPlayingSection
                 Section {
                     localRow
                     ForEach(remote.devices) { device in
@@ -47,18 +48,81 @@ struct RemoteDevicesSheet: View {
         .sensoryFeedback(.error, trigger: failures)
     }
 
+    // MARK: - Now Playing
+
+    @ViewBuilder
+    private var nowPlayingSection: some View {
+        if let device = remote.active {
+            if let track = device.player.track {
+                nowPlaying(title: track.title, detail: track.artist, isPlaying: device.player.isPlaying) {
+                    CoverView(id: track.cover, size: .thumbnail, covers: session.covers)
+                } indicator: {
+                    RemoteLevelIndicator(device: device)
+                }
+            }
+        } else if let station = session.radio.station {
+            nowPlaying(title: station.name, detail: session.radio.streamTitle ?? "", isPlaying: session.radio.isPlaying) {
+                StationArtworkImage(name: station.name, image: session.radio.stationImage)
+            } indicator: {
+                LiveLevelIndicator(isAnimating: true, levels: session.radio.spectrum.levels)
+            }
+        } else if let track = session.playback.track {
+            nowPlaying(title: track.title, detail: track.artist, isPlaying: session.playback.isPlaying) {
+                CoverView(id: track.coverArt, size: .thumbnail, covers: session.covers)
+            } indicator: {
+                LiveLevelIndicator(isAnimating: true, levels: session.playback.spectrum.levels)
+            }
+        }
+    }
+
+    private func nowPlaying(
+        title: String, detail: String, isPlaying: Bool,
+        @ViewBuilder artwork: () -> some View, @ViewBuilder indicator: () -> some View
+    ) -> some View {
+        Section {
+            HStack(spacing: Spacing.l) {
+                artwork()
+                    .frame(width: Self.artworkSide, height: Self.artworkSide)
+                    .clipShape(.rect(cornerRadius: Radius.tile, style: .continuous))
+                    .elevation(.tile)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text(verbatim: title)
+                        .font(.headline)
+                    if !detail.isEmpty {
+                        Text(verbatim: detail)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if isPlaying {
+                    indicator()
+                        .foregroundStyle(.tint)
+                        .frame(width: Self.levelSide, height: Self.levelSide)
+                        .accessibilityHidden(true)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .listRowInsets(EdgeInsets(top: 0, leading: Spacing.xs, bottom: 0, trailing: Spacing.s))
+            .listRowBackground(Color.clear)
+        }
+    }
+
     // MARK: - Devices
 
     private var localRow: some View {
         let playback = session.playback
         let radio = session.radio
         let detail = radio.station?.name ?? playback.track.map { Self.summary(title: $0.title, artist: $0.artist) }
+        let isSelected = remote.active == nil
         return row(
             symbol: Self.isPad ? "ipad" : "iphone",
             title: Self.isPad ? String(localized: "This iPad") : String(localized: "This iPhone"),
-            detail: detail ?? String(localized: "Not Playing"),
+            detail: isSelected && detail != nil ? nil : detail ?? String(localized: "Not Playing"),
             isPlaying: playback.isPlaying || radio.isPlaying,
-            isSelected: remote.active == nil
+            isSelected: isSelected
         ) {
             LiveLevelIndicator(isAnimating: true, levels: (radio.isActive ? radio.spectrum : playback.spectrum).levels)
         } action: {
@@ -70,17 +134,20 @@ struct RemoteDevicesSheet: View {
     private func deviceRow(_ device: RemoteDevice) -> some View {
         let player = device.player
         let detail = player.track.map { Self.summary(title: $0.title, artist: $0.artist) }
+        let isSelected = remote.active?.id == device.id
         return row(
             symbol: Self.symbol(for: device.name),
             title: device.name,
-            detail: detail ?? String(localized: "Ready"),
+            detail: isSelected && detail != nil ? nil : detail ?? String(localized: "Ready"),
             isPlaying: player.isPlaying,
-            isSelected: remote.active?.id == device.id
+            isSelected: isSelected
         ) {
             RemoteLevelIndicator(device: device)
         } action: {
-            remote.select(device)
-            dismiss()
+            move {
+                await remote.takeOver(device, session: session)
+                return true
+            }
         }
     }
 
@@ -89,7 +156,7 @@ struct RemoteDevicesSheet: View {
     }
 
     private func row(
-        symbol: String, title: String, detail: String, isPlaying: Bool, isSelected: Bool,
+        symbol: String, title: String, detail: String?, isPlaying: Bool, isSelected: Bool,
         @ViewBuilder indicator: () -> some View, action: @escaping () -> Void
     ) -> some View {
         let indicator = indicator()
@@ -97,23 +164,25 @@ struct RemoteDevicesSheet: View {
             HStack(spacing: Spacing.m) {
                 Image(systemName: symbol)
                     .font(.title3)
-                    .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                    .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
                     .frame(width: CoverMetric.row, height: CoverMetric.row)
-                    .background(.fill.tertiary, in: .rect(cornerRadius: Radius.tile, style: .continuous))
+                    .background(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.fill.tertiary), in: .circle)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: title)
                         .foregroundStyle(.primary)
-                    HStack(spacing: Spacing.xs) {
-                        if isPlaying {
-                            indicator
-                                .frame(width: Self.levelSide, height: Self.levelSide)
-                                .accessibilityHidden(true)
+                    if let detail {
+                        HStack(spacing: Spacing.xs) {
+                            if isPlaying {
+                                indicator
+                                    .frame(width: Self.rowLevelSide, height: Self.rowLevelSide)
+                                    .accessibilityHidden(true)
+                            }
+                            Text(verbatim: detail)
                         }
-                        Text(verbatim: detail)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                     }
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
                 }
                 .lineLimit(1)
                 Spacer(minLength: Spacing.s)
@@ -137,15 +206,10 @@ struct RemoteDevicesSheet: View {
         if let device = remote.active {
             if device.player.track != nil, !device.player.isLive {
                 Section {
-                    Button {
-                        move { await remote.moveHere(from: device, session: session) }
-                    } label: {
-                        Label(
-                            Self.isPad ? String(localized: "Continue on This iPad") : String(localized: "Continue on This iPhone"),
-                            systemImage: "arrow.down.left.circle.fill"
-                        )
-                    }
-                    .disabled(isMoving)
+                    moveButton(
+                        Self.isPad ? String(localized: "Continue on This iPad") : String(localized: "Continue on This iPhone"),
+                        systemImage: Self.isPad ? "ipad" : "iphone"
+                    ) { await remote.moveHere(from: device, session: session) }
                 } footer: {
                     moveFooter(Text("The queue and the position move along, and the Mac pauses."))
                 }
@@ -153,17 +217,33 @@ struct RemoteDevicesSheet: View {
         } else if session.playback.track != nil, session.radio.station == nil, !remote.devices.isEmpty {
             Section {
                 ForEach(remote.devices) { device in
-                    Button {
-                        move { await remote.move(to: device, session: session) }
-                    } label: {
-                        Label("Continue on \(device.name)", systemImage: "arrow.up.right.circle.fill")
-                    }
-                    .disabled(isMoving)
+                    moveButton(
+                        String(localized: "Continue on \(device.name)"), systemImage: Self.symbol(for: device.name)
+                    ) { await remote.move(to: device, session: session) }
                 }
             } footer: {
                 moveFooter(Text("The queue and the position move along, and this device pauses."))
             }
         }
+    }
+
+    private func moveButton(
+        _ title: String, systemImage: String, operation: @escaping @MainActor () async -> Bool
+    ) -> some View {
+        Button {
+            move(operation)
+        } label: {
+            Label(title, systemImage: systemImage)
+                .lineLimit(1)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.glassProminent)
+        .controlSize(.large)
+        .fontWeight(.semibold)
+        .disabled(isMoving)
+        .listRowInsets(EdgeInsets(top: Spacing.xs, leading: 0, bottom: Spacing.xs, trailing: 0))
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
     }
 
     @ViewBuilder
@@ -190,6 +270,8 @@ struct RemoteDevicesSheet: View {
         }
     }
 
-    private static let levelSide: CGFloat = 12
+    private static let artworkSide: CGFloat = 64
+    private static let levelSide: CGFloat = 20
+    private static let rowLevelSide: CGFloat = 12
 }
 #endif

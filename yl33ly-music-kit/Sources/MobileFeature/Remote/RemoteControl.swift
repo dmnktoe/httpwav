@@ -75,6 +75,13 @@ final class RemoteControl {
         selectedID = device.id
     }
 
+    func takeOver(_ device: RemoteDevice, session: AppModel.Session) async {
+        if session.playback.isPlaying, device.player.track == nil, await move(to: device, session: session) { return }
+        session.playback.pause()
+        session.radio.pause()
+        select(device)
+    }
+
     func showLocal() {
         if let selectedID { declined.insert(selectedID) }
         selectedID = nil

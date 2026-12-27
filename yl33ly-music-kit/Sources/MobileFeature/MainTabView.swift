@@ -120,10 +120,12 @@ struct MainTabView: View {
             awaitsPlayer = false
         }
         .onChange(of: session.playback.notices.pendingAction, initial: true) { _, action in
-            guard action == .signIn else { return }
+            switch action {
+            case .signIn: showInLibrary(.settings)
+            case .showPlaylist(let id): showInLibrary(.playlist(id))
+            case .retrySync, .retryStation, nil: return
+            }
             session.playback.notices.pendingAction = nil
-            isPlayerOpen = false
-            showInLibrary(.settings)
         }
         .onChange(of: homeLayout.shown.contains(.madeForYou), initial: true) { _, isShown in
             session.playlists.showsMixShelf = isShown

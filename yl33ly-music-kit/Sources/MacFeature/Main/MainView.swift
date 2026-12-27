@@ -122,10 +122,19 @@ struct MainView: View {
             await session.smartPlaylists.update()
         }
         .onChange(of: app.notices.pendingAction, initial: true) { _, action in
-            guard action == .signIn else { return }
+            let item: SidebarItem
+            switch action {
+            case .signIn: item = .server
+            case .showPlaylist(let id): item = .playlist(id)
+            case .retrySync, .retryStation, nil: return
+            }
             app.notices.pendingAction = nil
             leaveSearch()
-            session.playlists.selection = .server
+            if session.playlists.selection == item {
+                WindowState.shared.rootRequests += 1
+            } else {
+                session.playlists.selection = item
+            }
         }
     }
 
