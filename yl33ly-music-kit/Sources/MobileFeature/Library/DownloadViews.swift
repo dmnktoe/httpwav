@@ -26,6 +26,19 @@ struct DownloadMenuItems: View {
     }
 }
 
+struct TrackDownloadRing: View {
+    let trackID: String
+    let downloads: DownloadsModel
+
+    var body: some View {
+        if downloads.transfers[trackID] != nil {
+            DownloadRing(progress: downloads.progress(of: [trackID]), side: Self.side)
+        }
+    }
+
+    private static let side: CGFloat = 16
+}
+
 struct KeepOfflineButton: View {
     let isKept: Bool
     let trackIDs: [String]
@@ -33,6 +46,13 @@ struct KeepOfflineButton: View {
     let setKept: (Bool) -> Void
 
     @State private var isConfirmingRemoval = false
+
+    private static let ringSide: CGFloat = 22
+
+    private var progressLabel: Text {
+        guard isKept, downloads.isTransferring(trackIDs) else { return Text(verbatim: "") }
+        return Text(downloads.progress(of: trackIDs), format: .percent.precision(.fractionLength(0)))
+    }
 
     var body: some View {
         Button {
@@ -43,6 +63,7 @@ struct KeepOfflineButton: View {
         .disabled(!isKept && trackIDs.isEmpty)
         .sensoryFeedback(.impact(weight: .light), trigger: isKept) { old, new in !old && new }
         .accessibilityLabel(isKept ? Text("Remove Download") : Text("Download"))
+        .accessibilityValue(progressLabel)
         .confirmationDialog("Remove the downloaded songs?", isPresented: $isConfirmingRemoval, titleVisibility: .visible) {
             Button("Remove Download", role: .destructive) { setKept(false) }
             Button("Cancel", role: .cancel) {}
@@ -54,8 +75,7 @@ struct KeepOfflineButton: View {
     @ViewBuilder
     private var label: some View {
         if isKept, downloads.isTransferring(trackIDs) {
-            ProgressView(value: downloads.progress(of: trackIDs))
-                .progressViewStyle(.circular)
+            DownloadRing(progress: downloads.progress(of: trackIDs), side: Self.ringSide)
         } else {
             Image(systemName: isKept ? "arrow.down.circle.fill" : "arrow.down.circle")
                 .symbolReplacement()

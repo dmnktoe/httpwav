@@ -25,7 +25,8 @@ struct FavoritesView: View {
         VStack(spacing: 0) {
             if !arrangement.rows.isEmpty {
                 PlaylistHeader(
-                    title: SmartList.favorites.title, trackIDs: ids, session: session
+                    title: SmartList.favorites.title, trackIDs: ids, session: session,
+                    collection: .smartList(.favorites)
                 )
                     .environment(\.playButtonTint, .neutral)
                     .collapsible(isShown: showsHeader, height: HeaderMetrics.height)

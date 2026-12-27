@@ -40,6 +40,13 @@ struct SmartListView: View {
         }
     }
 
+    private var collection: HeaderDownloadButton.Collection {
+        switch source {
+        case .builtIn(let list, _): .smartList(list)
+        case .defined(let id, _): .smartPlaylist(id)
+        }
+    }
+
     private var ownColumns: TrackTable.OwnColumns? {
         if case .builtIn(.recentlyAdded, _) = source { return .recentlyAdded }
         return nil
@@ -48,7 +55,7 @@ struct SmartListView: View {
     var body: some View {
         VStack(spacing: 0) {
             PlaylistHeader(
-                title: title, trackIDs: trackIDs, session: session
+                title: title, trackIDs: trackIDs, session: session, collection: collection
             )
             .collapsible(isShown: showsHeader, height: HeaderMetrics.height)
             list

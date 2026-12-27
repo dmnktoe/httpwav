@@ -32,7 +32,7 @@ struct PlaylistView: View {
         VStack(spacing: 0) {
             PlaylistHeader(
                 title: playlists.first?.name ?? "",
-                trackIDs: trackIDs, session: session
+                trackIDs: trackIDs, session: session, collection: .playlist(playlistID)
             )
             .collapsible(isShown: showsHeader, height: HeaderMetrics.height)
             list
