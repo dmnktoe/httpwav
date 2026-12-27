@@ -48,7 +48,7 @@ function followScroll() {
       const box = tile.getBoundingClientRect();
       return box.top <= line && box.bottom > line;
     });
-    nav.dataset.tone = under ? under.dataset.tone : "light";
+    nav.dataset.tone = under ? under.dataset.tone : "page";
     const reading = window.innerHeight * 0.4;
     let current = -1;
     targets.forEach((target, index) => {

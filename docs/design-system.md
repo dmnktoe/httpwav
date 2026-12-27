@@ -26,6 +26,8 @@ Views use a token instead of a raw number unless the value is genuinely one-off.
 
 On the website a token keeps its name in kebab case: `Spacing.xl` is `--spacing-xl`, `Palette.control` is `--palette-control`, and its dark value is `--palette-control-on-dark`. Points become `rem` for spacing and `px` for radii and covers.
 
+The website follows the system appearance. A `web` colour that differs in the dark is a `light-dark()` pair, so an element with `color-scheme: light` keeps the light values inside a dark page.
+
 ## Colour
 
 ### Roles
