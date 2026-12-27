@@ -49,4 +49,19 @@ struct RemoteHandoffTests {
         #expect(handoff.keeping { $0 != "b" } == nil)
         #expect(RemoteHandoff(trackIDs: ["a"], index: 4, seconds: 0).keeping { _ in true } == nil)
     }
+
+    @Test("A shuffled list keeps its order and starts at a random song")
+    func shufflesWholeList() throws {
+        let starts = try (0..<200).map { _ in try #require(RemoteHandoff(shuffling: Self.order)) }
+        #expect(starts.allSatisfy { $0.trackIDs == Self.order && Self.order.indices.contains($0.index) })
+        #expect(Set(starts.map(\.index)).count > 1)
+    }
+
+    @Test("A long shuffled list becomes a sample from the whole list")
+    func samplesLongList() throws {
+        let handoffs = try (0..<50).map { _ in try #require(RemoteHandoff(shuffling: Self.order, limit: 10)) }
+        #expect(handoffs.allSatisfy { $0.trackIDs.count == 10 && Set($0.trackIDs).count == 10 })
+        #expect(Set(handoffs.flatMap(\.trackIDs)).count > 20)
+        #expect(RemoteHandoff(shuffling: []) == nil)
+    }
 }

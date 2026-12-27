@@ -28,6 +28,7 @@ struct MainTabView: View {
     @State private var barLink = PopupBarLink()
     @State private var songInfo = SongInfoPresenter()
     @State private var remote = RemoteControl.shared
+    @State private var showsDevices = false
     @AppStorage(SettingsKey.mobilePlayerProgress) private var showsBarProgress = false
     @AppStorage(SettingsKey.mobileTabs) private var tabChoice = TabChoice.standard
     @AppStorage(SettingsKey.mobileHomeSections) private var homeLayout = HomeLayout.standard
@@ -73,7 +74,7 @@ struct MainTabView: View {
         .tabBarMinimizeBehavior(.onScrollDown)
         .scrollEdgeEffectStyle(.soft, for: .bottom)
         .popup(isBarPresented: isPlayerBarPresented, isPopupOpen: $isPlayerOpen) {
-            PlayerPopup(session: session, bar: barLink) { isPlayerOpen = false }
+            PlayerPopup(session: session, bar: barLink, showDevices: { showsDevices = true }) { isPlayerOpen = false }
                 .environment(Navigator { route in showInLibrary(route) })
                 .environment(songInfo)
         }
@@ -89,6 +90,9 @@ struct MainTabView: View {
                     session.endPlayback()
                 }
             }
+        }
+        .sheet(isPresented: $showsDevices) {
+            RemoteDevicesSheet(session: session)
         }
         .smartPlaylistSheets(session: session)
         .songInfoSheet(session: session, presenter: songInfo)

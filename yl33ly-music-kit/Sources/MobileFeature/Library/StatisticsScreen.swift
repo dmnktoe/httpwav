@@ -58,8 +58,8 @@ struct StatisticsScreen: View {
         ) {
             navigator?.show(.artist(key: $0.id, name: $0.name))
         } playTrack: { track in
-            session.playback.play(
-                trackIDs: stats.tracks.map(\.id), startAt: stats.tracks.firstIndex { $0.id == track.id } ?? 0
+            session.playback.playOnSelectedDevice(
+                stats.tracks.map(\.id), startAt: stats.tracks.firstIndex { $0.id == track.id } ?? 0
             )
         }
         ListeningFigures(stats: stats, columns: isWide ? Self.wideFigureColumns : Self.figureColumns)
@@ -70,7 +70,7 @@ struct StatisticsScreen: View {
             ) { navigator?.show(.artist(key: $0.id, name: $0.name)) }
         }
         ListeningRanking(title: String(localized: "Top Songs"), leaders: stats.tracks, covers: session.covers) { index in
-            session.playback.play(trackIDs: stats.tracks.map(\.id), startAt: index)
+            session.playback.playOnSelectedDevice(stats.tracks.map(\.id), startAt: index)
         }
         ListeningRanking(title: String(localized: "Top Albums"), leaders: stats.albums, covers: session.covers) { index in
             navigator?.show(.album(stats.albums[index].id))

@@ -100,6 +100,18 @@ final class RemoteControl {
         return true
     }
 
+    func play(_ handoff: RemoteHandoff?, shuffled: Bool?, on device: RemoteDevice, pausing playback: Playback) {
+        guard let handoff else { return }
+        Task {
+            if let shuffled { await device.perform(.setShuffled(shuffled)) }
+            guard case .player = await device.perform(.play(handoff)) else {
+                app?.notices.post(.remotePlaybackFailed(device: device.name))
+                return
+            }
+            playback.pause()
+        }
+    }
+
     // MARK: - Observing
 
     private static func read(_ app: AppModel?) -> Observed {

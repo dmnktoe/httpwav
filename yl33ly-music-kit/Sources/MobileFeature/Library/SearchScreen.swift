@@ -257,7 +257,7 @@ struct LibrarySearchResults: View {
                 coverID: session.content.artistCovers.coverArt(artistKey: artist.id), isRound: true,
                 isPlaying: isCurrent && playback.isPlaying,
                 open: { navigator?.show(route) },
-                play: { isCurrent ? playback.togglePlayPause() : playback.playInOrder(artistTrackIDs(artist.id)) }
+                play: { playback.playOrPause(artistTrackIDs(artist.id), isCurrent: isCurrent) }
             )
         case .album(let album):
             let isCurrent = playback.track?.albumID == album.id
@@ -267,7 +267,7 @@ struct LibrarySearchResults: View {
                 coverID: album.coverArt,
                 isPlaying: isCurrent && playback.isPlaying,
                 open: { navigator?.show(.album(album.id)) },
-                play: { isCurrent ? playback.togglePlayPause() : playback.playInOrder(playback.albumTrackIDs(album.id)) }
+                play: { playback.playOrPause(playback.albumTrackIDs(album.id), isCurrent: isCurrent) }
             )
         case .track(let track):
             let isCurrent = playback.track?.id == track.id
@@ -275,7 +275,7 @@ struct LibrarySearchResults: View {
                 kind: String(localized: "Song"), title: track.title, subtitle: track.artist, coverID: track.coverArt,
                 isPlaying: isCurrent && playback.isPlaying,
                 open: { play(track.id) },
-                play: { isCurrent ? playback.togglePlayPause() : play(track.id) }
+                play: { playback.pausesHere(isCurrent) ? playback.togglePlayPause() : play(track.id) }
             )
         case .playlist(let playlist):
             let ids = session.playlists.tracks(of: playlist.id)
@@ -286,7 +286,7 @@ struct LibrarySearchResults: View {
                 coverID: session.content.rows(for: ids).first(where: { $0.coverArt != nil })?.coverArt,
                 isPlaying: isCurrent && playback.isPlaying,
                 open: { navigator?.show(.playlist(playlist.id)) },
-                play: { isCurrent ? playback.togglePlayPause() : playback.playInOrder(ids) }
+                play: { playback.playOrPause(ids, isCurrent: isCurrent) }
             )
         }
     }
@@ -316,7 +316,7 @@ struct LibrarySearchResults: View {
 
     private func play(_ trackID: String) {
         let queue = shownTrackIDs.contains(trackID) ? shownTrackIDs : [trackID]
-        session.playback.play(trackIDs: queue, startAt: queue.firstIndex(of: trackID) ?? 0)
+        session.playback.playOnSelectedDevice(queue, startAt: queue.firstIndex(of: trackID) ?? 0)
     }
 
     private func artistTrackIDs(_ key: String) -> [String] {

@@ -151,7 +151,7 @@ struct AlbumDetailScreen: View {
 
     private func trackRow(_ track: TrackRow, at index: Int, number: Int) -> some View {
         Button {
-            playback.play(trackIDs: tracks.map(\.id), startAt: index)
+            playback.playOnSelectedDevice(tracks.map(\.id), startAt: index)
         } label: {
             TrackRowView(track: track, session: session, number: number)
         }
@@ -239,11 +239,7 @@ struct AlbumDetailScreen: View {
                 emphasis: .tinted(tint),
                 isPlaying: playback.track?.albumID == albumID && playback.isPlaying,
                 play: {
-                    if playback.track?.albumID == albumID {
-                        playback.togglePlayPause()
-                    } else {
-                        playback.playInOrder(tracks.map(\.id))
-                    }
+                    playback.playOrPause(tracks.map(\.id), isCurrent: playback.track?.albumID == albumID)
                 },
                 shuffle: { playback.playShuffled(tracks.map(\.id)) }
             )

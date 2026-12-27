@@ -44,7 +44,7 @@ public nonisolated struct ResumePoint: Codable, Equatable, Sendable {
         )
     }
 
-    func start(in albumTrackIDs: [String]) -> (index: Int, position: TimeInterval) {
+    public func start(in albumTrackIDs: [String]) -> (index: Int, position: TimeInterval) {
         guard let trackID, let index = albumTrackIDs.firstIndex(of: trackID) else { return (0, 0) }
         return (index, position)
     }

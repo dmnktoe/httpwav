@@ -107,7 +107,7 @@ struct MixShelfCard: View {
                     isCurrent && playback.isPlaying ? String(localized: "Pause") : String(localized: "Play \(entry.title)"),
                     isPlaying: isCurrent && playback.isPlaying
                 ) {
-                    if isCurrent { playback.togglePlayPause() } else { playback.playInOrder(ids) }
+                    playback.playOrPause(ids, isCurrent: isCurrent)
                 }
                 .padding(Spacing.m)
             }
