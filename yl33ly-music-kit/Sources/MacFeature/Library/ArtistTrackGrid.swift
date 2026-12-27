@@ -134,11 +134,11 @@ private struct ArtistTrackTile: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             RoundedRectangle(cornerRadius: Radius.tile, style: .circular)
-                .fill(.primary.opacity(showsActions ? 0.055 : 0))
+                .fill(showsActions ? Palette.hoverFill : .clear)
         }
         .contentShape(.rect)
         .onHover { hovered = $0 }
-        .animation(reduceMotion ? nil : .easeOut(duration: 0.14), value: showsActions)
+        .animation(reduceMotion ? nil : Motion.hover, value: showsActions)
         .focusable()
         .focused($focused)
         .focusEffectDisabled()

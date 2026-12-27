@@ -305,7 +305,7 @@ struct PlayerToolbarButtonStyle: ButtonStyle {
             .contentShape(.rect)
             .modifier(ToolbarHover(
                 selected: selected == true, isPressed: configuration.isPressed,
-                inset: selected != nil && !standalone
+                inset: !standalone
             ))
             .opacity(isEnabled ? 1 : 0.4)
     }
@@ -405,9 +405,9 @@ struct ToolbarHover: ViewModifier {
     @State private var isHovered = false
 
     private var fillOpacity: Double {
-        if isEnabled && isPressed { return selected ? 0.34 : 0.14 }
-        if isEnabled && isHovered { return selected ? 0.27 : 0.08 }
-        return selected ? 0.19 : 0
+        if isEnabled && isPressed { return selected ? FillOpacity.selectedPressed : FillOpacity.pressed }
+        if isEnabled && isHovered { return selected ? FillOpacity.selectedHover : FillOpacity.hover }
+        return selected ? FillOpacity.selected : 0
     }
 
     func body(content: Content) -> some View {
@@ -417,7 +417,7 @@ struct ToolbarHover: ViewModifier {
                     .fill(Color.primary.opacity(fillOpacity))
                     .padding(.horizontal, inset ? 1 : 0)
                     .padding(.vertical, inset ? Spacing.xs : 0)
-                    .animation(reduceMotion ? nil : .easeOut(duration: 0.1), value: fillOpacity)
+                    .animation(reduceMotion ? nil : Motion.hover, value: fillOpacity)
                     .allowsHitTesting(false)
             }
             .onHover { isHovered = $0 }

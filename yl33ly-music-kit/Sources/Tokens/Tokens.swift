@@ -11,6 +11,7 @@ public enum BrandMark {
 }
 
 public enum Motion {
+    public static let hover: Animation = .timingCurve(MotionCurve.hover, duration: MotionDuration.hover)
     public static let quick: Animation = .snappy(duration: MotionDuration.quick)
     public static let standard: Animation = .smooth(duration: MotionDuration.standard)
     public static let notice: Animation = .spring(response: 0.48, dampingFraction: 0.78)

@@ -20,13 +20,11 @@ private struct HoverFade<Outline: Shape>: ViewModifier {
             .overlay {
                 shape
                     .fill(color)
-                    .opacity(isHovered && isEnabled ? Self.strength : 0)
+                    .opacity(isHovered && isEnabled ? FillOpacity.hover : 0)
                     .allowsHitTesting(false)
             }
-            .animation(Motion.quick, value: isHovered)
+            .animation(Motion.hover, value: isHovered)
             .onHover { isHovered = $0 }
     }
-
-    private static var strength: Double { 0.1 }
 }
 #endif

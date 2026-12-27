@@ -230,6 +230,7 @@ struct SmartPlaylistCard: View {
         }
         .padding(Spacing.m)
         .background(isHovering ? AnyShapeStyle(.fill.tertiary) : AnyShapeStyle(.fill.quaternary), in: .rect(cornerRadius: Radius.artwork, style: .continuous))
+        .animation(Motion.hover, value: isHovering)
         .contentShape(.rect(cornerRadius: Radius.artwork, style: .continuous))
         .onHover { isHovering = $0 }
         .accessibilityElement(children: .combine)

@@ -102,6 +102,7 @@ private struct HomeSectionRow: View {
         .padding(.horizontal, Spacing.s)
         .frame(maxWidth: .infinity, minHeight: Self.rowHeight, alignment: .leading)
         .background(isHovered ? Palette.hoverFill : .clear, in: .rect(cornerRadius: Radius.thumbnail))
+        .animation(Motion.hover, value: isHovered)
         .contentShape(.rect)
         .onHover { isHovered = $0 }
         .pointerStyle(.grabIdle)

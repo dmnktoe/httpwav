@@ -416,7 +416,7 @@ private struct UpcomingRow: View {
         }
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }
-        .animation(reduceMotion ? nil : Motion.quick, value: isHovered)
+        .animation(reduceMotion ? nil : Motion.hover, value: isHovered)
     }
 }
 #endif

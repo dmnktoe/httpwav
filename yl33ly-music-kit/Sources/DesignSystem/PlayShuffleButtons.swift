@@ -26,12 +26,12 @@ public struct PlayShuffleButtons: View {
         let buttons = HStack(spacing: Spacing.m) {
             playButton
                 #if os(macOS)
-                .modifier(HeaderButtonPointer())
+                .modifier(HeaderButtonPointer(color: playInk))
                 .help(isPlaying ? String(localized: "Pause", bundle: .module) : String(localized: "Play", bundle: .module))
                 #endif
             shuffleButton
                 #if os(macOS)
-                .modifier(HeaderButtonPointer())
+                .modifier(HeaderButtonPointer(color: shuffleInk))
                 .help(String(localized: "Shuffle", bundle: .module))
                 #endif
         }
@@ -93,6 +93,24 @@ public struct PlayShuffleButtons: View {
 
     private static let artworkFill = 0.22
 
+    #if os(macOS)
+    private var playInk: Color {
+        switch emphasis {
+        case .accent: Palette.onAccent
+        case .tinted(let color): labelColor(on: color)
+        case .neutral: .primary
+        case .onArtwork: .black
+        }
+    }
+
+    private var shuffleInk: Color {
+        switch emphasis {
+        case .accent, .tinted, .neutral: .primary
+        case .onArtwork: .white
+        }
+    }
+    #endif
+
     private func ink(_ color: Color) -> AnyShapeStyle {
         guard environment.isEnabled else { return AnyShapeStyle(.tertiary) }
         #if os(macOS)
@@ -131,11 +149,12 @@ private struct ArtworkButtonStyle: ButtonStyle {
 
 #if os(macOS)
 private struct HeaderButtonPointer: ViewModifier {
+    let color: Color
     @Environment(\.isEnabled) private var isEnabled
 
     func body(content: Content) -> some View {
         content
-            .hoverFade(in: .capsule)
+            .hoverFade(in: .capsule, color: color)
             .pointerStyle(isEnabled ? .link : .default)
     }
 }

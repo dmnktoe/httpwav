@@ -756,7 +756,8 @@ private struct ArtistLinkMenu: View {
             Image(systemName: "ellipsis")
                 .foregroundStyle(isHovered ? .primary : .secondary)
                 .frame(width: Self.side, height: Self.side)
-                .background(.fill.quaternary.opacity(isHovered ? 1 : 0), in: .circle)
+                .background(isHovered ? Palette.hoverFill : .clear, in: .circle)
+                .animation(Motion.hover, value: isHovered)
                 .contentShape(.circle)
         }
         .menuStyle(.button)
