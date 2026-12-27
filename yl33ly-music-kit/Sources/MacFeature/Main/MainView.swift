@@ -109,7 +109,7 @@ struct MainView: View {
         .searchable(text: $search, placement: .sidebar, prompt: "Search")
         .searchFocused($searchFocused)
         .focusedSceneValue(\.focusSearch) { searchFocused = true }
-        .navigationTitle("yl33ly Music")
+        .navigationTitle("httpwav")
         .toolbar(removing: .title)
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
         .onChange(of: session.playlists.selection) { leaveSearch() }

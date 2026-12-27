@@ -60,7 +60,7 @@ final class Deck: @unchecked Sendable {
         condition.unlock()
         guard shouldStart else { return }
         let thread = Thread { [self] in run() }
-        thread.name = "yl33ly Music Decoder"
+        thread.name = "httpwav Decoder"
         thread.qualityOfService = .userInitiated
         thread.start()
     }

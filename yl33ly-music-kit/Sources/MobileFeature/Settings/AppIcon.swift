@@ -2,12 +2,13 @@
 import UIKit
 
 enum AppIcon: String, CaseIterable, Identifiable {
-    case threes = "cd"
+    case wave = "cd"
+    case threes = "Threes"
     case glassDisc = "GlassDisc"
     case drive = "Drive"
     case pinkPlay = "PinkPlay"
 
-    static let standard = AppIcon.threes
+    static let standard = AppIcon.wave
 
     static var current: AppIcon { AppIcon(alternateName: UIApplication.shared.alternateIconName) }
 
@@ -21,6 +22,7 @@ enum AppIcon: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
+        case .wave: "httpwav"
         case .threes: "33"
         case .glassDisc: String(localized: "Glass Disc")
         case .drive: String(localized: "Record Drive")

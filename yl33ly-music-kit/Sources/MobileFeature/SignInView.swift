@@ -66,7 +66,7 @@ struct SignInView: View {
         VStack(spacing: Spacing.m) {
             BrandMark(size: isAdding ? Self.sheetMarkSize : Self.markSize)
                 .padding(.bottom, Spacing.s)
-            Text(isAdding ? "Add a Server" : "Welcome to\n**yl33ly Music**")
+            Text(isAdding ? "Add a Server" : "Welcome to\n**httpwav**")
                 .font(isAdding ? .title.weight(.semibold) : .largeTitle)
                 .tracking(-0.4)
                 .multilineTextAlignment(.center)

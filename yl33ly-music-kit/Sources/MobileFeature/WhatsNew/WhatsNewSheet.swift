@@ -57,7 +57,7 @@ struct WhatsNewSheet: View {
                 .padding(.bottom, Spacing.s)
                 .accessibilityHidden(true)
                 .onAppear(perform: reveal)
-            Text("What’s New in\n**yl33ly Music**")
+            Text("What’s New in\n**httpwav**")
                 .font(.largeTitle)
                 .tracking(-0.4)
                 .multilineTextAlignment(.center)

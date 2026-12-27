@@ -13,7 +13,7 @@ public struct WatchNowPlayingWidget: Widget {
             WatchNowPlayingWidgetView(entry: entry)
         }
         .configurationDisplayName(String(localized: "Now Playing", bundle: .module))
-        .description(String(localized: "The song yl33ly Music is playing on your iPhone.", bundle: .module))
+        .description(String(localized: "The song httpwav is playing on your iPhone.", bundle: .module))
         .supportedFamilies([.accessoryCircular, .accessoryCorner, .accessoryRectangular, .accessoryInline])
     }
 }
@@ -156,10 +156,10 @@ struct WatchNowPlayingWidgetView: View {
         }
     }
 
-    private static let appName = "yl33ly Music"
-    private static let circularMark: CGFloat = 20
-    private static let cornerMark: CGFloat = 16
-    private static let rectangularMark: CGFloat = 26
+    private static let appName = "httpwav"
+    private static let circularMark: CGFloat = 15
+    private static let cornerMark: CGFloat = 12
+    private static let rectangularMark: CGFloat = 20
     private static let control: CGFloat = 34
 }
 #endif

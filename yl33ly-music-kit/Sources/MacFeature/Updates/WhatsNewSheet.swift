@@ -44,7 +44,7 @@ struct WhatsNewSheet: View {
                 .scaleEffect(isRevealed ? 1 : Self.hiddenScale)
                 .opacity(isRevealed ? 1 : 0)
                 .accessibilityHidden(true)
-            Text("What’s New in\n**yl33ly Music**")
+            Text("What’s New in\n**httpwav**")
                 .font(.largeTitle)
                 .tracking(-0.4)
                 .multilineTextAlignment(.center)

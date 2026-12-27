@@ -97,7 +97,7 @@ struct DuplicatesView: View {
                 Text(verbatim: summary)
                     .foregroundStyle(.secondary)
             }
-            Text("yl33ly Music can’t delete files on the server. Remove the copies you don’t want from the music folder, then sync the library.")
+            Text("httpwav can’t delete files on the server. Remove the copies you don’t want from the music folder, then sync the library.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

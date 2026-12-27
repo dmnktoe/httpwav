@@ -87,7 +87,7 @@ struct MenuBarPlayerLabel: View {
                 .accessibilityLabel(Text(verbatim: title))
             } else {
                 Label {
-                    Text(verbatim: "yl33ly Music")
+                    Text(verbatim: "httpwav")
                 } icon: {
                     statusIcon(withTitle: false)
                 }
@@ -156,7 +156,7 @@ struct MenuBarPlayerView: View {
             Button {
                 show(nil)
             } label: {
-                Label("Open yl33ly Music", systemImage: "macwindow")
+                Label("Open httpwav", systemImage: "macwindow")
                     .font(.callout.weight(.medium))
                     .padding(.horizontal, Spacing.s)
                     .frame(height: Self.footerHeight)
@@ -306,7 +306,7 @@ private struct MenuBarNowPlaying: View {
         } else {
             Text("Not Playing")
                 .font(Self.titleFont)
-            Text(verbatim: "yl33ly Music")
+            Text(verbatim: "httpwav")
                 .font(Self.artistFont)
                 .foregroundStyle(.secondary)
         }

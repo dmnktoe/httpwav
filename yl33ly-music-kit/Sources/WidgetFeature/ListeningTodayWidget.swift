@@ -85,7 +85,7 @@ struct ListeningTodayWidgetView: View {
     private static let figureTracking: CGFloat = -0.5
     private static let labelSize: CGFloat = 10
     private static let textScale: CGFloat = 0.6
-    private static let markHeight: CGFloat = 20
+    private static let markHeight: CGFloat = 15
 }
 
 #Preview("Listening Today", as: .accessoryCircular) {

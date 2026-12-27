@@ -102,7 +102,7 @@ struct ContinueListeningWidgetView: View {
         CollectionHint(text: String(localized: "Albums you play appear here.", bundle: .module))
     }
 
-    private static let markHeight: CGFloat = 14
+    private static let markHeight: CGFloat = 12
     private static let accessoryCover: CGFloat = 44
 }
 

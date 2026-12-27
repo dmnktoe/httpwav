@@ -42,8 +42,8 @@ nonisolated enum ShortcutError: Error, CustomLocalizedStringResourceConvertible 
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
-        case .signedOut: "Open yl33ly Music and sign in first."
-        case .libraryUnavailable: "The library couldn’t be loaded. Open yl33ly Music and try again."
+        case .signedOut: "Open httpwav and sign in first."
+        case .libraryUnavailable: "The library couldn’t be loaded. Open httpwav and try again."
         case .nothingToPlay: "There are no songs to play."
         }
     }

@@ -81,7 +81,7 @@ struct AboutScreen: View {
             } header: {
                 Text("Acknowledgements")
             } footer: {
-                Text("yl33ly Music is an independent client for Navidrome and other Subsonic servers. It isn’t affiliated with the Navidrome project.")
+                Text("httpwav is an independent client for Navidrome and other Subsonic servers. It isn’t affiliated with the Navidrome project.")
             }
         }
         .listStyle(.insetGrouped)
@@ -188,7 +188,7 @@ private struct AboutHero: View {
                 .elevation(.artwork)
                 .accessibilityHidden(true)
             VStack(spacing: Spacing.xxs) {
-                Text(verbatim: "yl33ly Music")
+                Text(verbatim: "httpwav")
                     .font(.title2.weight(.bold))
                 Text("Version \(AppProfile.version) (\(AppProfile.build))")
                     .font(.subheadline)
@@ -217,7 +217,7 @@ struct AppSignature: View {
                 .clipShape(.rect(cornerRadius: Self.iconSide * Self.iconRounding, style: .continuous))
                 .opacity(Self.iconOpacity)
                 .accessibilityHidden(true)
-            Text(verbatim: "yl33ly Music \(AppProfile.version) (\(AppProfile.build))")
+            Text(verbatim: "httpwav \(AppProfile.version) (\(AppProfile.build))")
                 .font(.caption)
                 .monospacedDigit()
         }

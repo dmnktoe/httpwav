@@ -960,28 +960,7 @@
         }
       }
     },
-    "About yl33ly Music" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Über yl33ly Music"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acerca de yl33ly Music"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "À propos de yl33ly Music"
-          }
-        }
-      }
-    },
+    "About httpwav" : {},
     "Account" : {
       "localizations" : {
         "de" : {
@@ -1356,50 +1335,8 @@
         }
       }
     },
-    "After every sync, yl33ly Music downloads the artwork of all albums instead of waiting until you browse. The album grid and Cover Flow are complete right away, even without a connection." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nach jedem Abgleich holt yl33ly Music die Cover aller Alben, statt erst beim Blättern. So sind Albumraster und Cover Flow sofort vollständig, auch ohne Verbindung."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Después de cada sincronización, yl33ly Music descarga las portadas de todos los álbumes en lugar de esperar a que los explores. Así, la cuadrícula de álbumes y Cover Flow están completos al momento, incluso sin conexión."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Après chaque synchronisation, yl33ly Music télécharge les pochettes de tous les albums au lieu d’attendre que tu les parcoures. La grille d’albums et Cover Flow sont complets immédiatement, même sans connexion."
-          }
-        }
-      }
-    },
-    "After every sync, yl33ly Music downloads the covers of all albums instead of waiting until you scroll. Automatically only on Wi-Fi; the button also downloads over cellular." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nach jedem Abgleich holt yl33ly Music die Cover aller Alben, statt erst beim Blättern. Von selbst nur im WLAN; der Knopf lädt auch über Mobilfunk."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Después de cada sincronización, yl33ly Music descarga las portadas de todos los álbumes en lugar de esperar a que te desplaces por ellos. De forma automática, solo con Wi-Fi; el botón también descarga con datos móviles."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Après chaque synchronisation, yl33ly Music télécharge les pochettes de tous les albums au lieu d’attendre que tu les fasses défiler. Automatiquement en Wi-Fi uniquement ; le bouton utilise aussi les données cellulaires."
-          }
-        }
-      }
-    },
+    "After every sync, httpwav downloads the artwork of all albums instead of waiting until you browse. The album grid and Cover Flow are complete right away, even without a connection." : {},
+    "After every sync, httpwav downloads the covers of all albums instead of waiting until you scroll. Automatically only on Wi-Fi; the button also downloads over cellular." : {},
     "After that, the queue starts again from the beginning." : {
       "localizations" : {
         "de" : {
@@ -3230,28 +3167,7 @@
     "Energetic" : {
 
     },
-    "Everything else in yl33ly Music works without these services. Turning one off stops its requests right away." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alles andere in yl33ly Music funktioniert ohne diese Dienste. Wenn du einen ausschaltest, enden seine Anfragen sofort."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Todo lo demás en yl33ly Music funciona sin estos servicios. Al desactivar uno, sus solicitudes se detienen al momento."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tout le reste de yl33ly Music fonctionne sans ces services. En désactiver un arrête immédiatement ses requêtes."
-          }
-        }
-      }
-    },
+    "Everything else in httpwav works without these services. Turning one off stops its requests right away." : {},
     "Expanded" : {
       "localizations" : {
         "de" : {
@@ -3547,6 +3463,9 @@
         }
       }
     },
+    "httpwav can’t delete files on the server. Remove the copies you don’t want from the music folder, then sync the library." : {},
+    "httpwav is an independent client for Navidrome and other Subsonic servers. It isn’t affiliated with the Navidrome project." : {},
+    "httpwav on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect." : {},
     "Icons of internet radio stations. Loads the homepage of each station shown." : {
       "localizations" : {
         "de" : {
@@ -4427,7 +4346,7 @@
         }
       }
     },
-    "Open yl33ly Music and sign in first." : {},
+    "Open httpwav and sign in first." : {},
     "Opens MusicBrainz" : {
       "localizations" : {
         "de" : {
@@ -5821,28 +5740,7 @@
         }
       }
     },
-    "At most every five minutes. yl33ly Music always syncs at launch." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Höchstens alle fünf Minuten. Beim Start wird immer abgeglichen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Como máximo cada cinco minutos. yl33ly Music siempre sincroniza al abrirse."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Au maximum toutes les cinq minutes. yl33ly Music se synchronise toujours au lancement."
-          }
-        }
-      }
-    },
+    "At most every five minutes. httpwav always syncs at launch." : {},
     "Automatically Check for Updates" : {
       "localizations" : {
         "de" : {
@@ -6261,50 +6159,8 @@
         }
       }
     },
-    "Check for Changes When Switching to yl33ly Music" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beim Wechsel zu yl33ly Music nach Änderungen sehen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar cambios al volver a yl33ly Music"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vérifier les changements au retour dans yl33ly Music"
-          }
-        }
-      }
-    },
-    "Check for changes when switching to yl33ly Music" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beim Wechsel zu yl33ly Music nach Änderungen sehen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar cambios al volver a yl33ly Music"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vérifier les changements au retour dans yl33ly Music"
-          }
-        }
-      }
-    },
+    "Check for Changes When Switching to httpwav" : {},
+    "Check for changes when switching to httpwav" : {},
     "Check for Updates…" : {
       "localizations" : {
         "de" : {
@@ -11720,28 +11576,7 @@
         }
       }
     },
-    "Only while yl33ly Music isn’t the active app. A failed sync or download shows a notification, and so does each new song, with a button for the next one." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nur, solange yl33ly Music nicht aktiv ist. Ein fehlgeschlagener Abgleich oder Download erscheint als Mitteilung, ebenso jeder neue Titel, mit einer Taste für den nächsten."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo mientras yl33ly Music no sea la app activa. Si falla una sincronización o una descarga, se muestra una notificación, y también con cada canción nueva, con un botón para pasar a la siguiente."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uniquement lorsque yl33ly Music n’est pas l’app active. Une notification s’affiche en cas d’échec d’une synchronisation ou d’un téléchargement, ainsi qu’à chaque nouveau morceau, avec un bouton pour passer au suivant."
-          }
-        }
-      }
-    },
+    "Only while httpwav isn’t the active app. A failed sync or download shows a notification, and so does each new song, with a button for the next one." : {},
     "Open Homepage" : {
       "localizations" : {
         "de" : {
@@ -11764,28 +11599,7 @@
         }
       }
     },
-    "Open yl33ly Music" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yl33ly Music öffnen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir yl33ly Music"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir yl33ly Music"
-          }
-        }
-      }
-    },
+    "Open httpwav" : {},
     "Opens Now Playing" : {
       "localizations" : {
         "de" : {
@@ -16835,7 +16649,7 @@
         }
       }
     },
-    "The library couldn’t be loaded. Open yl33ly Music and try again." : {},
+    "The library couldn’t be loaded. Open httpwav and try again." : {},
     "The library on this device couldn’t be read. %@" : {
       "localizations" : {
         "de" : {
@@ -18733,28 +18547,7 @@
         }
       }
     },
-    "Welcome to\n**yl33ly Music**" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Willkommen bei\n**yl33ly Music**"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Te damos la bienvenida a\n**yl33ly Music**"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bienvenue dans\n**yl33ly Music**"
-          }
-        }
-      }
-    },
+    "Welcome to\n**httpwav**" : {},
     "What you play in this period shows up here." : {
       "localizations" : {
         "de" : {
@@ -18799,28 +18592,7 @@
         }
       }
     },
-    "What’s New in\n**yl33ly Music**" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neu in\n**yl33ly Music**"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Novedades de\n**yl33ly Music**"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouveautés de\n**yl33ly Music**"
-          }
-        }
-      }
-    },
+    "What’s New in\n**httpwav**" : {},
     "What’s New, Source Code, Check for Updates…" : {
       "localizations" : {
         "de" : {
@@ -18949,72 +18721,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oui"
-          }
-        }
-      }
-    },
-    "yl33ly Music can’t delete files on the server. Remove the copies you don’t want from the music folder, then sync the library." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yl33ly Music kann keine Dateien auf dem Server löschen. Entferne nicht benötigte Kopien aus dem Musikordner und gleiche dann die Mediathek ab."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yl33ly Music no puede eliminar archivos del servidor. Elimina las copias que no quieras de la carpeta de música y luego sincroniza la biblioteca."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yl33ly Music ne peut pas supprimer de fichiers sur le serveur. Supprime les copies superflues du dossier de musique, puis synchronise la bibliothèque."
-          }
-        }
-      }
-    },
-    "yl33ly Music is an independent client for Navidrome and other Subsonic servers. It isn’t affiliated with the Navidrome project." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yl33ly Music ist ein unabhängiger Client für Navidrome und andere Subsonic-Server. Die App gehört nicht zum Navidrome-Projekt."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yl33ly Music es un cliente independiente para Navidrome y otros servidores Subsonic. No está vinculado al proyecto Navidrome."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yl33ly Music est un client indépendant pour Navidrome et d’autres serveurs Subsonic. L’app n’est pas affiliée au projet Navidrome."
-          }
-        }
-      }
-    },
-    "yl33ly Music on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yl33ly Music auf einem iPhone oder iPad im selben Netzwerk zeigt, was dieser Mac spielt, und steuert ihn. Verbinden können sich nur Geräte, die mit demselben Konto angemeldet sind."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yl33ly Music en un iPhone o iPad de la misma red muestra lo que reproduce este Mac y lo controla. Solo se pueden conectar los dispositivos que han iniciado sesión con la misma cuenta."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sur un iPhone ou un iPad du même réseau, yl33ly Music affiche ce que lit ce Mac et le contrôle. Seuls les appareils connectés avec le même compte peuvent établir la liaison."
           }
         }
       }

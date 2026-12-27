@@ -143,7 +143,7 @@ struct StorageScreen: View {
                 Button("Load All Album Covers Now") { app.prefetchCovers(manual: true) }
             }
         } footer: {
-            Text(app.coverPrefetchNote ?? String(localized: "After every sync, yl33ly Music downloads the covers of all albums instead of waiting until you scroll. Automatically only on Wi-Fi; the button also downloads over cellular."))
+            Text(app.coverPrefetchNote ?? String(localized: "After every sync, httpwav downloads the covers of all albums instead of waiting until you scroll. Automatically only on Wi-Fi; the button also downloads over cellular."))
         }
     }
 
