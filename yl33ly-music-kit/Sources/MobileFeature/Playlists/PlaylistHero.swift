@@ -22,7 +22,7 @@ struct PlaylistHero: View {
 
     var body: some View {
         DetailHero(title: title, coverID: coverIDs.first, covers: session.covers, accent: accent) {
-            PlaylistArtwork(coverIDs: coverIDs, covers: session.covers)
+            PlaylistArtwork(coverIDs: CompilationMosaic.tiles(coverIDs), covers: session.covers)
                 .clipShape(.rect(cornerRadius: Radius.artwork))
         } details: {
             if let badge {
