@@ -1,0 +1,78 @@
+name: TestFlight
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+
+jobs:
+  upload:
+    name: iPhone, iPad and Apple Watch
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      TEAM_ID: 9WTRWY5M2A
+      API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+    steps:
+      - name: Check key
+        if: env.API_KEY_ID == ''
+        run: echo "::warning::Nothing is uploaded, because the App Store Connect key is missing."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: env.API_KEY_ID != ''
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Generate project
+        if: env.API_KEY_ID != ''
+        run: |
+          brew install xcodegen
+          scripts/generate.sh
+
+      - name: Archive
+        if: env.API_KEY_ID != ''
+        run: |
+          xcodebuild -project yl33ly-music.xcodeproj -scheme yl33ly-music -configuration Release \
+            -derivedDataPath build -destination 'generic/platform=iOS' -archivePath build/httpwav.xcarchive \
+            CURRENT_PROJECT_VERSION="$(($(date +%s) / 60))" DEVELOPMENT_TEAM="$TEAM_ID" \
+            CODE_SIGNING_ALLOWED=NO archive
+
+      - name: Add entitlements
+        if: env.API_KEY_ID != ''
+        run: |
+          app="$(echo build/httpwav.xcarchive/Products/Applications/*.app)"
+          watch="$(echo "$app"/Watch/*.app)"
+          sign() { codesign --force --sign - --entitlements "$2/$2.entitlements" "$1"; }
+          sign "$(echo "$watch"/PlugIns/*.appex)" yl33ly-music-watch-widgets
+          sign "$watch" yl33ly-music-watch
+          sign "$(echo "$app"/PlugIns/*.appex)" yl33ly-music-widgets
+          sign "$app" yl33ly-music
+
+      - name: Sign and upload
+        if: env.API_KEY_ID != ''
+        env:
+          API_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+        run: |
+          key="$RUNNER_TEMP/api-key.p8"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s\n' "$API_KEY" > "$key")
+          options="$RUNNER_TEMP/export.plist"
+          plutil -create xml1 "$options"
+          plutil -insert method -string app-store-connect "$options"
+          plutil -insert destination -string upload "$options"
+          plutil -insert signingStyle -string automatic "$options"
+          plutil -insert teamID -string "$TEAM_ID" "$options"
+          plutil -insert manageAppVersionAndBuildNumber -bool NO "$options"
+          xcodebuild -exportArchive -archivePath build/httpwav.xcarchive -exportOptionsPlist "$options" \
+            -exportPath build/export -allowProvisioningUpdates \
+            -authenticationKeyPath "$key" -authenticationKeyID "$API_KEY_ID" -authenticationKeyIssuerID "$API_ISSUER_ID"
