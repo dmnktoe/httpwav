@@ -12,7 +12,6 @@ import Tokens
 struct PlayerPopup: View {
     let session: AppModel.Session
     let bar: PopupBarLink
-    let showDevices: () -> Void
     let close: () -> Void
 
     @State private var thumbnails: [String: Image] = [:]
@@ -188,11 +187,6 @@ struct PlayerPopup: View {
         } buttons: {
             ToolbarItemGroup(placement: .popupBar) {
                 let isLoading = player.status == .loading
-                PopupBarButton(
-                    title: "Playing on \(device.name)", systemImage: RemoteDevicesSheet.symbol(for: device.name),
-                    color: Self.remoteColor, action: showDevices
-                )
-                .accessibilityHint(Text("Devices"))
                 Button { device.send(.setPlaying(!player.isPlaying)) } label: {
                     LoadingRing(systemImage: player.isPlaying ? "pause.fill" : "play.fill", isLoading: isLoading)
                 }
@@ -287,7 +281,6 @@ private struct ProgressTicker: Equatable {
 private struct PopupBarButton: View {
     let title: LocalizedStringKey
     let systemImage: String
-    var color: UIColor?
     let action: () -> Void
 
     var body: some View {
@@ -301,8 +294,7 @@ private struct PopupBarButton: View {
     }
 
     private var image: UIImage {
-        let symbol = UIImage(systemName: systemImage, withConfiguration: Self.symbol) ?? UIImage()
-        return color.map { symbol.withTintColor($0, renderingMode: .alwaysOriginal) } ?? symbol
+        UIImage(systemName: systemImage, withConfiguration: Self.symbol) ?? UIImage()
     }
 
     private static let symbol = UIImage.SymbolConfiguration(pointSize: 12, weight: .semibold)
