@@ -39,7 +39,7 @@ struct TrackFacetBar: View {
             }
             .font(.subheadline.weight(.medium))
             .lineLimit(1)
-            .foregroundStyle(isSelected ? Color.black : Color.primary)
+            .foregroundStyle(isSelected ? Color.white : Color.primary)
             .padding(.horizontal, Spacing.l)
             .frame(minHeight: Self.height)
             .background {
