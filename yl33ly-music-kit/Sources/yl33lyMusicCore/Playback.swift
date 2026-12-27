@@ -257,6 +257,16 @@ public final class Playback {
         start(queue.current, playing: true, at: position)
     }
 
+    public func playInOrder(_ trackIDs: [String]) {
+        setShuffled(false)
+        play(trackIDs: trackIDs, startAt: 0)
+    }
+
+    public func playShuffled(_ trackIDs: [String]) {
+        setShuffled(true)
+        play(trackIDs: trackIDs)
+    }
+
     public func albumTrackIDs(_ albumID: String) -> [String] {
         content.tracks
             .filter { $0.albumID == albumID }

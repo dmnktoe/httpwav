@@ -10,7 +10,7 @@ let appLayer: [SwiftSetting] = [
 let package = Package(
     name: "yl33ly-music-kit",
     defaultLocalization: "en",
-    platforms: [.macOS("27.0"), .iOS("27.0"), .watchOS("27.0")],
+    platforms: [.macOS("27.0"), .iOS("27.0"), .watchOS("27.0"), .tvOS("27.0")],
     products: [
         .library(name: "Tokens", targets: ["Tokens"]),
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
@@ -22,6 +22,7 @@ let package = Package(
         .library(name: "MobileFeature", targets: ["MobileFeature"]),
         .library(name: "WidgetFeature", targets: ["WidgetFeature"]),
         .library(name: "WatchFeature", targets: ["WatchFeature"]),
+        .library(name: "TVFeature", targets: ["TVFeature"]),
     ],
     dependencies: [
         .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.11.0"),
@@ -89,6 +90,12 @@ let package = Package(
             name: "WatchFeature",
             dependencies: ["Tokens", "NowPlayingShare", "WatchLink"],
             resources: [.process("Resources")],
+            swiftSettings: appLayer
+        ),
+
+        .target(
+            name: "TVFeature",
+            dependencies: ["yl33lyMusicCore", "DesignSystem", "Tokens", "LibraryStore", "NavidromeKit", "AudioEngine"],
             swiftSettings: appLayer
         ),
 

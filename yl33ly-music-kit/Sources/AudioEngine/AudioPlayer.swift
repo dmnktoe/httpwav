@@ -353,7 +353,7 @@ public actor AudioPlayer {
     }
 
     private func startNode() {
-        #if os(iOS)
+        #if os(iOS) || os(tvOS)
         do {
             try PlaybackSession.activate()
         } catch {

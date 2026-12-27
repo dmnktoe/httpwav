@@ -319,7 +319,7 @@ private struct HeadlineLink: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .onHover { isHovered = $0 }
+        .onPointerHover { isHovered = $0 }
         #if os(macOS)
         .pointerStyle(.link)
         #endif
@@ -608,7 +608,7 @@ struct ListeningRankRow: View {
                 Text(verbatim: leader.name)
                     .underline(isLink && isNameHovered)
                     .font(CardFont.title)
-                    .onHover { isNameHovered = $0 }
+                    .onPointerHover { isNameHovered = $0 }
                     #if os(macOS)
                     .pointerStyle(isLink ? .link : nil)
                     #endif
@@ -636,7 +636,7 @@ struct ListeningRankRow: View {
         .background(isHovered ? Palette.hoverFill : .clear, in: .rect(cornerRadius: Radius.thumbnail))
         .animation(Motion.hover, value: isHovered)
         .contentShape(.rect)
-        .onHover { isHovered = $0 }
+        .onPointerHover { isHovered = $0 }
         .accessibilityElement(children: .combine)
     }
 
@@ -698,7 +698,7 @@ public struct ListeningGenres: View {
                         .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
-                    .onHover { isInside in
+                    .onPointerHover { isInside in
                         if isInside {
                             hovered = genre.id
                         } else if hovered == genre.id {

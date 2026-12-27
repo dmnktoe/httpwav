@@ -21,9 +21,17 @@ public struct LibraryLocation: Sendable, Hashable {
         let serverID = Self.serverID(for: configuration)
         self.init(
             serverID: serverID,
-            supportDirectory: URL.applicationSupportDirectory.appending(path: "yl33lyMusic/Libraries/\(serverID)"),
+            supportDirectory: Self.supportRoot.appending(path: "yl33lyMusic/Libraries/\(serverID)"),
             cachesDirectory: URL.cachesDirectory.appending(path: "yl33lyMusic/\(serverID)")
         )
+    }
+
+    private static var supportRoot: URL {
+        #if os(tvOS)
+        URL.cachesDirectory
+        #else
+        URL.applicationSupportDirectory
+        #endif
     }
 
     public init(configuration: ServerConfiguration, root: URL) {

@@ -97,7 +97,7 @@ public struct ArtistChip: View {
         }
         .frame(width: side + Spacing.m)
         .contentShape(.rect)
-        .onHover { isHovered = $0 }
+        .onPointerHover { isHovered = $0 }
         #if os(macOS)
         .pointerStyle(.link)
         #endif
