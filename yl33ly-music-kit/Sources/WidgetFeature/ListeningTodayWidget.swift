@@ -26,7 +26,7 @@ struct ListeningTodayWidgetView: View {
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
             ZStack {
-                ring(side: side)
+                ring
                 center
                     .padding(side * Self.centerInset)
             }
@@ -41,25 +41,19 @@ struct ListeningTodayWidgetView: View {
         .widgetURL(WidgetLink.statistics.url)
     }
 
-    private func ring(side: CGFloat) -> some View {
+    private var ring: some View {
         let end = min(share, 1)
-        let radius = side / 2 - Self.dot / 2
         return ZStack {
             Circle()
-                .stroke(.white.opacity(Self.trackOpacity), lineWidth: Stroke.hairline)
+                .stroke(.white.opacity(Self.trackOpacity), lineWidth: Self.line)
             if end > 0 {
                 Circle()
                     .trim(from: 0, to: end)
                     .stroke(.white, style: StrokeStyle(lineWidth: Self.line, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                Circle()
-                    .fill(.white)
-                    .frame(width: Self.dot, height: Self.dot)
-                    .offset(y: -radius)
-                    .rotationEffect(.degrees(360 * end))
             }
         }
-        .padding(Self.dot / 2)
+        .padding(Self.line / 2)
         .widgetAccentable()
     }
 
@@ -68,11 +62,11 @@ struct ListeningTodayWidgetView: View {
         if let week = entry.week {
             VStack(spacing: -Spacing.xxs) {
                 Text(verbatim: ListeningTime.clock(week.today))
-                    .font(EditorialText.figure(size: Self.figureSize))
+                    .font(EditorialText.figure(size: Self.figureSize).weight(.semibold))
                     .tracking(Self.figureTracking)
                     .contentTransition(.numericText())
                 Text("today", bundle: .module)
-                    .font(.system(size: Self.labelSize, weight: .medium))
+                    .font(.system(size: Self.labelSize, weight: .semibold))
                     .foregroundStyle(.secondary)
             }
             .lineLimit(1)
@@ -82,10 +76,9 @@ struct ListeningTodayWidgetView: View {
         }
     }
 
-    private static let line: CGFloat = 1.5
-    private static let dot: CGFloat = 5
-    private static let centerInset: CGFloat = 0.12
-    private static let trackOpacity = 0.6
+    private static let line: CGFloat = 5
+    private static let centerInset: CGFloat = 0.14
+    private static let trackOpacity = 0.25
     private static let figureSize: CGFloat = 22
     private static let figureTracking: CGFloat = -0.5
     private static let labelSize: CGFloat = 10

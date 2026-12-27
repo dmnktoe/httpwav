@@ -44,19 +44,19 @@ struct FavoritesWidgetView: View {
 
     private var circular: some View {
         ZStack {
-            Circle()
-                .strokeBorder(.white.opacity(Self.lineOpacity), lineWidth: Stroke.hairline)
+            AccessoryWidgetBackground()
             VStack(spacing: 0) {
                 Image(systemName: "heart.fill")
-                    .font(.caption)
+                    .font(.title3)
                     .widgetAccentable()
                 Text(favorites?.count ?? 0, format: .number.notation(.compactName))
-                    .font(.headline.monospacedDigit())
+                    .font(.headline.weight(.bold).monospacedDigit())
                     .lineLimit(1)
                     .minimumScaleFactor(Self.countScale)
             }
             .padding(Spacing.s)
         }
+        .clipShape(.circle)
         .contentShape(.circle)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: "\(shuffleTitle), \(title)"))
@@ -101,7 +101,6 @@ struct FavoritesWidgetView: View {
     private var shuffleTitle: String { String(localized: "Shuffle", bundle: .module) }
 
     private static let countScale: CGFloat = 0.6
-    private static let lineOpacity = 0.6
 }
 
 #Preview("Small", as: .systemSmall) {
