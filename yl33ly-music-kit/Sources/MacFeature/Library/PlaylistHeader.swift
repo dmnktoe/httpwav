@@ -86,8 +86,9 @@ private struct CoverHeader: ViewModifier {
             .frame(height: HeaderMetrics.height)
             .background {
                 ZStack {
-                    if let backdrop, let wash = backdrop.washes.first {
-                        TintMesh(wash, second: backdrop.washes.dropFirst().first)
+                    if let backdrop, !backdrop.coverIDs.isEmpty {
+                        CoverGrain(tint: backdrop.washes.first, shape: GrainShape(for: backdrop.coverIDs))
+                            .id(backdrop.coverIDs)
                             .transition(.opacity)
                     }
                 }
@@ -195,11 +196,13 @@ enum HeaderAccents {
 
     private static var known: [Key: CoverAccent] = [:]
     private static var knownWashes: [WashKey: [Color]] = [:]
+    private static let muddyHues: ClosedRange<CGFloat> = 0.11...0.21
     private static var pending: [Key: Task<CoverAccent?, Never>] = [:]
 
     static func color(_ accent: CoverAccent?) -> Color {
-        if case .color(let color, _) = accent { return color }
-        return .primary
+        guard case .color(let color, _) = accent else { return .primary }
+        let hue = NSColor(color).usingColorSpace(.sRGB)?.hueComponent ?? 0
+        return muddyHues.contains(hue) ? .primary : color
     }
 
     static func cachedBackdrop(of coverIDs: [String], covers: CoverArtCache) -> HeaderBackdrop? {
