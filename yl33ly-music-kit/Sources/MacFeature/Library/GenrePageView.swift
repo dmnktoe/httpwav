@@ -59,11 +59,7 @@ struct GenrePageView: View {
             Spacer(minLength: 0)
         }
         .modifier(DetailHeaderInsets())
-        .coverHeader(coverIDs, covers: session.covers)
-    }
-
-    private var coverIDs: [String] {
-        PlaylistArtwork.coverIDs(of: session.content.rows(for: Array(summary.trackIDs.prefix(HeaderMetrics.sampledRows))))
+        .genreHeader(genre)
     }
 
     private var counts: String {

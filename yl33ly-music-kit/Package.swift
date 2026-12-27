@@ -65,6 +65,7 @@ let package = Package(
                 "yl33lyMusicCore", "DesignSystem", "Tokens", "LibraryStore", "NavidromeKit", "AudioEngine", "RemoteLink",
                 .product(name: "Sparkle", package: "Sparkle", condition: .when(platforms: [.macOS])),
             ],
+            resources: [.process("Library/CoverGrain.metal")],
             swiftSettings: appLayer
         ),
 
