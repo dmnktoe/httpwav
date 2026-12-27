@@ -13,6 +13,7 @@ struct SignInView: View {
     @State private var name = ""
     @State private var isConnecting = false
     @State private var error: String?
+    @State private var formHeight = CGFloat.infinity
 
     private var canConnect: Bool {
         !isConnecting && !address.isEmpty && !username.isEmpty && !password.isEmpty
@@ -59,7 +60,13 @@ struct SignInView: View {
         }
         .autocorrectionDisabled()
         .disabled(isConnecting)
-        .frame(maxWidth: Self.width)
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in
+            guard geometry.contentSize.height > 0 else { return .infinity }
+            return geometry.contentSize.height + geometry.contentInsets.top + geometry.contentInsets.bottom
+        } action: { _, height in
+            formHeight = height
+        }
+        .frame(maxWidth: Self.width, maxHeight: formHeight)
         .onSubmit(connect)
         .onAppear(perform: prefill)
     }
