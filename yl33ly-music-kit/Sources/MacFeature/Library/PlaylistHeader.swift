@@ -70,6 +70,7 @@ enum HeaderMetrics {
 private struct CoverHeader: ViewModifier {
     let coverIDs: [String]
     let covers: CoverArtCache
+    let bleed: CGFloat
 
     @State private var resolved: HeaderBackdrop?
     @AppStorage(SettingsKey.headerCoverColors, store: AppProfile.defaults) private var usesCoverColors = false
@@ -92,6 +93,7 @@ private struct CoverHeader: ViewModifier {
                             .transition(.opacity)
                     }
                 }
+                .padding(.horizontal, -bleed)
                 .animation(Motion.standard, value: backdrop)
             }
             .task(id: coverIDs) {
@@ -279,8 +281,8 @@ extension View {
             .frame(minHeight: DetailHeaderInsets.metadataHeight)
     }
 
-    func coverHeader(_ coverIDs: [String], covers: CoverArtCache) -> some View {
-        modifier(CoverHeader(coverIDs: coverIDs, covers: covers))
+    func coverHeader(_ coverIDs: [String], covers: CoverArtCache, bleed: CGFloat = 0) -> some View {
+        modifier(CoverHeader(coverIDs: coverIDs, covers: covers, bleed: bleed))
     }
 
     func collapsible(isShown: Bool, height: CGFloat) -> some View {
