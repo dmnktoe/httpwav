@@ -68,11 +68,32 @@ jobs:
           security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
           rm "$RUNNER_TEMP/cert.p12"
 
+      - name: Set up provisioning profile
+        if: env.DEVELOPER_ID_NAME != ''
+        env:
+          DEVELOPER_ID_PROFILE: ${{ secrets.DEVELOPER_ID_PROFILE }}
+        run: |
+          if [ -z "$DEVELOPER_ID_PROFILE" ]; then
+            echo "::warning::DEVELOPER_ID_PROFILE (secret) is missing: the app is built without iCloud."
+            exit 0
+          fi
+          profile="$RUNNER_TEMP/mac.provisionprofile"
+          echo "$DEVELOPER_ID_PROFILE" | base64 --decode > "$profile"
+          security cms -D -i "$profile" > "$RUNNER_TEMP/profile.plist"
+          uuid="$(plutil -extract UUID raw "$RUNNER_TEMP/profile.plist")"
+          profiles="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          mkdir -p "$profiles"
+          mv "$profile" "$profiles/$uuid.provisionprofile"
+          echo "MAC_PROFILE=$uuid" >> "$GITHUB_ENV"
+
       - name: Build app
         run: |
           signing=(CODE_SIGN_IDENTITY=-)
           if [ -n "$DEVELOPER_ID_NAME" ]; then
             signing=(CODE_SIGN_STYLE=Manual "CODE_SIGN_IDENTITY=$DEVELOPER_ID_NAME" ENABLE_HARDENED_RUNTIME=YES "OTHER_CODE_SIGN_FLAGS=--timestamp")
+          fi
+          if [ -n "${MAC_PROFILE:-}" ]; then
+            signing+=(MAC_ENTITLEMENTS=yl33ly-music-mac/yl33ly-music-mac.entitlements "MAC_PROFILE=$MAC_PROFILE")
           fi
           xcodebuild -project yl33ly-music.xcodeproj -scheme yl33ly-music-mac -configuration Release \
             -derivedDataPath build -destination 'generic/platform=macOS' \

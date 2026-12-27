@@ -67,7 +67,7 @@ struct ServerSummaryView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("The password is removed from the keychain. The music on the server is not affected.")
+            Text(app.signOutMessage)
         }
     }
 

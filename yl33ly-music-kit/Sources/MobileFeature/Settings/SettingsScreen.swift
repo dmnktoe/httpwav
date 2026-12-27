@@ -61,6 +61,7 @@ struct SettingsScreen: View {
                     pageRow(.equalizer, value: equalizerValue)
                 }
                 Section {
+                    if SettingsPage.available.contains(.cloud) { pageRow(.cloud) }
                     pageRow(.integrations)
                     pageRow(.storage, value: downloadsValue)
                 }
@@ -238,7 +239,7 @@ struct SettingsScreen: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("The password is removed from the keychain. The music on the server isn’t affected.")
+                Text(app.signOutMessage)
             }
         case .appearance:
             AppearanceScreen()
@@ -264,6 +265,8 @@ struct SettingsScreen: View {
             EqualizerScreen(playback: playback)
         case .library:
             LibrarySettingsScreen()
+        case .cloud:
+            CloudScreen()
         case .integrations:
             IntegrationsScreen()
         case .storage:
@@ -482,7 +485,7 @@ struct SettingsScreen: View {
 }
 
 private enum SettingsPage: CaseIterable, Identifiable {
-    case server, appearance, appIcon, lists, nowPlaying, home, tabs, library, playback, equalizer, integrations, storage, about, tip
+    case server, appearance, appIcon, lists, nowPlaying, home, tabs, library, playback, equalizer, cloud, integrations, storage, about, tip
 
     var id: Self { self }
 
@@ -491,6 +494,7 @@ private enum SettingsPage: CaseIterable, Identifiable {
             switch page {
             case .appIcon: UIApplication.shared.supportsAlternateIcons
             case .tip: !TipJar.shared.products.isEmpty
+            case .cloud: CloudAccess.settings != nil || CloudAccess.signIns != nil
             default: true
             }
         }
@@ -508,6 +512,7 @@ private enum SettingsPage: CaseIterable, Identifiable {
         case .library: String(localized: "Library")
         case .playback: String(localized: "Playback")
         case .equalizer: String(localized: "Equalizer")
+        case .cloud: "iCloud"
         case .integrations: String(localized: "Integrations")
         case .storage: String(localized: "Storage")
         case .about: String(localized: "About httpwav")
@@ -527,6 +532,7 @@ private enum SettingsPage: CaseIterable, Identifiable {
         case .library: "square.stack.fill"
         case .playback: "play.fill"
         case .equalizer: "slider.vertical.3"
+        case .cloud: "icloud.fill"
         case .integrations: "puzzlepiece.extension.fill"
         case .storage: "internaldrive.fill"
         case .about: "info"
@@ -546,6 +552,7 @@ private enum SettingsPage: CaseIterable, Identifiable {
         case .library: .green
         case .playback: .red
         case .equalizer: .orange
+        case .cloud: .blue
         case .integrations: .purple
         case .storage: .gray
         case .about: .gray
@@ -580,6 +587,7 @@ private enum SettingsPage: CaseIterable, Identifiable {
         case .library: [
             String(localized: "Sync"), String(localized: "Check for Changes When Opened"), String(localized: "Show Missing Album Tracks"),
         ]
+        case .cloud: [String(localized: "Sync Settings"), String(localized: "Share Sign-Ins"), String(localized: "Password")]
         case .integrations: OutsideService.allCases.map(\.title) + ServerCapability.allCases.map(\.title)
         case .storage: [String(localized: "Covers"), String(localized: "Downloads"), String(localized: "Cellular")]
         case .about: [

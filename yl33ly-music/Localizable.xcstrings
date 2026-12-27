@@ -2509,6 +2509,8 @@
         }
       }
     },
+    "Appearance, Home and the equalizer are the same on your devices. When you turn this on, this Mac takes over the settings already in iCloud." : {},
+    "Appearance, Home, tabs and the equalizer are the same on your devices. When you turn this on, this device takes over the settings already in iCloud." : {},
     "Apple Intelligence describes playlists with at least five songs in one sentence. This happens on your device and can be inaccurate." : {
       "localizations" : {
         "de" : {
@@ -3719,6 +3721,7 @@
         }
       }
     },
+    "From iCloud Keychain" : {},
     "Grids" : {
       "localizations" : {
         "de" : {
@@ -5524,6 +5527,7 @@
         }
       }
     },
+    "Remove from iCloud Keychain" : {},
     "Remove from Made for You" : {
       "localizations" : {
         "de" : {
@@ -5832,6 +5836,7 @@
         }
       }
     },
+    "Share Sign-Ins" : {},
     "Share Usage Data" : {
       "localizations" : {
         "de" : {
@@ -17470,6 +17475,7 @@
         }
       }
     },
+    "Sync Settings" : {},
     "Sync with your server to load your library." : {
       "localizations" : {
         "de" : {
@@ -17954,6 +17960,8 @@
         }
       }
     },
+    "The password is removed from this device and stays in iCloud Keychain, so you can sign in again without it. The music on the server isn’t affected." : {},
+    "The password is saved in the keychain and in iCloud Keychain, for your other devices." : {},
     "The password is saved in the keychain." : {
       "localizations" : {
         "de" : {
@@ -17998,6 +18006,7 @@
         }
       }
     },
+    "The passwords couldn’t be removed from iCloud Keychain. Try again later." : {},
     "The payment couldn’t be started. Try again later." : {
       "localizations" : {
         "de" : {
@@ -18680,6 +18689,7 @@
         }
       }
     },
+    "This sign-in is no longer in iCloud Keychain." : {},
     "Time" : {
       "localizations" : {
         "de" : {
@@ -20155,6 +20165,8 @@
         }
       }
     },
+    "Your other devices offer your servers and sign in without the password, which is kept in iCloud Keychain. When you turn this off, the servers on this device are removed from iCloud Keychain and their passwords stay on this device only. Other devices stay signed in." : {},
+    "Your other devices offer your servers and sign in without the password, which is kept in iCloud Keychain. When you turn this off, the servers on this Mac are removed from iCloud Keychain and their passwords stay on this Mac only. Other devices stay signed in." : {},
     "Your password is stored in the keychain." : {
       "localizations" : {
         "de" : {

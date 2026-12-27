@@ -232,7 +232,7 @@ environment variables change how the project is generated, which tests run and w
 | `YL33LY_MUSIC_DEVELOPMENT_TEAM` | read by `scripts/generate.sh`: the team id whose apple development certificate signs debug builds of the mac app |
 | `YL33LY_MUSIC_AUDIO_DEVICE_TESTS` | `1` also runs the player tests, which need an audio output |
 | `YL33LY_MUSIC_PERF` | any value also runs the performance tests |
-| `YL33LY_MUSIC_PROFILE` | a name that gives the app its own settings and keychain entries, apart from the installed app |
+| `YL33LY_MUSIC_PROFILE` | a name that gives the app its own settings, keychain and iCloud entries, apart from the installed app |
 | `YL33LY_MUSIC_DEMO_TRACKS` | a number of made-up tracks the app shows instead of the server's library |
 | `YL33LY_MUSIC_ASSUME_PLAYABLE` | file extensions, separated by commas, that the app treats as playable |
 | `YL33LY_MUSIC_AUDIO_LOG` | `1` logs once a second what the player is doing |

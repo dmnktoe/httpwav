@@ -98,7 +98,7 @@ public struct KeychainCredentialStore: CredentialStore {
     private static var accessibility: [CFString: Any] { [kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlock] }
     #endif
 
-    private static func error(for status: OSStatus) -> CredentialStoreError {
+    static func error(for status: OSStatus) -> CredentialStoreError {
         switch status {
         case errSecInteractionNotAllowed: whenLocked
         case errSecUserCanceled, errSecAuthFailed: .accessDenied

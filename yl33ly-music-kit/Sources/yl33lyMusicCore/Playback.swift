@@ -165,8 +165,7 @@ public final class Playback {
             SettingsKey.volume: SettingsKey.defaultVolume, SettingsKey.crossfadeSeconds: SettingsKey.defaultCrossfadeSeconds,
         ])
         volume = min(max(defaults.double(forKey: SettingsKey.volume), 0), 1)
-        equalizer = defaults.data(forKey: SettingsKey.equalizer)
-            .flatMap { try? JSONDecoder().decode(Equalizer.self, from: $0) } ?? Equalizer()
+        equalizer = Self.storedEqualizer(in: defaults) ?? Equalizer()
         queue.repeatMode = defaults.string(forKey: SettingsKey.repeatMode).flatMap(Queue.RepeatMode.init) ?? .off
         queue.setShuffled(defaults.bool(forKey: SettingsKey.shuffle))
 
@@ -406,6 +405,16 @@ public final class Playback {
         equalizer = value
         defaults.set(try? JSONEncoder().encode(value), forKey: SettingsKey.equalizer)
         commands.yield { await $0.setEqualizer(value) }
+    }
+
+    func reloadEqualizer() {
+        guard let stored = Self.storedEqualizer(in: defaults), stored != equalizer else { return }
+        equalizer = stored
+        commands.yield { await $0.setEqualizer(stored) }
+    }
+
+    private static func storedEqualizer(in defaults: UserDefaults) -> Equalizer? {
+        defaults.data(forKey: SettingsKey.equalizer).flatMap { try? JSONDecoder().decode(Equalizer.self, from: $0) }
     }
 
     public func playbackSettingsChanged() {
