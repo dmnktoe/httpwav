@@ -80,6 +80,13 @@ jobs:
           xcodebuild -quiet -project yl33ly-music.xcodeproj -scheme yl33ly-music-watch-screenshots -configuration Debug \
             -derivedDataPath build -destination "generic/platform=watchOS Simulator" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build-for-testing
 
+      - name: iOS 27.3 for the iPhone Duo
+        if: matrix.part == 'duo'
+        run: |
+          xcodebuild -help | grep -iA3 -e downloadPlatform -e architectureVariant -e buildVersion || true
+          xcodebuild -downloadPlatform iOS -buildVersion 27.3 -architectureVariant arm64
+          xcrun simctl list runtimes
+
       - name: Pictures
         run: scripts/screenshots/simulators.sh ${{ matrix.part }}
 
