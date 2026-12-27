@@ -108,7 +108,7 @@ struct DownloadsScreen: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 ShuffleToolbarButton(playback: session.playback) { allTrackIDs }
-                    .disabled(groups.isEmpty)
+                    .disabled(isReady && groups.isEmpty)
             }
         }
         .task(id: Inputs(revision: session.content.revision, downloaded: downloads.downloadedIDs)) {
