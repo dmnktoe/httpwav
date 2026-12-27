@@ -11,8 +11,8 @@ public enum Palette {
     public static let warning = Color.orange
     public static let error = Color.red
     public static let idle = Color.gray
-    public static let hoverFill = Color.primary.opacity(0.08)
-    public static let selectedFill = Color.primary.opacity(0.14)
+    public static let hoverFill = Color.primary.opacity(FillOpacity.hover)
+    public static let selectedFill = Color.primary.opacity(FillOpacity.selected)
 
     public static let neutralWash = Color.gray
 

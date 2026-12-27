@@ -82,7 +82,8 @@ struct ArtistSpotlightShelf: View {
             }
             .buttonStyle(.plain)
             .pointerStyle(.link)
-            .glassEffect(.regular.tint(Palette.accent).interactive(), in: .circle)
+            .glassEffect(.regular.tint(Palette.accent), in: .circle)
+            .hoverFade(in: .circle, color: Palette.onAccent)
             .padding(Spacing.l)
             .accessibilityLabel(Text("Shuffle \(artist.name)"))
             .help(Text("Shuffle \(artist.name)"))

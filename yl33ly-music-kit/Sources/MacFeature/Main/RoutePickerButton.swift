@@ -12,7 +12,7 @@ struct RoutePickerButton: View {
             .frame(width: PlayerToolbarMetrics.buttonWidth, height: NowPlayingDisplay.height)
             .accessibilityHidden(true)
             .overlay { RoutePicker(player: radio.player) }
-            .modifier(ToolbarHover())
+            .modifier(ToolbarHover(inset: true))
             .help("Output Device")
             .accessibilityLabel("Output Device")
     }

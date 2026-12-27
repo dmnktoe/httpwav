@@ -126,6 +126,7 @@ struct QueueList: View {
                     withAnimation(reduceMotion ? nil : Motion.standard) { playback.clearUpcoming() }
                 }
                 .buttonStyle(.borderless)
+                .pointerStyle(.link)
             }
         }
         .frame(minHeight: Self.headerHeight)
@@ -155,6 +156,7 @@ struct QueueList: View {
                 withAnimation(reduceMotion ? nil : Motion.standard) { playback.endEndlessMix() }
             }
             .buttonStyle(.borderless)
+            .pointerStyle(.link)
             .help("Stop Endless Mix")
             .accessibilityLabel("Stop Endless Mix")
         }

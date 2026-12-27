@@ -48,6 +48,14 @@ extension Elevation {
     public static let control = Elevation(color: .black.opacity(0.3), radius: 6, y: 2)
 }
 
+public enum FillOpacity {
+    public static let hover: Double = 0.08
+    public static let pressed: Double = 0.16
+    public static let selected: Double = 0.14
+    public static let selectedHover: Double = 0.2
+    public static let selectedPressed: Double = 0.26
+}
+
 public enum Emphasis {
     public static let secondaryOnArtwork: Double = 0.75
 }
@@ -57,6 +65,11 @@ public enum Stroke {
 }
 
 public enum MotionDuration {
+    public static let hover: TimeInterval = 0.15
     public static let quick: TimeInterval = 0.2
     public static let standard: TimeInterval = 0.35
+}
+
+public enum MotionCurve {
+    public static let hover = UnitCurve.bezier(startControlPoint: UnitPoint(x: 0, y: 0), endControlPoint: UnitPoint(x: 0.58, y: 1))
 }

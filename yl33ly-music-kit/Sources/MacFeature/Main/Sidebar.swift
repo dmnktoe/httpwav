@@ -216,12 +216,12 @@ private struct HeaderButton: View {
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(isHovered ? AnyShapeStyle(.primary) : AnyShapeStyle(.tertiary))
                 .frame(width: 18, height: 18)
-                .background(.quaternary.opacity(isHovered ? 1 : 0), in: .rect(cornerRadius: 5))
+                .background(isHovered ? Palette.hoverFill : .clear, in: .rect(cornerRadius: 5))
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .onHover { hovering in
-            withAnimation(.easeOut(duration: 0.12)) { isHovered = hovering }
+            withAnimation(Motion.hover) { isHovered = hovering }
         }
     }
 }
@@ -530,7 +530,8 @@ private struct SidebarAccountBar: View {
             .padding(.leading, Spacing.xs)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(.quaternary.opacity(isSelected ? 1 : isHovered ? 0.6 : 0))
+                    .fill(isSelected ? Palette.selectedFill : isHovered ? Palette.hoverFill : .clear)
+                    .animation(Motion.hover, value: isHovered)
             )
             .padding(.horizontal, Spacing.s)
             .frame(height: StatusBar.contentHeight)
@@ -594,7 +595,7 @@ private extension View {
             .contentShape(.rect)
             .listRowBackground(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(Color.primary.opacity(selected == item ? 0.09 : 0))
+                    .fill(selected == item ? Palette.selectedFill : .clear)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 1)
             )

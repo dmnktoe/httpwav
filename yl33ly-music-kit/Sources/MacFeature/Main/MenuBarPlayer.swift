@@ -248,6 +248,7 @@ private struct MenuBarNowPlaying: View {
                     .frame(width: Self.cover, height: Self.cover)
             }
             .buttonStyle(.plain)
+            .pointerStyle(.link)
             .help(track.map { String(localized: "Show \($0.album) in the main window") } ?? String(localized: "Show main window"))
             .accessibilityLabel(
                 track.map { String(localized: "Artwork of \($0.album). Show in the main window") } ?? String(localized: "Show main window")
@@ -416,7 +417,8 @@ private struct UpcomingRow: View {
         }
         .buttonStyle(.plain)
         .onHover { isHovered = $0 }
-        .animation(reduceMotion ? nil : Motion.quick, value: isHovered)
+        .animation(reduceMotion ? nil : Motion.hover, value: isHovered)
+        .pointerStyle(.link)
     }
 }
 #endif

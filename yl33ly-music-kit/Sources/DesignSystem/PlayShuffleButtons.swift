@@ -26,12 +26,10 @@ public struct PlayShuffleButtons: View {
         let buttons = HStack(spacing: Spacing.m) {
             playButton
                 #if os(macOS)
-                .modifier(HeaderButtonPointer())
                 .help(isPlaying ? String(localized: "Pause", bundle: .module) : String(localized: "Play", bundle: .module))
                 #endif
             shuffleButton
                 #if os(macOS)
-                .modifier(HeaderButtonPointer())
                 .help(String(localized: "Shuffle", bundle: .module))
                 #endif
         }
@@ -57,11 +55,11 @@ public struct PlayShuffleButtons: View {
         switch emphasis {
         case .tinted:
             Button(action: shuffle) { label.foregroundStyle(ink(.primary)) }
-                .buttonStyle(.glass)
+                .headerGlass()
                 .tint(nil)
         case .accent, .neutral:
             Button(action: shuffle) { label }
-                .buttonStyle(.glass)
+                .headerGlass()
         case .onArtwork:
             Button(action: shuffle) { label }
                 .buttonStyle(ArtworkButtonStyle(fill: .white.opacity(Self.artworkFill), foreground: .white))
@@ -76,15 +74,13 @@ public struct PlayShuffleButtons: View {
         switch emphasis {
         case .accent:
             Button(action: play) { label.foregroundStyle(ink(Palette.onAccent)) }
-                .buttonStyle(.glassProminent)
-                .tint(Palette.accent)
+                .headerGlass(tint: Palette.accent, hover: Palette.onAccent)
         case .tinted(let color):
             Button(action: play) { label.foregroundStyle(ink(labelColor(on: color))) }
-                .buttonStyle(.glassProminent)
-                .tint(color)
+                .headerGlass(tint: color, hover: labelColor(on: color))
         case .neutral:
             Button(action: play) { label }
-                .buttonStyle(.glass)
+                .headerGlass()
         case .onArtwork:
             Button(action: play) { label }
                 .buttonStyle(ArtworkButtonStyle(fill: .white, foreground: .black))
@@ -129,12 +125,17 @@ private struct ArtworkButtonStyle: ButtonStyle {
     private static let pressedOpacity = 0.7
 }
 
-#if os(macOS)
-private struct HeaderButtonPointer: ViewModifier {
-    @Environment(\.isEnabled) private var isEnabled
-
-    func body(content: Content) -> some View {
-        content.pointerStyle(isEnabled ? .link : .default)
+private extension View {
+    @ViewBuilder
+    func headerGlass(tint: Color? = nil, hover: Color = .primary) -> some View {
+        #if os(macOS)
+        buttonStyle(GlassCapsuleButtonStyle(tint: tint, hover: hover))
+        #else
+        if let tint {
+            buttonStyle(.glassProminent).tint(tint)
+        } else {
+            buttonStyle(.glass)
+        }
+        #endif
     }
 }
-#endif

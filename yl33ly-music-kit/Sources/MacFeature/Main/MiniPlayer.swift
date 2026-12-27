@@ -80,6 +80,7 @@ struct MiniPlayerView: View {
                 .frame(width: Self.cover, height: Self.cover)
         }
         .buttonStyle(.plain)
+        .pointerStyle(.link)
         .allowsWindowActivationEvents(true)
         .help(track.map { String(localized: "Show \($0.album) in the main window") } ?? String(localized: "Show main window"))
         .accessibilityLabel(
@@ -230,6 +231,7 @@ private struct MiniPlayerPanel: View {
         }
         .menuStyle(.button)
         .buttonStyle(.plain)
+        .pointerStyle(.link)
         .menuIndicator(.hidden)
         .fixedSize()
         .help(String(localized: "More"))

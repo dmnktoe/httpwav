@@ -170,6 +170,7 @@ struct PlayerSymbolButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .modifier(ToolbarHover(selected: isOn, isPressed: configuration.isPressed))
+            .pointerStyle(isEnabled ? .link : .default)
             .opacity(isEnabled ? 1 : Self.disabledOpacity)
     }
 
@@ -397,6 +398,7 @@ struct PlayerTimeline: View {
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .pointerStyle(.link)
         .allowsWindowActivationEvents(true)
         .help(showsRemaining ? String(localized: "Show total duration") : String(localized: "Show remaining time"))
         .accessibilityLabel(showsRemaining ? String(localized: "Remaining time") : String(localized: "Total duration"))

@@ -36,6 +36,16 @@ def swift_enum(name, kind, values):
     return "\n".join([f"public enum {name} {{", *lines, "}"])
 
 
+def swift_curves(values):
+    lines = [
+        f"    public static let {key} = UnitCurve.bezier("
+        f"startControlPoint: UnitPoint(x: {number(x1)}, y: {number(y1)}), "
+        f"endControlPoint: UnitPoint(x: {number(x2)}, y: {number(y2)}))"
+        for key, (x1, y1, x2, y2) in values.items()
+    ]
+    return "\n".join(["public enum MotionCurve {", *lines, "}"])
+
+
 def swift_ranks(colors):
     lines = []
     for name, color in colors.items():
@@ -64,9 +74,11 @@ def swift(tokens):
         swift_enum("CoverMetric", "CGFloat", tokens["cover"]),
         swift_enum("TextSize", "CGFloat", app["textSize"]),
         swift_elevation(app["elevation"]),
+        swift_enum("FillOpacity", "Double", app["fill"]),
         swift_enum("Emphasis", "Double", app["emphasis"]),
         swift_enum("Stroke", "CGFloat", app["stroke"]),
         swift_enum("MotionDuration", "TimeInterval", tokens["duration"]),
+        swift_curves(tokens["easing"]),
     ]) + "\n"
 
 
@@ -80,6 +92,10 @@ def css(tokens):
     groups.append([(f"radius-{kebab(name)}", f"{number(value)}px") for name, value in tokens["radius"].items()])
     groups.append([(f"cover-{kebab(name)}", f"{number(value)}px") for name, value in tokens["cover"].items()])
     groups.append([(f"duration-{kebab(name)}", f"{number(value)}s") for name, value in tokens["duration"].items()])
+    groups.append([
+        (f"easing-{kebab(name)}", f"cubic-bezier({', '.join(number(value) for value in curve)})")
+        for name, curve in tokens["easing"].items()
+    ])
     groups.append(list(tokens["web"].items()))
     names = [name for group in groups for name, _ in group]
     repeated = {name for name in names if names.count(name) > 1}

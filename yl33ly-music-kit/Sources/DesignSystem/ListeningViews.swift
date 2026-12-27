@@ -634,6 +634,7 @@ struct ListeningRankRow: View {
         .padding(.vertical, Spacing.xs)
         .padding(.horizontal, Spacing.s)
         .background(isHovered ? Palette.hoverFill : .clear, in: .rect(cornerRadius: Radius.thumbnail))
+        .animation(Motion.hover, value: isHovered)
         .contentShape(.rect)
         .onHover { isHovered = $0 }
         .accessibilityElement(children: .combine)
