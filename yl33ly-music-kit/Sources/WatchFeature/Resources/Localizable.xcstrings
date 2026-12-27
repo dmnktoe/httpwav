@@ -2,7 +2,26 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%lld of %lld songs" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von %lld Titeln"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de %lld canciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld morceaux sur %lld"
+          }
+        }
+      }
     },
     "%lld songs" : {
       "localizations" : {
@@ -191,7 +210,26 @@
       }
     },
     "Keep on Watch" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf der Watch behalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conservar en el Watch"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder sur la Watch"
+          }
+        }
+      }
     },
     "Library" : {
       "localizations" : {
@@ -436,9 +474,49 @@
       }
     },
     "On This Watch" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dieser Watch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En este Watch"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur cette Watch"
+          }
+        }
+      }
     },
-    "Open httpwav on your iPhone to get started." : {},
+    "Open httpwav on your iPhone to get started." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne httpwav auf deinem iPhone, um loszulegen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre httpwav en tu iPhone para empezar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre httpwav sur ton iPhone pour commencer."
+          }
+        }
+      }
+    },
     "Pause" : {
       "localizations" : {
         "de" : {
@@ -638,7 +716,26 @@
       }
     },
     "Remove from Watch" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von der Watch entfernen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar del Watch"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer de la Watch"
+          }
+        }
+      }
     },
     "Repeat: All" : {
       "localizations" : {
@@ -728,7 +825,28 @@
         }
       }
     },
-    "Sign in to your server in httpwav on your iPhone." : {},
+    "Sign in to your server in httpwav on your iPhone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich in httpwav auf deinem iPhone bei deinem Server an."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia sesión en tu servidor en httpwav en tu iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecte-toi à ton serveur dans httpwav sur ton iPhone."
+          }
+        }
+      }
+    },
     "Top Rated" : {
       "localizations" : {
         "de" : {
@@ -818,7 +936,26 @@
       }
     },
     "Waiting for iPhone" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf iPhone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando al iPhone"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de l’iPhone"
+          }
+        }
+      }
     },
     "Your library appears here after the first sync." : {
       "localizations" : {

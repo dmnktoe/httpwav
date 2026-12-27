@@ -1,18 +1,115 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "“%@” couldn’t play this. The connection may be gone, or the song may be missing from its library." : {},
+    "“%@” couldn’t play this. The connection may be gone, or the song may be missing from its library." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ konnte das nicht wiedergeben. Vielleicht ist die Verbindung unterbrochen oder der Titel fehlt in der dortigen Mediathek."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» no ha podido reproducirlo. Puede que se haya perdido la conexión o que la canción no esté en su biblioteca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » n’a pas pu lire ce contenu. La connexion est peut-être perdue, ou le morceau est absent de sa bibliothèque."
+          }
+        }
+      }
+    },
     "“Automatic” colours the Play button from the cover while the headers use “Cover”. Artist and genre pages have no cover to take a colour from." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Automatisch“ färbt die Wiedergabetaste nach dem Cover, solange die Kopfbereiche „Cover“ verwenden. Künstler- und Genreseiten haben kein Cover, von dem sich eine Farbe übernehmen lässt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Automático» colorea el botón de reproducción según la portada mientras las cabeceras usen «Portada». Las páginas de artistas y géneros no tienen ninguna portada de la que tomar un color."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Automatique » colore le bouton de lecture d’après la pochette tant que les en-têtes utilisent « Pochette ». Les pages d’artistes et de genres n’ont pas de pochette dont reprendre une couleur."
+          }
+        }
+      }
     },
     "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Off” hides the header above playlists and genres; albums keep theirs." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Cover“ zeigt hinter dem Titel von Playlists, Alben und Genres einen körnigen Verlauf in den Farben des Covers. „Aus“ blendet den Kopfbereich über Playlists und Genres aus; Alben behalten ihren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Portada» muestra un degradado granulado con los colores de la portada detrás del título de las playlists, los álbumes y los géneros. «Desactivado» oculta la cabecera de las playlists y los géneros; los álbumes conservan la suya."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Pochette » affiche un dégradé granuleux aux couleurs de la pochette derrière le titre des playlists, des albums et des genres. « Désactivé » masque l’en-tête des playlists et des genres ; les albums gardent le leur."
+          }
+        }
+      }
     },
     "“Cover” shows a grainy gradient in the colours of the artwork behind the title of playlists, albums and genres. “Compact” puts a smaller cover beside the title." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Cover“ zeigt hinter dem Titel von Playlists, Alben und Genres einen körnigen Verlauf in den Farben des Covers. „Kompakt“ setzt ein kleineres Cover neben den Titel."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Portada» muestra un degradado granulado con los colores de la portada detrás del título de las playlists, los álbumes y los géneros. «Compacto» coloca una portada más pequeña junto al título."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Pochette » affiche un dégradé granuleux aux couleurs de la pochette derrière le titre des playlists, des albums et des genres. « Compact » place une pochette plus petite à côté du titre."
+          }
+        }
+      }
     },
     "“Cover” takes the colour from the artwork of the album or playlist. Artist and genre pages have no cover to take a colour from." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Cover“ übernimmt die Farbe vom Cover des Albums oder der Playlist. Künstler- und Genreseiten haben kein Cover, von dem sich eine Farbe übernehmen lässt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Portada» toma el color de la portada del álbum o de la playlist. Las páginas de artistas y géneros no tienen ninguna portada de la que tomar un color."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Pochette » reprend la couleur de la pochette de l’album ou de la playlist. Les pages d’artistes et de genres n’ont pas de pochette dont reprendre une couleur."
+          }
+        }
+      }
     },
     "%@ album covers couldn’t be downloaded." : {
       "localizations" : {
@@ -960,7 +1057,28 @@
         }
       }
     },
-    "About httpwav" : {},
+    "About httpwav" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über httpwav"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de httpwav"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de httpwav"
+          }
+        }
+      }
+    },
     "Account" : {
       "localizations" : {
         "de" : {
@@ -1335,8 +1453,50 @@
         }
       }
     },
-    "After every sync, httpwav downloads the artwork of all albums instead of waiting until you browse. The album grid and Cover Flow are complete right away, even without a connection." : {},
-    "After every sync, httpwav downloads the covers of all albums instead of waiting until you scroll. Automatically only on Wi-Fi; the button also downloads over cellular." : {},
+    "After every sync, httpwav downloads the artwork of all albums instead of waiting until you browse. The album grid and Cover Flow are complete right away, even without a connection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach jedem Abgleich holt httpwav die Cover aller Alben, statt erst beim Blättern. So sind Albumraster und Cover Flow sofort vollständig, auch ohne Verbindung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después de cada sincronización, httpwav descarga las portadas de todos los álbumes en lugar de esperar a que los explores. Así, la cuadrícula de álbumes y Cover Flow están completos al momento, incluso sin conexión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après chaque synchronisation, httpwav télécharge les pochettes de tous les albums au lieu d’attendre que tu les parcoures. La grille d’albums et Cover Flow sont complets immédiatement, même sans connexion."
+          }
+        }
+      }
+    },
+    "After every sync, httpwav downloads the covers of all albums instead of waiting until you scroll. Automatically only on Wi-Fi; the button also downloads over cellular." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach jedem Abgleich holt httpwav die Cover aller Alben, statt erst beim Blättern. Von selbst nur im WLAN; der Knopf lädt auch über Mobilfunk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después de cada sincronización, httpwav descarga las portadas de todos los álbumes en lugar de esperar a que te desplaces por ellos. De forma automática, solo con Wi-Fi; el botón también descarga con datos móviles."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après chaque synchronisation, httpwav télécharge les pochettes de tous les albums au lieu d’attendre que tu les fasses défiler. Automatiquement en Wi-Fi uniquement ; le bouton utilise aussi les données cellulaires."
+          }
+        }
+      }
+    },
     "After that, the queue starts again from the beginning." : {
       "localizations" : {
         "de" : {
@@ -1778,7 +1938,26 @@
       }
     },
     "Albums, playlists, artists and genres open in the chosen view. The button on each page still switches it." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alben, Playlists, Künstler und Genres öffnen sich in der gewählten Ansicht. Mit der Taste auf jeder Seite lässt sie sich weiterhin wechseln."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los álbumes, las playlists, los artistas y los géneros se abren en la vista elegida. El botón de cada página permite seguir cambiándola."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les albums, playlists, artistes et genres s’ouvrent dans la présentation choisie. Le bouton de chaque page permet toujours d’en changer."
+          }
+        }
+      }
     },
     "All" : {
       "localizations" : {
@@ -2199,10 +2378,48 @@
       }
     },
     "Amount" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betrag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montant"
+          }
+        }
+      }
     },
     "Amount in Euros" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betrag in Euro"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importe en euros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montant en euros"
+          }
+        }
+      }
     },
     "An administrator can add internet radio stations in Navidrome’s web interface." : {
       "localizations" : {
@@ -2227,7 +2444,26 @@
       }
     },
     "An iPhone or iPad is connected and can control this Mac" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein iPhone oder iPad ist verbunden und kann diesen Mac steuern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay un iPhone o iPad conectado que puede controlar este Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un iPhone ou un iPad est connecté et peut contrôler ce Mac"
+          }
+        }
+      }
     },
     "API Version" : {
       "localizations" : {
@@ -2317,7 +2553,28 @@
         }
       }
     },
-    "Apple Intelligence describes playlists with at least five songs in one sentence. This happens on your device and can be inaccurate." : {},
+    "Apple Intelligence describes playlists with at least five songs in one sentence. This happens on your device and can be inaccurate." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence beschreibt Playlists mit mindestens fünf Titeln in einem Satz. Das geschieht auf deinem Gerät und kann ungenau sein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence describe en una frase las playlists con al menos cinco canciones. Esto se hace en tu dispositivo y puede ser inexacto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence décrit en une phrase les playlists d’au moins cinq morceaux. Cela se fait sur ton appareil et peut être inexact."
+          }
+        }
+      }
+    },
     "Artist and Album" : {
       "localizations" : {
         "de" : {
@@ -2495,7 +2752,26 @@
       }
     },
     "Blue" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blau"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azul"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleu"
+          }
+        }
+      }
     },
     "Blurred Cover" : {
       "localizations" : {
@@ -2541,7 +2817,28 @@
         }
       }
     },
-    "Can’t Play on Mac" : {},
+    "Can’t Play on Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergabe auf Mac nicht möglich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede reproducir en el Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture impossible sur le Mac"
+          }
+        }
+      }
+    },
     "Checking album metadata…" : {
       "localizations" : {
         "de" : {
@@ -2587,7 +2884,26 @@
       }
     },
     "Chill" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entspannt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relajado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détente"
+          }
+        }
+      }
     },
     "Collapsed" : {
       "localizations" : {
@@ -2612,7 +2928,26 @@
       }
     },
     "Colour" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farbe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couleur"
+          }
+        }
+      }
     },
     "Compact List" : {
       "localizations" : {
@@ -2857,7 +3192,26 @@
       }
     },
     "Cover" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pochette"
+          }
+        }
+      }
     },
     "Cover Colours" : {
       "localizations" : {
@@ -3014,7 +3368,26 @@
       }
     },
     "Downloaded songs play without a connection. Select songs and choose Download from their menu." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladene Titel spielen auch ohne Verbindung. Wähle Titel aus und lade sie über ihr Menü."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las canciones descargadas se reproducen sin conexión. Selecciona canciones y descárgalas desde su menú."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les morceaux téléchargés sont lus sans connexion. Sélectionne des morceaux et télécharge-les depuis leur menu."
+          }
+        }
+      }
     },
     "Drag the handles to change the order. Hidden sections stay off Home." : {
       "localizations" : {
@@ -3171,9 +3544,49 @@
       }
     },
     "Energetic" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energiegeladen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enérgico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Énergique"
+          }
+        }
+      }
     },
-    "Everything else in httpwav works without these services. Turning one off stops its requests right away." : {},
+    "Everything else in httpwav works without these services. Turning one off stops its requests right away." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles andere in httpwav funktioniert ohne diese Dienste. Wenn du einen ausschaltest, enden seine Anfragen sofort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo lo demás en httpwav funciona sin estos servicios. Al desactivar uno, sus solicitudes se detienen al momento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout le reste de httpwav fonctionne sans ces services. En désactiver un arrête immédiatement ses requêtes."
+          }
+        }
+      }
+    },
     "Expanded" : {
       "localizations" : {
         "de" : {
@@ -3329,7 +3742,26 @@
       }
     },
     "Focus" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konzentration"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentración"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentration"
+          }
+        }
+      }
     },
     "Grids" : {
       "localizations" : {
@@ -3376,13 +3808,70 @@
       }
     },
     "Happy" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fröhlich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alegre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joyeux"
+          }
+        }
+      }
     },
     "Headers" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopfbereiche"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cabeceras"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En-têtes"
+          }
+        }
+      }
     },
     "Help Translate" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Übersetzen helfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayudar a traducir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aider à traduire"
+          }
+        }
+      }
     },
     "Hide Playlist Header" : {
       "localizations" : {
@@ -3450,12 +3939,94 @@
         }
       }
     },
-    "httpwav can’t delete files on the server. Remove the copies you don’t want from the music folder, then sync the library." : {},
-    "httpwav is an independent client for Navidrome and other Subsonic servers. It isn’t affiliated with the Navidrome project." : {},
-    "httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing. Enter an amount from 1 to 500 euros under “Other”." : {
-
+    "httpwav can’t delete files on the server. Remove the copies you don’t want from the music folder, then sync the library." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav kann keine Dateien auf dem Server löschen. Entferne nicht benötigte Kopien aus dem Musikordner und gleiche dann die Mediathek ab."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav no puede eliminar archivos del servidor. Elimina las copias que no quieras de la carpeta de música y luego sincroniza la biblioteca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav ne peut pas supprimer de fichiers sur le serveur. Supprime les copies superflues du dossier de musique, puis synchronise la bibliothèque."
+          }
+        }
+      }
     },
-    "httpwav on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect." : {},
+    "httpwav is an independent client for Navidrome and other Subsonic servers. It isn’t affiliated with the Navidrome project." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav ist ein unabhängiger Client für Navidrome und andere Subsonic-Server. Die App gehört nicht zum Navidrome-Projekt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav es un cliente independiente para Navidrome y otros servidores Subsonic. No está vinculado al proyecto Navidrome."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav est un client indépendant pour Navidrome et d’autres serveurs Subsonic. L’app n’est pas affiliée au projet Navidrome."
+          }
+        }
+      }
+    },
+    "httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing. Enter an amount from 1 to 500 euros under “Other”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav ist kostenlos, und jede Funktion bleibt kostenlos. Ein Trinkgeld ist freiwillig und schaltet nichts frei. Unter „Andere“ kannst du einen Betrag von 1 bis 500 Euro eingeben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav es gratis y todas las funciones seguirán siéndolo. La propina es voluntaria y no desbloquea nada. En «Otros» puedes introducir un importe de 1 a 500 euros."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav est gratuit, et toutes les fonctions le resteront. Le pourboire est facultatif et ne débloque rien. Sous « Autres », tu peux saisir un montant de 1 à 500 euros."
+          }
+        }
+      }
+    },
+    "httpwav on an iPhone or iPad in the same network shows what this Mac is playing and controls it. Only devices signed in with the same account can connect." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav auf einem iPhone oder iPad im selben Netzwerk zeigt, was dieser Mac spielt, und steuert ihn. Verbinden können sich nur Geräte, die mit demselben Konto angemeldet sind."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav en un iPhone o iPad de la misma red muestra lo que reproduce este Mac y lo controla. Solo se pueden conectar los dispositivos que han iniciado sesión con la misma cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur un iPhone ou un iPad du même réseau, httpwav affiche ce que lit ce Mac et le contrôle. Seuls les appareils connectés avec le même compte peuvent établir la liaison."
+          }
+        }
+      }
+    },
     "Icons of internet radio stations. Loads the homepage of each station shown." : {
       "localizations" : {
         "de" : {
@@ -3567,7 +4138,26 @@
       }
     },
     "iPhone or iPad Connected" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone oder iPad verbunden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone o iPad conectado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone ou iPad connecté"
+          }
+        }
+      }
     },
     "ISRC" : {
       "localizations" : {
@@ -3745,9 +4335,49 @@
         }
       }
     },
-    "Lists" : {},
+    "Lists" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listes"
+          }
+        }
+      }
+    },
     "Load Moods for Filters" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimmungen für Filter laden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargar estados de ánimo para los filtros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charger les ambiances pour les filtres"
+          }
+        }
+      }
     },
     "Local library" : {
       "localizations" : {
@@ -3816,7 +4446,26 @@
       }
     },
     "Melancholic" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melancholisch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melancólico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mélancolique"
+          }
+        }
+      }
     },
     "Menu Bar Icon" : {
       "localizations" : {
@@ -3885,10 +4534,48 @@
       }
     },
     "Moods" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimmungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estados de ánimo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambiances"
+          }
+        }
+      }
     },
     "Moods and Genres in Favorites" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimmungen und Genres in Favoriten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estados de ánimo y géneros en Favoritos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambiances et genres dans les favoris"
+          }
+        }
+      }
     },
     "More Links" : {
       "localizations" : {
@@ -4067,7 +4754,26 @@
       }
     },
     "Needs ListenBrainz. Adds moods to the filters in playlists and favorites. Sends the MusicBrainz IDs of the songs in the playlists you open and in your favorites to listenbrainz.org. Without it, the filters use the tags of your files." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benötigt ListenBrainz. Ergänzt die Filter in Playlists und Favoriten um Stimmungen. Sendet die MusicBrainz-IDs der Titel in den Playlists, die du öffnest, und in deinen Favoriten an listenbrainz.org. Ohne diese Option nutzen die Filter die Tags deiner Dateien."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requiere ListenBrainz. Añade estados de ánimo a los filtros de las playlists y los favoritos. Envía a listenbrainz.org los ID de MusicBrainz de las canciones de las playlists que abres y de tus favoritos. Sin esta opción, los filtros usan las etiquetas de tus archivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessite ListenBrainz. Ajoute des ambiances aux filtres des playlists et des favoris. Envoie à listenbrainz.org les identifiants MusicBrainz des morceaux des playlists que tu ouvres et de tes favoris. Sans cette option, les filtres utilisent les tags de tes fichiers."
+          }
+        }
+      }
     },
     "Needs ListenBrainz. Artist pages show similar artists even without the suggestions on Home." : {
       "localizations" : {
@@ -4092,7 +4798,26 @@
       }
     },
     "Neutral" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neutral"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neutro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neutre"
+          }
+        }
+      }
     },
     "New" : {
       "localizations" : {
@@ -4336,7 +5061,28 @@
         }
       }
     },
-    "Open httpwav and sign in first." : {},
+    "Open httpwav and sign in first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne zuerst httpwav und melde dich an."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primero abre httpwav e inicia sesión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre d’abord httpwav et connecte-toi."
+          }
+        }
+      }
+    },
     "Opens MusicBrainz" : {
       "localizations" : {
         "de" : {
@@ -4404,7 +5150,26 @@
       }
     },
     "Party" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Party"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fiesta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fête"
+          }
+        }
+      }
     },
     "Period" : {
       "localizations" : {
@@ -4429,13 +5194,93 @@
       }
     },
     "Plain" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlicht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sencillo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simple"
+          }
+        }
+      }
     },
     "Play Buttons" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergabetasten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botones de reproducción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boutons de lecture"
+          }
+        }
+      }
     },
-    "Play Playlist" : {},
-    "Play the Mix for Now" : {},
+    "Play Playlist" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playlist wiedergeben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir playlist"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire la playlist"
+          }
+        }
+      }
+    },
+    "Play the Mix for Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mix für jetzt wiedergeben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir el mix para ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire le mix du moment"
+          }
+        }
+      }
+    },
     "Playback couldn’t be moved. The song may be missing from the other library." : {
       "localizations" : {
         "de" : {
@@ -4525,7 +5370,26 @@
       }
     },
     "Podium in Most Played" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podium in „Meistgespielt“"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podio en «Lo más escuchado»"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podium dans « Les plus écoutés »"
+          }
+        }
+      }
     },
     "Pos." : {
       "localizations" : {
@@ -4572,7 +5436,26 @@
       }
     },
     "Privacy Policy" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzerklärung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        }
+      }
     },
     "Progress in Player Bar" : {
       "localizations" : {
@@ -4773,10 +5656,48 @@
       }
     },
     "Romantic" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Romantisch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Romántico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Romantique"
+          }
+        }
+      }
     },
     "Search Albums" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alben suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar álbumes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des albums"
+          }
+        }
+      }
     },
     "Search Artists" : {
       "localizations" : {
@@ -4801,10 +5722,48 @@
       }
     },
     "Search Compilations" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompilationen suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar recopilatorios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des compilations"
+          }
+        }
+      }
     },
     "Search Genres" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genres suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar géneros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des genres"
+          }
+        }
+      }
     },
     "Search Library" : {
       "localizations" : {
@@ -4851,7 +5810,26 @@
       }
     },
     "Search Songs" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titel suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar canciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher des morceaux"
+          }
+        }
+      }
     },
     "Second Line" : {
       "localizations" : {
@@ -4876,7 +5854,26 @@
       }
     },
     "Sends a hashed device ID, technical details about the app and this device, and when the app is opened to TelemetryDeck. Nothing about your music, your server or your account is sent." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet eine gehashte Geräte-ID, technische Angaben zur App und zu diesem Gerät sowie den Zeitpunkt, zu dem die App geöffnet wird, an TelemetryDeck. Über deine Musik, deinen Server oder dein Konto wird nichts gesendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía a TelemetryDeck un ID de dispositivo con hash, datos técnicos sobre la app y este dispositivo, y cuándo se abre la app. No se envía nada sobre tu música, tu servidor ni tu cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoie à TelemetryDeck un identifiant d’appareil haché, des détails techniques sur l’app et cet appareil, ainsi que le moment où l’app est ouverte. Rien n’est envoyé sur ta musique, ton serveur ou ton compte."
+          }
+        }
+      }
     },
     "Separators" : {
       "localizations" : {
@@ -4901,7 +5898,26 @@
       }
     },
     "Share Usage Data" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsdaten teilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir datos de uso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager les données d’utilisation"
+          }
+        }
+      }
     },
     "Show Cover" : {
       "localizations" : {
@@ -5300,7 +6316,26 @@
       }
     },
     "Apple Pay isn’t available on this Mac." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Pay ist auf diesem Mac nicht verfügbar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Pay no está disponible en este Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Pay n’est pas disponible sur ce Mac."
+          }
+        }
+      }
     },
     "Artist" : {
       "localizations" : {
@@ -5698,7 +6733,28 @@
         }
       }
     },
-    "At most every five minutes. httpwav always syncs at launch." : {},
+    "At most every five minutes. httpwav always syncs at launch." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höchstens alle fünf Minuten. Beim Start wird immer abgeglichen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como máximo cada cinco minutos. httpwav siempre sincroniza al abrirse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au maximum toutes les cinq minutes. httpwav se synchronise toujours au lancement."
+          }
+        }
+      }
+    },
     "Automatically Check for Updates" : {
       "localizations" : {
         "de" : {
@@ -6117,8 +7173,50 @@
         }
       }
     },
-    "Check for Changes When Switching to httpwav" : {},
-    "Check for changes when switching to httpwav" : {},
+    "Check for Changes When Switching to httpwav" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Wechsel zu httpwav nach Änderungen sehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar cambios al volver a httpwav"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier les changements au retour dans httpwav"
+          }
+        }
+      }
+    },
+    "Check for changes when switching to httpwav" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Wechsel zu httpwav nach Änderungen sehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar cambios al volver a httpwav"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier les changements au retour dans httpwav"
+          }
+        }
+      }
+    },
     "Check for Updates…" : {
       "localizations" : {
         "de" : {
@@ -9464,7 +10562,26 @@
       }
     },
     "Leave a Tip" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trinkgeld geben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar una propina"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laisser un pourboire"
+          }
+        }
+      }
     },
     "Library" : {
       "localizations" : {
@@ -10083,7 +11200,26 @@
       }
     },
     "Mix for the Time of Day" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mix zur Tageszeit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mix para el momento del día"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mix du moment de la journée"
+          }
+        }
+      }
     },
     "Mixed" : {
       "localizations" : {
@@ -11537,7 +12673,28 @@
         }
       }
     },
-    "Only while httpwav isn’t the active app. A failed sync or download shows a notification, and so does each new song, with a button for the next one." : {},
+    "Only while httpwav isn’t the active app. A failed sync or download shows a notification, and so does each new song, with a button for the next one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur, solange httpwav nicht aktiv ist. Ein fehlgeschlagener Abgleich oder Download erscheint als Mitteilung, ebenso jeder neue Titel, mit einer Taste für den nächsten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo mientras httpwav no sea la app activa. Si falla una sincronización o una descarga, se muestra una notificación, y también con cada canción nueva, con un botón para pasar a la siguiente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uniquement lorsque httpwav n’est pas l’app active. Une notification s’affiche en cas d’échec d’une synchronisation ou d’un téléchargement, ainsi qu’à chaque nouveau morceau, avec un bouton pour passer au suivant."
+          }
+        }
+      }
+    },
     "Open Homepage" : {
       "localizations" : {
         "de" : {
@@ -11560,7 +12717,28 @@
         }
       }
     },
-    "Open httpwav" : {},
+    "Open httpwav" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav öffnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir httpwav"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir httpwav"
+          }
+        }
+      }
+    },
     "Opens Now Playing" : {
       "localizations" : {
         "de" : {
@@ -12397,7 +13575,28 @@
         }
       }
     },
-    "Playlist Summaries" : {},
+    "Playlist Summaries" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playlist-Zusammenfassungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resúmenes de playlists"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résumés des playlists"
+          }
+        }
+      }
+    },
     "Playlists" : {
       "localizations" : {
         "de" : {
@@ -14555,9 +15754,49 @@
       }
     },
     "Shuffle and Repeat" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zufall und Wiederholen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aleatorio y repetir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aléatoire et répétition"
+          }
+        }
+      }
     },
-    "Shuffle Artist" : {},
+    "Shuffle Artist" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Künstler zufällig wiedergeben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reproducir artista aleatoriamente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire l’artiste en aléatoire"
+          }
+        }
+      }
+    },
     "Shuffle Favorites" : {
       "localizations" : {
         "de" : {
@@ -15813,7 +17052,26 @@
       }
     },
     "Statistics need a server address with https, because reading them sends your password to the server." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Statistik braucht eine Serveradresse mit https, weil beim Abrufen dein Passwort an den Server gesendet wird."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las estadísticas necesitan una dirección del servidor con https, porque al consultarlas se envía tu contraseña al servidor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les statistiques nécessitent une adresse de serveur en https, car leur lecture envoie ton mot de passe au serveur."
+          }
+        }
+      }
     },
     "Statistics need Navidrome 0.64 or later and an account that signs in with a password." : {
       "localizations" : {
@@ -16058,7 +17316,26 @@
       }
     },
     "Style" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stil"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estilo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Style"
+          }
+        }
+      }
     },
     "Suggest Artists on Home" : {
       "localizations" : {
@@ -16501,7 +17778,26 @@
       }
     },
     "Thank you for your tip." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke für dein Trinkgeld."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gracias por tu propina."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci pour ton pourboire."
+          }
+        }
+      }
     },
     "The cover limit has been reached; not all album covers are downloaded." : {
       "localizations" : {
@@ -16613,7 +17909,28 @@
         }
       }
     },
-    "The library couldn’t be loaded. Open httpwav and try again." : {},
+    "The library couldn’t be loaded. Open httpwav and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Mediathek konnte nicht geladen werden. Öffne httpwav und versuche es noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido cargar la biblioteca. Abre httpwav y vuelve a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La bibliothèque n’a pas pu être chargée. Ouvre httpwav et réessaie."
+          }
+        }
+      }
+    },
     "The library on this device couldn’t be read. %@" : {
       "localizations" : {
         "de" : {
@@ -16769,10 +18086,48 @@
       }
     },
     "The payment couldn’t be confirmed. Check your card before you try again." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zahlung konnte nicht bestätigt werden. Prüfe deine Karte, bevor du es noch einmal versuchst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido confirmar el pago. Revisa tu tarjeta antes de volver a intentarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le paiement n’a pas pu être confirmé. Vérifie ta carte avant de réessayer."
+          }
+        }
+      }
     },
     "The payment couldn’t be started. Try again later." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zahlung konnte nicht gestartet werden. Versuche es später noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido iniciar el pago. Vuelve a intentarlo más tarde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le paiement n’a pas pu être lancé. Réessaie plus tard."
+          }
+        }
+      }
     },
     "The playlist couldn’t be changed." : {
       "localizations" : {
@@ -16928,7 +18283,28 @@
         }
       }
     },
-    "The podium shows your top three songs. Moods and genres filter your favorites and appear once at least three songs, but not all of them, share one." : {},
+    "The podium shows your top three songs. Moods and genres filter your favorites and appear once at least three songs, but not all of them, share one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Podium zeigt deine drei meistgespielten Titel. Stimmungen und Genres filtern deine Favoriten und erscheinen, sobald mindestens drei, aber nicht alle Titel sie gemeinsam haben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El podio muestra tus tres canciones más escuchadas. Los estados de ánimo y los géneros filtran tus favoritos y aparecen cuando los comparten al menos tres canciones, pero no todas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le podium affiche tes trois morceaux les plus écoutés. Les ambiances et les genres filtrent tes favoris et apparaissent dès qu’au moins trois morceaux, mais pas tous, en partagent un."
+          }
+        }
+      }
+    },
     "The queue and the position move along, and the Mac pauses." : {
       "localizations" : {
         "de" : {
@@ -17128,7 +18504,26 @@
       }
     },
     "The toolbar takes its colours from the cover of the current song." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Symbolleiste übernimmt die Farben vom Cover des aktuellen Titels."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barra de herramientas toma los colores de la portada de la canción actual."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barre d’outils reprend les couleurs de la pochette du morceau en cours."
+          }
+        }
+      }
     },
     "The tracks in your library couldn’t be matched to this edition." : {
       "localizations" : {
@@ -17174,7 +18569,28 @@
         }
       }
     },
-    "There are no songs to play." : {},
+    "There are no songs to play." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt keine Titel zum Wiedergeben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay canciones para reproducir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n’y a aucun morceau à lire."
+          }
+        }
+      }
+    },
     "There’s nothing like this song in your library yet." : {
       "localizations" : {
         "de" : {
@@ -18210,7 +19626,26 @@
       }
     },
     "Usage Data" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsdaten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de uso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données d’utilisation"
+          }
+        }
+      }
     },
     "Use Pure Black in Dark Mode" : {
       "localizations" : {
@@ -18520,7 +19955,28 @@
         }
       }
     },
-    "Welcome to\n**httpwav**" : {},
+    "Welcome to\n**httpwav**" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen bei\n**httpwav**"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te damos la bienvenida a\n**httpwav**"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenue dans\n**httpwav**"
+          }
+        }
+      }
+    },
     "What you play in this period shows up here." : {
       "localizations" : {
         "de" : {
@@ -18565,7 +20021,28 @@
         }
       }
     },
-    "What’s New in\n**httpwav**" : {},
+    "What’s New in\n**httpwav**" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu in\n**httpwav**"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novedades de\n**httpwav**"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveautés de\n**httpwav**"
+          }
+        }
+      }
+    },
     "What’s New, Source Code, Check for Updates…" : {
       "localizations" : {
         "de" : {
@@ -18699,7 +20176,26 @@
       }
     },
     "Your card was declined." : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Karte wurde abgelehnt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu tarjeta ha sido rechazada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta carte a été refusée."
+          }
+        }
+      }
     },
     "Your music on the server, by file format." : {
       "localizations" : {

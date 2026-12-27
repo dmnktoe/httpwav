@@ -6,24 +6,45 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "yl33ly Music verbindet sich mit deinem Navidrome-Server und deinen anderen Geräten im lokalen Netzwerk."
+            "value" : "httpwav verbindet sich mit deinem Navidrome-Server und deinen anderen Geräten im lokalen Netzwerk."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "yl33ly Music se conecta a tu servidor de Navidrome y a tus otros dispositivos de la red local."
+            "value" : "httpwav se conecta a tu servidor de Navidrome y a tus otros dispositivos de la red local."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "yl33ly Music se connecte à ton serveur Navidrome et à tes autres appareils sur le réseau local."
+            "value" : "httpwav se connecte à ton serveur Navidrome et à tes autres appareils sur le réseau local."
           }
         }
       }
     },
-    "httpwav Song" : {},
+    "httpwav Song" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav-Titel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canción de httpwav"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morceau httpwav"
+          }
+        }
+      }
+    },
     "Search" : {
       "localizations" : {
         "de" : {
