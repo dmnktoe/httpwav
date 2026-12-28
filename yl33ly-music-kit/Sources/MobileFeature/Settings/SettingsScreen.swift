@@ -582,7 +582,7 @@ private enum SettingsPage: CaseIterable, Identifiable {
         case .storage: [String(localized: "Covers"), String(localized: "Downloads"), String(localized: "Cellular")]
         case .about: [
             String(localized: "Version"), String(localized: "Release Notes"), String(localized: "Report a Problem"),
-            String(localized: "Acknowledgements"),
+            String(localized: "Acknowledgements"), String(localized: "Source Code"),
         ]
         }
     }

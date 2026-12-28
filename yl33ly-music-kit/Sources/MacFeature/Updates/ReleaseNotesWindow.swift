@@ -22,6 +22,10 @@ struct ReleaseNotesWindow: View {
                     ReleaseHeader(release: release)
                 }
             }
+            Section {
+                Link("View on GitHub", destination: AppProfile.releasesURL)
+                    .buttonStyle(.accentLink)
+            }
         }
         .formStyle(.grouped)
         .scrollContentBackground(.hidden)

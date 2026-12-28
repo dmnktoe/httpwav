@@ -6,6 +6,8 @@
 
 A native client for [Navidrome](https://www.navidrome.org) (Subsonic / OpenSubsonic) on the Mac, iPhone, iPad and Apple Watch. The Mac app is the full library manager; the iOS app shares account, library mirror and playback with it, adds Home Screen widgets and controls a Mac in the same network. The watch app is a companion to the iPhone app: it browses the library and controls playback; the music plays on the iPhone, or on the watch from the lists kept there.
 
+The code is public under the MIT license, and anyone can build the apps from it. The finished apps are sold in the App Store; GitHub releases carry the source and the notes, no built app.
+
 ## Stack
 
 - **Xcode 27**, Swift tools 6.2, Swift 6 language mode with complete concurrency checking, macOS 27 / iOS 27 / watchOS 27 deployment
