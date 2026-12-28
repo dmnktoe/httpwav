@@ -2509,8 +2509,50 @@
         }
       }
     },
-    "Appearance, Home and the equalizer are the same on your devices. When you turn this on, this Mac takes over the settings already in iCloud." : {},
-    "Appearance, Home, tabs and the equalizer are the same on your devices. When you turn this on, this device takes over the settings already in iCloud." : {},
+    "Appearance, Home and the equalizer are the same on your devices. When you turn this on, this Mac takes over the settings already in iCloud." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darstellung, Start und Equalizer sind auf deinen Geräten gleich. Wenn du das einschaltest, übernimmt dieser Mac die Einstellungen, die schon in iCloud liegen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El aspecto, Inicio y el ecualizador son iguales en tus dispositivos. Al activar esta opción, este Mac adopta los ajustes que ya están en iCloud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’apparence, l’accueil et l’égaliseur sont identiques sur tes appareils. Si tu actives cette option, ce Mac reprend les réglages déjà présents dans iCloud."
+          }
+        }
+      }
+    },
+    "Appearance, Home, tabs and the equalizer are the same on your devices. When you turn this on, this device takes over the settings already in iCloud." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darstellung, Start, Tabs und Equalizer sind auf deinen Geräten gleich. Wenn du das einschaltest, übernimmt dieses Gerät die Einstellungen, die schon in iCloud liegen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El aspecto, Inicio, las pestañas y el ecualizador son iguales en tus dispositivos. Al activar esta opción, este dispositivo adopta los ajustes que ya están en iCloud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’apparence, l’accueil, les onglets et l’égaliseur sont identiques sur tes appareils. Si tu actives cette option, cet appareil reprend les réglages déjà présents dans iCloud."
+          }
+        }
+      }
+    },
     "Apple Intelligence describes playlists with at least five songs in one sentence. This happens on your device and can be inaccurate." : {
       "localizations" : {
         "de" : {
@@ -3721,7 +3763,28 @@
         }
       }
     },
-    "From iCloud Keychain" : {},
+    "From iCloud Keychain" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem iCloud-Schlüsselbund"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Del llavero de iCloud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depuis le trousseau iCloud"
+          }
+        }
+      }
+    },
     "Grids" : {
       "localizations" : {
         "de" : {
@@ -5526,7 +5589,28 @@
         }
       }
     },
-    "Remove from iCloud Keychain" : {},
+    "Remove from iCloud Keychain" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem iCloud-Schlüsselbund entfernen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar del llavero de iCloud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer du trousseau iCloud"
+          }
+        }
+      }
+    },
     "Remove from Made for You" : {
       "localizations" : {
         "de" : {
@@ -5835,7 +5919,28 @@
         }
       }
     },
-    "Share Sign-Ins" : {},
+    "Share Sign-Ins" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldungen teilen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir inicios de sesión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager les connexions"
+          }
+        }
+      }
+    },
     "Share Usage Data" : {
       "localizations" : {
         "de" : {
@@ -16616,7 +16721,28 @@
         }
       }
     },
-    "Source Code" : {},
+    "Source Code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellcode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código fuente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code source"
+          }
+        }
+      }
+    },
     "Space Used" : {
       "localizations" : {
         "de" : {
@@ -17343,7 +17469,28 @@
         }
       }
     },
-    "Sync Settings" : {},
+    "Sync Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen abgleichen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizar ajustes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchroniser les réglages"
+          }
+        }
+      }
+    },
     "Sync with your server to load your library." : {
       "localizations" : {
         "de" : {
@@ -17828,8 +17975,50 @@
         }
       }
     },
-    "The password is removed from this device and stays in iCloud Keychain, so you can sign in again without it. The music on the server isn’t affected." : {},
-    "The password is saved in the keychain and in iCloud Keychain, for your other devices." : {},
+    "The password is removed from this device and stays in iCloud Keychain, so you can sign in again without it. The music on the server isn’t affected." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Passwort wird von diesem Gerät entfernt und bleibt im iCloud-Schlüsselbund, damit du dich ohne Eingabe wieder anmelden kannst. Die Musik auf dem Server bleibt unberührt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La contraseña se elimina de este dispositivo y permanece en el llavero de iCloud, para que puedas volver a iniciar sesión sin introducirla. La música del servidor no se ve afectada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le mot de passe est supprimé de cet appareil et reste dans le trousseau iCloud, pour que tu puisses te reconnecter sans le saisir. La musique sur le serveur n’est pas affectée."
+          }
+        }
+      }
+    },
+    "The password is saved in the keychain and in iCloud Keychain, for your other devices." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Passwort wird im Schlüsselbund und für deine anderen Geräte im iCloud-Schlüsselbund gesichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La contraseña se guarda en el llavero y, para tus otros dispositivos, en el llavero de iCloud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le mot de passe est enregistré dans le trousseau et, pour tes autres appareils, dans le trousseau iCloud."
+          }
+        }
+      }
+    },
     "The password is saved in the keychain." : {
       "localizations" : {
         "de" : {
@@ -17874,7 +18063,28 @@
         }
       }
     },
-    "The passwords couldn’t be removed from iCloud Keychain. Try again later." : {},
+    "The passwords couldn’t be removed from iCloud Keychain. Try again later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Passwörter konnten nicht aus dem iCloud-Schlüsselbund entfernt werden. Versuche es später noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido eliminar las contraseñas del llavero de iCloud. Vuelve a intentarlo más tarde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les mots de passe n’ont pas pu être supprimés du trousseau iCloud. Réessaie plus tard."
+          }
+        }
+      }
+    },
     "The payment couldn’t be started. Try again later." : {
       "localizations" : {
         "de" : {
@@ -18535,7 +18745,28 @@
         }
       }
     },
-    "This sign-in is no longer in iCloud Keychain." : {},
+    "This sign-in is no longer in iCloud Keychain." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Anmeldung liegt nicht mehr im iCloud-Schlüsselbund."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este inicio de sesión ya no está en el llavero de iCloud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette connexion n’est plus dans le trousseau iCloud."
+          }
+        }
+      }
+    },
     "Time" : {
       "localizations" : {
         "de" : {
@@ -19548,7 +19779,28 @@
         }
       }
     },
-    "View on GitHub" : {},
+    "View on GitHub" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf GitHub ansehen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver en GitHub"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir sur GitHub"
+          }
+        }
+      }
+    },
     "View Options" : {
       "localizations" : {
         "de" : {
@@ -19945,8 +20197,50 @@
         }
       }
     },
-    "Your other devices offer your servers and sign in without the password, which is kept in iCloud Keychain. When you turn this off, the servers on this device are removed from iCloud Keychain and their passwords stay on this device only. Other devices stay signed in." : {},
-    "Your other devices offer your servers and sign in without the password, which is kept in iCloud Keychain. When you turn this off, the servers on this Mac are removed from iCloud Keychain and their passwords stay on this Mac only. Other devices stay signed in." : {},
+    "Your other devices offer your servers and sign in without the password, which is kept in iCloud Keychain. When you turn this off, the servers on this device are removed from iCloud Keychain and their passwords stay on this device only. Other devices stay signed in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine anderen Geräte bieten dir deine Server an und melden sich ohne Passworteingabe an. Das Passwort liegt dafür im iCloud-Schlüsselbund. Wenn du das ausschaltest, werden die Server dieses Geräts aus dem iCloud-Schlüsselbund entfernt, und ihre Passwörter bleiben nur auf diesem Gerät. Andere Geräte bleiben angemeldet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus otros dispositivos te ofrecen tus servidores e inician sesión sin pedir la contraseña, que se guarda en el llavero de iCloud. Al desactivar esta opción, los servidores de este dispositivo se eliminan del llavero de iCloud y sus contraseñas se quedan solo en este dispositivo. Los demás dispositivos mantienen la sesión iniciada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes autres appareils te proposent tes serveurs et se connectent sans demander le mot de passe, conservé dans le trousseau iCloud. Si tu désactives cette option, les serveurs de cet appareil sont supprimés du trousseau iCloud et leurs mots de passe restent uniquement sur cet appareil. Les autres appareils restent connectés."
+          }
+        }
+      }
+    },
+    "Your other devices offer your servers and sign in without the password, which is kept in iCloud Keychain. When you turn this off, the servers on this Mac are removed from iCloud Keychain and their passwords stay on this Mac only. Other devices stay signed in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine anderen Geräte bieten dir deine Server an und melden sich ohne Passworteingabe an. Das Passwort liegt dafür im iCloud-Schlüsselbund. Wenn du das ausschaltest, werden die Server dieses Mac aus dem iCloud-Schlüsselbund entfernt, und ihre Passwörter bleiben nur auf diesem Mac. Andere Geräte bleiben angemeldet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus otros dispositivos te ofrecen tus servidores e inician sesión sin pedir la contraseña, que se guarda en el llavero de iCloud. Al desactivar esta opción, los servidores de este Mac se eliminan del llavero de iCloud y sus contraseñas se quedan solo en este Mac. Los demás dispositivos mantienen la sesión iniciada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes autres appareils te proposent tes serveurs et se connectent sans demander le mot de passe, conservé dans le trousseau iCloud. Si tu désactives cette option, les serveurs de ce Mac sont supprimés du trousseau iCloud et leurs mots de passe restent uniquement sur ce Mac. Les autres appareils restent connectés."
+          }
+        }
+      }
+    },
     "Your password is stored in the keychain." : {
       "localizations" : {
         "de" : {
