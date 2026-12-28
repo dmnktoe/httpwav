@@ -389,6 +389,23 @@ function wireDesk(desk) {
   for (const button of sorters) button.addEventListener("click", () => sort(button));
 }
 
+function wirePlaylist(playlist) {
+  const views = [...playlist.querySelectorAll("[data-view-option]")];
+  const songs = [...playlist.querySelectorAll(".playlist__song")];
+
+  function press(buttons, chosen) {
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button === chosen));
+  }
+
+  for (const button of views) {
+    button.addEventListener("click", () => {
+      press(views, button);
+      playlist.dataset.view = button.dataset.viewOption;
+    });
+  }
+  for (const song of songs) song.addEventListener("click", () => press(songs, song));
+}
+
 revealOnScroll();
 followScroll();
 trackScroll();
@@ -396,6 +413,7 @@ document.querySelectorAll("[data-gallery]").forEach(wireGallery);
 document.querySelectorAll("[data-rail]").forEach(wireRail);
 document.querySelectorAll("[data-explorer]").forEach(wireExplorer);
 document.querySelectorAll("[data-desk]").forEach(wireDesk);
+document.querySelectorAll("[data-playlist]").forEach(wirePlaylist);
 document.querySelectorAll("[data-marquee]").forEach(runMarquee);
 document.querySelectorAll("[data-wall]").forEach(runWall);
 document.querySelectorAll("[data-spectrum]").forEach(startSpectrum);
