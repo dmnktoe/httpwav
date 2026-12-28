@@ -1821,6 +1821,14 @@ picture source {
   filter: var(--shadow-product);
 }
 
+.offer__copy .offer__badge {
+  display: block;
+  width: auto;
+  height: var(--cover-row);
+  margin-block: var(--spacing-xl) var(--spacing-l);
+  filter: none;
+}
+
 .offer .headline {
   margin-top: var(--spacing-xl);
 }
