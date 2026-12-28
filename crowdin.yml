@@ -27,3 +27,6 @@ files:
   - source: /yl33ly-music-kit/Sources/WidgetFeature/Resources/Localizable.xcstrings
     translation: /yl33ly-music-kit/Sources/WidgetFeature/Resources/Localizable.xcstrings
     multilingual: true
+  - source: /docs/Localizable.xcstrings
+    translation: /docs/Localizable.xcstrings
+    multilingual: true

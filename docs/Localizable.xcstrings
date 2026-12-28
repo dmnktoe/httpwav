@@ -1,0 +1,2136 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "0 of 5 stars" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0 von 5 Sternen"
+          }
+        }
+      }
+    },
+    "140 plays" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "140 Wiedergaben"
+          }
+        }
+      }
+    },
+    "158 plays" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "158 Wiedergaben"
+          }
+        }
+      }
+    },
+    "171 plays" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "171 Wiedergaben"
+          }
+        }
+      }
+    },
+    "186 plays" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "186 Wiedergaben"
+          }
+        }
+      }
+    },
+    "212 plays" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "212 Wiedergaben"
+          }
+        }
+      }
+    },
+    "3 of 5 stars" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 von 5 Sternen"
+          }
+        }
+      }
+    },
+    "4 of 5 stars" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 von 5 Sternen"
+          }
+        }
+      }
+    },
+    "5 of 5 stars" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 von 5 Sternen"
+          }
+        }
+      }
+    },
+    "7 songs, 30 minutes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 Titel, 30 Minuten"
+          }
+        }
+      }
+    },
+    "<b>44 hours 29 minutes</b> with <img> <b>Night Orchard</b> and <em>Platform Zero</em> on repeat." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<b>44 Stunden 29 Minuten</b> mit <img> <b>Night Orchard</b> und <em>Platform Zero</em> in Dauerschleife."
+          }
+        }
+      }
+    },
+    "<strong>Apple Watch</strong> Your library and the controls" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<strong>Apple Watch</strong> Deine Mediathek und die Steuerung"
+          }
+        }
+      }
+    },
+    "<strong>Every feature</strong> Today’s and the ones in later updates, without a subscription or in-app purchases" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<strong>Alle Funktionen</strong> Die von heute und die aus späteren Updates, ohne Abo und ohne In-App-Käufe"
+          }
+        }
+      }
+    },
+    "<strong>Mac</strong> The full library manager" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<strong>Mac</strong> Die vollständige Musikverwaltung"
+          }
+        }
+      }
+    },
+    "<strong>iPhone and iPad</strong> The library, the player and a remote for the Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<strong>iPhone und iPad</strong> Die Mediathek, der Player und eine Fernbedienung für den Mac"
+          }
+        }
+      }
+    },
+    "A <a>Navidrome</a> server with your music on it, and a device with macOS 27, iOS 27, iPadOS 27 or watchOS 27. Navidrome is free and runs on a computer at home or on a rented server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einen <a>Navidrome</a>-Server mit deiner Musik und ein Gerät mit macOS 27, iOS 27, iPadOS 27 oder watchOS 27. Navidrome ist kostenlos und läuft auf einem Computer zu Hause oder auf einem gemieteten Server."
+          }
+        }
+      }
+    },
+    "A demo with invented songs, without sound." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Demo mit erfundenen Titeln, ohne Ton."
+          }
+        }
+      }
+    },
+    "A full <em>library manager.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine vollständige <em>Musikverwaltung.</em>"
+          }
+        }
+      }
+    },
+    "A full library manager, with a track table, a column browser and an album grid." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine vollständige Musikverwaltung mit Titelliste, Spaltenbrowser und Albumraster."
+          }
+        }
+      }
+    },
+    "A home page made from your own collection: a mix for the time of day, new and upcoming releases." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Startseite aus deiner eigenen Sammlung: ein Mix passend zur Tageszeit, neue und kommende Veröffentlichungen."
+          }
+        }
+      }
+    },
+    "A local mirror syncs in the background. <strong>Browsing, sorting and searching stay instant,</strong> even when the server is gone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine lokale Kopie gleicht sich im Hintergrund ab. <strong>Stöbern, Sortieren und Suchen gehen immer sofort,</strong> auch wenn der Server nicht erreichbar ist."
+          }
+        }
+      }
+    },
+    "A mix for the time of day and more mixes from your server, new and upcoming releases, and artists you don't have yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Mix passend zur Tageszeit und weitere Mixe von deinem Server, neue und kommende Veröffentlichungen und Künstler, die du noch nicht hast."
+          }
+        }
+      }
+    },
+    "A player with the artwork behind everything." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Player mit dem Cover hinter allem."
+          }
+        }
+      }
+    },
+    "A playlist, <em>your way.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Playlist, <em>wie du sie willst.</em>"
+          }
+        }
+      }
+    },
+    "Album" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Album"
+          }
+        }
+      }
+    },
+    "Album grid" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Albumraster"
+          }
+        }
+      }
+    },
+    "Albums play <b>without a pause.</b> Other songs <em>fade into each other.</em> <b>ReplayGain</b> evens out the loudness, and <b>ten bands</b> shape the sound. The <em>lyrics</em> follow along, the <b>queue</b> moves with you from Mac to iPhone, and when it ends, <em>similar songs</em> keep the music going." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alben laufen <b>ohne Pause.</b> Andere Titel <em>blenden ineinander über.</em> <b>ReplayGain</b> gleicht die Lautstärke an, und <b>zehn Bänder</b> formen den Klang. Der <em>Liedtext</em> läuft mit, die <b>Warteschlange</b> wandert mit dir vom Mac zum iPhone, und wenn sie endet, spielen <em>ähnliche Titel</em> weiter."
+          }
+        }
+      }
+    },
+    "Albums play without a pause. Other songs can fade into each other." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alben laufen ohne Pause. Andere Titel können ineinander überblenden."
+          }
+        }
+      }
+    },
+    "All of it, <em>at a glance.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles <em>auf einen Blick.</em>"
+          }
+        }
+      }
+    },
+    "All songs <span>8</span>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Titel <span>8</span>"
+          }
+        }
+      }
+    },
+    "An album in the library on the iPhone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Album in der Mediathek auf dem iPhone"
+          }
+        }
+      }
+    },
+    "An album on the iPhone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Album auf dem iPhone"
+          }
+        }
+      }
+    },
+    "An artist on the iPhone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Künstler auf dem iPhone"
+          }
+        }
+      }
+    },
+    "Around it" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drumherum"
+          }
+        }
+      }
+    },
+    "Artist" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Künstler"
+          }
+        }
+      }
+    },
+    "Background audio, AirPlay and a queue you can reorder." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergabe im Hintergrund, AirPlay und eine Warteschlange, die du umsortieren kannst."
+          }
+        }
+      }
+    },
+    "Below 256 kbps <span>2</span>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter 256 kbps <span>2</span>"
+          }
+        }
+      }
+    },
+    "Bit rate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitrate"
+          }
+        }
+      }
+    },
+    "Buy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaufen"
+          }
+        }
+      }
+    },
+    "Buy once" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmal kaufen"
+          }
+        }
+      }
+    },
+    "Buy once for €3.99" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmal kaufen für 3,99 €"
+          }
+        }
+      }
+    },
+    "Can I build it myself?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kann ich die App selbst bauen?"
+          }
+        }
+      }
+    },
+    "Choose a highlight" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlight auswählen"
+          }
+        }
+      }
+    },
+    "Coming soon to the App Store. Launch price, prices differ by country." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bald im App Store. Einführungspreis, die Preise unterscheiden sich je nach Land."
+          }
+        }
+      }
+    },
+    "Compact List" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompakte Liste"
+          }
+        }
+      }
+    },
+    "Cover Flow on the Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover Flow auf dem Mac"
+          }
+        }
+      }
+    },
+    "Cover Flow: flip through your albums by their covers." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover Flow: Blättere anhand der Cover durch deine Alben."
+          }
+        }
+      }
+    },
+    "Do I pay for every device?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zahle ich für jedes Gerät?"
+          }
+        }
+      }
+    },
+    "Does httpwav come with music?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist bei httpwav Musik dabei?"
+          }
+        }
+      }
+    },
+    "Does it use other services?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzt die App andere Dienste?"
+          }
+        }
+      }
+    },
+    "Does it work without a connection?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funktioniert die App ohne Verbindung?"
+          }
+        }
+      }
+    },
+    "Download on the App Store" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laden im App Store"
+          }
+        }
+      }
+    },
+    "Download what you want to keep." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lade, was du behalten willst."
+          }
+        }
+      }
+    },
+    "Downloads play as the files you own. For streaming, you decide if there is a limit." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladene Titel spielen als die Dateien, die dir gehören. Beim Streamen entscheidest du, ob es eine Grenze gibt."
+          }
+        }
+      }
+    },
+    "Duplicates <span>2</span>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplikate <span>2</span>"
+          }
+        }
+      }
+    },
+    "Duplicates and gaps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplikate und Lücken"
+          }
+        }
+      }
+    },
+    "Every genre gets a card with a picture that fits the sound." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedes Genre bekommt eine Karte mit einem Bild, das zum Klang passt."
+          }
+        }
+      }
+    },
+    "Features" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funktionen"
+          }
+        }
+      }
+    },
+    "File details" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateiinformationen"
+          }
+        }
+      }
+    },
+    "Filter the songs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titel filtern"
+          }
+        }
+      }
+    },
+    "Finds songs, albums and artists as you type, and ignores case and accents." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Findet Titel, Alben und Künstler schon beim Tippen und ignoriert Groß- und Kleinschreibung und Akzente."
+          }
+        }
+      }
+    },
+    "Flip through your albums by their covers." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blättere anhand der Cover durch deine Alben."
+          }
+        }
+      }
+    },
+    "Flip through your albums on the Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blättere auf dem Mac durch deine Alben."
+          }
+        }
+      }
+    },
+    "Follows the system, or stays the way you set it. The player and the album headers take their colours from the cover. <strong>And on the Mac, dark can be pure black.</strong>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folgt dem System oder bleibt, wie du es einstellst. Der Player und die Albumseiten nehmen ihre Farben vom Cover. <strong>Und auf dem Mac kann Dunkel auch reines Schwarz sein.</strong>"
+          }
+        }
+      }
+    },
+    "For details your files don’t have: MusicBrainz for artists and missing tracks, Wikimedia Commons for pictures, ListenBrainz for similar artists. Each one has its own switch, and ListenBrainz is off until you turn it on." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Details, die deinen Dateien fehlen: MusicBrainz für Künstler und fehlende Titel, Wikimedia Commons für Bilder, ListenBrainz für ähnliche Künstler. Jeder Dienst hat einen eigenen Schalter, und ListenBrainz ist aus, bis du es einschaltest."
+          }
+        }
+      }
+    },
+    "Format" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format"
+          }
+        }
+      }
+    },
+    "From 32 Hz to 16 kHz." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von 32 Hz bis 16 kHz."
+          }
+        }
+      }
+    },
+    "Full player, offline music, and widgets for the Home Screen and Lock Screen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vollständiger Player, Musik offline und Widgets für Home-Bildschirm und Sperrbildschirm."
+          }
+        }
+      }
+    },
+    "Gapless and crossfade" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lückenlos und überblendet"
+          }
+        }
+      }
+    },
+    "Gapless and crossfaded, through its own audio engine." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lückenlos und überblendet, mit einer eigenen Audio-Engine."
+          }
+        }
+      }
+    },
+    "Gapless. <em>Crossfaded.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lückenlos. <em>Überblendet.</em>"
+          }
+        }
+      }
+    },
+    "Genre" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genre"
+          }
+        }
+      }
+    },
+    "Genres in colour" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genres in Farbe"
+          }
+        }
+      }
+    },
+    "Get Info" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informationen"
+          }
+        }
+      }
+    },
+    "Good <em>questions.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gute <em>Fragen.</em>"
+          }
+        }
+      }
+    },
+    "Highlight {number} of {count}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlight {number} von {count}"
+          }
+        }
+      }
+    },
+    "Highlights" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlights"
+          }
+        }
+      }
+    },
+    "Home" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        }
+      }
+    },
+    "Home, <span>dark</span><span>light</span>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start, <span>dunkel</span><span>hell</span>"
+          }
+        }
+      }
+    },
+    "Internet radio and scrobbling to Navidrome are in there too." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internetradio und Scrobbling zu Navidrome sind auch dabei."
+          }
+        }
+      }
+    },
+    "Is there a subscription?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gibt es ein Abo?"
+          }
+        }
+      }
+    },
+    "It also works as a remote for a Mac in the same network." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er dient auch als Fernbedienung für einen Mac im selben Netzwerk."
+          }
+        }
+      }
+    },
+    "It lives <em>on the device.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles liegt <em>auf dem Gerät.</em>"
+          }
+        }
+      }
+    },
+    "Keep albums and playlists on the device. New songs in them download by themselves." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behalte Alben und Playlists auf dem Gerät. Neue Titel darin werden von selbst geladen."
+          }
+        }
+      }
+    },
+    "Know every file <em>you own.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kenne jede Datei, <em>die dir gehört.</em>"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache"
+          }
+        }
+      }
+    },
+    "Launch price until March 1, 2027, then €7.99. Needs a Navidrome server with your music on it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einführungspreis bis 1. März 2027, danach 7,99 €. Benötigt einen Navidrome-Server mit deiner Musik."
+          }
+        }
+      }
+    },
+    "Legal notice (Impressum)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impressum"
+          }
+        }
+      }
+    },
+    "Light <em>and dark.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hell <em>und dunkel.</em>"
+          }
+        }
+      }
+    },
+    "Light and dark appearance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helles und dunkles Erscheinungsbild"
+          }
+        }
+      }
+    },
+    "Light and dark." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hell und dunkel."
+          }
+        }
+      }
+    },
+    "List" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste"
+          }
+        }
+      }
+    },
+    "Lists that follow rules" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listen, die Regeln folgen"
+          }
+        }
+      }
+    },
+    "Lossless <span>5</span>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlustfrei <span>5</span>"
+          }
+        }
+      }
+    },
+    "Make them, edit them, and take back a mistake with undo." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstelle sie, bearbeite sie und nimm Fehler mit Widerrufen zurück."
+          }
+        }
+      }
+    },
+    "Manage your whole collection, down to every file. On Mac, iPhone, iPad and Apple Watch." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwalte deine ganze Sammlung, bis zur einzelnen Datei. Auf Mac, iPhone, iPad und Apple Watch."
+          }
+        }
+      }
+    },
+    "Missing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlt"
+          }
+        }
+      }
+    },
+    "More than one Navidrome server in one app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehrere Navidrome-Server in einer App."
+          }
+        }
+      }
+    },
+    "Most Played" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meistgespielt"
+          }
+        }
+      }
+    },
+    "Next screens" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Ansichten"
+          }
+        }
+      }
+    },
+    "No genre <span>1</span>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Genre <span>1</span>"
+          }
+        }
+      }
+    },
+    "No. It plays and manages the music on your own server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein. Die App spielt und verwaltet die Musik auf deinem eigenen Server."
+          }
+        }
+      }
+    },
+    "No. One purchase covers the Mac, iPhone, iPad and Apple Watch that use the same Apple Account." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein. Ein Kauf gilt für Mac, iPhone, iPad und Apple Watch mit demselben Apple Account."
+          }
+        }
+      }
+    },
+    "No. You pay once. Every feature and every update is included, and nothing is sold inside the app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein. Du zahlst einmal. Alle Funktionen und alle Updates sind enthalten, und in der App wird nichts verkauft."
+          }
+        }
+      }
+    },
+    "Nothing about your music, your server or your account. The apps send technical usage data, and one switch turns it off. The <a>privacy policy</a> has the details." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts über deine Musik, deinen Server oder dein Konto. Die Apps senden technische Nutzungsdaten, und ein Schalter stellt das ab. Einzelheiten stehen in der <a>Datenschutzerklärung</a> (auf Englisch)."
+          }
+        }
+      }
+    },
+    "Now Playing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft gerade"
+          }
+        }
+      }
+    },
+    "Now Playing and Most Played on the Home Screen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft gerade und Meistgespielt auf dem Home-Bildschirm."
+          }
+        }
+      }
+    },
+    "Now Playing, <span>dark</span><span>light</span>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft gerade, <span>dunkel</span><span>hell</span>"
+          }
+        }
+      }
+    },
+    "Offline" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline"
+          }
+        }
+      }
+    },
+    "On the Mac, the compact list puts cover, title and artist in one column. The list gives each detail its own. <strong>Switch and pick a song.</strong>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dem Mac zeigt die kompakte Liste Cover, Titel und Künstler in einer Spalte. Die Liste gibt jeder Angabe eine eigene. <strong>Wechsle die Ansicht und wähle einen Titel.</strong>"
+          }
+        }
+      }
+    },
+    "One library, <em>every device.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Mediathek, <em>jedes Gerät.</em>"
+          }
+        }
+      }
+    },
+    "One purchase for every device" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Kauf für alle Geräte"
+          }
+        }
+      }
+    },
+    "Original quality" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originalqualität"
+          }
+        }
+      }
+    },
+    "Path on server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfad auf dem Server"
+          }
+        }
+      }
+    },
+    "Pause the highlights" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlights anhalten"
+          }
+        }
+      }
+    },
+    "Pay once. <em>Every update included.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmal zahlen. <em>Alle Updates inklusive.</em>"
+          }
+        }
+      }
+    },
+    "Play the highlights" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlights abspielen"
+          }
+        }
+      }
+    },
+    "Playlists" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playlists"
+          }
+        }
+      }
+    },
+    "Plays" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergaben"
+          }
+        }
+      }
+    },
+    "Previous screens" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorherige Ansichten"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz (Englisch)"
+          }
+        }
+      }
+    },
+    "Pro" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro"
+          }
+        }
+      }
+    },
+    "Professional management for your own music, on Mac, iPhone, iPad and Apple Watch." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Professionelle Verwaltung für deine eigene Musik, auf Mac, iPhone, iPad und Apple Watch."
+          }
+        }
+      }
+    },
+    "Professional management for your own music. A native Navidrome client for Mac, iPhone, iPad and Apple Watch: instant, offline, gapless." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Professionelle Verwaltung für deine eigene Musik. Ein nativer Navidrome-Client für Mac, iPhone, iPad und Apple Watch: schnell, offline, lückenlos."
+          }
+        }
+      }
+    },
+    "Project" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projekt"
+          }
+        }
+      }
+    },
+    "Questions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragen"
+          }
+        }
+      }
+    },
+    "Quick actions and widgets for Now Playing and Most Played on the Home Screen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnellaktionen und Widgets für Läuft gerade und Meistgespielt auf dem Home-Bildschirm."
+          }
+        }
+      }
+    },
+    "Rate songs, mark the ones you love, and sort by both." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewerte Titel, markiere deine Favoriten und sortiere nach beidem."
+          }
+        }
+      }
+    },
+    "Rating" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewertung"
+          }
+        }
+      }
+    },
+    "Ratings and favourites" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewertungen und Favoriten"
+          }
+        }
+      }
+    },
+    "Same network, same account: skip, set the volume, pick a song from the queue." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gleiches Netzwerk, gleiches Konto: überspringen, Lautstärke ändern, einen Titel aus der Warteschlange wählen."
+          }
+        }
+      }
+    },
+    "Screens on the iPhone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ansichten auf dem iPhone"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche"
+          }
+        }
+      }
+    },
+    "Sections" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abschnitte"
+          }
+        }
+      }
+    },
+    "See what it does" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funktionen ansehen"
+          }
+        }
+      }
+    },
+    "See which songs are lossless, which are there twice and which have gaps. <strong>Try it: sort, filter, pick a song.</strong>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh, welche Titel verlustfrei sind, welche doppelt da sind und wo etwas fehlt. <strong>Probier es aus: sortieren, filtern, Titel wählen.</strong>"
+          }
+        }
+      }
+    },
+    "Several servers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehrere Server"
+          }
+        }
+      }
+    },
+    "Size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe"
+          }
+        }
+      }
+    },
+    "Skip to content" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Inhalt springen"
+          }
+        }
+      }
+    },
+    "Smart playlists from format, bit rate, genre, rating, plays and more. They fill themselves." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intelligente Playlists nach Format, Bitrate, Genre, Bewertung, Wiedergaben und mehr. Sie füllen sich von selbst."
+          }
+        }
+      }
+    },
+    "Songs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titel"
+          }
+        }
+      }
+    },
+    "Songs of an invented demo library" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titel einer erfundenen Demo-Mediathek"
+          }
+        }
+      }
+    },
+    "Start on the Mac. <em>Finish on the sofa.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dem Mac anfangen. <em>Auf dem Sofa weiterhören.</em>"
+          }
+        }
+      }
+    },
+    "Statistics" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistik"
+          }
+        }
+      }
+    },
+    "Synced lyrics" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchroner Liedtext"
+          }
+        }
+      }
+    },
+    "Tabs and home sections you arrange yourself." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabs und Startbereiche, die du selbst anordnest."
+          }
+        }
+      }
+    },
+    "Ten-band equalizer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equalizer mit zehn Bändern"
+          }
+        }
+      }
+    },
+    "The <em>highlights.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die <em>Highlights.</em>"
+          }
+        }
+      }
+    },
+    "The Mac finds songs you have twice, albums with missing tracks, and music without a genre, year or cover." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac findet doppelte Titel, Alben mit fehlenden Titeln und Musik ohne Genre, Jahr oder Cover."
+          }
+        }
+      }
+    },
+    "The Statistics page puts your month into words." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Statistik fasst deinen Monat in Worte."
+          }
+        }
+      }
+    },
+    "The album Slow Bloom on the home page of the Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Album Slow Bloom auf der Startseite des Mac"
+          }
+        }
+      }
+    },
+    "The album grid on the Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Albumraster auf dem Mac"
+          }
+        }
+      }
+    },
+    "The album grid on the Mac, in the light and in the dark appearance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Albumraster auf dem Mac, im hellen und im dunklen Erscheinungsbild"
+          }
+        }
+      }
+    },
+    "The full player on an iPhone, on a desk next to a closed MacBook" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der vollständige Player auf einem iPhone, auf einem Schreibtisch neben einem geschlossenen MacBook"
+          }
+        }
+      }
+    },
+    "The full player on the iPhone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der vollständige Player auf dem iPhone"
+          }
+        }
+      }
+    },
+    "The full player on the iPhone in the other appearance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der vollständige Player auf dem iPhone im anderen Erscheinungsbild"
+          }
+        }
+      }
+    },
+    "The full player. Its queue is shared with the Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der vollständige Player. Seine Warteschlange teilt er mit dem Mac."
+          }
+        }
+      }
+    },
+    "The home page of httpwav on the Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Startseite von httpwav auf dem Mac"
+          }
+        }
+      }
+    },
+    "The home page on the Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Startseite auf dem Mac"
+          }
+        }
+      }
+    },
+    "The home page on the Mac in the dark appearance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Startseite auf dem Mac im dunklen Erscheinungsbild"
+          }
+        }
+      }
+    },
+    "The home page on the iPhone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Startseite auf dem iPhone"
+          }
+        }
+      }
+    },
+    "The home page on the iPhone in the other appearance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Startseite auf dem iPhone im anderen Erscheinungsbild"
+          }
+        }
+      }
+    },
+    "The iPhone finds a Mac in the same network, works as its remote and takes over the music when you leave the desk." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das iPhone findet einen Mac im selben Netzwerk, dient als seine Fernbedienung und übernimmt die Musik, wenn du den Schreibtisch verlässt."
+          }
+        }
+      }
+    },
+    "The library lives on the device. Browsing, sorting and searching stay instant, even when the server is gone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Mediathek liegt auf dem Gerät. Stöbern, Sortieren und Suchen gehen immer sofort, auch wenn der Server nicht erreichbar ist."
+          }
+        }
+      }
+    },
+    "The library on the Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Mediathek auf dem Mac"
+          }
+        }
+      }
+    },
+    "The library when it is open, the player when it is closed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufgeklappt die Mediathek, zugeklappt der Player."
+          }
+        }
+      }
+    },
+    "The listening statistics on the Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Hörstatistik auf dem Mac"
+          }
+        }
+      }
+    },
+    "The player of httpwav on the iPhone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Player von httpwav auf dem iPhone"
+          }
+        }
+      }
+    },
+    "The pro library <em>for your music.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Pro-Mediathek <em>für deine Musik.</em>"
+          }
+        }
+      }
+    },
+    "The queue, favourites and volume on your wrist. Songs you keep there play without the iPhone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warteschlange, Favoriten und Lautstärke am Handgelenk. Titel, die du dort behältst, spielen auch ohne iPhone."
+          }
+        }
+      }
+    },
+    "The same album on the iPad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dasselbe Album auf dem iPad"
+          }
+        }
+      }
+    },
+    "The same album on the iPhone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dasselbe Album auf dem iPhone"
+          }
+        }
+      }
+    },
+    "The same album playing on the Apple Watch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dasselbe Album auf der Apple Watch"
+          }
+        }
+      }
+    },
+    "The same albums, the same playlists, the same favourites. <strong>Pick up whichever is closest.</strong>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieselben Alben, dieselben Playlists, dieselben Favoriten. <strong>Nimm, was gerade am nächsten liegt.</strong>"
+          }
+        }
+      }
+    },
+    "The same library <em>in your pocket.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieselbe Mediathek <em>in deiner Tasche.</em>"
+          }
+        }
+      }
+    },
+    "The same sidebar, covers and playlists, laid out for touch." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieselbe Seitenleiste, dieselben Cover und Playlists, für Touch gestaltet."
+          }
+        }
+      }
+    },
+    "The song list on the Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Titelliste auf dem Mac"
+          }
+        }
+      }
+    },
+    "The table is a small demo with an invented library." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Tabelle ist eine kleine Demo mit einer erfundenen Mediathek."
+          }
+        }
+      }
+    },
+    "The tiles are illustrations made from the app's interface and an invented demo library." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kacheln sind Illustrationen aus der Oberfläche der App und einer erfundenen Demo-Mediathek."
+          }
+        }
+      }
+    },
+    "The track table, with ratings, favourites and Get Info." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Titelliste mit Bewertungen, Favoriten und Informationen."
+          }
+        }
+      }
+    },
+    "The whole library in one window, and your iPhone can control it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die ganze Mediathek in einem Fenster, und dein iPhone kann sie steuern."
+          }
+        }
+      }
+    },
+    "They follow the song when your server has timed lyrics." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er folgt der Musik, wenn dein Server Liedtexte mit Zeitangaben hat."
+          }
+        }
+      }
+    },
+    "Title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titel"
+          }
+        }
+      }
+    },
+    "Track table, column browser, album grid, Cover Flow, mini player and menu bar player. <strong>With a shortcut for everything.</strong>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titelliste, Spaltenbrowser, Albumraster, Cover Flow, Mini-Player und Player in der Menüleiste. <strong>Mit Tastaturkurzbefehlen für alles.</strong>"
+          }
+        }
+      }
+    },
+    "View of the playlist" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ansicht der Playlist"
+          }
+        }
+      }
+    },
+    "What do I need?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was brauche ich?"
+          }
+        }
+      }
+    },
+    "What do you learn about me?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was erfahrt ihr über mich?"
+          }
+        }
+      }
+    },
+    "What you listened to and for how long, from the server's play history." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was du wie lange gehört hast, aus dem Wiedergabeverlauf des Servers."
+          }
+        }
+      }
+    },
+    "What you listened to and for how long, with your top artists, songs and albums." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was du wie lange gehört hast, mit deinen Top-Künstlern, -Titeln und -Alben."
+          }
+        }
+      }
+    },
+    "Where do I get help?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo bekomme ich Hilfe?"
+          }
+        }
+      }
+    },
+    "Widgets" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        }
+      }
+    },
+    "Write to <a>mail@domeniktoefflinger.de</a>." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreib an <a>mail@domeniktoefflinger.de</a>."
+          }
+        }
+      }
+    },
+    "Year" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jahr"
+          }
+        }
+      }
+    },
+    "Yes. The code is open under the MIT license, and the <a>instructions are on GitHub</a>. You need a Mac with Xcode 27. The App Store has the finished apps, with updates." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja. Der Code ist unter der MIT-Lizenz offen, und die <a>Anleitung steht auf GitHub</a>. Du brauchst einen Mac mit Xcode 27. Im App Store gibt es die fertigen Apps, mit Updates."
+          }
+        }
+      }
+    },
+    "Yes. You can still browse the whole library, and everything you downloaded keeps playing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja. Du kannst weiter in der ganzen Mediathek stöbern, und alles Geladene spielt weiter."
+          }
+        }
+      }
+    },
+    "Your albums as a wall of covers." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Alben als Wand aus Covern."
+          }
+        }
+      }
+    },
+    "Your iPhone controls the Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein iPhone steuert den Mac"
+          }
+        }
+      }
+    },
+    "Your library and the controls. The music plays on the iPhone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Mediathek und die Steuerung. Die Musik spielt auf dem iPhone."
+          }
+        }
+      }
+    },
+    "Your library, offline too" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Mediathek, auch offline"
+          }
+        }
+      }
+    },
+    "Your listening as a sentence" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Hören als Satz"
+          }
+        }
+      }
+    },
+    "Your music. <em>Your server.</em>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Musik. <em>Dein Server.</em>"
+          }
+        }
+      }
+    },
+    "a shortcut for everything" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ein Tastaturkurzbefehl für alles"
+          }
+        }
+      }
+    },
+    "column browser" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spaltenbrowser"
+          }
+        }
+      }
+    },
+    "duplicate and gap checks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche nach Duplikaten und Lücken"
+          }
+        }
+      }
+    },
+    "httpwav" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav"
+          }
+        }
+      }
+    },
+    "httpwav is a product of <a>yl33ly</a>, made by Domenik Töfflinger, <a>@dmnktoe</a>. ･ﾟ⋆ ♪ ♫ ･ﾟ⋆" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav ist ein Produkt von <a>yl33ly</a>, entwickelt von Domenik Töfflinger, <a>@dmnktoe</a>. ･ﾟ⋆ ♪ ♫ ･ﾟ⋆"
+          }
+        }
+      }
+    },
+    "httpwav, professional music management for Mac, iPhone, iPad and Apple Watch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "httpwav, professionelle Musikverwaltung für Mac, iPhone, iPad und Apple Watch"
+          }
+        }
+      }
+    },
+    "menu bar player" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Player in der Menüleiste"
+          }
+        }
+      }
+    },
+    "mini player" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mini-Player"
+          }
+        }
+      }
+    },
+    "several servers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mehrere Server"
+          }
+        }
+      }
+    },
+    "smart playlists with rules" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "intelligente Playlists mit Regeln"
+          }
+        }
+      }
+    },
+    "undo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widerrufen"
+          }
+        }
+      }
+    },
+    "€3.99 <span>until March 1, 2027, then €7.99</span>" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3,99 € <span>bis 1. März 2027, danach 7,99 €</span>"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
