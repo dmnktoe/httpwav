@@ -123,7 +123,7 @@ extension MusicBrainz {
     fileprivate static func releaseGroups(artistKeys: [String: String], artistIDs: [String]) async throws -> [NewRelease] {
         guard let url = ReleaseGroupSearch.url(artistIDs: artistIDs, now: Date()) else { return [] }
         var request = URLRequest(url: url, timeoutInterval: 20)
-        request.setValue("yl33lyMusic/\(AppProfile.version) ( \(AppProfile.repositoryURL.absoluteString) )", forHTTPHeaderField: "User-Agent")
+        request.setValue("yl33lyMusic/\(AppProfile.version) ( \(AppProfile.websiteURL.absoluteString) )", forHTTPHeaderField: "User-Agent")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         let data = try await MusicBrainzRequests.shared.data(for: request)
         return try ReleaseGroupSearch.decode(data, artistKeys: artistKeys)

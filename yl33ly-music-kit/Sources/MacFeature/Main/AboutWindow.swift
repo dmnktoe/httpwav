@@ -5,7 +5,6 @@ import Tokens
 import yl33lyMusicCore
 
 struct AboutWindow: View {
-    @State private var updater = AppUpdater.shared
     @State private var isRevealed = false
     @State private var translated: String?
 
@@ -34,15 +33,7 @@ struct AboutWindow: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            VStack(spacing: Spacing.s) {
-                links
-                if let newVersion = updater.newVersion {
-                    Text("New version available (\(newVersion))")
-                        .font(.callout)
-                        .monospacedDigit()
-                        .foregroundStyle(.secondary)
-                }
-            }
+            links
             VStack(spacing: Spacing.xxs) {
                 Link(destination: Self.websiteURL) {
                     Text(verbatim: "httpjpg.com")
@@ -63,7 +54,7 @@ struct AboutWindow: View {
                 .font(.callout)
                 .foregroundStyle(Palette.accent)
                 .pointerStyle(.link)
-                Text(verbatim: "© 2026 Domenik Töfflinger · MIT License")
+                Text(verbatim: "© 2026 Domenik Töfflinger")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
@@ -73,7 +64,6 @@ struct AboutWindow: View {
         .frame(width: Self.width)
         .task { translated = await TranslationProgress.load() }
         .onAppear {
-            updater.lookForUpdate()
             guard !isRevealed else { return }
             if reduceMotion {
                 isRevealed = true
@@ -101,35 +91,18 @@ struct AboutWindow: View {
                 Label("What’s New", systemImage: "sparkles")
                     .frame(width: Self.linkGlyphWidth)
             }
-            Link(destination: AppProfile.repositoryURL) {
-                Label("Source Code", systemImage: "chevron.left.forwardslash.chevron.right")
+            Link(destination: AppProfile.supportURL) {
+                Label("Report a Problem", systemImage: "ladybug")
                     .frame(width: Self.linkGlyphWidth)
             }
-            updateButton
+            Link(destination: AppProfile.privacyURL) {
+                Label("Privacy Policy", systemImage: "hand.raised")
+                    .frame(width: Self.linkGlyphWidth)
+            }
         }
         .labelStyle(.iconOnly)
         .buttonStyle(.glass)
         .controlSize(.large)
-        .help(Text("What’s New, Source Code, Check for Updates…"))
-    }
-
-    @ViewBuilder
-    private var updateButton: some View {
-        let button = Button {
-            updater.checkForUpdates()
-        } label: {
-            Label(updater.newVersion == nil ? "Check for Updates…" : "Update Available", systemImage: "arrow.down.circle")
-                .frame(width: Self.linkGlyphWidth)
-        }
-        .disabled(!updater.canCheck)
-        if updater.newVersion != nil {
-            button
-                .buttonStyle(.glassProminent)
-                .tint(Palette.control)
-                .help(Text("Update Available"))
-        } else {
-            button
-        }
     }
 
     private static let websiteURL = URL(string: "https://httpjpg.com")!
@@ -141,13 +114,10 @@ struct AboutWindow: View {
 
 struct AboutCommands: Commands {
     @Environment(\.openWindow) private var openWindow
-    @State private var updater = AppUpdater.shared
 
     var body: some Commands {
         CommandGroup(replacing: .appInfo) {
             Button("About httpwav") { openWindow(id: AboutWindow.id) }
-            Button("Check for Updates…") { updater.checkForUpdates() }
-                .disabled(!updater.canCheck)
         }
     }
 }

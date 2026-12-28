@@ -19,7 +19,6 @@ public struct MobileScene: Scene {
         BackgroundDownloads.app = app
         WatchBridge.shared.start(app: app)
         RemoteControl.shared.start(app: app)
-        TipJar.shared.observeTransactions()
         Task { await Telemetry.shared.setEnabled(AppProfile.sharesUsageData) }
         PlaybackInterruptions.shared.start { [app] in app.session?.playback }
         do {

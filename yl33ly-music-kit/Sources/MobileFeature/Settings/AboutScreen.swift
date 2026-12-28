@@ -51,15 +51,11 @@ struct AboutScreen: View {
             Section("Links") {
                 ExternalLinkRow(
                     title: String(localized: "Report a Problem"), systemImage: "ladybug.fill", color: .red,
-                    destination: AppProfile.issuesURL
+                    destination: AppProfile.supportURL
                 )
                 ExternalLinkRow(
                     title: String(localized: "Help Translate"), systemImage: "character.bubble.fill", color: .green,
                     value: translated, destination: TranslationProgress.projectURL
-                )
-                ExternalLinkRow(
-                    title: String(localized: "Source Code"), systemImage: "chevron.left.forwardslash.chevron.right",
-                    color: .black, destination: AppProfile.repositoryURL
                 )
                 ExternalLinkRow(
                     title: String(localized: "Privacy Policy"), systemImage: "hand.raised.fill", color: .blue,

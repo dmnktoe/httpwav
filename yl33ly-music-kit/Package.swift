@@ -24,7 +24,6 @@ let package = Package(
         .library(name: "WatchFeature", targets: ["WatchFeature"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.11.0"),
         .package(url: "https://github.com/cbpowell/MarqueeLabel", from: "4.5.3"),
         .package(url: "https://github.com/LeoNatan/LNPopupUI", from: "4.0.6"),
         .package(url: "https://github.com/TelemetryDeck/SwiftSDK", from: "3.0.2"),
@@ -67,7 +66,6 @@ let package = Package(
             dependencies: [
                 "yl33lyMusicCore", "DesignSystem", "Tokens", "LibraryStore", "NavidromeKit", "AudioEngine", "RemoteLink",
                 "Telemetry",
-                .product(name: "Sparkle", package: "Sparkle", condition: .when(platforms: [.macOS])),
             ],
             swiftSettings: appLayer
         ),
