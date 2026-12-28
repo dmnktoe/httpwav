@@ -226,11 +226,6 @@ final class TrackScrollView: NSScrollView {
         }
     }
 
-    override var scrollerStyle: NSScroller.Style {
-        get { .legacy }
-        set { super.scrollerStyle = .legacy }
-    }
-
     override func tile() {
         super.tile()
         let overflows = (documentView?.frame.width ?? 0) > contentSize.width + 0.5

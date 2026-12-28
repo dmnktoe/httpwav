@@ -190,7 +190,6 @@ struct AlbumPageView: View {
         .coverHeader(.covers(coverID.map { [$0] } ?? []), covers: session.covers, bleed: Spacing.xl - Spacing.l)
         .listRowInsets(EdgeInsets())
         .tint(accentColor)
-        .background(OverlayScroller())
         .task(id: coverID) {
             let id = coverID
             let accent = await HeaderAccents.accent(of: id, covers: session.covers)

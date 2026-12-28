@@ -81,7 +81,7 @@ struct Sidebar: View {
             Section("Library") {
                 SidebarRow(Text("Home"), systemImage: LibrarySection.homeSymbol)
                     .sidebarItem(SidebarItem.home, selected: model.selection)
-                    .background(OverlayScroller(hidesSelection: true))
+                    .background(NativeSelectionHider())
                 ForEach(LibrarySection.allCases) { section in
                     SidebarRow(
                         Text(section.title), systemImage: section.systemImage,
@@ -188,6 +188,40 @@ struct Sidebar: View {
         Button("New Smart Playlist…", systemImage: "plus") { session.smartPlaylists.createNew() }
     }
 
+}
+
+private struct NativeSelectionHider: NSViewRepresentable {
+    func makeNSView(context: Context) -> Probe { Probe() }
+
+    func updateNSView(_ probe: Probe, context: Context) {
+        probe.scheduleHiding()
+    }
+
+    final class Probe: NSView {
+        private var isScheduled = false
+
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            scheduleHiding()
+        }
+
+        func scheduleHiding() {
+            guard window != nil, !isScheduled else { return }
+            isScheduled = true
+            DispatchQueue.main.async { [weak self] in
+                self?.isScheduled = false
+                self?.hideSelection()
+            }
+        }
+
+        private func hideSelection() {
+            guard let table = enclosingScrollView?.documentView as? NSTableView,
+                  table.selectionHighlightStyle != .none else { return }
+            table.selectionHighlightStyle = .none
+        }
+    }
 }
 
 private struct SectionHeader: View {
