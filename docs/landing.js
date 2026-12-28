@@ -1,4 +1,3 @@
-const repository = "dmnktoe/httpwav";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 document.documentElement.classList.add("js");
@@ -255,36 +254,6 @@ function wireExplorer(explorer) {
   }
 }
 
-function wirePairs(pairs) {
-  const items = [...pairs.querySelectorAll("details")];
-  const frames = [...pairs.querySelectorAll(".pairs__frame")];
-  items.forEach((item, position) => {
-    item.addEventListener("toggle", () => {
-      if (!item.open) return;
-      frames.forEach((frame, index) => frame.classList.toggle("is-current", index === position));
-    });
-  });
-
-  const list = pairs.querySelector(".pairs__list");
-  let measuredWidth = 0;
-  const reserveHeight = () => {
-    const opened = items.find((item) => item.open);
-    list.style.minHeight = "";
-    const heights = items.map((item) => {
-      item.open = true;
-      return list.offsetHeight;
-    });
-    for (const item of items) item.open = item === opened;
-    list.style.minHeight = `${Math.max(...heights)}px`;
-  };
-  new ResizeObserver(() => {
-    if (list.offsetWidth === measuredWidth) return;
-    measuredWidth = list.offsetWidth;
-    reserveHeight();
-  }).observe(list);
-  document.fonts.ready.then(reserveHeight);
-}
-
 function runMarquee(marquee) {
   if (reducedMotion.matches) return;
   const row = marquee.querySelector(".marquee__row");
@@ -372,60 +341,52 @@ function startSpectrum(canvas) {
   requestAnimationFrame(tick);
 }
 
-function wireCopy(button) {
-  const label = button.querySelector("[data-copy-label]");
-  const idle = label.textContent;
-  button.addEventListener("click", async () => {
-    const text = document.getElementById(button.dataset.copy).textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      label.textContent = "Copied";
-    } catch {
-      label.textContent = "Copy failed, select the text";
-    }
-    setTimeout(() => {
-      label.textContent = idle;
-    }, 1800);
-  });
-}
+function wireDesk(desk) {
+  const body = desk.querySelector("tbody");
+  const songs = [...body.querySelectorAll("[data-song]")];
+  const filters = [...desk.querySelectorAll("[data-filter]")];
+  const sorters = [...desk.querySelectorAll("[data-sort]")];
+  const info = (name) => desk.querySelector(`[data-info="${name}"]`);
 
-const translationBadge =
-  "https://img.shields.io/badge/dynamic/xml.json?url=https%3A%2F%2Fbadges.crowdin.net%2Fyl33ly-music-player%2Flocalized.svg&query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D";
-
-async function showTranslationProgress() {
-  try {
-    const response = await fetch(translationBadge);
-    if (!response.ok) return;
-    const { value } = await response.json();
-    if (!/^\d{1,3}%$/.test(value)) return;
-    const translated = document.querySelector("[data-translated]");
-    translated.style.setProperty("--value", value);
-    translated.querySelector("[data-translated-value]").textContent = `${value} translated`;
-    translated.hidden = false;
-  } catch {
-    return;
+  function select(song) {
+    for (const other of songs) other.querySelector("button").setAttribute("aria-pressed", String(other === song));
+    const { title, artist, album, format, rate, size, genre, year, path } = song.dataset;
+    info("cover").src = song.querySelector("img").src;
+    info("title").textContent = title;
+    info("album").textContent = `${artist}, ${album}`;
+    info("format").textContent = format;
+    info("rate").textContent = `${rate} kbps`;
+    info("size").textContent = `${size} MB`;
+    info("genre").textContent = genre || "Missing";
+    info("year").textContent = year;
+    info("path").textContent = path;
   }
-}
 
-async function linkLatestRelease() {
-  try {
-    const response = await fetch(`https://api.github.com/repos/${repository}/releases/latest`, {
-      headers: { Accept: "application/vnd.github+json" },
-    });
-    if (!response.ok) return;
-    const release = await response.json();
-    const image = release.assets.find((asset) => asset.name.endsWith(".dmg"));
-    if (image) {
-      for (const link of document.querySelectorAll("[data-download]")) {
-        link.href = image.browser_download_url;
-      }
-    }
-    const version = document.querySelector("[data-version]");
-    version.textContent = `Version ${release.tag_name.replace(/^v/, "")}.`;
-    version.hidden = false;
-  } catch {
-    return;
+  function filter(button) {
+    for (const other of filters) other.setAttribute("aria-pressed", String(other === button));
+    const wanted = button.dataset.filter;
+    for (const song of songs) song.hidden = wanted !== "all" && !song.dataset.tags.split(" ").includes(wanted);
+    const shown = [...body.children].filter((song) => !song.hidden);
+    if (!shown.some((song) => song.querySelector("button").matches("[aria-pressed='true']"))) select(shown[0]);
   }
+
+  function sort(button) {
+    const key = button.dataset.sort;
+    const heading = button.closest("th");
+    const numeric = key === "rate" || key === "plays";
+    const current = heading.getAttribute("aria-sort");
+    const ascending = current ? current === "descending" : !numeric;
+    for (const other of sorters) other.closest("th").removeAttribute("aria-sort");
+    heading.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+    const compare = numeric
+      ? (a, b) => a.dataset[key] - b.dataset[key]
+      : (a, b) => a.dataset[key].localeCompare(b.dataset[key]);
+    body.append(...songs.toSorted((a, b) => (ascending ? compare(a, b) : compare(b, a))));
+  }
+
+  for (const song of songs) song.addEventListener("click", () => select(song));
+  for (const button of filters) button.addEventListener("click", () => filter(button));
+  for (const button of sorters) button.addEventListener("click", () => sort(button));
 }
 
 revealOnScroll();
@@ -434,10 +395,7 @@ trackScroll();
 document.querySelectorAll("[data-gallery]").forEach(wireGallery);
 document.querySelectorAll("[data-rail]").forEach(wireRail);
 document.querySelectorAll("[data-explorer]").forEach(wireExplorer);
-document.querySelectorAll("[data-pairs]").forEach(wirePairs);
+document.querySelectorAll("[data-desk]").forEach(wireDesk);
 document.querySelectorAll("[data-marquee]").forEach(runMarquee);
 document.querySelectorAll("[data-wall]").forEach(runWall);
 document.querySelectorAll("[data-spectrum]").forEach(startSpectrum);
-document.querySelectorAll("[data-copy]").forEach(wireCopy);
-showTranslationProgress();
-linkLatestRelease();

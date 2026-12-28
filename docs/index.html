@@ -6,79 +6,164 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
-  <title>httpwav, a native Navidrome client for Mac, iPhone, iPad and Apple Watch</title>
-  <meta name="description" content="A native Navidrome client in the spirit of iTunes. Your own library on the device: instant, offline, gapless.">
+  <title>httpwav, professional music management for Mac, iPhone, iPad and Apple Watch</title>
+  <meta name="description" content="Professional management for your own music. A native Navidrome client for Mac, iPhone, iPad and Apple Watch: instant, offline, gapless.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="httpwav">
-  <meta property="og:description" content="A native Navidrome client for Mac, iPhone, iPad and Apple Watch. Your own library on the device: instant, offline, gapless.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/dmnktoe/httpwav/main/docs/mac-home-light.png">
+  <meta property="og:description" content="Professional management for your own music, on Mac, iPhone, iPad and Apple Watch.">
+  <meta property="og:image" content="https://httpwav.yl33ly.dev/mac-home-light.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="landing.css">
   <script src="landing.js" defer></script>
+  <script defer src="https://analytics.yl33ly.dev/script.js" data-website-id="43310d23-33af-4699-9972-ef9a4773eab1"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true">
-    <symbol id="glyph-gapless" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="2"/><rect x="12" y="8" width="9" height="8" rx="2"/></symbol>
-    <symbol id="glyph-crossfade" viewBox="0 0 24 24"><path d="M3 7c7 0 11 10 18 10"/><path d="M3 17c7 0 11-10 18-10"/></symbol>
-    <symbol id="glyph-level" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0"/><path d="m12 17 4-6"/></symbol>
-    <symbol id="glyph-equalizer" viewBox="0 0 24 24"><path d="M6 4v3M6 11v9M12 4v9M12 17v3M18 4v5M18 13v7"/><circle cx="6" cy="9" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="18" cy="11" r="2"/></symbol>
-    <symbol id="glyph-shared" viewBox="0 0 24 24"><path d="M4 8h14m-3-3 3 3-3 3M20 16H6m3-3-3 3 3 3"/></symbol>
-    <symbol id="glyph-lyrics" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M7 9h10M7 13h6"/></symbol>
-    <symbol id="glyph-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><path d="M9 9a4 4 0 0 0 0 6M15 9a4 4 0 0 1 0 6M6 6a8 8 0 0 0 0 12M18 6a8 8 0 0 1 0 12"/></symbol>
-    <symbol id="glyph-endless" viewBox="0 0 24 24"><path d="M12 12c-2-3-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1 6-4zm0 0c2 3 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1-6 4z"/></symbol>
-    <symbol id="glyph-scrobble" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
-    <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
-    <symbol id="glyph-smart" viewBox="0 0 24 24"><path d="M4 7h9M4 12h6M4 17h5"/><path d="m17 9 1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></symbol>
-    <symbol id="glyph-download" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v9M8 12l4 4 4-4"/></symbol>
-    <symbol id="glyph-servers" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01"/></symbol>
-    <symbol id="glyph-star" viewBox="0 0 24 24"><path d="m12 4 2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z"/></symbol>
-    <symbol id="glyph-chart" viewBox="0 0 24 24"><rect x="4" y="11" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="16" y="14" width="4" height="6" rx="1"/></symbol>
-    <symbol id="glyph-playlist" viewBox="0 0 24 24"><path d="M4 7h10M4 12h10M4 17h6"/><path d="M18 18V8l3-1"/><circle cx="16" cy="18" r="2"/></symbol>
   </svg>
 
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav glass" data-nav>
+  <header class="nav glass" data-nav data-tone="dark">
     <a class="nav__brand" href="#top">
       <img src="media/icon.webp" width="30" height="30" alt="">
       <span>httpwav</span>
     </a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#highlights">Highlights</a>
+      <a href="#pro">Pro</a>
       <a href="#mac">Mac</a>
       <a href="#iphone">iPhone</a>
-      <a href="#playback">Playback</a>
-      <a href="#library">Library</a>
       <a href="#features">Features</a>
-      <a href="#build">Build</a>
+      <a href="#questions">Questions</a>
     </nav>
-    <a class="button button--small" data-download href="https://github.com/dmnktoe/httpwav/releases/latest">Download</a>
+    <a class="button button--small" href="#buy">Buy</a>
   </header>
 
   <main id="main">
-    <section class="tile tile--white hero" id="top" data-tone="page">
+    <section class="tile hero" id="top" data-tone="dark">
       <div class="hero__copy">
-        <p class="eyebrow" data-reveal>httpwav</p>
-        <h1 data-reveal style="--i: 1">Your own music library, on the device.</h1>
-        <p class="lead" data-reveal style="--i: 2">A native Navidrome client in the spirit of iTunes. For Mac, iPhone, iPad and Apple Watch.</p>
+        <img class="hero__icon" src="media/icon.webp" width="140" height="140" alt="" data-reveal>
+        <h1 data-reveal style="--i: 1">The pro library <em>for your music.</em></h1>
+        <p class="lead" data-reveal style="--i: 2">Manage your whole collection, down to every file. On Mac, iPhone, iPad and Apple Watch.</p>
         <div class="actions" data-reveal style="--i: 3">
-          <a class="button" data-download href="https://github.com/dmnktoe/httpwav/releases/latest">Download for Mac</a>
-          <a class="button button--ghost" href="https://github.com/dmnktoe/httpwav">View on GitHub</a>
+          <a class="button button--light" href="#buy">Buy once for €3.99</a>
+          <a class="button glass" data-tone="dark" href="#pro">See what it does</a>
         </div>
-        <p class="fine" data-reveal style="--i: 4"><span data-version hidden></span> Free and open source. Needs macOS 27 and a Navidrome server.</p>
+        <p class="fine" data-reveal style="--i: 4">Launch price until March 1, 2027, then €7.99. Needs a Navidrome server with your music on it.</p>
       </div>
-      <picture class="hero__render" data-scroll>
-        <source media="(prefers-color-scheme: dark)" srcset="media/mac-home-dark.webp">
-        <img src="media/mac-home-light.webp" width="3200" height="1900" alt="The home page of httpwav on the Mac" fetchpriority="high">
-      </picture>
+      <div class="hero__stage" data-scroll>
+        <svg class="hero__wave" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M7.5 200v121M22.5 146v229M37.5 180v161M52.5 174v172M67.5 114v292M82.5 144v232M97.5 108v304M112.5 127v267M127.5 65v390M142.5 42v435M157.5 121v278M172.5 115v290M187.5 182v156M202.5 163v194M217.5 155v210M232.5 180v160M247.5 96v329M262.5 119v282M277.5 129v262M292.5 176v169M307.5 151v219M322.5 191v137M337.5 208v103M352.5 183v154M367.5 193v134M382.5 198v124M397.5 185v149M412.5 219v82M427.5 192v136M442.5 211v98M457.5 214v93M472.5 224v72M487.5 240v41M502.5 236v49M517.5 238v44M532.5 235v51M547.5 232v57M562.5 237v46M577.5 238v43M592.5 250v19M607.5 245v30M622.5 251v18M637.5 247v26M652.5 242v37M667.5 245v30M682.5 238v45M697.5 243v35M712.5 242v36M727.5 242v37M742.5 246v28M757.5 240v39M772.5 250v21M787.5 248v23M802.5 239v41M817.5 253v15M832.5 241v39M847.5 243v34M862.5 236v48M877.5 239v42M892.5 242v35M907.5 245v31M922.5 242v37M937.5 230v61M952.5 225v70M967.5 212v95M982.5 196v129M997.5 229v62M1012.5 201v118M1027.5 217v86M1042.5 197v126M1057.5 202v115M1072.5 210v100M1087.5 164v192M1102.5 158v204M1117.5 180v161M1132.5 166v188M1147.5 144v233M1162.5 113v295M1177.5 202v117M1192.5 191v137M1207.5 152v217M1222.5 201v119M1237.5 145v231M1252.5 111v298M1267.5 39v441M1282.5 74v371M1297.5 137v246M1312.5 130v260M1327.5 159v201M1342.5 101v318M1357.5 155v211M1372.5 119v283M1387.5 80v360M1402.5 172v177M1417.5 180v159M1432.5 186v148"/></svg>
+        <img class="hero__mac" src="media/mac-home-dark.webp" width="3200" height="1900" alt="The home page of httpwav on the Mac" fetchpriority="high">
+        <img class="hero__phone" src="media/ios-player-dark.webp" width="540" height="1174" alt="The player of httpwav on the iPhone">
+      </div>
+    </section>
+
+    <section class="tile tile--black pro" id="pro" data-tone="dark">
+      <div class="wrap wrap--center">
+        <h2 class="headline headline--center" data-reveal>Know every file <em>you own.</em></h2>
+        <p class="intro" data-reveal style="--i: 1">See which songs are lossless, which are there twice and which have gaps. <strong>Try it: sort, filter, pick a song.</strong></p>
+      </div>
+      <div class="wrap">
+        <div class="desk" data-desk data-reveal style="--i: 2">
+          <div class="desk__filters" role="group" aria-label="Filter the songs">
+            <button type="button" data-filter="all" aria-pressed="true">All songs <span>8</span></button>
+            <button type="button" data-filter="flac" aria-pressed="false">Lossless <span>5</span></button>
+            <button type="button" data-filter="low" aria-pressed="false">Below 256 kbps <span>2</span></button>
+            <button type="button" data-filter="twice" aria-pressed="false">Duplicates <span>2</span></button>
+            <button type="button" data-filter="genre" aria-pressed="false">No genre <span>1</span></button>
+          </div>
+          <div class="desk__table">
+            <table>
+              <caption class="visually-hidden">Songs of an invented demo library</caption>
+              <thead><tr><th scope="col"><button type="button" data-sort="title">Title</button></th><th scope="col"><button type="button" data-sort="format">Format</button></th><th scope="col"><button type="button" data-sort="rate">Bit rate</button></th><th scope="col"><button type="button" data-sort="plays">Plays</button></th><th scope="col">Rating</th></tr></thead>
+              <tbody>
+                <tr data-song data-tags="flac" data-title="Arrivals" data-artist="Night Orchard" data-album="Platform Zero" data-format="FLAC" data-rate="905" data-plays="212" data-size="30.9" data-genre="Ambient" data-year="2023" data-path="Night Orchard/Platform Zero/01 Arrivals.flac">
+                  <td><button type="button" class="desk__song" aria-pressed="true"><img src="media/bento/cover-platform-zero.webp" width="560" height="560" loading="lazy" decoding="async" alt=""><span>Arrivals<small>Night Orchard</small></span></button></td>
+                  <td>FLAC</td>
+                  <td>905 kbps</td>
+                  <td>212</td>
+                  <td><span class="desk__stars" role="img" aria-label="5 of 5 stars">★★★★★<i></i></span></td>
+                </tr>
+                <tr data-song data-tags="flac" data-title="Moth Hours" data-artist="Night Orchard" data-album="Glasshouse" data-format="FLAC" data-rate="948" data-plays="148" data-size="29.7" data-genre="Electronic" data-year="2025" data-path="Night Orchard/Glasshouse/03 Moth Hours.flac">
+                  <td><button type="button" class="desk__song" aria-pressed="false"><img src="media/bento/cover-glasshouse.webp" width="560" height="560" loading="lazy" decoding="async" alt=""><span>Moth Hours<small>Night Orchard</small></span></button></td>
+                  <td>FLAC</td>
+                  <td>948 kbps</td>
+                  <td>148</td>
+                  <td><span class="desk__stars" role="img" aria-label="4 of 5 stars">★★★★<i>★</i></span></td>
+                </tr>
+                <tr data-song data-tags="low" data-title="Two Sugars" data-artist="Low Lantern" data-album="Kitchen Table" data-format="MP3" data-rate="192" data-plays="37" data-size="4.8" data-genre="Hip-Hop" data-year="2025" data-path="Low Lantern/Kitchen Table/02 Two Sugars.mp3">
+                  <td><button type="button" class="desk__song" aria-pressed="false"><img src="media/bento/cover-kitchen-table.webp" width="560" height="560" loading="lazy" decoding="async" alt=""><span>Two Sugars<small>Low Lantern</small></span></button></td>
+                  <td>MP3</td>
+                  <td>192 kbps</td>
+                  <td>37</td>
+                  <td><span class="desk__stars" role="img" aria-label="3 of 5 stars">★★★<i>★★</i></span></td>
+                </tr>
+                <tr data-song data-tags="flac twice" data-title="Homeward" data-artist="Ines Halloway" data-album="Letters North" data-format="FLAC" data-rate="871" data-plays="96" data-size="30.9" data-genre="Folk" data-year="2025" data-path="Ines Halloway/Letters North/08 Homeward.flac">
+                  <td><button type="button" class="desk__song" aria-pressed="false"><img src="media/bento/cover-letters-north.webp" width="560" height="560" loading="lazy" decoding="async" alt=""><span>Homeward<small>Ines Halloway</small></span></button></td>
+                  <td>FLAC</td>
+                  <td>871 kbps</td>
+                  <td>96</td>
+                  <td><span class="desk__stars" role="img" aria-label="5 of 5 stars">★★★★★<i></i></span></td>
+                </tr>
+                <tr data-song data-tags="low twice" data-title="Homeward" data-artist="Ines Halloway" data-album="Letters North" data-format="MP3" data-rate="128" data-plays="4" data-size="4.5" data-genre="Folk" data-year="2025" data-path="Ines Halloway/Letters North/08 Homeward.mp3">
+                  <td><button type="button" class="desk__song" aria-pressed="false"><img src="media/bento/cover-letters-north.webp" width="560" height="560" loading="lazy" decoding="async" alt=""><span>Homeward<small>Ines Halloway</small></span></button></td>
+                  <td>MP3</td>
+                  <td>128 kbps</td>
+                  <td>4</td>
+                  <td><span class="desk__stars" role="img" aria-label="0 of 5 stars"><i>★★★★★</i></span></td>
+                </tr>
+                <tr data-song data-tags="flac" data-title="Fog Signal" data-artist="Pale Harbour" data-album="Tidal Memory" data-format="FLAC" data-rate="884" data-plays="61" data-size="37.8" data-genre="Ambient" data-year="2024" data-path="Pale Harbour/Tidal Memory/04 Fog Signal.flac">
+                  <td><button type="button" class="desk__song" aria-pressed="false"><img src="media/bento/cover-tidal-memory.webp" width="560" height="560" loading="lazy" decoding="async" alt=""><span>Fog Signal<small>Pale Harbour</small></span></button></td>
+                  <td>FLAC</td>
+                  <td>884 kbps</td>
+                  <td>61</td>
+                  <td><span class="desk__stars" role="img" aria-label="4 of 5 stars">★★★★<i>★</i></span></td>
+                </tr>
+                <tr data-song data-tags="genre" data-title="Lane Three" data-artist="Sunday Motel" data-album="Swim Club" data-format="MP3" data-rate="320" data-plays="83" data-size="9.0" data-genre="" data-year="2023" data-path="Sunday Motel/Swim Club/04 Lane Three.mp3">
+                  <td><button type="button" class="desk__song" aria-pressed="false"><img src="media/bento/cover-swim-club.webp" width="560" height="560" loading="lazy" decoding="async" alt=""><span>Lane Three<small>Sunday Motel</small></span></button></td>
+                  <td>MP3</td>
+                  <td>320 kbps</td>
+                  <td>83</td>
+                  <td><span class="desk__stars" role="img" aria-label="4 of 5 stars">★★★★<i>★</i></span></td>
+                </tr>
+                <tr data-song data-tags="flac" data-title="Cumulus" data-artist="Ines Halloway" data-album="Cloud Survey" data-format="FLAC" data-rate="902" data-plays="29" data-size="26.6" data-genre="Folk" data-year="2020" data-path="Ines Halloway/Cloud Survey/02 Cumulus.flac">
+                  <td><button type="button" class="desk__song" aria-pressed="false"><img src="media/bento/cover-cloud-survey.webp" width="560" height="560" loading="lazy" decoding="async" alt=""><span>Cumulus<small>Ines Halloway</small></span></button></td>
+                  <td>FLAC</td>
+                  <td>902 kbps</td>
+                  <td>29</td>
+                  <td><span class="desk__stars" role="img" aria-label="3 of 5 stars">★★★<i>★★</i></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="desk__info" aria-live="polite" aria-label="File details">
+            <img data-info="cover" src="media/bento/cover-platform-zero.webp" width="560" height="560" loading="lazy" decoding="async" alt="">
+            <h3 data-info="title">Arrivals</h3>
+            <p data-info="album">Night Orchard, Platform Zero</p>
+            <dl>
+              <div><dt>Format</dt><dd data-info="format">FLAC</dd></div>
+              <div><dt>Bit rate</dt><dd data-info="rate">905 kbps</dd></div>
+              <div><dt>Size</dt><dd data-info="size">30.9 MB</dd></div>
+              <div><dt>Genre</dt><dd data-info="genre">Ambient</dd></div>
+              <div><dt>Year</dt><dd data-info="year">2023</dd></div>
+              <div class="desk__path"><dt>Path on server</dt><dd data-info="path">Night Orchard/Platform Zero/01 Arrivals.flac</dd></div>
+            </dl>
+          </aside>
+        </div>
+        <dl class="claims">
+          <div><dt>Duplicates and gaps</dt><dd>The Mac finds songs you have twice, albums with missing tracks, and music without a genre, year or cover.</dd></div>
+          <div><dt>Lists that follow rules</dt><dd>Smart playlists from format, bit rate, genre, rating, plays and more. They fill themselves.</dd></div>
+          <div><dt>Original quality</dt><dd>Downloads play as the files you own. For streaming, you decide if there is a limit.</dd></div>
+        </dl>
+        <p class="fine pro__fine">The table is a small demo with an invented library.</p>
+      </div>
     </section>
 
     <section class="tile tile--parchment" id="highlights" data-tone="page">
       <div class="wrap">
-        <h2 class="headline" data-reveal>The highlights.</h2>
+        <h2 class="headline" data-reveal>The <em>highlights.</em></h2>
       </div>
       <div class="gallery" data-gallery data-scroll>
         <ul class="gallery__track" data-gallery-track tabindex="0" aria-label="Highlights">
@@ -87,7 +172,7 @@
             <picture><source media="(prefers-color-scheme: dark)" srcset="media/mac-grid-dark.webp"><img class="card__media card__media--window" src="media/mac-home-light.webp" width="3200" height="1900" loading="lazy" alt="The library on the Mac"></picture>
           </li>
           <li class="card card--black">
-            <p class="card__caption">Cover Flow, in the spirit of iTunes.</p>
+            <p class="card__caption">Cover Flow: flip through your albums by their covers.</p>
             <img class="card__media card__media--window" src="media/mac-coverflow-dark.webp" width="3200" height="1900" loading="lazy" alt="Cover Flow on the Mac">
           </li>
           <li class="card card--white">
@@ -120,7 +205,7 @@
       <div class="scrub__stage">
         <div class="scrub__layer">
           <div class="scrub__copy">
-            <h2 class="headline headline--center">Light and dark.</h2>
+            <h2 class="headline headline--center">Light <em>and dark.</em></h2>
             <p class="intro">Follows the system, or stays the way you set it. The player and the album headers take their colours from the cover. <strong>And on the Mac, dark can be pure black.</strong></p>
           </div>
           <img src="media/mac-grid-light.webp" width="3200" height="1900" loading="lazy" alt="The album grid on the Mac, in the light and in the dark appearance">
@@ -138,7 +223,7 @@
     <section class="tile tile--black" id="mac" data-tone="dark">
       <div class="wrap wrap--center">
         <p class="eyebrow" data-reveal>Mac</p>
-        <h2 class="headline headline--center" data-reveal style="--i: 1">A full library manager.</h2>
+        <h2 class="headline headline--center" data-reveal style="--i: 1">A full <em>library manager.</em></h2>
         <p class="intro" data-reveal style="--i: 2">Track table, column browser, album grid, Cover Flow, mini player and menu bar player. <strong>With a shortcut for everything.</strong></p>
       </div>
       <div class="wrap explorer" data-explorer data-scroll>
@@ -190,7 +275,6 @@
           <li>Get Info</li>
           <li>duplicate and gap checks</li>
           <li>a shortcut for everything</li>
-          <li>updates through Sparkle</li>
           <li>undo</li>
           <li>several servers</li>
           <li>smart playlists with rules</li>
@@ -200,8 +284,8 @@
 
     <section class="tile tile--parchment" id="iphone" data-tone="page">
       <div class="wrap split">
-        <h2 class="headline" data-reveal>The same library in your pocket.</h2>
-        <a class="link" href="#build" data-reveal style="--i: 1">Build it from source</a>
+        <h2 class="headline" data-reveal>The same library <em>in your pocket.</em></h2>
+        <a class="link" href="#buy" data-reveal style="--i: 1">One purchase for every device</a>
       </div>
       <div class="rail" data-rail data-scroll>
         <ul class="rail__track" data-rail-track tabindex="0" aria-label="Screens on the iPhone">
@@ -241,62 +325,43 @@
           <button class="round" type="button" data-rail-next aria-label="Next screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6.5 5.5 5.5-5.5 5.5"/></svg></button>
         </div>
       </div>
-      <p class="wrap fine">The iPhone, iPad and Apple Watch apps are not part of a release yet.</p>
     </section>
 
     <section class="tile tile--black playback" id="playback" data-tone="dark">
       <div class="wrap wrap--center">
-        <p class="eyebrow" data-reveal>Playback</p>
-        <h2 class="headline headline--center headline--huge" data-scroll data-reveal style="--i: 1">Gapless. Crossfaded.</h2>
-        <p class="intro" data-reveal style="--i: 2">Audio streams through its own engine, <strong>built on AVAudioEngine.</strong></p>
+        <h2 class="headline headline--center headline--huge" data-scroll data-reveal>Gapless. <em>Crossfaded.</em></h2>
         <canvas class="playback__spectrum" data-spectrum aria-hidden="true"></canvas>
       </div>
-      <div class="rail" data-rail data-scroll>
-        <ul class="rail__track" data-rail-track tabindex="0" aria-label="Playback features">
-          <li class="card card--graphite card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-gapless"/></svg><h3>Gapless</h3><p>An album plays through without a pause between its tracks.</p></li>
-          <li class="card card--graphite card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-crossfade"/></svg><h3>Crossfade</h3><p>One track fades into the next.</p></li>
-          <li class="card card--graphite card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-level"/></svg><h3>ReplayGain</h3><p>Even loudness from track to track.</p></li>
-          <li class="card card--graphite card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-equalizer"/></svg><h3>Ten-band equalizer</h3><p>Shape the sound in ten bands.</p></li>
-          <li class="card card--graphite card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-shared"/></svg><h3>Shared queue</h3><p>The queue is shared with the server.</p></li>
-          <li class="card card--graphite card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-lyrics"/></svg><h3>Lyrics</h3><p>Read along while a song plays.</p></li>
-          <li class="card card--graphite card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-radio"/></svg><h3>Internet radio</h3><p>Stations next to your own music.</p></li>
-          <li class="card card--graphite card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-endless"/></svg><h3>Endless mix</h3><p>Similar songs keep the music going.</p></li>
-          <li class="card card--graphite card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-scrobble"/></svg><h3>Scrobbling</h3><p>Every play is reported to Navidrome.</p></li>
-        </ul>
-        <div class="rail__paddles wrap">
-          <button class="round round--dark" type="button" data-rail-previous aria-label="Previous playback features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6.5 8.5 12l5.5 5.5"/></svg></button>
-          <button class="round round--dark" type="button" data-rail-next aria-label="Next playback features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6.5 5.5 5.5-5.5 5.5"/></svg></button>
-        </div>
+      <div class="wrap">
+        <p class="story" data-reveal>Albums play <b>without a pause.</b> Other songs <em>fade into each other.</em> <b>ReplayGain</b> evens out the loudness, and <b>ten bands</b> shape the sound. The <em>lyrics</em> follow along, the <b>queue</b> moves with you from Mac to iPhone, and when it ends, <em>similar songs</em> keep the music going.</p>
+        <p class="fine">Internet radio and scrobbling to Navidrome are in there too.</p>
       </div>
     </section>
 
     <section class="tile tile--white" id="library" data-tone="page">
-      <div class="wrap wrap--center">
-        <p class="eyebrow" data-reveal>Library</p>
-        <h2 class="headline headline--center" data-reveal style="--i: 1">It lives on the device.</h2>
-        <p class="intro" data-reveal style="--i: 2">A local mirror syncs in the background. <strong>Browsing, sorting and searching stay instant,</strong> even when the server is gone.</p>
-      </div>
-      <div class="rail" data-rail data-scroll>
-        <ul class="rail__track" data-rail-track tabindex="0" aria-label="Library features">
-          <li class="card card--parchment card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-search"/></svg><h3>Search</h3><p>It ignores case and accents.</p></li>
-          <li class="card card--parchment card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-smart"/></svg><h3>Smart playlists</h3><p>Lists that fill themselves from rules you set.</p></li>
-          <li class="card card--parchment card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-download"/></svg><h3>Offline downloads</h3><p>Keep music on the device for when there is no connection.</p></li>
-          <li class="card card--parchment card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-servers"/></svg><h3>Several servers</h3><p>More than one Navidrome server in one app.</p></li>
-          <li class="card card--parchment card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-star"/></svg><h3>Ratings and favourites</h3><p>Rate songs and mark the ones you love.</p></li>
-          <li class="card card--parchment card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-chart"/></svg><h3>Listening statistics</h3><p>Read from the server's play history.</p></li>
-          <li class="card card--parchment card--note"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph-playlist"/></svg><h3>Playlists</h3><p>Make and edit playlists, with undo.</p></li>
-        </ul>
-        <div class="rail__paddles wrap">
-          <button class="round" type="button" data-rail-previous aria-label="Previous library features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6.5 8.5 12l5.5 5.5"/></svg></button>
-          <button class="round" type="button" data-rail-next aria-label="Next library features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6.5 5.5 5.5-5.5 5.5"/></svg></button>
+      <div class="wrap ledger">
+        <div class="ledger__copy">
+          <h2 class="headline" data-reveal>It lives <em>on the device.</em></h2>
+          <p class="intro" data-reveal style="--i: 1">A local mirror syncs in the background. <strong>Browsing, sorting and searching stay instant,</strong> even when the server is gone.</p>
+          <picture class="ledger__phone" data-reveal style="--i: 2">
+            <source media="(prefers-color-scheme: dark)" srcset="media/ios-album-dark.webp">
+            <img src="media/ios-album-light.webp" width="540" height="1174" loading="lazy" alt="An album in the library on the iPhone">
+          </picture>
         </div>
+        <dl class="ledger__list">
+          <div><dt>Search</dt><dd>Finds songs, albums and artists as you type, and ignores case and accents.</dd></div>
+          <div><dt>Playlists</dt><dd>Make them, edit them, and take back a mistake with undo.</dd></div>
+          <div><dt>Ratings and favourites</dt><dd>Rate songs, mark the ones you love, and sort by both.</dd></div>
+          <div><dt>Offline</dt><dd>Keep albums and playlists on the device. New songs in them download by themselves.</dd></div>
+          <div><dt>Several servers</dt><dd>More than one Navidrome server in one app.</dd></div>
+          <div><dt>Statistics</dt><dd>What you listened to and for how long, from the server's play history.</dd></div>
+        </dl>
       </div>
     </section>
 
     <section class="tile bento" id="features" data-tone="page">
       <div class="wrap wrap--center">
-        <p class="eyebrow" data-reveal>Features</p>
-        <h2 class="headline headline--center" data-reveal style="--i: 1">All of it, at a glance.</h2>
+        <h2 class="headline headline--center" data-reveal style="--i: 1">All of it, <em>at a glance.</em></h2>
       </div>
       <ul class="bento__grid">
         <li class="bento__tile bento__tile--name">
@@ -352,113 +417,101 @@
           <div class="bento__caption"><h3>Apple Watch</h3><p>Your library and the controls. The music plays on the iPhone.</p></div>
         </li>
       </ul>
-      <p class="wrap fine bento__fine">The tiles are illustrations made from the app's interface and an invented demo library. The iPhone, iPad and Apple Watch apps are not part of a release yet; you can build them from source.</p>
+      <p class="wrap fine bento__fine">The tiles are illustrations made from the app's interface and an invented demo library.</p>
     </section>
 
-    <section class="tile tile--parchment" id="together" data-tone="page">
+    <section class="tile tile--parchment together" id="together" data-tone="page">
+      <div class="wrap wrap--center">
+        <h2 class="headline headline--center" data-reveal>One library, <em>every device.</em></h2>
+        <p class="intro" data-reveal style="--i: 1">The same albums, the same playlists, the same favourites. <strong>Pick up whichever is closest.</strong></p>
+      </div>
+      <div class="lineup" data-scroll>
+        <picture class="lineup__mac">
+            <source media="(prefers-color-scheme: dark)" srcset="media/mac-home-dark.webp">
+            <img src="media/mac-home-light.webp" width="3200" height="1900" loading="lazy" alt="The album Slow Bloom on the home page of the Mac">
+          </picture>
+        <picture class="lineup__ipad">
+            <source media="(prefers-color-scheme: dark)" srcset="media/ipad-home-dark.webp">
+            <img src="media/ipad-home-light.webp" width="1400" height="1050" loading="lazy" alt="The same album on the iPad">
+          </picture>
+        <picture class="lineup__phone">
+            <source media="(prefers-color-scheme: dark)" srcset="media/ios-album-dark.webp">
+            <img src="media/ios-album-light.webp" width="540" height="1174" loading="lazy" alt="The same album on the iPhone">
+          </picture>
+          <img class="lineup__watch" src="media/watch-player.webp" width="416" height="496" loading="lazy" alt="The same album playing on the Apple Watch">
+      </div>
       <div class="wrap">
-        <h2 class="headline" data-reveal>One library, every device.</h2>
-        <div class="pairs" data-pairs data-scroll>
-          <div class="pairs__list">
-            <details name="pairs" open>
-              <summary>Mac and iPhone</summary>
-              <p>The iPhone finds a Mac in the same network, works as its remote and moves playback between the two.</p>
-            </details>
-            <details name="pairs">
-              <summary>iPhone and Apple Watch</summary>
-              <p>The watch browses the library and controls what the iPhone plays: Now Playing with artwork, the queue, favourites, and iPhone volume on the Digital Crown.</p>
-            </details>
-            <details name="pairs">
-              <summary>Widgets and complications</summary>
-              <p>Now Playing, Most Played, the mix for the time of day, Favorites and Continue Listening on the Home Screen, your listening time on the Lock Screen. Complications and a Smart Stack widget on the watch.</p>
-            </details>
-            <details name="pairs">
-              <summary>Outside services</summary>
-              <p>Missing album tracks and artist details from MusicBrainz, artist pictures from Wikimedia Commons, similar artists from ListenBrainz. Each one has its own switch, and ListenBrainz is off until you turn it on.</p>
-            </details>
+        <dl class="claims claims--four">
+          <div><dt>Mac</dt><dd>The whole library in one window, and your iPhone can control it.</dd></div>
+          <div><dt>iPad</dt><dd>The same sidebar, covers and playlists, laid out for touch.</dd></div>
+          <div><dt>iPhone</dt><dd>Full player, offline music, and widgets for the Home Screen and Lock Screen.</dd></div>
+          <div><dt>Apple Watch</dt><dd>The queue, favourites and volume on your wrist. Songs you keep there play without the iPhone.</dd></div>
+        </dl>
+        <figure class="handover" data-reveal>
+          <img src="media/desk-player.webp" width="1800" height="1348" loading="lazy" alt="The full player on an iPhone, on a desk next to a closed MacBook">
+          <figcaption>
+            <h3>Start on the Mac. <em>Finish on the sofa.</em></h3>
+            <p>The iPhone finds a Mac in the same network, works as its remote and takes over the music when you leave the desk.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tile tile--white buy" id="buy" data-tone="page">
+      <div class="wrap">
+        <div class="offer" data-reveal>
+          <div class="offer__copy">
+            <img src="media/icon.webp" width="140" height="140" loading="lazy" alt="">
+            <h2 class="headline">Pay once. <em>Every update included.</em></h2>
+            <p class="offer__price">€3.99 <span>until March 1, 2027, then €7.99</span></p>
+            <p class="fine">Launch price. Coming to the App Store. Prices differ by country.</p>
           </div>
-          <div class="pairs__media">
-            <div class="pairs__frame pairs__frame--scene is-current">
-              <img class="pairs__scene" src="media/desk-player.webp" width="1800" height="1348" loading="lazy" alt="The full player on an iPhone, on a desk next to a closed MacBook">
-            </div>
-            <div class="pairs__frame">
-              <img class="pairs__phone" src="media/ios-widgets.webp" width="810" height="1761" loading="lazy" alt="The Home Screen of the iPhone with the widgets">
-              <div class="pairs__watches">
-                <img src="media/watch-player.webp" width="416" height="496" loading="lazy" alt="Now Playing on the Apple Watch">
-                <img src="media/watch-library.webp" width="416" height="496" loading="lazy" alt="The library on the Apple Watch">
-              </div>
-            </div>
-            <div class="pairs__frame">
-              <div class="pairs__widgets">
-                <img src="media/widget-now-playing.webp" width="1044" height="484" loading="lazy" alt="The Now Playing widget">
-                <img src="media/widget-most-played.webp" width="1044" height="1090" loading="lazy" alt="The Most Played widget">
-              </div>
-            </div>
-            <div class="pairs__frame pairs__frame--phones">
-              <img class="pairs__phone" src="media/ios-artist-dark.webp" width="540" height="1174" loading="lazy" alt="An artist on the iPhone">
-              <img class="pairs__phone" src="media/ios-album-dark.webp" width="540" height="1174" loading="lazy" alt="An album on the iPhone">
-            </div>
-          </div>
+          <ul class="offer__list">
+            <li><strong>Mac</strong> The full library manager</li>
+            <li><strong>iPhone and iPad</strong> The library, the player and a remote for the Mac</li>
+            <li><strong>Apple Watch</strong> Your library and the controls</li>
+            <li><strong>Every feature</strong> Today’s and the ones in later updates, without a subscription or in-app purchases</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="tile tile--white" id="build" data-tone="page">
-      <div class="wrap wrap--center">
-        <p class="eyebrow" data-reveal>Open source</p>
-        <h2 class="headline headline--center" data-reveal style="--i: 1">Build it yourself.</h2>
-        <p class="intro" data-reveal style="--i: 2">You need Xcode 27 and <a class="link" href="https://github.com/yonaskolb/XcodeGen">XcodeGen</a>. The Xcode project is generated from <code>project.yml</code> and not checked in.</p>
-      </div>
-      <div class="wrap grid">
-        <div class="card card--parchment card--plain">
-          <h3>Three commands</h3>
-          <pre id="build-commands"><code>brew install xcodegen
-scripts/generate.sh
-open yl33ly-music.xcodeproj</code></pre>
-          <p class="fine">The tests need no network: <code>scripts/test.sh</code></p>
-          <button class="button" type="button" data-copy="build-commands"><span data-copy-label>Copy commands</span></button>
-        </div>
-        <div class="card card--parchment card--plain">
-          <h3>Three schemes</h3>
-          <dl class="schemes">
-            <div><dt><code>yl33ly-music-mac</code></dt><dd>the Mac app</dd></div>
-            <div><dt><code>yl33ly-music</code></dt><dd>iPhone and iPad, with the watch app inside</dd></div>
-            <div><dt><code>yl33ly-music-watch</code></dt><dd>the watch app alone</dd></div>
-          </dl>
-        </div>
-        <div class="card card--parchment card--plain card--wide">
-          <h3>In your language</h3>
-          <p>httpwav speaks English, German, Spanish and French. More languages and better wording are welcome.</p>
-          <div class="progress" data-translated hidden>
-            <div class="progress__bar" aria-hidden="true"></div>
-            <span data-translated-value></span>
-          </div>
-          <a class="link" href="https://crowdin.com/project/yl33ly-music-player">Help translate on Crowdin</a>
-        </div>
-        <div class="card card--parchment card--plain card--wide">
-          <h3>One package, one direction</h3>
-          <p>All real code lives in the local Swift package <code>yl33ly-music-kit</code>, in modules that depend on each other in one direction.</p>
-          <dl class="modules">
-            <div><dt><code>MacFeature</code> <code>MobileFeature</code> <code>WidgetFeature</code> <code>WatchFeature</code></dt><dd>the Mac app, the iOS app, the widgets and the watch app</dd></div>
-            <div><dt><code>WatchLink</code> <code>NowPlayingShare</code></dt><dd>what the iPhone exchanges with the watch and with its widgets</dd></div>
-            <div><dt><code>RemoteLink</code></dt><dd>what the Mac and the iPhone exchange in the local network</dd></div>
-            <div><dt><code>yl33lyMusicCore</code></dt><dd>app state both apps share: session, library in memory, playback, playlists</dd></div>
-            <div><dt><code>DesignSystem</code> <code>Tokens</code></dt><dd>shared views and their spacing, sizes and timings</dd></div>
-            <div><dt><code>LibraryStore</code></dt><dd>the SwiftData mirror, sync, cover cache, sorting and filtering, edits, downloads</dd></div>
-            <div><dt><code>AudioEngine</code></dt><dd>progressive download, decoding, gapless mixdown, crossfade, the player</dd></div>
-            <div><dt><code>NavidromeKit</code></dt><dd>the Subsonic and OpenSubsonic client</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="tile tile--parchment" id="tip" data-tone="page">
-      <div class="wrap wrap--center">
-        <p class="eyebrow" data-reveal>Support</p>
-        <h2 class="headline headline--center" data-reveal style="--i: 1">Leave a tip.</h2>
-        <p class="intro" data-reveal style="--i: 2">httpwav is free, and every feature stays free. A tip is voluntary and unlocks nothing.</p>
-        <div class="actions" data-reveal style="--i: 3">
-          <a class="button" href="https://buy.stripe.com/6oU5kE0pS2xO8jH9lU9bO00">Leave a tip</a>
+    <section class="tile tile--parchment" id="questions" data-tone="page">
+      <div class="wrap ledger">
+        <h2 class="headline" data-reveal>Good <em>questions.</em></h2>
+        <div class="questions">
+          <details name="questions" open>
+            <summary>What do I need?</summary>
+            <p>A <a class="link" href="https://www.navidrome.org">Navidrome</a> server with your music on it, and a device with macOS 27, iOS 27, iPadOS 27 or watchOS 27. Navidrome is free and runs on a computer at home or on a rented server.</p>
+          </details>
+          <details name="questions">
+            <summary>Does httpwav come with music?</summary>
+            <p>No. It plays and manages the music on your own server.</p>
+          </details>
+          <details name="questions">
+            <summary>Do I pay for every device?</summary>
+            <p>No. One purchase covers the Mac, iPhone, iPad and Apple Watch that use the same Apple Account.</p>
+          </details>
+          <details name="questions">
+            <summary>Is there a subscription?</summary>
+            <p>No. You pay once. Every feature and every update is included, and nothing is sold inside the app.</p>
+          </details>
+          <details name="questions">
+            <summary>Does it work without a connection?</summary>
+            <p>Yes. You can still browse the whole library, and everything you downloaded keeps playing.</p>
+          </details>
+          <details name="questions">
+            <summary>What do you learn about me?</summary>
+            <p>Nothing about your music, your server or your account. The apps send technical usage data, and one switch turns it off. The <a class="link" href="privacy.html">privacy policy</a> has the details.</p>
+          </details>
+          <details name="questions">
+            <summary>Does it use other services?</summary>
+            <p>For details your files don’t have: MusicBrainz for artists and missing tracks, Wikimedia Commons for pictures, ListenBrainz for similar artists. Each one has its own switch, and ListenBrainz is off until you turn it on.</p>
+          </details>
+          <details name="questions">
+            <summary>Where do I get help?</summary>
+            <p>Write to <a class="link" href="mailto:mail@domeniktoefflinger.de">mail@domeniktoefflinger.de</a>.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -484,10 +537,9 @@ open yl33ly-music.xcodeproj</code></pre>
       </div>
       <div class="wrap wrap--center">
         <img src="media/icon.webp" width="140" height="140" loading="lazy" alt="" data-reveal>
-        <h2 class="headline headline--center headline--huge" data-scroll data-reveal style="--i: 1">Your music. Your server.</h2>
+        <h2 class="headline headline--center headline--huge" data-scroll data-reveal style="--i: 1">Your music. <em>Your server.</em></h2>
         <div class="actions" data-reveal style="--i: 2">
-          <a class="button" data-download href="https://github.com/dmnktoe/httpwav/releases/latest">Download for Mac</a>
-          <a class="button glass" data-tone="dark" href="https://github.com/dmnktoe/httpwav">View on GitHub</a>
+          <a class="button" href="#buy">Buy once</a>
         </div>
       </div>
     </section>
@@ -498,20 +550,15 @@ open yl33ly-music.xcodeproj</code></pre>
       <nav class="footer__columns" aria-label="Project">
         <div>
           <h2>httpwav</h2>
-          <a href="https://github.com/dmnktoe/httpwav/releases/latest">Latest release</a>
-          <a href="https://github.com/dmnktoe/httpwav/blob/main/CHANGELOG.md">Changelog</a>
-          <a href="https://github.com/dmnktoe/httpwav/blob/main/LICENSE">MIT license</a>
-        </div>
-        <div>
-          <h2>Code</h2>
-          <a href="https://github.com/dmnktoe/httpwav">Source on GitHub</a>
-          <a href="https://github.com/dmnktoe/httpwav/issues">Issues</a>
+          <a href="#pro">Pro</a>
+          <a href="#features">Features</a>
+          <a href="#buy">Buy</a>
+          <a href="#questions">Questions</a>
         </div>
         <div>
           <h2>Around it</h2>
           <a href="https://www.navidrome.org">Navidrome</a>
-          <a href="https://crowdin.com/project/yl33ly-music-player">Translate on Crowdin</a>
-          <a href="https://sparkle-project.org">Sparkle</a>
+          <a href="https://yl33ly.dev/">yl33ly</a>
         </div>
       </nav>
       <p class="footer__legal">httpwav is a product of <a href="https://yl33ly.dev/">yl33ly</a>, made by Domenik Töfflinger, <a href="https://github.com/dmnktoe">@dmnktoe</a>. ･ﾟ⋆ ♪ ♫ ･ﾟ⋆</p>
