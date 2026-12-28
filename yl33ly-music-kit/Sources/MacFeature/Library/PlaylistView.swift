@@ -36,7 +36,7 @@ struct PlaylistView: View {
             PlaylistHeader(
                 title: playlists.first?.name ?? "",
                 trackIDs: trackIDs, session: session, collection: .playlist(playlistID),
-                note: showsSummary ? summary : nil
+                note: summaryDisplay
             )
             .collapsible(isShown: showsHeader, height: HeaderMetrics.height)
             list
@@ -49,6 +49,12 @@ struct PlaylistView: View {
         )) {
             await updateSummary()
         }
+    }
+
+    private var summaryDisplay: PlaylistSummary? {
+        guard showsSummary else { return nil }
+        let songCount = session.content.isLoaded ? session.content.rows(for: trackIDs).count : trackIDs.count
+        return session.playlistSummaries.display(of: playlistID, latest: summary, songCount: songCount)
     }
 
     private struct SummaryInputs: Equatable {

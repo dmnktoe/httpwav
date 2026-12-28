@@ -167,8 +167,13 @@ struct PlaylistDetailScreen: View {
             title: title,
             badge: summary?.mix == nil ? nil : PlaylistHero.Badge(title: "Made for You", systemImage: "wand.and.stars"),
             details: details, coverIDs: PlaylistArtwork.coverIDs(of: session.content.rows(for: trackIDs)),
-            trackIDs: entryTrackIDs, session: session, summary: showsSummary ? summaryText : nil
+            trackIDs: entryTrackIDs, session: session, summary: summaryDisplay
         )
+    }
+
+    private var summaryDisplay: PlaylistSummary? {
+        guard showsSummary else { return nil }
+        return session.playlistSummaries.display(of: playlistID, latest: summaryText, songCount: entries.count)
     }
 
     private var details: String {

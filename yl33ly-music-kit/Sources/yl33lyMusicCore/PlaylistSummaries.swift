@@ -3,6 +3,16 @@ import FoundationModels
 import LibraryStore
 import OSLog
 
+public nonisolated enum PlaylistSummary: Sendable, Equatable {
+    case loading
+    case text(String)
+
+    public var text: String? {
+        if case .text(let text) = self { return text }
+        return nil
+    }
+}
+
 public final class PlaylistSummaries {
     nonisolated struct Entry: Codable, Sendable {
         var prompt: String
@@ -20,26 +30,50 @@ public final class PlaylistSummaries {
     }
 
     public static var isSupported: Bool {
-        if case .unavailable(.deviceNotEligible) = SystemLanguageModel.default.availability { return false }
-        return SystemLanguageModel.default.supportsLocale(Locale(identifier: languageCode))
+        if case .unavailable(.deviceNotEligible) = model.availability { return false }
+        return model.supportsLocale(Locale(identifier: languageCode))
+    }
+
+    public func display(of playlistID: String, latest: String?, songCount: Int) -> PlaylistSummary? {
+        guard songCount >= PlaylistFacts.minimumSongs else { return nil }
+        if let text = latest ?? entries[playlistID]?.text { return .text(text) }
+        return Self.isReady ? .loading : nil
     }
 
     public func summary(of playlistID: String, facts: PlaylistFacts) async -> String? {
-        let prompt = facts.prompt(language: Self.languageName)
+        let angle = PlaylistAngle.angle(for: playlistID, on: .now)
+        let prompt = facts.prompt(language: Self.languageName, angle: angle)
         if let entry = entries[playlistID], entry.prompt == prompt { return entry.text }
-        guard Self.isSupported, SystemLanguageModel.default.isAvailable else { return nil }
-        do {
-            let session = LanguageModelSession(instructions: { Self.instructions })
-            let response = try await session.respond(to: prompt)
-            guard !Task.isCancelled, let text = Self.cleaned(response.content) else { return nil }
+        guard Self.isReady else { return nil }
+        let cautious = facts.prompt(language: Self.languageName, angle: angle, includesTitles: false)
+        for request in [prompt, cautious] {
+            let text = await Self.answer(to: request)
+            guard !Task.isCancelled else { return nil }
+            guard let text else { continue }
             entries[playlistID] = Entry(prompt: prompt, text: text)
-            try JSONEncoder().encode(entries).write(to: file, options: .atomic)
+            save()
             return text
+        }
+        return entries[playlistID]?.text ?? facts.digest
+    }
+
+    private static func answer(to prompt: String) async -> String? {
+        do {
+            let session = LanguageModelSession(model: model, instructions: { instructions })
+            return cleaned(try await session.respond(to: prompt, options: options).content)
         } catch {
             if !Task.isCancelled {
-                Self.log.error("Playlist not summarized: \(String(describing: error), privacy: .private)")
+                log.error("Playlist not summarized: \(String(describing: error), privacy: .private)")
             }
             return nil
+        }
+    }
+
+    private func save() {
+        do {
+            try JSONEncoder().encode(entries).write(to: file, options: .atomic)
+        } catch {
+            Self.log.error("Playlist summaries not saved: \(String(describing: error), privacy: .private)")
         }
     }
 
@@ -55,13 +89,25 @@ public final class PlaylistSummaries {
         Locale(identifier: "en").localizedString(forIdentifier: languageCode) ?? "English"
     }
 
+    private static var isReady: Bool { isSupported && model.isAvailable }
+
+    private static let model = SystemLanguageModel(guardrails: .permissiveContentTransformations)
+
+    private static let options = GenerationOptions(
+        samplingMode: .random(probabilityThreshold: 0.92), temperature: 1, maximumResponseTokens: 120
+    )
+
     private static let instructions = """
-        You describe a playlist in a music app in one short sentence of at most 20 words. \
-        Use only the facts you are given and never invent songs, artists or genres. \
-        Name what holds the music together, such as its sound, its era or one or two artists. \
-        Don't repeat the name of the playlist or the number of songs. \
-        Write plain text without quotation marks, in the language named in the request.
+        You are a witty music journalist who writes the line under the title of a playlist. \
+        Write exactly one sentence of at most 16 words, told from the angle named in the request. \
+        Be concrete and sensory: one vivid image beats three adjectives. \
+        Let the artists, genres, years, moods, tempo and song titles inspire the image. \
+        You may name one artist, but never list several, and never quote a song title. \
+        Imagery is yours to invent, facts are not: claim nothing about songs or artists beyond what you are given. \
+        Never address the playlist itself, never repeat its name or the number of songs, and never state the angle. \
+        Avoid advertising phrases such as "perfect for", "a mix of", "a blend of", "journey", "vibes" and "eclectic". \
+        Write plain, natural text without quotation marks or emoji, in the language named in the request.
         """
 
-    private nonisolated static let longestText = 240
+    private nonisolated static let longestText = 160
 }

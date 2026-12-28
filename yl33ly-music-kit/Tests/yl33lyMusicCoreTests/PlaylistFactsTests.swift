@@ -1,13 +1,14 @@
+import Foundation
 import LibraryStore
 import Testing
 @testable import yl33lyMusicCore
 
 @Suite("What a playlist summary is based on")
 struct PlaylistFactsTests {
-    private func track(_ id: String, artist: String, genre: String = "Ambient", year: Int = 0) -> TrackRow {
+    private func track(_ id: String, artist: String, genre: String = "Ambient", year: Int = 0, bpm: Int = 0) -> TrackRow {
         TrackRow(
             id: id, title: id, artist: artist, album: "Album", albumID: "album", albumArtist: artist, albumArtistID: artist,
-            genre: genre, year: year
+            genre: genre, year: year, bpm: bpm
         )
     }
 
@@ -36,6 +37,37 @@ struct PlaylistFactsTests {
     @Test("Short playlists get no summary")
     func tooShort() {
         #expect(PlaylistFacts(name: "Short", rows: Array(rows.prefix(4))) == nil)
+    }
+
+    @Test("Title samples stay small and the tempo needs half of the songs")
+    func colour() throws {
+        let many = (10..<40).map { track("\($0)", artist: "A", bpm: $0 < 25 ? 90 : 0) }
+        let facts = try #require(PlaylistFacts(name: "Long", rows: many))
+        #expect(facts.titles == ["10", "15", "20", "25", "30", "35"])
+        #expect(facts.tempo == 90)
+        #expect(try #require(PlaylistFacts(name: "Evening", rows: rows)).tempo == nil)
+    }
+
+    @Test("The digest stands in when no summary can be written")
+    func digest() throws {
+        let facts = try #require(PlaylistFacts(name: "Evening", rows: rows))
+        #expect(facts.digest == "A, B, C · Ambient, Rock · 1998–2011")
+    }
+
+    @Test("The request leaves titles out when asked to")
+    func cautiousRequest() throws {
+        let facts = try #require(PlaylistFacts(name: "Evening", rows: rows))
+        #expect(facts.prompt(language: "German", angle: .film).contains("Some song titles: 1; 2; 3; 4; 5"))
+        #expect(!facts.prompt(language: "German", angle: .film, includesTitles: false).contains("Some song titles"))
+    }
+
+    @Test("The angle holds for a week and then changes")
+    func angles() {
+        let start = Date(timeIntervalSinceReferenceDate: 0)
+        let week: TimeInterval = 7 * 24 * 60 * 60
+        let first = PlaylistAngle.angle(for: "playlist", on: start)
+        #expect(PlaylistAngle.angle(for: "playlist", on: start + week - 1) == first)
+        #expect(PlaylistAngle.angle(for: "playlist", on: start + week) != first)
     }
 
     @Test("Answers lose quotation marks and line breaks, long ones are dropped")

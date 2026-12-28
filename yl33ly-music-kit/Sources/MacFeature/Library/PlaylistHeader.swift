@@ -11,7 +11,7 @@ struct PlaylistHeader<Accessory: View>: View {
     let session: AppModel.Session
     var details: String?
     var collection: HeaderDownloadButton.Collection?
-    var note: String?
+    var note: PlaylistSummary?
     @ViewBuilder let accessory: Accessory
 
     @State private var artworkAccent = HeaderAccentState()
@@ -64,7 +64,7 @@ struct PlaylistHeader<Accessory: View>: View {
 extension PlaylistHeader where Accessory == EmptyView {
     init(
         title: String, trackIDs: [String], session: AppModel.Session, details: String? = nil,
-        collection: HeaderDownloadButton.Collection? = nil, note: String? = nil
+        collection: HeaderDownloadButton.Collection? = nil, note: PlaylistSummary? = nil
     ) {
         self.init(
             title: title, trackIDs: trackIDs, session: session, details: details, collection: collection, note: note
@@ -76,6 +76,7 @@ enum HeaderMetrics {
     static let artworkSide: CGFloat = 188
     static let buttonsWidth: CGFloat = 280
     static let noteWidth: CGFloat = 520
+    static let noteLines = 2
     static let height = artworkSide + DetailHeaderInsets.top + DetailHeaderInsets.bottom
     static let sampledRows = 60
 }
@@ -110,7 +111,7 @@ struct PlaylistHeaderText<Accessory: View>: View {
     let accent: Color
     let trackIDs: [String]
     let playback: Playback
-    var note: String?
+    var note: PlaylistSummary?
     @ViewBuilder let accessory: Accessory
 
     var body: some View {
@@ -122,13 +123,11 @@ struct PlaylistHeaderText<Accessory: View>: View {
                     .detailHeaderMetadata()
             }
             if let note {
-                Text(verbatim: note)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                SummaryText(note.text, lines: HeaderMetrics.noteLines)
+                    .lineLimit(HeaderMetrics.noteLines)
                     .frame(maxWidth: HeaderMetrics.noteWidth, alignment: .leading)
                     .padding(.top, Spacing.xs)
-                    .help(note)
-                    .transition(.opacity)
+                    .help(note.text ?? "")
             }
         } buttons: {
             HStack(spacing: Spacing.m) {
