@@ -87,4 +87,18 @@ struct WatchSongsTests {
         #expect(WatchSongDelivery(metadata: delivery.metadata) == delivery)
         #expect(WatchSongDelivery(metadata: nil) == nil)
     }
+
+    @Test("Trimming drops the oldest songs, except the ones in use")
+    func trimming() throws {
+        let folder = Self.folder()
+        for (age, trackID) in ["new", "middle", "old", "used"].enumerated() {
+            _ = try folder.adopt(Self.song(1), for: WatchSongDelivery(serverID: "s", trackID: trackID))
+            try FileManager.default.setAttributes(
+                [.modificationDate: Date(timeIntervalSinceNow: TimeInterval(-60 * age))],
+                ofItemAtPath: folder.file(trackID: trackID, serverID: "s").path
+            )
+        }
+        folder.trim(serverID: "s", to: 2, keeping: ["used"])
+        #expect(Set(folder.shelf(serverID: "s").sizes.keys) == ["new", "middle", "used"])
+    }
 }

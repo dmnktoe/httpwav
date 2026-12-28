@@ -23,7 +23,7 @@ struct KeepButton: View {
             HStack(spacing: Spacing.s) {
                 KeepIcon(progress: progress)
                     .frame(width: Self.icon, height: Self.icon)
-                Text(progress.map { WatchCopy.kept($0, isReachable: model.isReachable) } ?? WatchCopy.keepOnWatch)
+                Text(progress.map { WatchCopy.kept($0, isConnected: model.isConnected) } ?? WatchCopy.keepOnWatch)
                     .font(.footnote)
                     .lineLimit(1)
                     .minimumScaleFactor(Self.textScale)
@@ -108,7 +108,7 @@ struct KeptScreen: View {
                 Text(list.title)
                     .lineLimit(1)
                 if let progress {
-                    Text(WatchCopy.kept(progress, isReachable: model.isReachable))
+                    Text(WatchCopy.kept(progress, isConnected: model.isConnected))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)

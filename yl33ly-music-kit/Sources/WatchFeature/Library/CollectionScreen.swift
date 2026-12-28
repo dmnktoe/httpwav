@@ -63,7 +63,7 @@ struct CollectionScreen: View {
                 NowPlayingButton()
             }
         }
-        .task(id: model.isReachable) {
+        .task(id: model.followsPhone) {
             await load()
         }
         .task(id: list?.cover) {
@@ -72,10 +72,12 @@ struct CollectionScreen: View {
         }
     }
 
-    private var playsHere: Bool { onWatch || (!model.isReachable && model.songs.shelf.list(for: collection) != nil) }
+    private var playsHere: Bool {
+        onWatch || model.isDirect || (!model.isReachable && model.songs.shelf.list(for: collection) != nil)
+    }
 
     private func isPlayable(_ track: WatchTrack) -> Bool {
-        !playsHere || model.songs.shelf.sizes[track.id] != nil
+        !playsHere || (!onWatch && model.isDirect) || model.songs.shelf.sizes[track.id] != nil
     }
 
     private var isPlayingAlbum: Bool {

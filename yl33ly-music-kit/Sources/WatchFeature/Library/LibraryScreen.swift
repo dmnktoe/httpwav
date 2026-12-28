@@ -6,13 +6,12 @@ import WatchLink
 struct LibraryScreen: View {
     @Environment(WatchModel.self) private var model
     @Environment(WatchNavigator.self) private var navigator
+    @State private var isAskingToSignOut = false
 
     var body: some View {
         Group {
-            if model.snapshot == nil {
-                ConnectView(message: WatchCopy.openOnPhone)
-            } else if model.account == nil {
-                ConnectView(message: WatchCopy.signInOnPhone)
+            if model.account == nil {
+                ConnectView(message: model.snapshot == nil ? WatchCopy.openOnPhone : WatchCopy.signInOnPhone)
             } else {
                 list
             }
@@ -24,8 +23,8 @@ struct LibraryScreen: View {
         let library = model.library
         let player = model.player
         return List {
-            if !model.isReachable {
-                DisconnectedRow()
+            if !model.isReachable, model.ownAccount == nil {
+                DisconnectedRow(hint: model.isDirect ? WatchCopy.playsHereHint : WatchCopy.notConnectedHint)
             }
             if let item = player.item {
                 Button {
@@ -76,6 +75,14 @@ struct LibraryScreen: View {
             } footer: {
                 footer(isEmpty: library.isEmpty)
             }
+            if model.snapshot?.account == nil, model.ownAccount != nil {
+                Button(WatchCopy.signOut, role: .destructive) { isAskingToSignOut = true }
+            }
+        }
+        .confirmationDialog(WatchCopy.signOut, isPresented: $isAskingToSignOut) {
+            Button(WatchCopy.signOut, role: .destructive) { model.signOut() }
+        } message: {
+            Text(WatchCopy.signOutMessage)
         }
     }
 
@@ -191,6 +198,8 @@ private struct Shelf: View {
 }
 
 private struct DisconnectedRow: View {
+    let hint: String
+
     var body: some View {
         HStack(spacing: Spacing.s) {
             Image(systemName: "iphone.slash")
@@ -199,7 +208,7 @@ private struct DisconnectedRow: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(WatchCopy.notConnected)
                     .font(.footnote.weight(.semibold))
-                Text(WatchCopy.notConnectedHint)
+                Text(hint)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -224,6 +233,7 @@ private struct ConnectView: View {
                     .font(.footnote)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
+                NavigationLink(WatchCopy.signIn, value: WatchRoute.signIn)
             }
             .frame(maxWidth: .infinity)
             .padding(.horizontal, Spacing.s)

@@ -133,6 +133,19 @@ public struct WatchSongFolder: Sendable {
         }
     }
 
+    public func trim(serverID: String, to limit: Int, keeping kept: Set<String> = []) {
+        let files = (try? FileManager.default.contentsOfDirectory(
+            at: folder(serverID), includingPropertiesForKeys: [.contentModificationDateKey]
+        )) ?? []
+        let dated = files.filter { $0.pathExtension == Self.songExtension }.map { file in
+            (file, (try? file.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast)
+        }
+        for (file, _) in dated.sorted(by: { $0.1 > $1.1 }).dropFirst(limit) {
+            guard let trackID = Self.identifier(file.deletingPathExtension().lastPathComponent), !kept.contains(trackID) else { continue }
+            try? FileManager.default.removeItem(at: file)
+        }
+    }
+
     public func removeServers(except serverIDs: [String]) {
         let kept = Set(serverIDs.map(Self.name))
         let folders = (try? FileManager.default.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? []

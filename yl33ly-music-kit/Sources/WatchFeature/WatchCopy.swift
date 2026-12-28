@@ -40,6 +40,15 @@ enum WatchCopy {
     static var signInOnPhone: String {
         String(localized: "Sign in to your server in httpwav on your iPhone.", bundle: .module)
     }
+    static var playsHereHint: String { String(localized: "Music plays on this watch.", bundle: .module) }
+    static var signIn: String { String(localized: "Sign In", bundle: .module) }
+    static var signOut: String { String(localized: "Sign Out", bundle: .module) }
+    static var signOutMessage: String {
+        String(localized: "The songs kept on this watch are removed.", bundle: .module)
+    }
+    static var server: String { String(localized: "Server", bundle: .module) }
+    static var username: String { String(localized: "Username", bundle: .module) }
+    static var password: String { String(localized: "Password", bundle: .module) }
     static var emptyLibrary: String {
         String(localized: "Your library appears here after the first sync.", bundle: .module)
     }
@@ -60,9 +69,9 @@ enum WatchCopy {
         Int64(bytes).formatted(.byteCount(style: .file))
     }
 
-    static func kept(_ progress: WatchShelf.Progress, isReachable: Bool) -> String {
+    static func kept(_ progress: WatchShelf.Progress, isConnected: Bool) -> String {
         if progress.isComplete { return size(progress.bytes) }
-        guard isReachable || progress.stored > 0 else { return String(localized: "Waiting for iPhone", bundle: .module) }
+        guard isConnected || progress.stored > 0 else { return String(localized: "Waiting for iPhone", bundle: .module) }
         return String(localized: "\(progress.stored) of \(progress.total) songs", bundle: .module)
     }
 

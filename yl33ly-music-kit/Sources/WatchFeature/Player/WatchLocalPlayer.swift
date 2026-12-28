@@ -15,7 +15,9 @@ final class WatchLocalPlayer {
     @ObservationIgnored var onPlay: (String, Date) -> Void = { _, _ in }
     @ObservationIgnored private var listen: WatchListen?
     @ObservationIgnored private var order: WatchPlayOrder?
-    @ObservationIgnored private var file: (String) -> URL = { URL(filePath: $0) }
+    @ObservationIgnored private var stored: (String) -> URL? = { _ in nil }
+    @ObservationIgnored private var loadSong: (String) async -> URL? = { _ in nil }
+    @ObservationIgnored private var failures = 0
     @ObservationIgnored private var audio: AVAudioPlayer?
     @ObservationIgnored private var delegate: FinishObserver?
     @ObservationIgnored private var start: Task<Void, Never>?
@@ -36,11 +38,16 @@ final class WatchLocalPlayer {
 
     // MARK: - Commands
 
-    func play(_ collection: WatchCollection, order: WatchPlayOrder, file: @escaping (String) -> URL) {
+    func play(
+        _ collection: WatchCollection, order: WatchPlayOrder, stored: @escaping (String) -> URL?,
+        load: @escaping (String) async -> URL?
+    ) {
         self.collection = collection
         self.order = order
-        self.file = file
-        load(plays: true)
+        self.stored = stored
+        loadSong = load
+        failures = 0
+        self.load(plays: true)
     }
 
     func perform(_ request: WatchRequest) {
@@ -66,7 +73,7 @@ final class WatchLocalPlayer {
         case .setFavorite(let trackID, let isStarred):
             order?.setStarred(isStarred, trackID: trackID)
             report()
-        case .refresh, .play, .playStation, .tracks, .queue, .cover, .songs:
+        case .refresh, .play, .playStation, .tracks, .queue, .cover, .songs, .signIn:
             break
         }
     }
@@ -112,31 +119,55 @@ final class WatchLocalPlayer {
     }
 
     private func load(plays: Bool) {
-        guard var order else { return }
+        guard let track = order?.current.track else { return }
         count(isPlaying: false)
         listen = nil
         start?.cancel()
         audio?.stop()
         audio = nil
-        for _ in order.entries {
-            if let loaded = try? AVAudioPlayer(contentsOf: file(order.current.track.id)) {
-                let delegate = FinishObserver { [weak self] in self?.finish($0) }
-                loaded.delegate = delegate
-                self.delegate = delegate
-                audio = loaded
-                break
-            }
-            guard order.skip() else { break }
-        }
-        self.order = order
-        guard audio != nil else {
-            WatchHaptics.failure()
-            stop()
+        if let file = stored(track.id), open(file) {
+            begin(plays: plays)
             return
         }
-        let track = order.current.track
+        report(plays ? .loading : .paused)
+        start = Task {
+            let file = await loadSong(track.id)
+            guard !Task.isCancelled else { return }
+            if let file, open(file) {
+                begin(plays: plays)
+            } else if skipFailed(track.id) {
+                load(plays: plays)
+            } else {
+                WatchHaptics.failure()
+                stop()
+            }
+        }
+    }
+
+    private func skipFailed(_ trackID: String) -> Bool {
+        failures += 1
+        guard let entries = order?.entries, failures <= entries.count else { return false }
+        if failures < Self.failureLimit { return order?.skip() == true }
+        return order?.skip(where: { stored($0.id) != nil && $0.id != trackID }) == true
+    }
+
+    private func open(_ file: URL) -> Bool {
+        guard let loaded = try? AVAudioPlayer(contentsOf: file) else { return false }
+        let delegate = FinishObserver { [weak self] in self?.finish($0) }
+        loaded.delegate = delegate
+        self.delegate = delegate
+        audio = loaded
+        return true
+    }
+
+    private func begin(plays: Bool) {
+        guard let track = order?.current.track else { return }
+        failures = 0
         listen = WatchListen(trackID: track.id, duration: TimeInterval(track.duration))
         if plays { startAudio() } else { report(.paused) }
+        guard let next = order?.upcoming.first?.track.id, stored(next) == nil else { return }
+        let loadSong = loadSong
+        Task { _ = await loadSong(next) }
     }
 
     private func count(isPlaying: Bool) {
@@ -306,6 +337,7 @@ final class WatchLocalPlayer {
         }
     }
 
+    private static let failureLimit = 3
     private static let restartThreshold: TimeInterval = 3
 }
 

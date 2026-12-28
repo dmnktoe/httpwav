@@ -49,6 +49,8 @@ let package = Package(
 
         .target(name: "WatchLink", dependencies: ["NowPlayingShare"]),
 
+        .target(name: "WatchServer", dependencies: ["NavidromeKit", "NowPlayingShare", "WatchLink"]),
+
         .target(name: "RemoteLink"),
 
         .target(name: "Telemetry", dependencies: [.product(name: "TelemetryDeck", package: "SwiftSDK")]),
@@ -89,7 +91,7 @@ let package = Package(
 
         .target(
             name: "WatchFeature",
-            dependencies: ["Tokens", "NowPlayingShare", "WatchLink", "Telemetry"],
+            dependencies: ["Tokens", "NavidromeKit", "NowPlayingShare", "WatchLink", "WatchServer", "Telemetry"],
             resources: [.process("Resources")],
             swiftSettings: appLayer
         ),
@@ -112,6 +114,7 @@ let package = Package(
         .testTarget(name: "yl33lyMusicCoreTests", dependencies: ["yl33lyMusicCore"]),
         .testTarget(name: "NowPlayingShareTests", dependencies: ["NowPlayingShare"]),
         .testTarget(name: "WatchLinkTests", dependencies: ["WatchLink", "NowPlayingShare"]),
+        .testTarget(name: "WatchServerTests", dependencies: ["WatchServer", "NavidromeKit", "WatchLink"]),
         .testTarget(name: "RemoteLinkTests", dependencies: ["RemoteLink"]),
         .testTarget(
             name: "TelemetryTests",

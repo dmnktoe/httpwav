@@ -76,4 +76,15 @@ struct WatchPlayOrderTests {
         #expect(!didJump7)
         #expect(order.current.id == 2)
     }
+
+    @Test("Without a connection it goes on with the next song that is there")
+    func skipToStored() throws {
+        var order = try Self.order(startAt: 1)
+        let didSkip = order.skip { ["t0", "t4"].contains($0.id) }
+        #expect(didSkip)
+        #expect(order.current.id == 4)
+        let didSkipAgain = order.skip { $0.id == "t0" }
+        #expect(!didSkipAgain)
+        #expect(order.current.id == 4)
+    }
 }

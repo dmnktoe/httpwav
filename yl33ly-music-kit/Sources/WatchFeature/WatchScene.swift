@@ -33,6 +33,8 @@ struct WatchRootView: View {
             LibraryScreen()
                 .navigationDestination(for: WatchRoute.self) { route in
                     switch route {
+                    case .signIn:
+                        SignInScreen()
                     case .nowPlaying:
                         NowPlayingScreen()
                     case .queue:

@@ -33,6 +33,11 @@ public struct WatchPlayOrder: Sendable, Equatable {
         return true
     }
 
+    public mutating func skip(where isPlayable: (WatchTrack) -> Bool) -> Bool {
+        guard let next = upcoming.first(where: { isPlayable($0.track) }) else { return false }
+        return jump(to: next.id)
+    }
+
     public mutating func finishTrack() -> Bool {
         repeatMode == .one || skip()
     }

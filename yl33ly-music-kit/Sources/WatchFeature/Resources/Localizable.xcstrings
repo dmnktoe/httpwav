@@ -319,6 +319,7 @@
         }
       }
     },
+    "Music plays on this watch." : {},
     "Music plays on your iPhone. Bring it close to control it." : {
       "localizations" : {
         "de" : {
@@ -517,6 +518,7 @@
         }
       }
     },
+    "Password" : {},
     "Pause" : {
       "localizations" : {
         "de" : {
@@ -803,6 +805,7 @@
         }
       }
     },
+    "Server" : {},
     "Shuffle" : {
       "localizations" : {
         "de" : {
@@ -825,6 +828,7 @@
         }
       }
     },
+    "Sign In" : {},
     "Sign in to your server in httpwav on your iPhone." : {
       "localizations" : {
         "de" : {
@@ -847,6 +851,9 @@
         }
       }
     },
+    "Sign Out" : {},
+    "The songs kept on this watch are removed." : {},
+    "This isn’t a valid server address." : {},
     "Top Rated" : {
       "localizations" : {
         "de" : {
@@ -913,6 +920,7 @@
         }
       }
     },
+    "Username" : {},
     "Volume" : {
       "localizations" : {
         "de" : {

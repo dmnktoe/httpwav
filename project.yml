@@ -142,6 +142,9 @@ targets:
         UIBackgroundModes: [audio]
         WKApplication: true
         WKCompanionAppBundleIdentifier: dev.yl33ly.Music
+        WKRunsIndependentlyOfCompanionApp: true
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
 
   yl33ly-music-watch-widgets:
     type: app-extension

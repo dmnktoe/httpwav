@@ -49,7 +49,7 @@ struct WatchWireTests {
     }
 
     @Test("Every request survives encoding", arguments: [
-        WatchRequest.refresh, .togglePlayPause, .next, .previous,
+        WatchRequest.refresh, .signIn, .togglePlayPause, .next, .previous,
         .setFavorite(trackID: "t1", isStarred: true), .setShuffled(true), .setRepeatMode(.one),
         .play(.album("a1"), startAt: nil, shuffled: false), .play(.playlist("p1"), startAt: 3, shuffled: false),
         .play(.smartList(.mostPlayed), startAt: nil, shuffled: true), .playStation("s1"), .jump(entryID: 42),
@@ -65,6 +65,7 @@ struct WatchWireTests {
         .tracks(WatchTrackList(collection: .album("a1"), title: "Album", subtitle: "Artist", cover: "c1", tracks: [track], total: 1)),
         .queue(WatchQueue(current: WatchQueueEntry(id: 1, track: track), upcoming: [WatchQueueEntry(id: 2, track: track)], total: 9)),
         .cover(WatchCoverImage(jpeg: Data([0xFF, 0xD8, 0xFF]), tint: WidgetTint(red: 0.2, green: 0.4, blue: 0.6))),
+        .signIn(WatchSignIn(baseURL: URL(string: "https://music.example.com")!, username: "u", password: "p", name: "Home")),
         .failed(.notSignedIn),
     ])
     func replyRoundTrip(reply: WatchReply) throws {

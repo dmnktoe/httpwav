@@ -19,13 +19,12 @@ final class WatchCovers {
         }
     }
 
-    private let link: WatchSessionLink
+    var ask: (WatchRequest) async -> WatchReply = { _ in .failed(.unreachable) }
     private let memory = NSCache<NSString, Entry>()
     private var inFlight: [String: Task<WatchCoverImage?, Never>] = [:]
     private let directory: URL?
 
-    init(link: WatchSessionLink) {
-        self.link = link
+    init() {
         let directory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
             .appending(path: Self.folder, directoryHint: .isDirectory)
         self.directory = directory
@@ -56,7 +55,7 @@ final class WatchCovers {
     private func load(id: String, pixels: Int, key: String) async -> WatchCoverImage? {
         let file = directory?.appending(path: key + Self.fileExtension)
         if let file, let stored = await Self.read(file) { return stored }
-        guard case .cover(let received) = await link.send(.cover(id: id, pixels: pixels)) else { return nil }
+        guard case .cover(let received) = await ask(.cover(id: id, pixels: pixels)) else { return nil }
         if let file { await Self.write(received, to: file) }
         return received
     }
