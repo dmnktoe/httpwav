@@ -10,6 +10,7 @@ public nonisolated struct PlaylistFacts: Sendable, Equatable {
     let years: ClosedRange<Int>?
     let titles: [String]
     let tempo: Int?
+    let coverIDs: [String]
 
     init?(name: String, rows: [TrackRow]) {
         guard rows.count >= Self.minimumSongs else { return nil }
@@ -25,6 +26,7 @@ public nonisolated struct PlaylistFacts: Sendable, Equatable {
         titles = Self.sampled(Set(rows.map(\.title)).filter { !$0.isEmpty }.sorted(), limit: Self.titleLimit)
         let tempos = rows.map(\.bpm).filter { $0 > 0 }.sorted()
         tempo = tempos.count * 2 >= rows.count ? tempos[tempos.count / 2] : nil
+        coverIDs = Self.covers(of: rows)
     }
 
     @concurrent
@@ -58,6 +60,18 @@ public nonisolated struct PlaylistFacts: Sendable, Equatable {
         return counts.sorted { ($1.value, $0.key) < ($0.value, $1.key) }.prefix(limit).map(\.key)
     }
 
+    private static func covers(of rows: [TrackRow]) -> [String] {
+        let albums = Dictionary(grouping: rows.filter { $0.coverArt?.isEmpty == false }) { $0.albumID ?? $0.album }
+        let ranked = albums.sorted { ($1.value.count, $0.key) < ($0.value.count, $1.key) }
+        var ids: [String] = []
+        for album in ranked {
+            guard ids.count < coverLimit else { break }
+            guard let id = album.value.compactMap(\.coverArt).min(), !ids.contains(id) else { continue }
+            ids.append(id)
+        }
+        return ids
+    }
+
     private static func sampled(_ values: [String], limit: Int) -> [String] {
         guard values.count > limit else { return values }
         return (0..<limit).map { values[$0 * values.count / limit] }
@@ -67,6 +81,7 @@ public nonisolated struct PlaylistFacts: Sendable, Equatable {
     private static let artistLimit = 4
     private static let genreLimit = 3
     private static let titleLimit = 6
+    private static let coverLimit = 3
     private static let digestArtistLimit = 3
     private static let moodLimit = 2
     private static let moodShare = 4

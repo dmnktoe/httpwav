@@ -21,7 +21,7 @@ public struct SummaryText: View {
             if let text {
                 Text(verbatim: text)
                     .fixedSize(horizontal: false, vertical: true)
-                    .id(text)
+                    .contentTransition(reduceMotion ? .identity : .interpolate)
                     .transition(reduceMotion ? AnyTransition.opacity : AnyTransition(.blurReplace))
             } else {
                 Text(verbatim: Self.placeholder)

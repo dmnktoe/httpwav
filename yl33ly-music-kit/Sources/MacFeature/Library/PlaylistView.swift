@@ -68,9 +68,15 @@ struct PlaylistView: View {
         guard showsHeader, showsSummary, session.content.isLoaded, let name = playlists.first?.name else { return }
         var text: String?
         if let facts = await PlaylistFacts.make(name: name, rows: session.content.rows(for: trackIDs)) {
-            text = await session.playlistSummaries.summary(of: playlistID, facts: facts)
+            text = await session.playlistSummaries.summary(of: playlistID, facts: facts) { words in
+                guard !Task.isCancelled else { return }
+                withAnimation(Motion.quick) { summary = words }
+            }
         }
-        guard !Task.isCancelled else { return }
+        guard !Task.isCancelled else {
+            summary = nil
+            return
+        }
         withAnimation(Motion.standard) { summary = text }
     }
 

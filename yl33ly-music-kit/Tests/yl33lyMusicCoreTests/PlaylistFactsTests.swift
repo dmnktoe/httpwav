@@ -70,6 +70,23 @@ struct PlaylistFactsTests {
         #expect(PlaylistAngle.angle(for: "playlist", on: start + week) != first)
     }
 
+    @Test("Covers come from the most frequent albums, one each")
+    func covers() throws {
+        let songs = [("1", "x", "x2"), ("2", "x", "x1"), ("3", "y", "y1"), ("4", "z", "z1"), ("5", "w", "w1"), ("6", "w", "w1")]
+        let rows = songs.map { id, album, cover in
+            TrackRow(
+                id: id, title: id, artist: "A", album: album, albumID: album, albumArtist: "A", albumArtistID: "A", coverArt: cover
+            )
+        }
+        #expect(try #require(PlaylistFacts(name: "Covers", rows: rows)).coverIDs == ["w1", "x1", "y1"])
+    }
+
+    @Test("Only finished words show while the answer arrives")
+    func finishedWords() {
+        #expect(PlaylistSummaries.finishedWords(of: "“Neon") == nil)
+        #expect(PlaylistSummaries.finishedWords(of: "“Neon rain on emp") == "Neon rain on")
+    }
+
     @Test("Answers lose quotation marks and line breaks, long ones are dropped")
     func cleaning() {
         #expect(PlaylistSummaries.cleaned("“Calm music\nfor the evening.”") == "Calm music for the evening.")

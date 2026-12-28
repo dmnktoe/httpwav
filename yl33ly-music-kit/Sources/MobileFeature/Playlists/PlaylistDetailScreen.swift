@@ -206,9 +206,15 @@ struct PlaylistDetailScreen: View {
         guard showsSummary, !editMode.isEditing, !entries.isEmpty else { return }
         var text: String?
         if let facts = await PlaylistFacts.make(name: title, rows: entries.map(\.row)) {
-            text = await session.playlistSummaries.summary(of: playlistID, facts: facts)
+            text = await session.playlistSummaries.summary(of: playlistID, facts: facts) { words in
+                guard !Task.isCancelled else { return }
+                withAnimation(Motion.quick) { summaryText = words }
+            }
         }
-        guard !Task.isCancelled else { return }
+        guard !Task.isCancelled else {
+            summaryText = nil
+            return
+        }
         withAnimation(Motion.standard) { summaryText = text }
     }
 

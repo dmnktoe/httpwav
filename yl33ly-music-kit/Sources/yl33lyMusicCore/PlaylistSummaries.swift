@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import FoundationModels
 import LibraryStore
@@ -22,9 +23,11 @@ public final class PlaylistSummaries {
     private static let log = Logger(subsystem: AppProfile.bundleID, category: "PlaylistSummaries")
 
     private let file: URL
+    private let covers: CoverArtCache
     private var entries: [String: Entry]
 
-    init(location: LibraryLocation) {
+    init(location: LibraryLocation, covers: CoverArtCache) {
+        self.covers = covers
         file = location.supportDirectory.appending(path: "playlist-summaries.json")
         entries = (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode([String: Entry].self, from: $0) } ?? [:]
     }
@@ -40,14 +43,19 @@ public final class PlaylistSummaries {
         return Self.isReady ? .loading : nil
     }
 
-    public func summary(of playlistID: String, facts: PlaylistFacts) async -> String? {
+    public func summary(
+        of playlistID: String, facts: PlaylistFacts, onProgress: (String) -> Void
+    ) async -> String? {
         let angle = PlaylistAngle.angle(for: playlistID, on: .now)
         let prompt = facts.prompt(language: Self.languageName, angle: angle)
         if let entry = entries[playlistID], entry.prompt == prompt { return entry.text }
         guard Self.isReady else { return nil }
         let cautious = facts.prompt(language: Self.languageName, angle: angle, includesTitles: false)
-        for request in [prompt, cautious] {
-            let text = await Self.answer(to: request)
+        let images = await Self.images(of: facts.coverIDs, in: covers)
+        let attempts: [(request: String, images: [CGImage])] = [(prompt, images), (cautious, [])]
+        for attempt in attempts {
+            guard !Task.isCancelled else { return nil }
+            let text = await Self.answer(to: attempt.request, images: attempt.images, onProgress: onProgress)
             guard !Task.isCancelled else { return nil }
             guard let text else { continue }
             entries[playlistID] = Entry(prompt: prompt, text: text)
@@ -57,10 +65,24 @@ public final class PlaylistSummaries {
         return entries[playlistID]?.text ?? facts.digest
     }
 
-    private static func answer(to prompt: String) async -> String? {
+    private static func answer(
+        to prompt: String, images: [CGImage], onProgress: (String) -> Void
+    ) async -> String? {
         do {
             let session = LanguageModelSession(model: model, instructions: { instructions })
-            return cleaned(try await session.respond(to: prompt, options: options).content)
+            let stream = session.streamResponse(options: options) {
+                images.isEmpty ? prompt : "\(prompt)\n\(coverNote)"
+                for image in images {
+                    Attachment(image)
+                }
+            }
+            var answer = ""
+            for try await snapshot in stream {
+                answer = snapshot.content
+                guard answer.count <= longestAnswer else { return nil }
+                if let words = finishedWords(of: answer) { onProgress(words) }
+            }
+            return cleaned(answer)
         } catch {
             if !Task.isCancelled {
                 log.error("Playlist not summarized: \(String(describing: error), privacy: .private)")
@@ -69,12 +91,30 @@ public final class PlaylistSummaries {
         }
     }
 
+    @concurrent
+    private nonisolated static func images(of ids: [String], in covers: CoverArtCache) async -> [CGImage] {
+        for id in ids {
+            Task { _ = try? await covers.image(id: id, size: .grid) }
+        }
+        for _ in 0..<coverChecks {
+            let isReady = ids.allSatisfy { covers.cachedImage(id: $0, size: .grid) != nil || covers.isStored(id: $0, size: .grid) }
+            guard !isReady, !Task.isCancelled else { break }
+            try? await Task.sleep(for: coverCheckInterval)
+        }
+        return ids.compactMap { covers.storedImage(id: $0, size: .grid) }
+    }
+
     private func save() {
         do {
             try JSONEncoder().encode(entries).write(to: file, options: .atomic)
         } catch {
             Self.log.error("Playlist summaries not saved: \(String(describing: error), privacy: .private)")
         }
+    }
+
+    nonisolated static func finishedWords(of answer: String) -> String? {
+        guard let end = answer.lastIndex(where: \.isWhitespace) else { return nil }
+        return cleaned(String(answer[..<end]))
     }
 
     nonisolated static func cleaned(_ answer: String) -> String? {
@@ -109,5 +149,14 @@ public final class PlaylistSummaries {
         Write plain, natural text without quotation marks or emoji, in the language named in the request.
         """
 
+    private static let coverNote = """
+        The attached images are covers of albums in this playlist. \
+        Let their colours, light and motifs shape the image in your sentence. \
+        Don't mention covers or pictures, don't quote text on them and don't say who is shown.
+        """
+
     private nonisolated static let longestText = 160
+    private nonisolated static let longestAnswer = 200
+    private nonisolated static let coverChecks = 15
+    private nonisolated static let coverCheckInterval = Duration.milliseconds(200)
 }

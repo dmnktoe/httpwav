@@ -269,7 +269,7 @@ public final class AppModel {
             newReleases: NewReleases(client: client, content: content, location: library.location),
             artistSuggestions: ArtistSuggestions(client: client, content: content, location: library.location),
             moodTags: MoodTags(location: library.location),
-            playlistSummaries: PlaylistSummaries(location: library.location),
+            playlistSummaries: PlaylistSummaries(location: library.location, covers: covers),
             listening: ListeningHistory(client: client, content: content)
         )
     }
