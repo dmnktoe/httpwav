@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.30.0](https://github.com/dmnktoe/httpwav/compare/v1.29.0...v1.30.0) (2026-12-28)
+
+
+### What’s New
+
+* **ios:** leave a tip in the settings ([#636](https://github.com/dmnktoe/httpwav/issues/636)) ([f46b938](https://github.com/dmnktoe/httpwav/commit/f46b938ac79f5fe81a49fd0b9a4bc6e9ad604632))
+* sync settings and sign-ins through iCloud ([#638](https://github.com/dmnktoe/httpwav/issues/638)) ([31de559](https://github.com/dmnktoe/httpwav/commit/31de55963151f228cbfbde92e5c1294a4cf282e1))
+
 ## [1.29.0](https://github.com/dmnktoe/httpwav/compare/v1.28.0...v1.29.0) (2026-12-27)
 
 
