@@ -23,7 +23,7 @@ your own library on the device: instant, offline, gapless.
 [![ios](https://img.shields.io/badge/ios-27-fff?logo=apple&logoColor=fff&labelColor=000&style=plastic)](#building)
 [![navidrome](https://img.shields.io/badge/navidrome-opensubsonic-fff?labelColor=000&style=plastic)](https://www.navidrome.org)
 
-[screenshots](#screenshots) ⋆ [features](#features) ⋆ [building](#building) ⋆ [code](#code)
+[screenshots](#screenshots) ⋆ [features](#features) ⋆ [getting it](#getting-it) ⋆ [building](#building) ⋆ [code](#code)
 
 ▰▰▰▱▱▱▰▰▰▱▱▱▰▰▰
 
@@ -177,6 +177,13 @@ the pictures show the [demo library](#demo-library). its artists, albums and cov
 | ○ **usage data** | the apps send a hashed device id, technical details about the app and the device, and when they are opened to [telemetrydeck](https://telemetrydeck.com). nothing about your music, your server or your account, and one switch in the settings turns it off. [privacy policy](https://httpwav.yl33ly.dev/privacy.html) |
 
 ▰▱▰▱▰▱ english, with translations into german, spanish and french. more languages are welcome on [crowdin](https://crowdin.com/project/yl33ly-music-player)
+
+## ⇝getting it
+
+| | |
+|---|---|
+| ♪ **app store** | the finished apps for mac, iphone, ipad and apple watch, signed, with updates. one purchase for all of them. coming soon |
+| ◇ **build from source** | the same apps with the same features, built by you in xcode. the code is open under the [mit license](LICENSE), and every [release](https://github.com/dmnktoe/httpwav/releases) has its source |
 
 ## ⇝building
 

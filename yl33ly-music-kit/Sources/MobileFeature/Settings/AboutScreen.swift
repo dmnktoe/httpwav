@@ -58,6 +58,10 @@ struct AboutScreen: View {
                     value: translated, destination: TranslationProgress.projectURL
                 )
                 ExternalLinkRow(
+                    title: String(localized: "Source Code"), systemImage: "chevron.left.forwardslash.chevron.right",
+                    color: .black, destination: AppProfile.repositoryURL
+                )
+                ExternalLinkRow(
                     title: String(localized: "Privacy Policy"), systemImage: "hand.raised.fill", color: .blue,
                     destination: AppProfile.privacyURL
                 )

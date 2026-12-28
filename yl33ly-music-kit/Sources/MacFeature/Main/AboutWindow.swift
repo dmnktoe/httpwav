@@ -54,7 +54,7 @@ struct AboutWindow: View {
                 .font(.callout)
                 .foregroundStyle(Palette.accent)
                 .pointerStyle(.link)
-                Text(verbatim: "© 2026 Domenik Töfflinger")
+                Text(verbatim: "© 2026 Domenik Töfflinger · MIT License")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
@@ -89,6 +89,10 @@ struct AboutWindow: View {
                 openWindow(id: ReleaseNotesWindow.id)
             } label: {
                 Label("What’s New", systemImage: "sparkles")
+                    .frame(width: Self.linkGlyphWidth)
+            }
+            Link(destination: AppProfile.repositoryURL) {
+                Label("Source Code", systemImage: "chevron.left.forwardslash.chevron.right")
                     .frame(width: Self.linkGlyphWidth)
             }
             Link(destination: AppProfile.supportURL) {

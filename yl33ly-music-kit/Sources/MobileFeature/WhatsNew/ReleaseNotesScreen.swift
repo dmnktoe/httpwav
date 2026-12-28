@@ -23,6 +23,12 @@ struct ReleaseNotesScreen: View {
                     ReleaseHeader(release: release)
                 }
             }
+            Section {
+                ExternalLinkRow(
+                    title: String(localized: "View on GitHub"), systemImage: "chevron.left.forwardslash.chevron.right",
+                    color: .black, destination: AppProfile.releasesURL
+                )
+            }
         }
         .listStyle(.insetGrouped)
         .tint(Palette.control)
