@@ -1,18 +1,16 @@
-#if os(iOS)
 import CoreGraphics
 import Foundation
 import ImageIO
-import NowPlayingShare
 import UniformTypeIdentifiers
 
-nonisolated enum WidgetArtwork {
-    struct Rendered: Sendable {
-        var files: [WidgetCoverSize: Data]
-        var tint: WidgetTint?
+public enum WidgetArtwork {
+    public struct Rendered: Sendable {
+        public var files: [WidgetCoverSize: Data]
+        public var tint: WidgetTint?
     }
 
     @concurrent
-    static func render(_ data: Data, sizes: [WidgetCoverSize]) async -> Rendered {
+    public static func render(_ data: Data, sizes: [WidgetCoverSize]) async -> Rendered {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return Rendered(files: [:], tint: nil) }
         var files: [WidgetCoverSize: Data] = [:]
         for size in sizes {
@@ -24,18 +22,18 @@ nonisolated enum WidgetArtwork {
     }
 
     @concurrent
-    static func render(_ image: CGImage, sizes: [WidgetCoverSize]) async -> Rendered {
+    public static func render(_ image: CGImage, sizes: [WidgetCoverSize]) async -> Rendered {
         guard let data = jpeg(image) else { return Rendered(files: [:], tint: nil) }
         return await render(data, sizes: sizes)
     }
 
-    struct Scaled: Sendable {
-        var jpeg: Data
-        var tint: WidgetTint?
+    public struct Scaled: Sendable {
+        public var jpeg: Data
+        public var tint: WidgetTint?
     }
 
     @concurrent
-    static func scaled(_ data: Data, pixels: Int) async -> Scaled? {
+    public static func scaled(_ data: Data, pixels: Int) async -> Scaled? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               let image = thumbnail(source, pixels: pixels),
               let jpeg = jpeg(image, quality: compactQuality) else { return nil }
@@ -44,7 +42,7 @@ nonisolated enum WidgetArtwork {
     }
 
     @concurrent
-    static func scaled(_ image: CGImage, pixels: Int) async -> Scaled? {
+    public static func scaled(_ image: CGImage, pixels: Int) async -> Scaled? {
         guard let data = jpeg(image) else { return nil }
         return await scaled(data, pixels: pixels)
     }
@@ -126,4 +124,3 @@ nonisolated enum WidgetArtwork {
     private static let jpegQuality = 0.85
     private static let compactQuality = 0.72
 }
-#endif

@@ -1,4 +1,3 @@
-import CryptoKit
 import Foundation
 import NavidromeKit
 import SwiftData
@@ -44,16 +43,7 @@ public struct LibraryLocation: Sendable, Hashable {
     public var coversDirectory: URL { cachesDirectory.appending(path: "Covers") }
 
     public static func serverID(for configuration: ServerConfiguration) -> String {
-        let user: String
-        switch configuration.credentials {
-        case .password(let username, _): user = username
-        case .apiKey(let key): user = "key:" + hash(key)
-        }
-        return hash(configuration.baseURL.absoluteString.lowercased() + "|" + user)
-    }
-
-    private static func hash(_ text: String) -> String {
-        SHA256.hash(data: Data(text.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
+        configuration.serverID
     }
 }
 

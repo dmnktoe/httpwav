@@ -3,6 +3,7 @@ import AudioEngine
 import Foundation
 import LibraryStore
 import NavidromeKit
+import NowPlayingShare
 import Observation
 import OSLog
 import WatchConnectivity

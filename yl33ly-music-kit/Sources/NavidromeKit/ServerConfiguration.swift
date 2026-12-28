@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 public struct ServerConfiguration: Sendable {
@@ -57,6 +58,19 @@ public struct ServerConfiguration: Sendable {
         components.path = path
 
         return components.url
+    }
+
+    public var serverID: String {
+        let user: String
+        switch credentials {
+        case .password(let username, _): user = username
+        case .apiKey(let key): user = "key:" + Self.hash(key)
+        }
+        return Self.hash(baseURL.absoluteString.lowercased() + "|" + user)
+    }
+
+    private static func hash(_ text: String) -> String {
+        SHA256.hash(data: Data(text.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
     }
 
     public var protectsPassword: Bool {
