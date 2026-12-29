@@ -256,9 +256,7 @@ struct PlaylistListScreen: View {
             Text("Tap the plus button to create one.")
         } actions: {
             Button { playlists.create() } label: {
-                Label("New Playlist", systemImage: "plus")
-                    .foregroundStyle(Palette.onAccent)
-                    .fixedSize()
+                Label("New Playlist", systemImage: "plus").foregroundStyle(Palette.onAccent)
             }
             .buttonStyle(.glassProminent)
         }
