@@ -36,7 +36,7 @@ struct PlaylistView: View {
             PlaylistHeader(
                 title: playlists.first?.name ?? "",
                 trackIDs: trackIDs, session: session, collection: .playlist(playlistID),
-                note: showsSummary ? summary : nil
+                note: summaryDisplay
             )
             .collapsible(isShown: showsHeader, height: HeaderMetrics.height)
             list
@@ -51,6 +51,12 @@ struct PlaylistView: View {
         }
     }
 
+    private var summaryDisplay: PlaylistSummary? {
+        guard showsSummary else { return nil }
+        let songCount = session.content.isLoaded ? session.content.rows(for: trackIDs).count : trackIDs.count
+        return session.playlistSummaries.display(of: playlistID, latest: summary, songCount: songCount)
+    }
+
     private struct SummaryInputs: Equatable {
         var name: String
         var trackIDs: Set<String>
@@ -62,9 +68,15 @@ struct PlaylistView: View {
         guard showsHeader, showsSummary, session.content.isLoaded, let name = playlists.first?.name else { return }
         var text: String?
         if let facts = await PlaylistFacts.make(name: name, rows: session.content.rows(for: trackIDs)) {
-            text = await session.playlistSummaries.summary(of: playlistID, facts: facts)
+            text = await session.playlistSummaries.summary(of: playlistID, facts: facts) { words in
+                guard !Task.isCancelled else { return }
+                withAnimation(Motion.quick) { summary = words }
+            }
         }
-        guard !Task.isCancelled else { return }
+        guard !Task.isCancelled else {
+            summary = nil
+            return
+        }
         withAnimation(Motion.standard) { summary = text }
     }
 

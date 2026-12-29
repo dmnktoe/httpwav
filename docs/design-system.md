@@ -166,6 +166,7 @@ Every animation steps aside for Reduce Motion.
 | `TintBand` | a flat band in a colour, edge to edge; behind Favorites and the mix for the time of day on Home |
 | `heroWash(_:)` | a colour that fades into the page behind a header, equally long on every page, in light and dark |
 | `SkeletonShimmer`, `TextShimmer` | loading states |
+| `SummaryText` | a playlist summary that keeps its space while it loads |
 | `NoticeLabel`, `StorageBar` | status and storage |
 
 A view that only one platform needs stays in that platform's feature.

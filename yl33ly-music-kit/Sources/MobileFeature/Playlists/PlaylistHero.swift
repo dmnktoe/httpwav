@@ -17,24 +17,24 @@ struct PlaylistHero: View {
     let coverIDs: [String]
     let trackIDs: [String]
     let session: AppModel.Session
-    var summary: String?
+    var summary: PlaylistSummary?
     var bottomInset = Spacing.l
 
     var body: some View {
         VStack(spacing: Spacing.l) {
             hero
             if let summary {
-                Text(verbatim: summary)
+                SummaryText(summary.text, lines: Self.summaryLines)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: DetailHeroMetrics.buttonsMaxWidth)
                     .padding(.horizontal, DetailHeroMetrics.margin)
-                    .transition(.opacity)
             }
         }
         .padding(.bottom, bottomInset)
     }
+
+    private static let summaryLines = 3
 
     private var hero: some View {
         DetailHero(title: title, coverID: coverIDs.first, backdrop: .covers(coverIDs), covers: session.covers) {
