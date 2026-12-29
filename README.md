@@ -17,7 +17,7 @@ your own library on the device: instant, offline, gapless.
 [![ci](https://img.shields.io/github/actions/workflow/status/dmnktoe/httpwav/ci.yml?branch=main&logo=github&logoColor=fff&label=ci&labelColor=000&style=plastic)](https://github.com/dmnktoe/httpwav/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/dmnktoe/httpwav?logo=semanticrelease&logoColor=fff&label=release&labelColor=000&color=0066cc&style=plastic)](https://github.com/dmnktoe/httpwav/releases/latest)
 [![translations](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fbadges.crowdin.net%2Fyl33ly-music-player%2Flocalized.svg&query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D&label=translations&logo=crowdin&logoColor=fff&labelColor=000&color=fff&style=plastic)](https://crowdin.com/project/yl33ly-music-player)<br>
-[![swift](https://img.shields.io/badge/swift-6.2-f05138?logo=swift&logoColor=fff&labelColor=000&style=plastic)](yl33ly-music-kit/Package.swift)
+[![swift](https://img.shields.io/badge/swift-6.2-f05138?logo=swift&logoColor=fff&labelColor=000&style=plastic)](httpwav-kit/Package.swift)
 [![xcode](https://img.shields.io/badge/xcode-27-fff?logo=xcode&logoColor=fff&labelColor=000&style=plastic)](#building)
 [![macos](https://img.shields.io/badge/macos-27-fff?logo=apple&logoColor=fff&labelColor=000&style=plastic)](#building)
 [![ios](https://img.shields.io/badge/ios-27-fff?logo=apple&logoColor=fff&labelColor=000&style=plastic)](#building)
@@ -192,16 +192,16 @@ you need xcode 27 and [xcodegen](https://github.com/yonaskolb/XcodeGen). the xco
 ```bash
 brew install xcodegen
 scripts/generate.sh
-open yl33ly-music.xcodeproj
+open httpwav.xcodeproj
 ```
 
-debug builds of the mac app are signed to run locally, so the keychain asks for your password again after every build. to sign them with your apple development certificate instead, set `YL33LY_MUSIC_DEVELOPMENT_TEAM` to your team id before you generate the project:
+debug builds of the mac app are signed to run locally, so the keychain asks for your password again after every build. to sign them with your apple development certificate instead, set `HTTPWAV_DEVELOPMENT_TEAM` to your team id before you generate the project:
 
 ```bash
-YL33LY_MUSIC_DEVELOPMENT_TEAM=ABCDE12345 scripts/generate.sh
+HTTPWAV_DEVELOPMENT_TEAM=ABCDE12345 scripts/generate.sh
 ```
 
-the schemes are `yl33ly-music-mac` (macos), `yl33ly-music` (iphone and ipad, with the watch app inside) and `yl33ly-music-watch` (the watch app alone). the tests need no network:
+the schemes are `httpwav-mac` (macos), `httpwav` (iphone and ipad, with the watch app inside) and `httpwav-watch` (the watch app alone). the tests need no network:
 
 ```bash
 scripts/test.sh
@@ -215,11 +215,11 @@ scripts/test.sh
 scripts/demo.sh
 ```
 
-sign in with `http://localhost:4533`, user `demo` and password `demo`. a debug build can do that by itself, with settings of its own next to your real account: set `YL33LY_MUSIC_PROFILE` to any name and the three `NAVIDROME_TEST_` variables from the table below.
+sign in with `http://localhost:4533`, user `demo` and password `demo`. a debug build can do that by itself, with settings of its own next to your real account: set `HTTPWAV_PROFILE` to any name and the three `NAVIDROME_TEST_` variables from the table below.
 
 ## ⇝code
 
-the app folders hold an entry point and resources. all real code lives in the local swift package `yl33ly-music-kit`, in modules that depend on each other in one direction:
+the app folders hold an entry point and resources. all real code lives in the local swift package `httpwav-kit`, in modules that depend on each other in one direction:
 
 | module | contents |
 |---|---|
@@ -227,7 +227,7 @@ the app folders hold an entry point and resources. all real code lives in the lo
 | `WatchServer` | the watch’s own connection to the server |
 | `WatchLink`, `NowPlayingShare` | what the iphone exchanges with the watch and with its widgets |
 | `RemoteLink` | what the mac and the iphone exchange in the local network when one controls the other |
-| `yl33lyMusicCore` | app state both apps share: session, library in memory, playback, playlists |
+| `httpwavCore` | app state both apps share: session, library in memory, playback, playlists |
 | `DesignSystem`, `Tokens` | shared views and their spacing, sizes and timings |
 | `LibraryStore` | the swiftdata mirror, sync, cover cache, sorting and filtering, edits, downloads |
 | `AudioEngine` | progressive download, decoding, gapless mixdown, crossfade, the player on `AVAudioEngine` |
@@ -237,14 +237,14 @@ environment variables change how the project is generated, which tests run and w
 
 | variable | effect |
 |---|---|
-| `YL33LY_MUSIC_DEVELOPMENT_TEAM` | read by `scripts/generate.sh`: the team id whose apple development certificate signs debug builds of the mac app |
-| `YL33LY_MUSIC_AUDIO_DEVICE_TESTS` | `1` also runs the player tests, which need an audio output |
-| `YL33LY_MUSIC_PERF` | any value also runs the performance tests |
-| `YL33LY_MUSIC_PROFILE` | a name that gives the app its own settings, keychain and iCloud entries, apart from the installed app |
-| `YL33LY_MUSIC_DEMO_TRACKS` | a number of made-up tracks the app shows instead of the server's library |
-| `YL33LY_MUSIC_ASSUME_PLAYABLE` | file extensions, separated by commas, that the app treats as playable |
-| `YL33LY_MUSIC_AUDIO_LOG` | `1` logs once a second what the player is doing |
-| `YL33LY_MUSIC_HITCH_LOG` | any value logs on the mac whenever the main thread is blocked for 100 ms or longer |
+| `HTTPWAV_DEVELOPMENT_TEAM` | read by `scripts/generate.sh`: the team id whose apple development certificate signs debug builds of the mac app |
+| `HTTPWAV_AUDIO_DEVICE_TESTS` | `1` also runs the player tests, which need an audio output |
+| `HTTPWAV_PERF` | any value also runs the performance tests |
+| `HTTPWAV_PROFILE` | a name that gives the app its own settings, keychain and iCloud entries, apart from the installed app |
+| `HTTPWAV_DEMO_TRACKS` | a number of made-up tracks the app shows instead of the server's library |
+| `HTTPWAV_ASSUME_PLAYABLE` | file extensions, separated by commas, that the app treats as playable |
+| `HTTPWAV_AUDIO_LOG` | `1` logs once a second what the player is doing |
+| `HTTPWAV_HITCH_LOG` | any value logs on the mac whenever the main thread is blocked for 100 ms or longer |
 | `NAVIDROME_TEST_URL`, `NAVIDROME_TEST_USER`, `NAVIDROME_TEST_PASSWORD` | fill in the sign-in form, when all three are set |
 
 ↳↳↳ conventions are in [claude.md](CLAUDE.md)

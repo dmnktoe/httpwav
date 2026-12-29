@@ -24,10 +24,10 @@ jobs:
       matrix:
         include:
           - name: iPhone, iPad and Apple Watch
-            scheme: yl33ly-music
+            scheme: httpwav
             platform: iOS
           - name: Mac
-            scheme: yl33ly-music-mac
+            scheme: httpwav-mac
             platform: macOS
     env:
       TEAM_ID: 9WTRWY5M2A
@@ -52,7 +52,7 @@ jobs:
       - name: Archive
         if: env.API_KEY_ID != ''
         run: |
-          xcodebuild -project yl33ly-music.xcodeproj -scheme "${{ matrix.scheme }}" -configuration Release \
+          xcodebuild -project httpwav.xcodeproj -scheme "${{ matrix.scheme }}" -configuration Release \
             -derivedDataPath build -destination 'generic/platform=${{ matrix.platform }}' -archivePath build/httpwav.xcarchive \
             CURRENT_PROJECT_VERSION="$(($(date +%s) / 60))" DEVELOPMENT_TEAM="$TEAM_ID" \
             CODE_SIGNING_ALLOWED=NO archive
@@ -63,14 +63,14 @@ jobs:
           app="$(echo build/httpwav.xcarchive/Products/Applications/*.app)"
           sign() { codesign --force --sign - --entitlements "$2/$2.entitlements" "$1"; }
           if [ "${{ matrix.platform }}" = macOS ]; then
-            sign "$app" yl33ly-music-mac
+            sign "$app" httpwav-mac
             exit 0
           fi
           watch="$(echo "$app"/Watch/*.app)"
-          sign "$(echo "$watch"/PlugIns/*.appex)" yl33ly-music-watch-widgets
-          sign "$watch" yl33ly-music-watch
-          sign "$(echo "$app"/PlugIns/*.appex)" yl33ly-music-widgets
-          sign "$app" yl33ly-music
+          sign "$(echo "$watch"/PlugIns/*.appex)" httpwav-watch-widgets
+          sign "$watch" httpwav-watch
+          sign "$(echo "$app"/PlugIns/*.appex)" httpwav-widgets
+          sign "$app" httpwav
 
       - name: Sign and upload
         if: env.API_KEY_ID != ''

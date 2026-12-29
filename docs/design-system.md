@@ -5,10 +5,10 @@ The values and shared views that give httpwav one look on the Mac, iPhone and iP
 | Layer | Where | Contents |
 | --- | --- | --- |
 | Source | `design-tokens/tokens.json` | every value the apps and the website use; the only place to change one |
-| Tokens | `yl33ly-music-kit/Sources/Tokens/` | `GeneratedTokens.swift` holds the values; `Palette.swift` and `Tokens.swift` add what only SwiftUI knows, such as system colours and animation curves |
-| Colour sets | `yl33ly-music/Assets.xcassets/` | generated; colours that differ between light and dark |
+| Tokens | `httpwav-kit/Sources/Tokens/` | `GeneratedTokens.swift` holds the values; `Palette.swift` and `Tokens.swift` add what only SwiftUI knows, such as system colours and animation curves |
+| Colour sets | `httpwav/Assets.xcassets/` | generated; colours that differ between light and dark |
 | Website | `docs/tokens.css` | generated; the values as CSS variables, used by `docs/landing.css` |
-| Components | `yl33ly-music-kit/Sources/DesignSystem/` | views both apps share |
+| Components | `httpwav-kit/Sources/DesignSystem/` | views both apps share |
 
 Views use a token instead of a raw number unless the value is genuinely one-off.
 

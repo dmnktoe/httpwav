@@ -1,0 +1,85 @@
+#if os(iOS)
+import AVFAudio
+import Foundation
+import httpwavCore
+
+final class PlaybackInterruptions {
+    static let shared = PlaybackInterruptions()
+
+    private var observers: [any NSObjectProtocol] = []
+    private var playback: () -> Playback? = { nil }
+
+    private nonisolated enum Signal: Sendable {
+        case interrupted
+        case resumption(shouldResume: Bool)
+        case outputLost
+    }
+
+    func start(playback: @escaping () -> Playback?) {
+        self.playback = playback
+        guard observers.isEmpty else { return }
+        observers = Self.observe { [weak self] signal in self?.handle(signal) }
+    }
+
+    private nonisolated static func observe(
+        _ handler: @escaping @MainActor @Sendable (Signal) -> Void
+    ) -> [any NSObjectProtocol] {
+        let center = NotificationCenter.default
+        let session = AVAudioSession.sharedInstance()
+        return [
+            center.addObserver(
+                forName: AVAudioSession.didBecomeInactiveNotification, object: session, queue: nil
+            ) { notification in
+                guard Self.isSystemInterruption(notification.userInfo) else { return }
+                Task { @MainActor in handler(.interrupted) }
+            },
+            center.addObserver(
+                forName: AVAudioSession.resumptionRecommendationNotification, object: session, queue: nil
+            ) { notification in
+                guard let shouldResume = Self.resumptionRecommendation(notification.userInfo) else { return }
+                Task { @MainActor in handler(.resumption(shouldResume: shouldResume)) }
+            },
+            center.addObserver(
+                forName: AVAudioSession.routeChangeNotification, object: session, queue: nil
+            ) { notification in
+                guard let raw = notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
+                      AVAudioSession.RouteChangeReason(rawValue: raw) == .oldDeviceUnavailable else { return }
+                Task { @MainActor in handler(.outputLost) }
+            },
+        ]
+    }
+
+    private nonisolated static func isSystemInterruption(_ userInfo: [AnyHashable: Any]?) -> Bool {
+        guard let context = userInfo?[AVAudioSession.deactivationContextKey] as? AVAudioSession.DeactivationContext
+        else { return false }
+        switch context.source {
+        case .system: return true
+        case .app: return false
+        @unknown default: return false
+        }
+    }
+
+    private nonisolated static func resumptionRecommendation(_ userInfo: [AnyHashable: Any]?) -> Bool? {
+        guard let context = userInfo?[AVAudioSession.resumptionContextKey] as? AVAudioSession.ResumptionContext
+        else { return nil }
+        switch context.recommendation {
+        case .shouldResume: return true
+        case .shouldNotResume: return false
+        @unknown default: return false
+        }
+    }
+
+    private func handle(_ signal: Signal) {
+        guard let playback = playback() else { return }
+        switch signal {
+        case .interrupted:
+            playback.beginInterruption()
+        case .resumption(let shouldResume):
+            playback.endInterruption(shouldResume: shouldResume)
+        case .outputLost:
+            playback.pause()
+        }
+    }
+}
+#endif
+

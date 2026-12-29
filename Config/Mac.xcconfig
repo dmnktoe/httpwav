@@ -4,4 +4,4 @@ ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = MacSelectionColor
 
 CODE_SIGN_IDENTITY = -
 #include? "Signing.xcconfig"
-CODE_SIGN_ENTITLEMENTS = yl33ly-music-mac/Local.entitlements
+CODE_SIGN_ENTITLEMENTS = httpwav-mac/Local.entitlements

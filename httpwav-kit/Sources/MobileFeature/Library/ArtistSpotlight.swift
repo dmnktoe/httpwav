@@ -1,0 +1,141 @@
+#if os(iOS)
+import DesignSystem
+import httpwavCore
+import SwiftUI
+import Tokens
+
+struct ArtistSpotlightShelf: View {
+    let session: AppModel.Session
+    let artists: [SpotlightArtist]
+    let isPlaceholder: Bool
+    let isCompact: Bool
+    let margin: CGFloat
+
+    @State private var coverAccent: CoverAccent?
+    @Environment(\.playButtonTint) private var playButtonTint
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.xl) {
+            header
+                .padding(.horizontal, margin)
+            ScrollView(.horizontal) {
+                LazyHStack(alignment: .top, spacing: Spacing.m) {
+                    if isPlaceholder {
+                        ForEach(0..<placeholderCount, id: \.self) { _ in
+                            ArtistSpotlightCard(name: Self.placeholderName, detail: Self.placeholderDetail, coverID: nil, covers: session.covers)
+                                .containerRelativeFrame(.horizontal, count: columns, span: span, spacing: Spacing.m)
+                        }
+                    } else {
+                        ForEach(artists) { artist in
+                            card(artist)
+                                .containerRelativeFrame(.horizontal, count: columns, span: span, spacing: Spacing.m)
+                        }
+                    }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollIndicators(.hidden)
+            .scrollTargetBehavior(.viewAligned)
+            .contentMargins(.horizontal, margin, for: .scrollContent)
+            .scrollClipDisabled()
+        }
+        .padding(.top, CascadeBand.inset)
+        .padding(.bottom, Spacing.xxl)
+        .background { SpotlightBackdrop(accent: coverAccent) }
+        .animation(Motion.standard, value: coverAccent)
+        .task(id: leadCoverID) {
+            guard let id = leadCoverID,
+                  let image = try? await session.covers.image(id: id, size: .large) else {
+                if !Task.isCancelled { coverAccent = nil }
+                return
+            }
+            let accent = await CoverAccent.extract(from: image)
+            guard !Task.isCancelled else { return }
+            coverAccent = accent
+        }
+    }
+
+    private var leadCoverID: String? {
+        guard !isPlaceholder, let artist = artists.first else { return nil }
+        return coverID(of: artist)
+    }
+
+    private func coverID(of artist: SpotlightArtist) -> String? {
+        session.content.artistCovers.coverArt(artistKey: artist.id) ?? artist.albumCover
+    }
+
+    private var header: some View {
+        HStack(alignment: .top, spacing: Spacing.l) {
+            CascadeHeadline(eyebrow: String(localized: "For You"), title: String(localized: "Artist Spotlight"))
+            Spacer(minLength: 0)
+            NavigationLink(value: MobileRoute.artists) {
+                BandControlLabel { Image(systemName: "arrow.right") }
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel(Text("Artists"))
+        }
+    }
+
+    private func card(_ artist: SpotlightArtist) -> some View {
+        NavigationLink(value: MobileRoute.artist(key: artist.id, name: artist.name)) {
+            ArtistSpotlightCard(
+                name: artist.name,
+                detail: Formats.count(artist.songCount, one: String(localized: "song"), many: String(localized: "songs")),
+                coverID: coverID(of: artist),
+                covers: session.covers
+            )
+        }
+        .buttonStyle(PressStyle())
+        .overlay(alignment: .bottomTrailing) {
+            Button {
+                session.playback.playShuffled(trackIDs(of: artist))
+            } label: {
+                Image(systemName: "shuffle")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(playButtonTint.ink)
+                    .frame(width: Self.shuffleSize, height: Self.shuffleSize)
+                    .glassEffect(.regular.tint(playButtonTint.fill), in: .circle)
+                    .padding(Spacing.l)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel(Text("Shuffle \(artist.name)"))
+        }
+        .contextMenu {
+            Button("Play", systemImage: "play") { session.playback.playInOrder(trackIDs(of: artist)) }
+            Button("Shuffle", systemImage: "shuffle") { session.playback.playShuffled(trackIDs(of: artist)) }
+            Button("Start Endless Mix", systemImage: "infinity") {
+                session.startEndlessMix(artistKey: artist.id, name: artist.name)
+            }
+        }
+    }
+
+    private func trackIDs(of artist: SpotlightArtist) -> [String] {
+        artist.trackIDs(in: session.content.tracks)
+    }
+
+    private var columns: Int { isCompact ? 4 : 3 }
+    private var span: Int { isCompact ? 3 : 1 }
+    private var placeholderCount: Int { isCompact ? 2 : 3 }
+
+    private static let placeholderName = "Artist Name"
+    private static let placeholderDetail = "24 songs"
+    private static let shuffleSize: CGFloat = 40
+}
+
+private struct SpotlightBackdrop: View {
+    let accent: CoverAccent?
+
+    var body: some View {
+        if case .color(_, let color) = accent {
+            LinearGradient(
+                colors: [color.opacity(Self.tint), color.opacity(0)],
+                startPoint: .top, endPoint: .bottom
+            )
+            .accessibilityHidden(true)
+        }
+    }
+
+    private static let tint = 0.22
+}
+#endif
