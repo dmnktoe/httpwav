@@ -6,7 +6,7 @@ public enum WidgetLink: Hashable, Sendable {
     case statistics
     case album(String)
 
-    public static let scheme = "yl33ly-music"
+    public static let scheme = "httpwav"
 
     public var url: URL? {
         var components = URLComponents()

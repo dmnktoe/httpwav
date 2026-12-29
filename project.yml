@@ -54,14 +54,14 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.music
         NSLocalNetworkUsageDescription: httpwav connects to your Navidrome server and to your other devices on your local network.
-        NSBonjourServices: [_yl33ly-remote._tcp]
+        NSBonjourServices: [_httpwav-remote._tcp]
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         UIBackgroundModes: [audio, fetch]
         BGTaskSchedulerPermittedIdentifiers: [dev.yl33ly.Music.refresh]
         CFBundleURLTypes:
           - CFBundleURLName: dev.yl33ly.Music
-            CFBundleURLSchemes: [yl33ly-music]
+            CFBundleURLSchemes: [httpwav]
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
@@ -204,7 +204,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.music
         NSLocalNetworkUsageDescription: httpwav connects to your Navidrome server and to your other devices on your local network.
-        NSBonjourServices: [_yl33ly-remote._tcp]
+        NSBonjourServices: [_httpwav-remote._tcp]
         UTExportedTypeDeclarations:
           - UTTypeIdentifier: dev.yl33ly.Music.track
             UTTypeDescription: httpwav Song

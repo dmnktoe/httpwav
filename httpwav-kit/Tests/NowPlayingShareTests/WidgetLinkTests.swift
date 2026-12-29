@@ -14,7 +14,7 @@ struct WidgetLinkTests {
 
     @Test("Other schemes, unknown pages and albums without an ID are ignored")
     func rejectsForeignURLs() throws {
-        for string in ["https://now-playing", "yl33ly-music://queue", "yl33ly-music://album", "yl33ly-music://album?id="] {
+        for string in ["https://now-playing", "httpwav://queue", "httpwav://album", "httpwav://album?id="] {
             let url = try #require(URL(string: string))
             #expect(WidgetLink(url: url) == nil)
         }

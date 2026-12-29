@@ -93,7 +93,7 @@ The schemes are `httpwav-mac` (Mac), `httpwav` (iPhone, iPad and widgets, with t
 - The library mirror is disposable: when a SwiftData model changes, raise `LibraryLocation.schemaVersion` and the next sync rebuilds it. Accounts, the saved queue, downloads and the scrobble backlog are not disposable and must survive an update.
 - Genre artwork is drawn once and kept as an image in the caches folder: when its look changes (`GenreCanvas`, `GenreDrawing`), raise `GenreArtworkStore.edition`.
 - Keys in `SettingsKey` are stored on users' devices. Don't rename one without reading the old value.
-- Some names still carry the app's former name, because devices, other versions of the app or Apple know them: the bundle ids and everything derived from `dev.yl33ly.Music`, the app group, the iCloud store, the URL scheme `yl33ly-music`, the Bonjour service `_yl33ly-remote._tcp` with its key derivation, and the `yl33lyMusic` folders of `LibraryLocation`. Don't rename them without a migration. The `dest` paths in `crowdin.yml` are the files' names on Crowdin; changing one loses its translations there.
+- Some names still carry the app's former name, because devices, other versions of the app or Apple know them: the bundle ids and everything derived from `dev.yl33ly.Music`, which includes the salt of the remote's key derivation, the app group, the iCloud store and the `yl33lyMusic` folders of `LibraryLocation`. Don't rename them without a migration. The URL scheme `httpwav` and the Bonjour service `_httpwav-remote._tcp` are part of what the widgets and the other devices expect; changing them cuts off older versions. The `dest` paths in `crowdin.yml` are the files' names on Crowdin; changing one loses its translations there.
 
 ## Testing
 
