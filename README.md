@@ -11,8 +11,8 @@
 
 **swiftui · swiftdata · avaudioengine · xcodegen**
 
-native [navidrome](https://www.navidrome.org) client for mac, iphone, ipad and apple watch.<br>
-your own library on the device: instant, offline, gapless.
+professional music management for mac, iphone, ipad and apple watch.<br>
+your whole collection, down to every file: instant, offline, gapless.
 
 [![ci](https://img.shields.io/github/actions/workflow/status/dmnktoe/httpwav/ci.yml?branch=main&logo=github&logoColor=fff&label=ci&labelColor=000&style=plastic)](https://github.com/dmnktoe/httpwav/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/dmnktoe/httpwav?logo=semanticrelease&logoColor=fff&label=release&labelColor=000&color=0066cc&style=plastic)](https://github.com/dmnktoe/httpwav/releases/latest)
@@ -36,7 +36,7 @@ your own library on the device: instant, offline, gapless.
 
 </div>
 
-( o.o ) ·° ⋆ professional management for your own music, as a native navidrome client. the library lives on the device: browsing, sorting and searching stay instant, even when the server is gone. audio streams through its own engine, gapless and crossfaded.
+( o.o ) ·° ⋆ the pro library for your music. sort, filter and rate everything, find duplicates and gaps, and let smart playlists follow your rules. the library lives on the device: browsing, sorting and searching stay instant, even when the server is gone. audio streams through its own engine, gapless and crossfaded.
 
 on the mac a full library manager: home page, track table, column browser, album grid, cover flow, mini player, menu bar player. on iphone and ipad a player with the artwork behind everything and the queue shared with the mac. on the apple watch the library and the controls for what the iphone plays, and a player of its own when the iphone isn’t there.
 
@@ -179,6 +179,8 @@ the pictures show the [demo library](#demo-library). its artists, albums and cov
 ▰▱▰▱▰▱ english, with translations into german, spanish and french. more languages are welcome on [crowdin](https://crowdin.com/project/yl33ly-music-player)
 
 ## ⇝getting it
+
+you need your own [navidrome](https://www.navidrome.org) server with your music on it, and macos 27, ios 27, ipados 27 or watchos 27.
 
 | | |
 |---|---|
