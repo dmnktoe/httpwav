@@ -31,7 +31,7 @@
 	</dict>
 	<key>NSBonjourServices</key>
 	<array>
-		<string>_yl33ly-remote._tcp</string>
+		<string>_httpwav-remote._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>httpwav connects to your Navidrome server and to your other devices on your local network.</string>

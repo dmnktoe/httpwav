@@ -3,7 +3,7 @@ import Network
 import Security
 
 public enum RemoteService {
-    public static let type = "_yl33ly-remote._tcp"
+    public static let type = "_httpwav-remote._tcp"
 
     static let tagKey = "tag"
     static let versionKey = "v"
@@ -37,7 +37,7 @@ public enum RemoteService {
         return parameters
     }
 
-    private static let identityLabel = "yl33ly-remote"
+    private static let identityLabel = "httpwav-remote"
     private static let presharedKeySuite: UInt16 = 0x00A8
     private static let keepaliveIdle = 5
     private static let keepaliveInterval = 2
