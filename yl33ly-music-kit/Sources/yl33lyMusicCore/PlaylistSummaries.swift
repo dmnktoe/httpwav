@@ -69,7 +69,7 @@ public final class PlaylistSummaries {
         to prompt: String, images: [CGImage], onProgress: (String) -> Void
     ) async -> String? {
         do {
-            let session = LanguageModelSession(model: model, instructions: { instructions })
+            let session = LanguageModelSession(model: model, instructions: instructions)
             let stream = session.streamResponse(options: options) {
                 images.isEmpty ? prompt : "\(prompt)\n\(coverNote)"
                 for image in images {
