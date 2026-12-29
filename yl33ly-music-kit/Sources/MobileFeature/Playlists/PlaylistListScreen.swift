@@ -256,7 +256,13 @@ struct PlaylistListScreen: View {
             Text("Tap the plus button to create one.")
         } actions: {
             Button { playlists.create() } label: {
-                Label("New Playlist", systemImage: "plus").foregroundStyle(Palette.onAccent)
+                HStack(spacing: Spacing.s) {
+                    Image(systemName: "plus")
+                        .accessibilityHidden(true)
+                    Text("New Playlist")
+                }
+                .foregroundStyle(Palette.onAccent)
+                .fixedSize()
             }
             .buttonStyle(.glassProminent)
         }
