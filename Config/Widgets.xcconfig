@@ -1,8 +1,8 @@
 #include "Shared.xcconfig"
 
-PRODUCT_NAME = yl33lyMusicWidgets
+PRODUCT_NAME = httpwavWidgets
 PRODUCT_BUNDLE_IDENTIFIER = dev.yl33ly.Music.Widgets
 
 TARGETED_DEVICE_FAMILY = 1,2
 
-CODE_SIGN_ENTITLEMENTS = yl33ly-music-widgets/yl33ly-music-widgets.entitlements
+CODE_SIGN_ENTITLEMENTS = httpwav-widgets/httpwav-widgets.entitlements

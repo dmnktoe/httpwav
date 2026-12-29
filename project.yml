@@ -1,4 +1,4 @@
-name: yl33ly-music
+name: httpwav
 options:
   deploymentTarget:
     macOS: "27.0"
@@ -12,8 +12,8 @@ options:
       buildPhase: resources
 
 packages:
-  yl33ly-music-kit:
-    path: yl33ly-music-kit
+  httpwav-kit:
+    path: httpwav-kit
 
 fileGroups:
   - Config
@@ -21,24 +21,24 @@ fileGroups:
   - CLAUDE.md
 
 targets:
-  yl33ly-music:
+  httpwav:
     type: application
     scheme: {}
     platform: iOS
     sources:
-      - path: yl33ly-music
+      - path: httpwav
         excludes:
           - Info.plist
       - path: CHANGELOG.md
         buildPhase: resources
     dependencies:
-      - package: yl33ly-music-kit
-        product: yl33lyMusicCore
-      - package: yl33ly-music-kit
+      - package: httpwav-kit
+        product: httpwavCore
+      - package: httpwav-kit
         product: MobileFeature
-      - target: yl33ly-music-widgets
+      - target: httpwav-widgets
         embed: true
-      - target: yl33ly-music-watch
+      - target: httpwav-watch
         embed: true
     configFiles:
       Debug: Config/iOS.xcconfig
@@ -47,7 +47,7 @@ targets:
       base:
         TARGETED_DEVICE_FAMILY: "1,2"
     info:
-      path: yl33ly-music/Info.plist
+      path: httpwav/Info.plist
       properties:
         CFBundleDisplayName: httpwav
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -84,16 +84,16 @@ targets:
             UTTypeDescription: httpwav Song
             UTTypeConformsTo: [public.data]
 
-  yl33ly-music-widgets:
+  httpwav-widgets:
     type: app-extension
     scheme: {}
     platform: iOS
     sources:
-      - path: yl33ly-music-widgets
+      - path: httpwav-widgets
         excludes:
           - Info.plist
     dependencies:
-      - package: yl33ly-music-kit
+      - package: httpwav-kit
         product: WidgetFeature
     configFiles:
       Debug: Config/Widgets.xcconfig
@@ -102,7 +102,7 @@ targets:
       base:
         TARGETED_DEVICE_FAMILY: "1,2"
     info:
-      path: yl33ly-music-widgets/Info.plist
+      path: httpwav-widgets/Info.plist
       properties:
         CFBundleDisplayName: httpwav
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -111,20 +111,20 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
-  yl33ly-music-watch:
+  httpwav-watch:
     type: application
     scheme: {}
     platform: watchOS
     sources:
-      - path: yl33ly-music-watch
+      - path: httpwav-watch
         excludes:
           - Info.plist
-      - path: yl33ly-music/cd.icon
-      - path: yl33ly-music/Assets.xcassets
+      - path: httpwav/cd.icon
+      - path: httpwav/Assets.xcassets
     dependencies:
-      - package: yl33ly-music-kit
+      - package: httpwav-kit
         product: WatchFeature
-      - target: yl33ly-music-watch-widgets
+      - target: httpwav-watch-widgets
         embed: true
     configFiles:
       Debug: Config/Watch.xcconfig
@@ -133,7 +133,7 @@ targets:
       base:
         TARGETED_DEVICE_FAMILY: "4"
     info:
-      path: yl33ly-music-watch/Info.plist
+      path: httpwav-watch/Info.plist
       properties:
         CFBundleDisplayName: httpwav
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -146,16 +146,16 @@ targets:
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
 
-  yl33ly-music-watch-widgets:
+  httpwav-watch-widgets:
     type: app-extension
     scheme: {}
     platform: watchOS
     sources:
-      - path: yl33ly-music-watch-widgets
+      - path: httpwav-watch-widgets
         excludes:
           - Info.plist
     dependencies:
-      - package: yl33ly-music-kit
+      - package: httpwav-kit
         product: WidgetFeature
     configFiles:
       Debug: Config/WatchWidgets.xcconfig
@@ -164,7 +164,7 @@ targets:
       base:
         TARGETED_DEVICE_FAMILY: "4"
     info:
-      path: yl33ly-music-watch-widgets/Info.plist
+      path: httpwav-watch-widgets/Info.plist
       properties:
         CFBundleDisplayName: httpwav
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -173,34 +173,31 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
-  yl33ly-music-mac:
+  httpwav-mac:
     type: application
     scheme: {}
     platform: macOS
     sources:
-      - path: yl33ly-music-mac
+      - path: httpwav-mac
         excludes:
           - Info.plist
           - "*.entitlements"
-      - path: yl33ly-music/cd.icon
-      - path: yl33ly-music/Assets.xcassets
-      - path: yl33ly-music/Localizable.xcstrings
-      - path: yl33ly-music/InfoPlist.xcstrings
+      - path: httpwav/cd.icon
+      - path: httpwav/Assets.xcassets
+      - path: httpwav/Localizable.xcstrings
+      - path: httpwav/InfoPlist.xcstrings
       - path: CHANGELOG.md
         buildPhase: resources
     dependencies:
-      - package: yl33ly-music-kit
-        product: yl33lyMusicCore
-      - package: yl33ly-music-kit
+      - package: httpwav-kit
+        product: httpwavCore
+      - package: httpwav-kit
         product: MacFeature
     configFiles:
       Debug: Config/Mac.xcconfig
       Release: Config/Mac.xcconfig
-    settings:
-      base:
-        PRODUCT_NAME: "httpwav"
     info:
-      path: yl33ly-music-mac/Info.plist
+      path: httpwav-mac/Info.plist
       properties:
         CFBundleDisplayName: httpwav
         CFBundleShortVersionString: $(MARKETING_VERSION)

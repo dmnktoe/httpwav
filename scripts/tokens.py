@@ -6,9 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "design-tokens/tokens.json"
-SWIFT = ROOT / "yl33ly-music-kit/Sources/Tokens/GeneratedTokens.swift"
+SWIFT = ROOT / "httpwav-kit/Sources/Tokens/GeneratedTokens.swift"
 CSS = ROOT / "docs/tokens.css"
-ASSETS = ROOT / "yl33ly-music/Assets.xcassets"
+ASSETS = ROOT / "httpwav/Assets.xcassets"
 ROOT_FONT_SIZE = 16
 
 

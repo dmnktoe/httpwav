@@ -1,0 +1,1013 @@
+#if os(iOS)
+import DesignSystem
+import LibraryStore
+import httpwavCore
+import SwiftUI
+import Tokens
+
+struct LibraryHomeScreen: View {
+    let session: AppModel.Session
+    let smartLists: SmartLists
+
+    @Environment(AppModel.self) private var app
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var recent: [AlbumRow] = []
+    @State private var played: [AlbumRow] = []
+    @State private var spotlight: [SpotlightArtist] = []
+    @State private var favorites = FavoritesArrangement()
+    @State private var playlistCovers: [String: [String]] = [:]
+    @State private var isArranged = false
+    @State private var randomTrackIDs: [String] = []
+    @State private var artistCount = 0
+    @State private var syncStatus: SyncStatus?
+    @State private var spinnerStart = ContinuousClock.now
+    @State private var isBadgeShown = false
+    @State private var isPulling = false
+    @State private var awaitsSyncResult = false
+    @AppStorage(SettingsKey.usesListenBrainz, store: AppProfile.defaults) private var usesListenBrainz = false
+    @AppStorage(SettingsKey.showsArtistSuggestions, store: AppProfile.defaults) private var showsArtistSuggestions = true
+    @AppStorage(SettingsKey.showsNewReleases, store: AppProfile.defaults) private var showsNewReleases = false
+    @AppStorage(SettingsKey.usesMusicBrainz, store: AppProfile.defaults) private var usesMusicBrainz = true
+    @AppStorage(SettingsKey.mobileHomeSections) private var homeLayout = HomeLayout.standard
+
+    private struct PlaylistInputs: Equatable {
+        var revision: Int
+        var playlists: [PlaylistsModel.Summary]
+    }
+
+    private var content: LibraryContent { session.content }
+    private var playlists: PlaylistsModel { session.playlists }
+    private var isCompact: Bool { sizeClass != .regular && verticalSizeClass != .compact }
+    private var isAwaitingFirstSync: Bool { content.tracks.isEmpty && app.lastRefresh == nil }
+    private var isPlaceholder: Bool {
+        content.loadError == nil && (!(content.isLoaded && isArranged) || isAwaitingFirstSync)
+    }
+    private var isEmptyLibrary: Bool {
+        content.isLoaded && content.tracks.isEmpty && !app.isSynchronizing && !isAwaitingFirstSync
+    }
+
+    private var failure: String? {
+        guard content.isLoaded else { return content.loadError }
+        guard isEmptyLibrary else { return nil }
+        return switch app.connection {
+        case .offline(let reason): reason
+        case .unauthorized: String(localized: "The server rejected the password. Enter it again in Settings.")
+        case .unknown, .online: app.syncError
+        }
+    }
+
+    private var isLoading: Bool { syncStatus == .syncing || isPlaceholder }
+
+    var body: some View {
+        home
+        .navigationTitle("Home")
+        .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            if syncStatus == .failed {
+                ToolbarItem(placement: .topBarLeading) {
+                    GlassEffectContainer {
+                        if isBadgeShown {
+                            Button { app.refresh() } label: {
+                                SyncBadge(systemImage: "exclamationmark", tint: Palette.error)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("Sync Failed"))
+                            .accessibilityHint(Text("Try Again"))
+                        }
+                    }
+                    .frame(width: SyncBadge.side, height: SyncBadge.side)
+                }
+                .sharedBackgroundVisibility(.hidden)
+            }
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if isLoading {
+                    ProgressView()
+                        .accessibilityLabel(Text("Syncing library"))
+                        .accessibilityValue(Text(verbatim: app.syncProgress?.label ?? ""))
+                }
+                LibraryMenu(session: session, editsHome: true)
+            }
+        }
+        .refreshable {
+            await Task {
+                isPulling = true
+                awaitsSyncResult = true
+                app.refresh()
+                try? await Task.sleep(for: Self.refreshHold)
+            }.value
+            Task {
+                try? await Task.sleep(for: Self.refreshSettle)
+                isPulling = false
+            }
+        }
+        .task(id: session.playback.resumeAlbumID) { await arrangePlayed() }
+        .task(id: content.revision) {
+            let isLoaded = content.isLoaded
+            recent = await HomeShelves.recentlyAdded(content.albums)
+            await arrangePlayed()
+            spotlight = await SpotlightArtist.pick(from: content.tracks)
+            favorites = await FavoritesArrangement.arrange(content.tracks, order: .dateStarred)
+            guard !Task.isCancelled, isLoaded else { return }
+            artistCount = content.browser.artists(genre: nil).count
+            updateRandomTracks()
+            isArranged = true
+        }
+        .task(id: content.revision) {
+            guard content.isLoaded else { return }
+            session.artistSuggestions.arrange()
+            await session.newReleases.arrange()
+        }
+        .task(id: PlaylistInputs(revision: content.revision, playlists: playlists.all)) {
+            var covers: [String: [String]] = [:]
+            for playlist in playlists.all {
+                covers[playlist.id] = coverIDs(for: playlists.tracks(of: playlist.id))
+            }
+            playlistCovers = covers
+        }
+    }
+
+    private var home: some View {
+        ScrollView {
+            if let failure {
+                ContentUnavailableView(
+                    "Library Unavailable", systemImage: "externaldrive.badge.exclamationmark",
+                    description: Text("\(failure) Pull down to try again.")
+                )
+                .containerRelativeFrame(.vertical)
+            } else if isEmptyLibrary {
+                ContentUnavailableView(
+                    "No Music Yet", systemImage: "music.note.house",
+                    description: Text("No songs were found on the server. Pull down to sync again.")
+                )
+                .containerRelativeFrame(.vertical)
+            } else {
+                sections
+            }
+        }
+        .scrollDisabled(isPlaceholder)
+        .scrollEdgeEffectStyle(.soft, for: .top)
+    }
+
+    private var sections: some View {
+        VStack(alignment: .leading, spacing: Self.sectionSpacing) {
+            statusCards
+            ForEach(homeLayout.shown) { section in
+                homeSection(section)
+            }
+            summary
+        }
+        .padding(.bottom, Spacing.xxl)
+        .redacted(reason: isPlaceholder ? .placeholder : [])
+        .disabled(isPlaceholder)
+        .skeletonShimmer(isActive: isPlaceholder)
+        .animation(Motion.standard, value: isPlaceholder)
+        .task(id: SyncPhase(isSynchronizing: app.isSynchronizing, isPulling: isPulling)) {
+            guard !isPulling else { return }
+            if app.isSynchronizing {
+                isBadgeShown = false
+                spinnerStart = .now
+                withAnimation(Motion.standard) { syncStatus = .syncing }
+            } else if app.syncError != nil {
+                awaitsSyncResult = false
+                syncStatus = .failed
+                await showBadge()
+            } else if syncStatus != nil || awaitsSyncResult {
+                awaitsSyncResult = false
+                isBadgeShown = false
+                try? await Task.sleep(until: spinnerStart + Self.spinnerMinimum)
+                guard !Task.isCancelled else { return }
+                withAnimation(Motion.standard) { syncStatus = nil }
+            }
+        }
+    }
+
+    private func showBadge() async {
+        try? await Task.sleep(for: Self.badgeSettle)
+        withAnimation(Self.badgeMorph) { isBadgeShown = true }
+    }
+
+    @ViewBuilder
+    private func homeSection(_ section: HomeSection) -> some View {
+        switch section {
+        case .continueListening: continueListening
+        case .randomSongs: randomSongs
+        case .recentlyPlayed: recentlyPlayed
+        case .favorites:
+            FavoritesSpotlight(
+                session: session, favorites: favorites, isPlaceholder: isPlaceholder, isCompact: isCompact, margin: Self.margin
+            )
+        case .recentlyAdded: recentlyAdded
+        case .newReleases: newReleases
+        case .featuredMix: featuredMix
+        case .madeForYou:
+            MadeForYouShelf(session: session, covers: playlistCovers, isPlaceholder: isPlaceholder, isCompact: isCompact, margin: Self.margin)
+        case .playlists: playlistShelf
+        case .smartPlaylists: smartPlaylistShelf
+        case .artists: artistSpotlight
+        case .artistSuggestions: artistSuggestions
+        }
+    }
+
+    // MARK: Library
+
+    private static let randomTrackLimit = 18
+    private static let randomColumnRows = 3
+
+    private var randomColumnCount: Int {
+        dynamicTypeSize.isAccessibilitySize ? 1 : (isCompact ? 6 : 5)
+    }
+
+    private var randomColumnSpan: Int {
+        dynamicTypeSize.isAccessibilitySize ? 1 : (isCompact ? 5 : 2)
+    }
+
+    private func arrangePlayed() async {
+        let arranged = await HomeShelves.recentlyPlayed(
+            tracks: content.tracks, albums: content.albums, since: content.historyStart, resuming: session.playback.resumePoint
+        )
+        guard !Task.isCancelled else { return }
+        played = arranged
+    }
+
+    private func updateRandomTracks() {
+        guard content.isLoaded else { return }
+        randomTrackIDs = content.rows(for: randomTrackIDs).map(\.id)
+        let remaining = min(Self.randomTrackLimit, content.tracks.count) - randomTrackIDs.count
+        guard remaining > 0 else { return }
+        let existing = Set(randomTrackIDs)
+        randomTrackIDs += content.tracks.lazy.map(\.id).filter { !existing.contains($0) }.shuffled().prefix(remaining)
+    }
+
+    @ViewBuilder
+    private var randomSongs: some View {
+        let tracks = isPlaceholder ? Self.placeholderTracks : content.rows(for: randomTrackIDs)
+        let ids = tracks.map(\.id)
+        if !tracks.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.m) {
+                HStack(spacing: Spacing.l) {
+                    NavigationLink(value: MobileRoute.randomSongs(ids)) {
+                        SectionTitle(title: "Random Songs")
+                    }
+                    .buttonStyle(.plain)
+                    Spacer(minLength: Spacing.xs)
+                    Button("Shuffle", systemImage: "shuffle") { session.playback.playShuffled(ids) }
+                }
+                .labelStyle(.iconOnly)
+                .buttonStyle(.borderless)
+                .padding(.horizontal, Self.margin)
+                shelf {
+                    ForEach(Array(stride(from: 0, to: tracks.count, by: Self.randomColumnRows)), id: \.self) { offset in
+                        VStack(spacing: Spacing.xs) {
+                            ForEach(offset..<min(offset + Self.randomColumnRows, tracks.count), id: \.self) { index in
+                                let track = tracks[index]
+                                if index > offset { Divider().padding(.leading, CoverMetric.row + Spacing.m) }
+                                Button {
+                                    session.playback.playOnSelectedDevice(ids, startAt: index)
+                                } label: {
+                                    TrackRowView(track: track, session: session)
+                                        .frame(minHeight: 48)
+                                        .contentShape(.rect)
+                                }
+                                .buttonStyle(.plain)
+                                .trackActions(track, session: session)
+                            }
+                        }
+                        .containerRelativeFrame(.horizontal, count: randomColumnCount, span: randomColumnSpan, spacing: Spacing.m)
+                    }
+                }
+            }
+            .allowsHitTesting(!isPlaceholder)
+        }
+    }
+
+    // MARK: Shelves
+
+    @ViewBuilder
+    private var artistSpotlight: some View {
+        if isPlaceholder || spotlight.count >= Self.minimumSpotlight {
+            ArtistSpotlightShelf(
+                session: session, artists: spotlight, isPlaceholder: isPlaceholder, isCompact: isCompact, margin: Self.margin
+            )
+            .padding(.bottom, -Self.sectionSpacing / 2)
+        }
+    }
+
+    @ViewBuilder
+    private var recentlyPlayed: some View {
+        let earlier = Array(played.dropFirst().prefix(Self.pinnedCount - 1))
+        if isPlaceholder || !earlier.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.l) {
+                header("Recently Played")
+                shelf {
+                    if isPlaceholder {
+                        ForEach(0..<(Self.pinnedCount - 1), id: \.self) { _ in
+                            PinnedTile(title: Self.placeholderAlbum, artist: Self.placeholderArtist, coverID: nil, covers: session.covers)
+                                .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 6, span: isCompact ? 4 : 1, spacing: Spacing.m)
+                        }
+                    } else {
+                        ForEach(earlier) { album in
+                            NavigationLink(value: MobileRoute.album(album.id)) {
+                                PinnedTile(
+                                    title: album.name.isEmpty ? String(localized: "Unknown Album") : album.name,
+                                    artist: album.artist,
+                                    coverID: album.coverArt,
+                                    covers: session.covers
+                                )
+                            }
+                            .buttonStyle(PressStyle())
+                            .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 6, span: isCompact ? 4 : 1, spacing: Spacing.m)
+                            .albumContextMenu(album, covers: session.covers) { albumActions(album) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var continueListening: some View {
+        if isPlaceholder {
+            ContinueListeningCard(title: Self.placeholderAlbum, artist: Self.placeholderArtist, coverID: nil, covers: session.covers)
+                .padding(.horizontal, Self.margin)
+        } else if let album = played.first {
+            NavigationLink(value: MobileRoute.album(album.id)) {
+                ContinueListeningCard(
+                    title: album.name.isEmpty ? String(localized: "Unknown Album") : album.name,
+                    artist: album.artist,
+                    coverID: album.coverArt,
+                    covers: session.covers
+                )
+            }
+            .buttonStyle(PressStyle())
+            .overlay(alignment: .bottomTrailing) {
+                ContinueListeningButton(playback: session.playback, album: album)
+            }
+            .albumContextMenu(album, covers: session.covers) { albumActions(album) }
+            .padding(.horizontal, Self.margin)
+        }
+    }
+
+    private var featuredMix: some View {
+        TimelineView(.everyMinute) { context in
+            if let entry = MixShelf.featured(playlists.all, at: context.date), let mix = entry.playlist.mix {
+                mixBand(entry, tint: mix.tint.vivid.color)
+            } else if isPlaceholder, playlists.all.isEmpty {
+                mixBand(nil, tint: Palette.neutralWash)
+            }
+        }
+    }
+
+    private func mixBand(_ entry: MixShelfEntry?, tint: Color) -> some View {
+        let ids = entry.map { playlists.tracks(of: $0.id) } ?? []
+        let title = entry?.title ?? Self.placeholderPlaylist
+        let rows = content.rows(for: ids)
+        let playback = session.playback
+        let isCurrent = !isPlaceholder && playback.isPlaying(from: ids)
+        let eyebrow = String(localized: "Made for You")
+        let count = Formats.count(ids.count, one: String(localized: "song"), many: String(localized: "songs"))
+        let duration = Formats.totalDuration(seconds: rows.reduce(0) { $0 + $1.duration })
+        return CascadeBand(
+            eyebrow: eyebrow, title: title,
+            summary: isPlaceholder ? Self.placeholderDetail : [count, duration].joined(separator: " · "),
+            covers: session.covers, coverIDs: PlaylistArtwork.coverIDs(of: rows, limit: Self.mixCovers), tint: tint,
+            artwork: .wall, control: .play(isPlaying: isCurrent && playback.isPlaying),
+            accessibilityLabel: Text(verbatim: "\(eyebrow), \(title)"),
+            route: entry.map { .playlist($0.id) } ?? .madeForYou, isPlaceholder: isPlaceholder, isCompact: isCompact, margin: Self.margin,
+            play: { playback.playOrPause(ids, isCurrent: isCurrent) },
+            shuffle: { playback.playShuffled(ids) }
+        )
+    }
+
+    @ViewBuilder
+    private var recentlyAdded: some View {
+        if isPlaceholder || !recent.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.l) {
+                header("Recently Added")
+                LazyVGrid(columns: columns(recentColumns), alignment: .leading, spacing: Spacing.xl) {
+                    if isPlaceholder {
+                        ForEach(0..<recentCount, id: \.self) { _ in
+                            TilePlaceholder(title: Self.placeholderAlbum, detail: Self.placeholderArtist, covers: session.covers)
+                        }
+                    } else {
+                        ForEach(recent.prefix(recentCount)) { album in
+                            NavigationLink(value: MobileRoute.album(album.id)) {
+                                AlbumTile(album: album, covers: session.covers)
+                            }
+                            .buttonStyle(PressStyle())
+                            .albumContextMenu(album, covers: session.covers) { albumActions(album) }
+                        }
+                    }
+                }
+                .padding(.horizontal, Self.margin)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var artistSuggestions: some View {
+        let artists = session.artistSuggestions.shelf
+        if usesListenBrainz, showsArtistSuggestions, isPlaceholder || !artists.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.l) {
+                header("Artists You Might Like")
+                shelf {
+                    if isPlaceholder {
+                        ForEach(0..<placeholderCount, id: \.self) { _ in
+                            SuggestedArtistTile(name: Self.placeholderArtist, basis: Self.placeholderDetail, covers: session.covers)
+                                .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 6, span: isCompact ? 3 : 1, spacing: Spacing.m)
+                        }
+                    }
+                    ForEach(isPlaceholder ? [] : artists) { artist in
+                        SuggestedArtistButton(artist: artist, session: session)
+                            .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 6, span: isCompact ? 3 : 1, spacing: Spacing.m)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var newReleases: some View {
+        let items = session.newReleases.items
+        if showsNewReleases, usesMusicBrainz, isPlaceholder || !items.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.l) {
+                header("New Releases")
+                shelf {
+                    if isPlaceholder {
+                        ForEach(0..<placeholderCount, id: \.self) { _ in
+                            ReleaseTile(
+                                title: Self.placeholderAlbum, artist: Self.placeholderArtist, detail: Self.placeholderDetail,
+                                badge: nil, coverID: nil, covers: session.covers
+                            )
+                            .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 6, span: isCompact ? 4 : 1, spacing: Spacing.m)
+                        }
+                    }
+                    ForEach(isPlaceholder ? [] : items) { item in
+                        newRelease(item)
+                            .buttonStyle(PressStyle())
+                            .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 6, span: isCompact ? 4 : 1, spacing: Spacing.m)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func newRelease(_ item: NewReleaseItem) -> some View {
+        let tile = ReleaseTile(
+            title: item.release.title, artist: item.release.artist, detail: item.detail, badge: item.badge,
+            coverID: item.coverID, covers: session.covers
+        )
+        if let albumID = item.albumID {
+            NavigationLink(value: MobileRoute.album(albumID)) { tile }
+        } else if let url = item.release.url {
+            Link(destination: url) { tile }
+                .accessibilityHint(Text("Opens MusicBrainz"))
+        }
+    }
+
+    @ViewBuilder
+    private func albumActions(_ album: AlbumRow) -> some View {
+        let playback = session.playback
+        Button("Play", systemImage: "play") { playback.playInOrder(playback.albumTrackIDs(album.id)) }
+        Button("Shuffle", systemImage: "shuffle") { playback.playShuffled(playback.albumTrackIDs(album.id)) }
+    }
+
+    private var placeholderCount: Int { isCompact ? 4 : 6 }
+    private var recentColumns: Int { isCompact ? 2 : 4 }
+    private var recentCount: Int { recentColumns * Self.recentRows }
+
+    private func columns(_ count: Int) -> [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Spacing.m, alignment: .top), count: count)
+    }
+
+    @ViewBuilder
+    private var playlistShelf: some View {
+        if isPlaceholder || !playlists.regular.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.l) {
+                header("Playlists") {
+                    NavigationLink(value: MobileRoute.playlists) {
+                        HStack(spacing: Spacing.xxs) {
+                            Text("Show All")
+                            Image(systemName: "chevron.forward")
+                                .imageScale(.small)
+                        }
+                        .font(.subheadline)
+                        .foregroundStyle(.tint)
+                    }
+                }
+                shelf {
+                    if isPlaceholder, playlists.regular.isEmpty {
+                        ForEach(0..<placeholderCount, id: \.self) { _ in
+                            PlaylistCard(
+                                name: Self.placeholderPlaylist, detail: Self.placeholderDetail, coverIDs: [],
+                                covers: session.covers
+                            )
+                            .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 6, span: isCompact ? 4 : 1, spacing: Spacing.m)
+                        }
+                    }
+                    ForEach(playlists.regular) { playlist in
+                        NavigationLink(value: MobileRoute.playlist(playlist.id)) {
+                            PlaylistCard(
+                                name: playlist.name,
+                                detail: Formats.count(playlists.tracks(of: playlist.id).count, one: String(localized: "song"), many: String(localized: "songs")),
+                                coverIDs: playlistCovers[playlist.id] ?? [],
+                                covers: session.covers
+                            )
+                        }
+                        .buttonStyle(PressStyle())
+                        .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 6, span: isCompact ? 4 : 1, spacing: Spacing.m)
+                        .contextMenu {
+                            let ids = playlists.tracks(of: playlist.id)
+                            Button("Play", systemImage: "play") { session.playback.playInOrder(ids) }
+                            Button("Shuffle", systemImage: "shuffle") { session.playback.playShuffled(ids) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private var smartPlaylistShelf: some View {
+        VStack(alignment: .leading, spacing: Spacing.l) {
+            header("Smart Playlists")
+            shelf {
+                ForEach(SmartList.allCases) { list in
+                    NavigationLink(value: MobileRoute.smartList(list)) {
+                        smartCard(title: list.title, systemImage: list.systemImage, count: smartLists.count(list))
+                            .tint(list == .favorites ? Palette.favorite : Palette.accent)
+                    }
+                    .buttonStyle(PressStyle())
+                    .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 5, span: isCompact ? 4 : 1, spacing: Spacing.m)
+                }
+                ForEach(session.smartPlaylists.definitions) { playlist in
+                    NavigationLink(value: MobileRoute.smartPlaylist(playlist.id)) {
+                        smartCard(title: playlist.name, systemImage: SmartPlaylists.systemImage, count: session.smartPlaylists.count(playlist.id))
+                    }
+                    .buttonStyle(PressStyle())
+                    .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 5, span: isCompact ? 4 : 1, spacing: Spacing.m)
+                    .contextMenu {
+                        Button("Edit", systemImage: "slider.horizontal.3") { session.smartPlaylists.edit(playlist.id) }
+                        Button("Duplicate", systemImage: "plus.square.on.square") { _ = session.smartPlaylists.duplicate(playlist.id) }
+                        Button("Delete", systemImage: "trash", role: .destructive) { session.smartPlaylists.confirmingDeletion = playlist }
+                    }
+                }
+                Button { session.smartPlaylists.createNew() } label: {
+                    SmartCard(eyebrow: nil, title: String(localized: "New Smart Playlist"), systemImage: "plus", action: "plus")
+                }
+                .buttonStyle(PressStyle())
+                .containerRelativeFrame(.horizontal, count: isCompact ? 9 : 5, span: isCompact ? 4 : 1, spacing: Spacing.m)
+            }
+        }
+    }
+
+    private func smartCard(title: String, systemImage: String, count: Int) -> some View {
+        SmartCard(
+            eyebrow: Formats.count(count, one: String(localized: "song"), many: String(localized: "songs")),
+            title: title,
+            systemImage: systemImage
+        )
+    }
+
+    private func header(_ title: LocalizedStringKey) -> some View {
+        header(title) { EmptyView() }
+    }
+
+    private func header(_ title: LocalizedStringKey, @ViewBuilder trailing: () -> some View) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(title)
+                .sectionHeading()
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: Spacing.m)
+            trailing()
+        }
+        .padding(.horizontal, Self.margin)
+    }
+
+    private func shelf(@ViewBuilder content: () -> some View) -> some View {
+        ScrollView(.horizontal) {
+            LazyHStack(alignment: .top, spacing: Spacing.m) {
+                content()
+            }
+            .scrollTargetLayout()
+        }
+        .scrollIndicators(.hidden)
+        .scrollTargetBehavior(.viewAligned)
+        .contentMargins(.horizontal, Self.margin, for: .scrollContent)
+        .scrollClipDisabled()
+    }
+
+    @ViewBuilder
+    private var summary: some View {
+        if content.isLoaded, !content.tracks.isEmpty {
+            VStack(spacing: Spacing.xs) {
+                if !librarySentence.isEmpty {
+                    Text(verbatim: librarySentence)
+                        .font(CardFont.title)
+                        .foregroundStyle(.secondary)
+                }
+                Text(Formats.summary(tracks: content.tracks.count, seconds: content.totalDuration, bytes: content.totalSize))
+                    .font(.footnote)
+                    .foregroundStyle(.tertiary)
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, Self.margin)
+        }
+    }
+
+    private var librarySentence: String {
+        guard artistCount > 0 else { return "" }
+        let artists = artistCount == 1 ? String(localized: "1 artist") : String(localized: "\(artistCount.formatted()) artists")
+        let albums = content.albums.count == 1 ? String(localized: "1 album") : String(localized: "\(content.albums.count.formatted()) albums")
+        let songs = content.tracks.count == 1 ? String(localized: "1 song") : String(localized: "\(content.tracks.count.formatted()) songs")
+        let server = app.accountList.title(for: session.account)
+        return String(localized: "\(artists), \(albums) and \(songs)\non \(server)")
+    }
+
+    // MARK: Status
+
+    @ViewBuilder
+    private var statusCards: some View {
+        switch app.connection {
+        case .offline(let reason):
+            statusCard {
+                Label {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        Text("Server Unreachable")
+                        Text("You’re seeing the library as it was last loaded. \(reason)")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "wifi.slash")
+                        .foregroundStyle(Palette.warning)
+                }
+            }
+        case .unauthorized:
+            statusCard {
+                Label("The server rejected the password. Enter it again in Settings.", systemImage: "lock.trianglebadge.exclamationmark")
+                    .foregroundStyle(Palette.error)
+            }
+        case .unknown, .online:
+            EmptyView()
+        }
+    }
+
+    private func statusCard(@ViewBuilder content: () -> some View) -> some View {
+        content()
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Spacing.l)
+            .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: Radius.artwork, style: .continuous))
+            .padding(.horizontal, Self.margin)
+    }
+
+    // MARK: Data
+
+    private func coverIDs(for trackIDs: [String]) -> [String] {
+        PlaylistArtwork.coverIDs(of: content.rows(for: trackIDs))
+    }
+
+    private static let margin = LibraryHomeMetric.margin
+    private static let sectionSpacing: CGFloat = Spacing.xxl + Spacing.s
+    private static let refreshHold: Duration = .milliseconds(700)
+    private static let refreshSettle: Duration = .milliseconds(500)
+    private static let spinnerMinimum: Duration = .milliseconds(800)
+    private static let badgeSettle: Duration = .milliseconds(50)
+    private static let badgeMorph: Animation = .bouncy(duration: 0.5)
+    private static let pinnedCount = 6
+    private static let minimumSpotlight = 3
+    private static let recentRows = 2
+    private static let placeholderArtist = "Artist Name"
+    private static let mixCovers = 12
+    private static let placeholderAlbum = "Album Title"
+    private static let placeholderPlaylist = "Playlist"
+    private static let placeholderDetail = "24 songs"
+    private static let placeholderTracks = (0..<randomColumnRows * 3).map { index in
+        TrackRow(
+            id: "placeholder-\(index)", title: "Song Title", artist: placeholderArtist, album: "", albumID: nil,
+            albumArtist: placeholderArtist, albumArtistID: nil, duration: 200
+        )
+    }
+}
+
+private struct SyncPhase: Equatable {
+    let isSynchronizing: Bool
+    let isPulling: Bool
+}
+
+private enum SyncStatus: Equatable {
+    case syncing, failed
+}
+
+private struct SyncBadge: View {
+    let systemImage: String
+    let tint: Color
+
+    var body: some View {
+        Image(systemName: systemImage)
+            .font(.footnote.weight(.bold))
+            .foregroundStyle(.white)
+            .frame(width: Self.dot, height: Self.dot)
+            .background(tint, in: .circle)
+            .frame(width: Self.side, height: Self.side)
+            .glassEffect(.regular, in: .circle)
+            .glassEffectTransition(.materialize)
+    }
+
+    static let side: CGFloat = 44
+    private static let dot: CGFloat = 28
+}
+
+private struct TilePlaceholder: View {
+    let title: String
+    let detail: String
+    let covers: CoverArtCache
+
+    var body: some View {
+        Tile {
+            CoverView(id: nil, size: .grid, covers: covers)
+                .tileCover()
+        } caption: {
+            TileCaption(title: title, detail: detail)
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+// MARK: - Cards
+
+private struct SmartCard: View {
+    let eyebrow: String?
+    let title: String
+    let systemImage: String
+    var action = "chevron.forward"
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(eyebrow ?? " ")
+                .font(CardFont.title)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .accessibilityHidden(eyebrow == nil)
+            Text(title)
+                .font(CardFont.title)
+                .lineLimit(2, reservesSpace: true)
+                .padding(.top, Spacing.xxs)
+            Spacer(minLength: Spacing.l)
+            HStack(alignment: .center) {
+                Image(systemName: systemImage)
+                    .symbolRenderingMode(.hierarchical)
+                    .font(.title2)
+                    .foregroundStyle(.tint)
+                    .accessibilityHidden(true)
+                Spacer(minLength: 0)
+                ActionCircle(systemImage: action)
+            }
+        }
+        .padding(CardMetric.padding)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(height: CardMetric.smartHeight)
+        .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: Radius.artwork, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+private struct ActionCircle: View {
+    let systemImage: String
+
+    @Environment(\.redactionReasons) private var redactionReasons
+
+    var body: some View {
+        Image(systemName: systemImage)
+            .font(.footnote.weight(.bold))
+            .foregroundStyle(.secondary)
+            .opacity(redactionReasons.isEmpty ? 1 : 0)
+            .frame(width: CardMetric.action, height: CardMetric.action)
+            .background(Color(.tertiarySystemFill), in: .circle)
+            .accessibilityHidden(true)
+    }
+}
+
+private enum CardMetric {
+    static let padding: CGFloat = Spacing.l + Spacing.xxs
+    static let action: CGFloat = 28
+    static let smartHeight: CGFloat = 150
+}
+
+struct PressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(Motion.quick, value: configuration.isPressed)
+    }
+}
+
+private struct PinnedTile: View {
+    let title: String
+    let artist: String
+    let coverID: String?
+    let covers: CoverArtCache
+
+    var body: some View {
+        Tile {
+            CoverView(id: coverID, size: .grid, covers: covers)
+                .tileCover()
+        } caption: {
+            TileCaption(title: title, detail: artist)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+struct LibraryBrowseScreen: View {
+    let session: AppModel.Session
+
+    private var content: LibraryContent { session.content }
+
+    var body: some View {
+        ScrollView {
+            libraryList
+        }
+        .navigationTitle("Library")
+        .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                LibraryMenu(session: session)
+            }
+        }
+        .task {
+            if !session.radio.hasLoadedStations { await session.radio.loadStations() }
+        }
+    }
+
+    private var libraryList: some View {
+        VStack(spacing: 0) {
+            ForEach(LibrarySection.allCases) { section in
+                NavigationLink(value: section.route) {
+                    ListRow(section: section, count: count(of: section))
+                }
+            }
+        }
+        .buttonStyle(RowStyle())
+        .padding(.bottom, Spacing.xl)
+    }
+
+    private func count(of section: LibrarySection) -> Int {
+        switch section {
+        case .songs: content.tracks.count
+        case .artists: content.browser.artists(genre: nil).count
+        case .albums: content.albums.count
+        case .compilations: content.albums.count(where: \.isCompilation)
+        case .genres: content.browser.genres.count
+        case .playlists: session.playlists.regular.count
+        case .radio: session.radio.stations.count
+        case .statistics: 0
+        case .downloaded: session.downloads.downloadedIDs.count
+        }
+    }
+
+}
+
+private struct ListRow: View {
+    let section: LibrarySection
+    let count: Int
+
+    var body: some View {
+        HStack(spacing: Spacing.l) {
+            Image(systemName: section.systemImage)
+                .symbolRenderingMode(.hierarchical)
+                .font(.title3)
+                .foregroundStyle(.tint)
+                .frame(width: Self.symbolWidth)
+            HStack(spacing: Spacing.s) {
+                Text(section.title)
+                    .font(.title3)
+                    .foregroundStyle(.primary)
+                Spacer(minLength: Spacing.s)
+                if count > 0 {
+                    Text(count, format: .number)
+                        .font(.body)
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                        .contentTransition(.numericText())
+                }
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.trailing, LibraryHomeMetric.margin)
+            .frame(minHeight: Self.height)
+            .overlay(alignment: .bottom) {
+                if section != LibrarySection.allCases.last { Divider() }
+            }
+        }
+        .padding(.leading, LibraryHomeMetric.margin)
+        .contentShape(.rect)
+    }
+
+    private static let symbolWidth: CGFloat = 28
+    private static let height: CGFloat = 50
+}
+
+private struct RowStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(configuration.isPressed ? Color(.systemFill) : .clear)
+    }
+}
+
+private struct ContinueListeningButton: View {
+    let playback: Playback
+    let album: AlbumRow
+
+    private var isPlaying: Bool { playback.isPlaying(albumID: album.id) }
+
+    var body: some View {
+        GlassPlayButton(
+            isPlaying: isPlaying,
+            label: isPlaying ? Text("Pause \(album.name)") : Text("Play \(album.name)"),
+            diameter: ContinueListeningCard.playSide
+        ) {
+            playback.continueOnSelectedDevice(albumID: album.id)
+        }
+        .padding(ContinueListeningCard.inset)
+    }
+}
+
+struct ContinueListeningCard: View {
+    let title: String
+    let artist: String
+    let coverID: String?
+    let covers: CoverArtCache
+
+    var body: some View {
+        HStack(spacing: Self.gap) {
+            CoverView(id: coverID, size: .grid, covers: covers)
+                .frame(width: Self.coverSide)
+                .clipShape(.rect(cornerRadius: Radius.artwork, style: .continuous))
+                .shadow(
+                    color: .black.opacity(Self.coverShadowOpacity), radius: Self.coverShadowRadius,
+                    x: Self.coverShadowX, y: Self.coverShadowY
+                )
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text("Continue Listening")
+                    .font(CardFont.title)
+                    .foregroundStyle(.secondary)
+                Text(verbatim: title)
+                    .sectionHeading()
+                    .lineLimit(2)
+                    .minimumScaleFactor(Self.titleMinimumScale)
+                Text(verbatim: artist)
+                    .font(CardFont.title)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            .padding(.trailing, Self.playSide)
+            Spacer(minLength: 0)
+        }
+        .padding(Self.inset)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .modifier(CoverGlassCard(coverID: coverID, covers: covers))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+
+    static let inset: CGFloat = Spacing.l
+    static let playSide: CGFloat = 44
+    private static let gap: CGFloat = Spacing.l
+    private static let coverSide: CGFloat = 112
+    private static let titleMinimumScale = 0.85
+    private static let coverShadowOpacity = 0.22
+    private static let coverShadowRadius: CGFloat = 15
+    private static let coverShadowX: CGFloat = 3
+    private static let coverShadowY: CGFloat = 5
+}
+
+private enum LibraryHomeMetric {
+    static let margin: CGFloat = Spacing.l
+}
+
+private struct PlaylistCard: View {
+    let name: String
+    let detail: String
+    let coverIDs: [String]
+    let covers: CoverArtCache
+
+    var body: some View {
+        Tile {
+            PlaylistArtwork(coverIDs: coverIDs, covers: covers)
+                .tileCover()
+        } caption: {
+            TileCaption(title: name, detail: detail)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+#endif

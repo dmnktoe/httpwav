@@ -7,8 +7,8 @@ on:
       - design-tokens/**
       - scripts/tokens.py
       - docs/tokens.css
-      - yl33ly-music/Assets.xcassets/*.colorset/**
-      - yl33ly-music-kit/Sources/Tokens/**
+      - httpwav/Assets.xcassets/*.colorset/**
+      - httpwav-kit/Sources/Tokens/**
       - .github/workflows/design-tokens.yml
   pull_request:
     paths: *token-files
