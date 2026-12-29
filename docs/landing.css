@@ -2256,6 +2256,10 @@ picture source {
   line-height: 2.41;
 }
 
+.footer__columns a[aria-current] {
+  color: var(--ink);
+}
+
 .footer__columns a:hover,
 .footer__legal a:hover {
   color: var(--ink);

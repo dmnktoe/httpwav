@@ -1,0 +1,54 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: &website-files
+      - docs/**
+      - scripts/website.py
+      - .github/workflows/website.yml
+  pull_request:
+    paths: *website-files
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  current:
+    name: Translated pages are current
+    if: github.head_ref != 'crowdin/translations' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Check
+        run: python3 scripts/website.py --check
+
+  translations:
+    name: Write the translated pages
+    if: github.head_ref == 'crowdin/translations' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: crowdin/translations
+
+      - name: Write the pages
+        run: python3 scripts/website.py
+
+      - name: Commit
+        run: |
+          git add docs
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: write the translated website"
+          git push

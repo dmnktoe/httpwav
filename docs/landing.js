@@ -142,7 +142,7 @@ function wireGallery(gallery) {
   const buttons = items.map((item, index) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.setAttribute("aria-label", `Highlight ${index + 1} of ${items.length}`);
+    button.setAttribute("aria-label", dots.dataset.textDot.replace("{number}", index + 1).replace("{count}", items.length));
     button.addEventListener("click", () => {
       go(index);
       schedule();
@@ -170,7 +170,7 @@ function wireGallery(gallery) {
     clearTimeout(timer);
     const playing = wanted && visible && !document.hidden;
     gallery.classList.toggle("is-playing", playing);
-    toggle.setAttribute("aria-label", wanted ? "Pause the highlights" : "Play the highlights");
+    toggle.setAttribute("aria-label", wanted ? toggle.dataset.textPause : toggle.dataset.textPlay);
     if (!playing) return;
     const active = buttons[current];
     active.removeAttribute("aria-current");
@@ -356,8 +356,8 @@ function wireDesk(desk) {
     info("album").textContent = `${artist}, ${album}`;
     info("format").textContent = format;
     info("rate").textContent = `${rate} kbps`;
-    info("size").textContent = `${size} MB`;
-    info("genre").textContent = genre || "Missing";
+    info("size").textContent = `${Number(size).toLocaleString(document.documentElement.lang, { minimumFractionDigits: 1 })} MB`;
+    info("genre").textContent = genre || desk.querySelector("[data-text-missing]").dataset.textMissing;
     info("year").textContent = year;
     info("path").textContent = path;
   }
@@ -384,6 +384,7 @@ function wireDesk(desk) {
     body.append(...songs.toSorted((a, b) => (ascending ? compare(a, b) : compare(b, a))));
   }
 
+  select(songs[0]);
   for (const song of songs) song.addEventListener("click", () => select(song));
   for (const button of filters) button.addEventListener("click", () => filter(button));
   for (const button of sorters) button.addEventListener("click", () => sort(button));
