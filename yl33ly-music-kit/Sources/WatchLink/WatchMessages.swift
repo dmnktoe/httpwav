@@ -27,6 +27,20 @@ public struct WatchAccount: Codable, Sendable, Equatable {
     }
 }
 
+public struct WatchSignIn: Codable, Sendable, Equatable {
+    public var baseURL: URL
+    public var username: String
+    public var password: String
+    public var name: String
+
+    public init(baseURL: URL, username: String, password: String, name: String) {
+        self.baseURL = baseURL
+        self.username = username
+        self.password = password
+        self.name = name
+    }
+}
+
 public struct WatchSnapshot: Codable, Sendable, Equatable {
     public var stamp: WatchStamp
     public var account: WatchAccount?
@@ -66,6 +80,7 @@ public enum WatchRequest: Codable, Sendable, Equatable {
     case queue
     case cover(id: String, pixels: Int)
     case songs(serverID: String, trackIDs: [String])
+    case signIn
 
     public var isTransport: Bool {
         switch self {
@@ -76,7 +91,7 @@ public enum WatchRequest: Codable, Sendable, Equatable {
 
     public var changesPlayback: Bool {
         switch self {
-        case .refresh, .tracks, .queue, .cover, .songs: false
+        case .refresh, .tracks, .queue, .cover, .songs, .signIn: false
         default: true
         }
     }
@@ -104,6 +119,7 @@ public enum WatchReply: Codable, Sendable, Equatable {
     case tracks(WatchTrackList)
     case queue(WatchQueue)
     case cover(WatchCoverImage)
+    case signIn(WatchSignIn)
     case accepted
     case failed(WatchFailure)
 }

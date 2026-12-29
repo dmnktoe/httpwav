@@ -329,6 +329,14 @@ final class WatchBridge {
             guard session.library.location.serverID == serverID else { return .failed(.notFound) }
             songs.send(trackIDs, serverID: serverID, client: session.client)
             return .accepted
+        case .signIn:
+            guard case .password(let username, let password) = session.client.configuration.credentials else {
+                return .failed(.notFound)
+            }
+            return .signIn(WatchSignIn(
+                baseURL: session.client.configuration.baseURL, username: username, password: password,
+                name: session.account.displayName
+            ))
         case .refresh:
             return await current(app)
         case .togglePlayPause:

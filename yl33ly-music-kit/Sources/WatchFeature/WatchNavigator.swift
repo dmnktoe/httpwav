@@ -3,6 +3,7 @@ import Observation
 import WatchLink
 
 enum WatchRoute: Hashable {
+    case signIn
     case nowPlaying
     case queue
     case playlists

@@ -44,7 +44,7 @@ struct LoadFailure: View {
 
     var body: some View {
         VStack(spacing: Spacing.s) {
-            Text(model.isReachable ? WatchCopy.couldNotLoad : WatchCopy.notConnected)
+            Text(model.isConnected ? WatchCopy.couldNotLoad : WatchCopy.notConnected)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
