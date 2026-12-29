@@ -223,12 +223,11 @@ struct PlayerScrubber: View {
 
             HStack {
                 Text(Formats.trackTime(seconds: Int(position)))
-                Spacer()
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 if isLoading {
                     Text("Loading…")
                         .skeletonShimmer()
                         .transition(.opacity)
-                    Spacer()
                 }
                 Button {
                     showsRemaining.toggle()
@@ -239,6 +238,7 @@ struct PlayerScrubber: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(showsRemaining ? Text("Remaining Time") : Text("Duration"))
                 .accessibilityHint(Text("Switches between remaining time and duration"))
+                .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .font(.caption)
             .monospacedDigit()
