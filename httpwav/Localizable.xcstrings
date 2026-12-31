@@ -4621,6 +4621,7 @@
         }
       }
     },
+    "Music That Moves with You" : {},
     "Music you add to your server appears here after the next sync." : {
       "localizations" : {
         "de" : {
@@ -5061,8 +5062,7 @@
         }
       }
     },
-    "On your Mac, iPhone, iPad and Apple Watch. And your iPhone controls the Mac in the same network." : {},
-    "One Library, Every Device" : {},
+    "One song is enough. httpwav keeps adding similar ones from your library." : {},
     "Open httpwav and sign in first." : {
       "localizations" : {
         "de" : {
@@ -5918,6 +5918,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Séparateurs"
+          }
+        }
+      }
+    },
+    "Several Servers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehrere Server"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varios servidores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plusieurs serveurs"
           }
         }
       }
@@ -20069,6 +20091,8 @@
         }
       }
     },
+    "You set the rules, httpwav finds the songs. Down to format and bit rate." : {},
+    "Your iPhone controls the Mac in the same network and picks up the song where it is. The Apple Watch plays without either of them." : {},
     "Your music on the server, by file format." : {
       "localizations" : {
         "de" : {

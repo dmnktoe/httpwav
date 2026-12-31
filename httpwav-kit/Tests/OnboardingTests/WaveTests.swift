@@ -33,6 +33,18 @@ struct WaveTests {
         #expect(pieces[1].tint == pieces[37].tint)
     }
 
+    @Test("The rules put every cover on the shelf of its colour, one above the other")
+    func sorted() {
+        let pieces = WaveFormation.sorted.pieces(at: 0)
+        let shelves = Dictionary(grouping: pieces) { ($0.x * 10).rounded() }
+        #expect(shelves.count == WaveTint.covers.count)
+        for shelf in shelves.values {
+            #expect(shelf.allSatisfy { $0.tint == shelf[0].tint })
+            #expect(Set(shelf.map { $0.y.rounded() }).count == shelf.count)
+        }
+        #expect(WaveFormation.covers.pieces(at: 0).map(\.tint) == pieces.map(\.tint))
+    }
+
     @Test("A move starts where the pieces are and ends in the new formation")
     func move() {
         var motion = WaveMotion(.wave)

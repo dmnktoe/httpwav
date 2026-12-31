@@ -1,7 +1,7 @@
 import Foundation
 
 public enum WaveFormation: CaseIterable, Sendable {
-    case colon, wave, covers, gapless, devices, ring, turning
+    case colon, wave, covers, sorted, gapless, endless, devices, ring, turning
 
     static let count = 40
     static let canvas = CGSize(width: 420, height: 300)
@@ -18,7 +18,9 @@ public enum WaveFormation: CaseIterable, Sendable {
         case .colon: Self.colon(index)
         case .wave: Self.wave(index, at: time)
         case .covers: Self.cover(index, at: time)
+        case .sorted: Self.sorted(index, at: time)
         case .gapless: Self.gapless(index, at: time)
+        case .endless: Self.endless(index, at: time)
         case .devices: Self.device(index, at: time)
         case .ring: Self.spoke(index, length: 20 + 5 * sin(Double(index) * 0.47 + time * 1.6), strength: 1)
         case .turning: Self.turning(index, at: time)
@@ -73,7 +75,7 @@ public enum WaveFormation: CaseIterable, Sendable {
     private static func tile(_ album: Int, x: Double, y: Double, side: Double) -> WavePiece {
         WavePiece(
             x: x, y: y, width: side, height: side, radius: side * 0.2,
-            tint: WaveTint.covers[album * 3 % WaveTint.covers.count], color: 1, print: 1
+            tint: WaveTint.covers[shelf(of: album)], color: 1, print: 1
         )
     }
 
@@ -89,6 +91,42 @@ public enum WaveFormation: CaseIterable, Sendable {
             index,
             x: center.x + (column - 3.5) * pitch, y: center.y + (row - 2) * pitch - 5 * lift, side: side
         ).scaled(by: 1 + 0.1 * lift)
+    }
+
+    static func shelf(of album: Int) -> Int { album * 3 % WaveTint.covers.count }
+
+    private static func sorted(_ index: Int, at time: TimeInterval) -> WavePiece {
+        let shelves = WaveTint.covers.count
+        let shelf = shelf(of: index)
+        let row = Double(index / shelves)
+        let turn = (time / 1.5 + 2).truncatingRemainder(dividingBy: Double(shelves))
+        let gap = abs(turn - Double(shelf) - 0.5)
+        let distance = min(gap, Double(shelves) - gap)
+        let chosen = min(max((0.75 - distance) / 0.4, 0), 1)
+        var piece = tile(
+            index, x: center.x + (Double(shelf) - Double(shelves - 1) / 2) * 50, y: 262 - row * 45 - 6 * chosen, side: 38
+        ).scaled(by: 1 + 0.08 * chosen)
+        piece.strength = 0.3 + 0.7 * chosen
+        return piece
+    }
+
+    // MARK: - Endless
+
+    private static func endless(_ index: Int, at time: TimeInterval) -> WavePiece {
+        let place = Double(index) / Double(count)
+        let turn = 2 * Double.pi * (place + time * 0.035)
+        let beat = (time * 0.35).truncatingRemainder(dividingBy: 1)
+        let gap = abs(place - beat)
+        let lift = exp(-pow(min(gap, 1 - gap) / 0.06, 2))
+        let shade = place * Double(WaveTint.covers.count)
+        let near = Int(shade) % WaveTint.covers.count
+        var piece = tile(index, x: center.x + 186 * sin(turn), y: center.y + 88 * sin(2 * turn), side: 19 + 9 * lift)
+        piece.tint = WaveTint.covers[near].mixed(
+            with: WaveTint.covers[(near + 1) % WaveTint.covers.count], by: shade - shade.rounded(.down)
+        )
+        piece.print = 0
+        piece.radius = piece.width * 0.32
+        return piece
     }
 
     // MARK: - Devices
@@ -130,15 +168,15 @@ public enum WaveFormation: CaseIterable, Sendable {
     private static func device(_ index: Int, at time: TimeInterval) -> WavePiece {
         let screen = screens.first { $0.tiles.contains(index) } ?? screens[0]
         let album = index - screen.tiles.lowerBound
-        let beat = time / 1.1
-        let isChosen = Int(beat.rounded(.down)) % 4 == album
-        let lift = isChosen ? pow(sin(.pi * (beat - beat.rounded(.down))), 2) : 0
+        let x = screen.origin.x + Double(album % screen.columns) * screen.pitch
+        let sweep = (time * 150).truncatingRemainder(dividingBy: canvas.width + 160) - 60
+        let lift = exp(-pow((x - sweep) / 30, 2))
         return tile(
             album,
-            x: screen.origin.x + Double(album % screen.columns) * screen.pitch,
+            x: x,
             y: screen.origin.y + Double(album / screen.columns) * screen.pitch,
             side: screen.side
-        ).scaled(by: 1 + 0.2 * lift)
+        ).scaled(by: 1 + 0.18 * lift)
     }
 
     // MARK: - Ring

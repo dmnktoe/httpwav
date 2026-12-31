@@ -148,12 +148,31 @@ public struct OnboardingFlow<SignIn: View>: View {
             Text(page.detail)
                 .font(.title3)
                 .foregroundStyle(.secondary)
+            if !page.highlights.isEmpty {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Spacing.s) { highlights }
+                    VStack(alignment: isWide ? .leading : .center, spacing: Spacing.s) { highlights }
+                }
+                .padding(.top, Spacing.xs)
+            }
         }
         .multilineTextAlignment(isWide ? .leading : .center)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: isWide ? .leading : .center)
         .id(page)
         .transition(reduceMotion ? AnyTransition.opacity : AnyTransition(.blurReplace))
+    }
+
+    private var highlights: some View {
+        ForEach(page.highlights) { highlight in
+            Label(highlight.title, systemImage: highlight.id)
+                .font(.callout.weight(.medium))
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.horizontal, Spacing.m)
+                .padding(.vertical, Spacing.s)
+                .background(.quaternary, in: .capsule)
+        }
     }
 
     private var bar: some View {
