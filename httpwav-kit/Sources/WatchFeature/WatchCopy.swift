@@ -34,6 +34,17 @@ enum WatchCopy {
     static var notConnectedHint: String {
         String(localized: "Music plays on your iPhone. Bring it close to control it.", bundle: .module)
     }
+    static var welcome: String { String(localized: "Welcome to httpwav", bundle: .module) }
+    static var controlTitle: String { String(localized: "Control Your iPhone", bundle: .module) }
+    static var controlHint: String {
+        String(localized: "See what’s playing and choose the next album.", bundle: .module)
+    }
+    static var keepHint: String {
+        String(localized: "Listen to your playlists without the iPhone.", bundle: .module)
+    }
+    static var signInHere: String {
+        String(localized: "No iPhone nearby? Sign in to your server here.", bundle: .module)
+    }
     static var openOnPhone: String {
         String(localized: "Open httpwav on your iPhone to get started.", bundle: .module)
     }

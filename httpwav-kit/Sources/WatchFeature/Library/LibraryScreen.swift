@@ -11,12 +11,12 @@ struct LibraryScreen: View {
     var body: some View {
         Group {
             if model.account == nil {
-                ConnectView(message: model.snapshot == nil ? WatchCopy.openOnPhone : WatchCopy.signInOnPhone)
+                WelcomeScreen(message: model.snapshot == nil ? WatchCopy.openOnPhone : WatchCopy.signInOnPhone)
             } else {
                 list
             }
         }
-        .navigationTitle(WatchCopy.library)
+        .navigationTitle(model.account == nil ? "" : WatchCopy.library)
     }
 
     private var list: some View {
@@ -216,30 +216,5 @@ private struct DisconnectedRow: View {
         .listRowBackground(Color.clear)
         .accessibilityElement(children: .combine)
     }
-}
-
-private struct ConnectView: View {
-    let message: String
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: Spacing.m) {
-                Image("BrandIcon")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Self.icon, height: Self.icon)
-                    .accessibilityHidden(true)
-                Text(message)
-                    .font(.footnote)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(.secondary)
-                NavigationLink(WatchCopy.signIn, value: WatchRoute.signIn)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, Spacing.s)
-        }
-    }
-
-    private static let icon: CGFloat = 64
 }
 #endif

@@ -5,6 +5,7 @@ import SwiftUI
 import Tokens
 
 struct ServerSetupView: View {
+    @Binding var isConnecting: Bool
     var onDone: (() -> Void)? = nil
 
     @Environment(AppModel.self) private var app
@@ -13,7 +14,6 @@ struct ServerSetupView: View {
     @State private var username = ""
     @State private var password = ""
     @State private var name = ""
-    @State private var isConnecting = false
     @State private var error: String?
     @FocusState private var focus: Field?
 
@@ -28,67 +28,10 @@ struct ServerSetupView: View {
     private var isAdding: Bool { onDone != nil }
 
     var body: some View {
-        Group {
-            if isAdding {
-                signIn
-                    .padding(Spacing.xxl)
-            } else {
-                welcome
-            }
-        }
-        .onAppear(perform: prefill)
-        .task { await watchOffers() }
-    }
-
-    // MARK: Welcome
-
-    private var welcome: some View {
-        HStack(spacing: Self.gutter) {
-            VStack(alignment: .leading, spacing: Spacing.xl) {
-                Image(nsImage: NSApp.applicationIconImage)
-                    .resizable()
-                    .frame(width: Self.markSize, height: Self.markSize)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Spacing.s) {
-                    Text("Welcome to\n**httpwav**")
-                        .font(.system(size: TextSize.figure))
-                        .tracking(-0.4)
-                    Text("Your music, from your own server.")
-                        .font(.title3)
-                        .foregroundStyle(.secondary)
-                }
-                VStack(alignment: .leading, spacing: Spacing.l) {
-                    highlight("square.stack.fill", "Always at Hand", "Browse, sort and search without waiting, even when the server is out of reach.")
-                    highlight("waveform", "Gapless Playback", "Albums play without a break, with crossfade and ReplayGain if you like.")
-                    highlight("server.rack", "Several Servers", "Sign in to more than one server and switch between them at any time.")
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            signIn
-                .frame(width: Self.cardWidth)
-        }
-        .padding(.horizontal, Self.gutter)
-        .frame(maxWidth: Self.contentWidth)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-
-    private func highlight(_ symbol: String, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
-        HStack(alignment: .top, spacing: Spacing.m) {
-            Image(systemName: symbol)
-                .font(.title2)
-                .foregroundStyle(.tint)
-                .frame(width: Self.highlightSymbolWidth)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(title)
-                    .font(.headline)
-                Text(detail)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .accessibilityElement(children: .combine)
+        signIn
+            .padding(isAdding ? Spacing.xxl : 0)
+            .onAppear(perform: prefill)
+            .task { await watchOffers() }
     }
 
     // MARK: Sign in
@@ -110,8 +53,13 @@ struct ServerSetupView: View {
                 }
                 .frame(maxWidth: .infinity)
             } else {
-                Text("Sign In")
-                    .font(.title2.weight(.semibold))
+                VStack(alignment: .leading, spacing: Spacing.s) {
+                    Text("Sign In")
+                        .font(.largeTitle.bold())
+                    Text("Sign in to your Navidrome server.")
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                }
             }
 
             offers
@@ -226,12 +174,7 @@ struct ServerSetupView: View {
         .onTapGesture { focus = field }
     }
 
-    private static let contentWidth: CGFloat = 1080
-    private static let gutter: CGFloat = 64
-    private static let markSize: CGFloat = 112
     private static let sheetMarkSize: CGFloat = 80
-    private static let highlightSymbolWidth: CGFloat = 32
-    private static let cardWidth: CGFloat = 380
     private static let fieldHeight: CGFloat = 38
     private static let fieldSymbolWidth: CGFloat = 20
     private static let fieldDividerInset: CGFloat = Spacing.l + fieldSymbolWidth + Spacing.m

@@ -2,6 +2,7 @@
 import CoreSpotlight
 import Foundation
 import NowPlayingShare
+import Onboarding
 import httpwavCore
 import SwiftUI
 
@@ -9,6 +10,8 @@ struct MobileRootView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(SettingsKey.syncOnActivate) private var syncOnActivate = true
+    @AppStorage(SettingsKey.hasSeenIntroduction) private var hasSeenIntroduction = false
+    @State private var isSettingUp = false
     @State private var widgetLink: WidgetLink?
     @State private var sceneID = UUID()
 
@@ -18,13 +21,31 @@ struct MobileRootView: View {
             case .launching:
                 ProgressView()
             case .needsSetup:
-                SignInView()
+                Color.clear
             case .ready:
                 if let session = app.session {
                     MainTabView(session: session, widgetLink: $widgetLink)
                         .modelContainer(session.library.container)
                         .id(session.library.location.serverID)
                 }
+            }
+        }
+        .overlay {
+            if isSettingUp || app.stage == .needsSetup {
+                OnboardingFlow(
+                    introduces: !hasSeenIntroduction && app.accounts.isEmpty, isComplete: app.stage == .ready,
+                    background: Color(uiColor: .systemGroupedBackground),
+                    onIntroduced: { hasSeenIntroduction = true }, onFinish: { isSettingUp = false }
+                ) { isConnecting in
+                    SignInView(isConnecting: isConnecting)
+                }
+            }
+        }
+        .onChange(of: app.stage, initial: true) { _, stage in
+            switch stage {
+            case .launching: break
+            case .needsSetup: isSettingUp = true
+            case .ready: hasSeenIntroduction = true
             }
         }
         .task { await app.start() }

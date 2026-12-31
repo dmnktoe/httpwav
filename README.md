@@ -230,6 +230,7 @@ the app folders hold an entry point and resources. all real code lives in the lo
 | `WatchLink`, `NowPlayingShare` | what the iphone exchanges with the watch and with its widgets |
 | `RemoteLink` | what the mac and the iphone exchange in the local network when one controls the other |
 | `httpwavCore` | app state both apps share: session, library in memory, playback, playlists |
+| `Onboarding` | the welcome on every device |
 | `DesignSystem`, `Tokens` | shared views and their spacing, sizes and timings |
 | `LibraryStore` | the swiftdata mirror, sync, cover cache, sorting and filtering, edits, downloads |
 | `AudioEngine` | progressive download, decoding, gapless mixdown, crossfade, the player on `AVAudioEngine` |

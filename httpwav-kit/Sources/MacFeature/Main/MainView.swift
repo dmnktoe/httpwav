@@ -2,6 +2,7 @@
 import AppKit
 import CoreSpotlight
 import LibraryStore
+import Onboarding
 import httpwavCore
 import SwiftData
 import SwiftUI
@@ -10,8 +11,12 @@ import Tokens
 struct RootView: View {
     @Environment(AppModel.self) private var app
     @AppStorage(SettingsKey.syncOnActivate) private var syncOnActivate = true
+    @AppStorage(SettingsKey.hasSeenIntroduction) private var hasSeenIntroduction = false
+    @AppStorage(SettingsKey.pureBlack) private var pureBlack = false
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.openWindow) private var openWindow
     @Environment(\.undoManager) private var undoManager
+    @State private var isSettingUp = false
 
     var body: some View {
         Group {
@@ -19,7 +24,7 @@ struct RootView: View {
             case .launching:
                 Color.clear
             case .needsSetup:
-                ServerSetupView()
+                Color.clear
             case .ready:
                 if let session = app.session {
                     MainView(session: session)
@@ -29,6 +34,24 @@ struct RootView: View {
             }
         }
         .frame(minWidth: 960, minHeight: 480)
+        .overlay {
+            if isSettingUp || app.stage == .needsSetup {
+                OnboardingFlow(
+                    introduces: !hasSeenIntroduction && app.accounts.isEmpty, isComplete: app.stage == .ready,
+                    background: pureBlack && colorScheme == .dark ? .black : Color(nsColor: .windowBackgroundColor),
+                    onIntroduced: { hasSeenIntroduction = true }, onFinish: { isSettingUp = false }
+                ) { isConnecting in
+                    ServerSetupView(isConnecting: isConnecting)
+                }
+            }
+        }
+        .onChange(of: app.stage, initial: true) { _, stage in
+            switch stage {
+            case .launching: break
+            case .needsSetup: isSettingUp = true
+            case .ready: hasSeenIntroduction = true
+            }
+        }
         .task {
             let isFirstStart = AppDelegate.model == nil
             AppDelegate.model = app

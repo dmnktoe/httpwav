@@ -47,6 +47,8 @@ let package = Package(
 
         .target(name: "NowPlayingShare"),
 
+        .target(name: "Onboarding", dependencies: ["Tokens"]),
+
         .target(name: "WatchLink", dependencies: ["NowPlayingShare"]),
 
         .target(name: "WatchServer", dependencies: ["NavidromeKit", "NowPlayingShare", "WatchLink"]),
@@ -67,7 +69,7 @@ let package = Package(
             name: "MacFeature",
             dependencies: [
                 "httpwavCore", "DesignSystem", "Tokens", "LibraryStore", "NavidromeKit", "AudioEngine", "RemoteLink",
-                "Telemetry",
+                "Telemetry", "Onboarding",
             ],
             swiftSettings: appLayer
         ),
@@ -76,7 +78,7 @@ let package = Package(
             name: "MobileFeature",
             dependencies: [
                 "httpwavCore", "DesignSystem", "Tokens", "LibraryStore", "NavidromeKit", "AudioEngine", "NowPlayingShare",
-                "WatchLink", "RemoteLink", "Telemetry",
+                "WatchLink", "RemoteLink", "Telemetry", "Onboarding",
                 .product(name: "MarqueeLabel", package: "MarqueeLabel", condition: .when(platforms: [.iOS])),
                 .product(name: "LNPopupUI-Static", package: "LNPopupUI", condition: .when(platforms: [.iOS])),
             ],
@@ -91,7 +93,7 @@ let package = Package(
 
         .target(
             name: "WatchFeature",
-            dependencies: ["Tokens", "NavidromeKit", "NowPlayingShare", "WatchLink", "WatchServer", "Telemetry"],
+            dependencies: ["Tokens", "NavidromeKit", "NowPlayingShare", "WatchLink", "WatchServer", "Telemetry", "Onboarding"],
             resources: [.process("Resources")],
             swiftSettings: appLayer
         ),
@@ -115,6 +117,7 @@ let package = Package(
         .testTarget(name: "NowPlayingShareTests", dependencies: ["NowPlayingShare"]),
         .testTarget(name: "WatchLinkTests", dependencies: ["WatchLink", "NowPlayingShare"]),
         .testTarget(name: "WatchServerTests", dependencies: ["WatchServer", "NavidromeKit", "WatchLink"]),
+        .testTarget(name: "OnboardingTests", dependencies: ["Onboarding"]),
         .testTarget(name: "RemoteLinkTests", dependencies: ["RemoteLink"]),
         .testTarget(
             name: "TelemetryTests",

@@ -143,6 +143,7 @@
         }
       }
     },
+    "Control Your iPhone" : {},
     "Couldn’t Load" : {
       "localizations" : {
         "de" : {
@@ -253,6 +254,7 @@
         }
       }
     },
+    "Listen to your playlists without the iPhone." : {},
     "Live" : {
       "localizations" : {
         "de" : {
@@ -386,6 +388,7 @@
         }
       }
     },
+    "No iPhone nearby? Sign in to your server here." : {},
     "No Songs" : {
       "localizations" : {
         "de" : {
@@ -805,6 +808,7 @@
         }
       }
     },
+    "See what’s playing and choose the next album." : {},
     "Server" : {},
     "Shuffle" : {
       "localizations" : {
@@ -965,6 +969,7 @@
         }
       }
     },
+    "Welcome to httpwav" : {},
     "Your library appears here after the first sync." : {
       "localizations" : {
         "de" : {

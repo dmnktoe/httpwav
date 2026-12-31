@@ -83,6 +83,7 @@ public enum SettingsKey {
     public static let sharesUsageData = "sharesUsageData"
     public static let historyStart = "historyStart"
     public static let whatsNewVersion = "whatsNewVersion"
+    public static let hasSeenIntroduction = "hasSeenIntroduction"
     public static let resumePoint = "resumePoint"
     public static let syncedQueue = "syncedQueue"
     static let lastCover = "lastCover"

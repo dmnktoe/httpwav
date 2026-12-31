@@ -4,6 +4,7 @@ import SwiftUI
 import Tokens
 
 struct SignInView: View {
+    @Binding var isConnecting: Bool
     var onDone: (() -> Void)? = nil
 
     @Environment(AppModel.self) private var app
@@ -13,7 +14,6 @@ struct SignInView: View {
     @State private var username = ""
     @State private var password = ""
     @State private var name = ""
-    @State private var isConnecting = false
     @State private var error: String?
     @FocusState private var focus: Field?
 
@@ -49,8 +49,8 @@ struct SignInView: View {
                     }
                     connectBar
                 }
-                .padding(.horizontal, Spacing.xl)
-                .padding(.top, isAdding ? Spacing.xl : Self.topInset)
+                .padding(.horizontal, isAdding ? Spacing.xl : 0)
+                .padding(.top, Spacing.xl)
                 .padding(.bottom, Spacing.xl)
                 .frame(maxWidth: Self.contentWidth)
                 .frame(maxWidth: .infinity, minHeight: proxy.size.height, alignment: sizeClass == .regular ? .center : .top)
@@ -58,7 +58,7 @@ struct SignInView: View {
             .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
         }
-        .background { backdrop }
+        .background { if isAdding { backdrop } }
         .sensoryFeedback(.error, trigger: error) { _, new in new != nil }
         .onSubmit(advance)
         .onAppear(perform: prefill)
@@ -67,10 +67,12 @@ struct SignInView: View {
 
     private var header: some View {
         VStack(spacing: Spacing.m) {
-            BrandMark(size: isAdding ? Self.sheetMarkSize : Self.markSize)
-                .padding(.bottom, Spacing.s)
-            Text(isAdding ? "Add a Server" : "Welcome to\n**httpwav**")
-                .font(isAdding ? .title.weight(.semibold) : .largeTitle)
+            if isAdding {
+                BrandMark(size: Self.sheetMarkSize)
+                    .padding(.bottom, Spacing.s)
+            }
+            Text(isAdding ? "Add a Server" : "Sign In")
+                .font(isAdding ? .title.weight(.semibold) : .largeTitle.bold())
                 .tracking(-0.4)
                 .multilineTextAlignment(.center)
             Text(isAdding ? "Sign in to another Navidrome server. You can switch between servers at any time." : "Sign in to your Navidrome server.")
@@ -176,8 +178,6 @@ struct SignInView: View {
     }
 
     private static let contentWidth: CGFloat = 480
-    private static let topInset: CGFloat = 56
-    private static let markSize: CGFloat = 112
     private static let sheetMarkSize: CGFloat = 72
     private static let fieldHeight: CGFloat = 54
     private static let fieldRadius: CGFloat = 26
