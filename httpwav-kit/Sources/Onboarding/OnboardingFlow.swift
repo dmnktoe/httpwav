@@ -141,7 +141,7 @@ public struct OnboardingFlow<SignIn: View>: View {
     private func text(isWide: Bool) -> some View {
         VStack(alignment: isWide ? .leading : .center, spacing: Spacing.m) {
             Text(page.title)
-                .font(.largeTitle.weight(page == .welcome ? .regular : .bold))
+                .font(OnboardingMetric.titleFont.weight(page == .welcome ? .regular : .bold))
                 .tracking(OnboardingMetric.titleTracking)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($isTitleFocused)
@@ -171,7 +171,7 @@ public struct OnboardingFlow<SignIn: View>: View {
                 .fixedSize()
                 .padding(.horizontal, Spacing.m)
                 .padding(.vertical, Spacing.s)
-                .background(.quaternary, in: .capsule)
+                .background(Palette.selectedFill, in: .capsule)
         }
     }
 
@@ -202,7 +202,7 @@ public struct OnboardingFlow<SignIn: View>: View {
 
     private func show(_ next: OnboardingPage?) {
         guard let next, !isConnecting else { return }
-        withAnimation(reduceMotion ? Motion.standard : OnboardingMetric.pageAnimation) {
+        withAnimation(reduceMotion ? Motion.standard : Motion.notice) {
             page = next
         } completion: {
             isTitleFocused = true
@@ -210,7 +210,7 @@ public struct OnboardingFlow<SignIn: View>: View {
     }
 
     private func open() {
-        withAnimation(reduceMotion ? nil : OnboardingMetric.gatherAnimation) { isOpening = true }
+        withAnimation(reduceMotion ? nil : Motion.notice) { isOpening = true }
         withAnimation(reduceMotion ? Motion.standard : OnboardingMetric.openAnimation) {
             opening = 1
         } completion: {
@@ -226,7 +226,7 @@ private struct OnboardingProgress: View {
         HStack(spacing: Spacing.xs + Spacing.xxs) {
             ForEach(OnboardingPage.introduction, id: \.self) { item in
                 Capsule()
-                    .fill(item == page ? AnyShapeStyle(Palette.accent) : AnyShapeStyle(.quaternary))
+                    .fill(item == page ? Palette.accent : Palette.selectedFill)
                     .frame(width: item == page ? OnboardingMetric.currentMark : OnboardingMetric.mark, height: OnboardingMetric.mark)
             }
         }
@@ -239,11 +239,14 @@ private enum OnboardingMetric {
     static let dragDistance: CGFloat = 8
     static let swipeDistance: CGFloat = 120
     static let buttonWidth: CGFloat = 200
+    #if os(macOS)
+    static let titleFont = Font.system(size: TextSize.figure)
+    #else
+    static let titleFont = Font.largeTitle
+    #endif
     static let titleTracking: CGFloat = -0.4
     static let mark: CGFloat = 7
     static let currentMark: CGFloat = 24
-    static let pageAnimation: Animation = .spring(duration: 0.55, bounce: 0.18)
-    static let gatherAnimation: Animation = .spring(duration: 0.7, bounce: 0.2)
     static let openAnimation: Animation = .timingCurve(0.7, 0, 0.3, 1, duration: 0.9).delay(0.75)
 }
 #endif

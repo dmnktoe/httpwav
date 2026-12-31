@@ -31,8 +31,10 @@ public struct WaveStage: View {
 
     private var still: some View {
         Canvas { context, size in
-            WavePainter(pieces: formation.pieces(at: 0), outline: formation == .devices ? 1 : 0)
-                .draw(in: &context, size: size)
+            WavePainter(
+                pieces: formation.pieces(at: 0), time: 0, covers: DemoCovers.images, share: { $0 == formation ? 1 : 0 }
+            )
+            .draw(in: &context, size: size)
         }
         .id(formation)
         .transition(.opacity)
@@ -42,8 +44,11 @@ public struct WaveStage: View {
         TimelineView(.animation(paused: isLuminanceReduced)) { timeline in
             let time = timeline.date.timeIntervalSinceReferenceDate
             Canvas { context, size in
-                WavePainter(pieces: motion.pieces(at: time, touch: touch), outline: motion.outline(at: time))
-                    .draw(in: &context, size: size)
+                WavePainter(
+                    pieces: motion.pieces(at: time, touch: touch), time: time, covers: DemoCovers.images,
+                    share: { motion.share(of: $0, at: time) }
+                )
+                .draw(in: &context, size: size)
             }
         }
         #if !os(watchOS)

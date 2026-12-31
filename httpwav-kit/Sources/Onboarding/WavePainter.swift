@@ -1,8 +1,11 @@
 import SwiftUI
+import Tokens
 
 struct WavePainter {
     let pieces: [WavePiece]
-    let outline: Double
+    let time: TimeInterval
+    let covers: [CGImage]
+    let share: (WaveFormation) -> Double
 
     func draw(in context: inout GraphicsContext, size: CGSize) {
         let scale = Self.scale(in: size)
@@ -11,10 +14,13 @@ struct WavePainter {
             y: (size.height - WaveFormation.canvas.height * scale) / 2
         )
         context.scaleBy(x: scale, y: scale)
-        if outline > 0 { drawOutlines(in: context) }
-        for (index, piece) in pieces.enumerated() {
-            draw(piece, motif: index % Self.motifs, in: context)
+        let outline = share(.devices)
+        if outline > 0 { drawOutlines(strength: outline, in: context) }
+        for piece in pieces where piece.strength > 0 {
+            draw(piece, in: context)
         }
+        drawGenre(strength: share(.sorted), in: context)
+        drawSongs(strength: share(.gapless), in: context)
     }
 
     static func scale(in size: CGSize) -> CGFloat {
@@ -29,18 +35,18 @@ struct WavePainter {
         )
     }
 
-    private func drawOutlines(in context: GraphicsContext) {
+    private func drawOutlines(strength: Double, in context: GraphicsContext) {
         for item in WaveFormation.outlines {
             let path = Path(roundedRect: item.frame, cornerRadius: item.radius, style: .continuous)
             if item.isFilled {
-                context.fill(path, with: .color(.primary.opacity(Self.fillStrength * outline)))
+                context.fill(path, with: .color(.primary.opacity(FillOpacity.selectedHover * strength)))
             } else {
-                context.stroke(path, with: .color(.primary.opacity(Self.strokeStrength * outline)), lineWidth: Self.strokeWidth)
+                context.stroke(path, with: .color(.primary.opacity(FillOpacity.selectedPressed * strength)), lineWidth: Self.strokeWidth)
             }
         }
     }
 
-    private func draw(_ piece: WavePiece, motif: Int, in context: GraphicsContext) {
+    private func draw(_ piece: WavePiece, in context: GraphicsContext) {
         var context = context
         context.translateBy(x: piece.x, y: piece.y)
         context.rotate(by: .radians(piece.angle))
@@ -55,44 +61,48 @@ struct WavePainter {
             ))
         }
         guard piece.color > 0 else { return }
-        context.opacity = piece.strength * piece.color
+        context.opacity = piece.strength * piece.color * (piece.artwork < 1 || covers.isEmpty ? 1 : 0)
         context.fill(path, with: .linearGradient(
             Gradient(colors: [color(piece.tint, lift: 0.25), color(piece.tint, lift: -0.12)]),
             startPoint: CGPoint(x: rect.minX, y: rect.minY), endPoint: CGPoint(x: rect.maxX, y: rect.maxY)
         ))
-        guard piece.print > 0 else { return }
-        context.opacity = piece.strength * piece.color * piece.print * Self.printStrength
-        context.clip(to: path)
-        drawMotif(motif, in: rect, context: context)
+        guard let album = piece.album, covers.indices.contains(album), piece.artwork > 0 else { return }
+        context.opacity = piece.strength * piece.color * piece.artwork
+        var clipped = context
+        clipped.clip(to: path)
+        let side = max(rect.width, rect.height)
+        clipped.draw(
+            Image(decorative: covers[album], scale: 1),
+            in: CGRect(x: -side / 2, y: -side / 2, width: side, height: side)
+        )
+        context.stroke(path, with: .color(.primary.opacity(FillOpacity.pressed)), lineWidth: Stroke.hairline)
     }
 
-    private func drawMotif(_ motif: Int, in rect: CGRect, context: GraphicsContext) {
-        let width = rect.width
-        let height = rect.height
-        switch motif {
-        case 0:
-            context.fill(circle(x: 0, y: height * 0.1, radius: width * 0.27), with: .color(.white))
-        case 1:
-            context.fill(circle(x: rect.maxX, y: rect.maxY, radius: width * 0.62), with: .color(.white))
-        case 2:
-            for line in 0..<3 {
-                let stripe = CGRect(x: rect.minX, y: height * (0.2 * CGFloat(line) - 0.22), width: width, height: height * 0.09)
-                context.fill(Path(stripe), with: .color(.white))
-            }
-        case 3:
-            context.stroke(circle(x: 0, y: 0, radius: width * 0.24), with: .color(.white), lineWidth: width * 0.1)
-        default:
-            var hill = Path()
-            hill.move(to: CGPoint(x: rect.minX, y: rect.maxY))
-            hill.addLine(to: CGPoint(x: width * 0.05, y: height * -0.15))
-            hill.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-            hill.closeSubpath()
-            context.fill(hill, with: .color(.white))
+    private func drawGenre(strength: Double, in context: GraphicsContext) {
+        guard strength > 0 else { return }
+        let shelf = WaveFormation.shelf(at: time)
+        var context = context
+        context.opacity = strength * shelf.strength
+        context.draw(
+            Text(verbatim: DemoAlbum.shelves[shelf.index].genre)
+                .font(.system(size: TextSize.figure, weight: .bold))
+                .foregroundStyle(.primary),
+            at: CGPoint(x: WaveFormation.canvas.width - Spacing.s, y: Spacing.xxl), anchor: .topTrailing
+        )
+    }
+
+    private func drawSongs(strength: Double, in context: GraphicsContext) {
+        guard strength > 0 else { return }
+        for (index, song) in DemoAlbum.songs.enumerated() {
+            var context = context
+            context.opacity = strength
+            context.draw(
+                Text(verbatim: song)
+                    .font(.system(size: Self.songSize, weight: .semibold))
+                    .foregroundStyle(.secondary),
+                at: CGPoint(x: WaveFormation.canvas.width * (0.25 + 0.5 * CGFloat(index)), y: WaveFormation.canvas.height - Spacing.xl)
+            )
         }
-    }
-
-    private func circle(x: CGFloat, y: CGFloat, radius: CGFloat) -> Path {
-        Path(ellipseIn: CGRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2))
     }
 
     private func color(_ tint: WaveTint, lift: Double) -> Color {
@@ -100,10 +110,7 @@ struct WavePainter {
         return Color(red: lifted(tint.red), green: lifted(tint.green), blue: lifted(tint.blue))
     }
 
-    private static let motifs = 5
     private static let sheen = 0.62
-    private static let printStrength = 0.42
-    private static let fillStrength = 0.22
-    private static let strokeStrength = 0.3
+    private static let songSize: CGFloat = 17
     private static let strokeWidth: CGFloat = 2.5
 }

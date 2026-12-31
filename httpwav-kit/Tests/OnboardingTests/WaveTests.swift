@@ -18,31 +18,56 @@ struct WaveTests {
         }
     }
 
-    @Test("Tiles on the devices stay inside their screens and repeat the same albums")
+    @Test("Tiles on the devices stay inside their screens")
     func devices() {
-        let pieces = WaveFormation.devices.pieces(at: 0)
         let screens = WaveFormation.outlines.filter { !$0.isFilled }.map(\.frame)
         #expect(screens.count == 3)
-        for piece in pieces {
+        for piece in WaveFormation.devices.pieces(at: 0) {
             let frame = CGRect(
                 x: piece.x - piece.width / 2, y: piece.y - piece.height / 2, width: piece.width, height: piece.height
             )
             #expect(screens.contains { $0.contains(frame) })
         }
-        #expect(pieces[0].tint == pieces[24].tint)
-        #expect(pieces[1].tint == pieces[37].tint)
     }
 
-    @Test("The rules put every cover on the shelf of its colour, one above the other")
-    func sorted() {
-        let pieces = WaveFormation.sorted.pieces(at: 0)
-        let shelves = Dictionary(grouping: pieces) { ($0.x * 10).rounded() }
-        #expect(shelves.count == WaveTint.covers.count)
-        for shelf in shelves.values {
-            #expect(shelf.allSatisfy { $0.tint == shelf[0].tint })
-            #expect(Set(shelf.map { $0.y.rounded() }).count == shelf.count)
+    @Test("Every piece keeps its cover in all formations with covers")
+    func covers() {
+        let covers = WaveFormation.covers.pieces(at: 0).map(\.album)
+        for formation in [WaveFormation.sorted, .endless, .devices] {
+            #expect(formation.pieces(at: 0).map(\.album) == covers)
         }
-        #expect(WaveFormation.covers.pieces(at: 0).map(\.tint) == pieces.map(\.tint))
+        for formation in [WaveFormation.covers, .sorted, .endless] {
+            let shown = formation.pieces(at: 0).filter { $0.strength > 0 }.compactMap(\.album)
+            #expect(shown.count == DemoAlbum.all.count)
+            #expect(Set(shown).count == DemoAlbum.all.count)
+        }
+    }
+
+    @Test("The rules put the albums of one genre above each other")
+    func sorted() {
+        let pieces = WaveFormation.sorted.pieces(at: 0).prefix(DemoAlbum.all.count)
+        let shelves = Dictionary(grouping: pieces) { ($0.x * 10).rounded() }
+        #expect(shelves.count == DemoAlbum.shelves.count)
+        for shelf in shelves.values {
+            #expect(Set(shelf.compactMap { $0.album.map { DemoAlbum.all[$0].genre } }).count == 1)
+        }
+    }
+
+    @Test("The albums are those of the demo library")
+    func demoLibrary() throws {
+        struct Library: Decodable {
+            struct Album: Decodable {
+                let id: String
+                let genre: String
+                let tracks: [String]
+            }
+
+            let albums: [Album]
+        }
+        let file = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../scripts/demo/library.json")
+        let library = try JSONDecoder().decode(Library.self, from: Data(contentsOf: file.standardizedFileURL))
+        #expect(library.albums.map { DemoAlbum(id: $0.id, genre: $0.genre) } == DemoAlbum.all)
+        #expect(Array(try #require(library.albums.first).tracks.prefix(2)) == DemoAlbum.songs)
     }
 
     @Test("A move starts where the pieces are and ends in the new formation")
@@ -59,11 +84,11 @@ struct WaveTests {
         var motion = WaveMotion(.wave)
         motion.move(to: .devices, at: 100)
         let before = motion.pieces(at: 100.3)
-        let outline = motion.outline(at: 100.4)
+        let outline = motion.share(of: .devices, at: 100.5)
         motion.move(to: .ring, at: 100.3)
         #expect(motion.pieces(at: 100.3) == before)
         #expect(outline > 0)
-        #expect(motion.outline(at: 101) == 0)
+        #expect(motion.share(of: .devices, at: 101) == 0)
     }
 
     @Test("A delayed move waits")

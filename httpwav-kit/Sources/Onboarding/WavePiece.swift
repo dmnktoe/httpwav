@@ -13,15 +13,8 @@ struct WaveTint: Equatable, Sendable {
         )
     }
 
-    static let covers = [
-        WaveTint(red: 0.96, green: 0.36, blue: 0.29),
-        WaveTint(red: 0.18, green: 0.42, blue: 0.91),
-        WaveTint(red: 0.98, green: 0.70, blue: 0.19),
-        WaveTint(red: 0.13, green: 0.62, blue: 0.55),
-        WaveTint(red: 0.55, green: 0.33, blue: 0.86),
-        WaveTint(red: 0.93, green: 0.42, blue: 0.63),
-        WaveTint(red: 0.22, green: 0.26, blue: 0.42),
-    ]
+    static let first = WaveTint(red: 0.933, green: 0.294, blue: 0.459)
+    static let second = WaveTint(red: 0.980, green: 0.620, blue: 0.573)
 }
 
 struct WavePiece: Equatable, Sendable {
@@ -32,9 +25,10 @@ struct WavePiece: Equatable, Sendable {
     var radius: Double
     var angle = 0.0
     var strength = 1.0
-    var tint = WaveTint.covers[0]
+    var tint = WaveTint.first
     var color = 0.0
-    var print = 0.0
+    var album: Int?
+    var artwork = 0.0
 
     func mixed(with other: WavePiece, by share: Double) -> WavePiece {
         guard share != 1 else { return other }
@@ -51,7 +45,8 @@ struct WavePiece: Equatable, Sendable {
             strength: blend(strength, other.strength),
             tint: tint.mixed(with: other.tint, by: settled),
             color: blend(color, other.color),
-            print: blend(print, other.print)
+            album: settled > 0 ? other.album ?? album : album,
+            artwork: blend(artwork, other.artwork)
         )
     }
 

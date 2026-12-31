@@ -1,4 +1,5 @@
 import Foundation
+import Tokens
 
 struct WaveTouch: Equatable, Sendable {
     var point: CGPoint
@@ -6,7 +7,7 @@ struct WaveTouch: Equatable, Sendable {
     var ended: TimeInterval?
 
     func strength(at time: TimeInterval) -> Double {
-        let rise = Self.eased((time - began) / 0.18)
+        let rise = Self.eased((time - began) / MotionDuration.quick)
         guard let ended else { return rise }
         return rise * (1 - Self.eased((time - ended) / 0.6))
     }
@@ -20,22 +21,22 @@ struct WaveTouch: Equatable, Sendable {
 struct WaveMotion: Equatable, Sendable {
     private(set) var formation: WaveFormation
     private var origin: [WavePiece]
-    private var originOutline: Double
+    private var shares: [WaveFormation: Double]
     private var start: TimeInterval
 
     init(_ formation: WaveFormation) {
         self.formation = formation
         origin = formation.pieces(at: 0)
-        originOutline = formation == .devices ? 1 : 0
+        shares = [formation: 1]
         start = -.infinity
     }
 
     mutating func move(to next: WaveFormation, at time: TimeInterval, after delay: TimeInterval = 0) {
         guard next != formation else { return }
         let pieces = pieces(at: time)
-        let outline = outline(at: time)
+        let shares = Dictionary(uniqueKeysWithValues: WaveFormation.allCases.map { ($0, share(of: $0, at: time)) })
         origin = pieces
-        originOutline = outline
+        self.shares = shares
         formation = next
         start = time + delay
     }
@@ -50,11 +51,12 @@ struct WaveMotion: Equatable, Sendable {
         }
     }
 
-    func outline(at time: TimeInterval) -> Double {
-        let target = formation == .devices ? 1.0 : 0.0
-        let delay = formation == .devices ? 0.3 : 0
-        let share = min(max((time - start - delay) / 0.45, 0), 1)
-        return originOutline + (target - originOutline) * share
+    func share(of item: WaveFormation, at time: TimeInterval) -> Double {
+        let origin = shares[item] ?? 0
+        let target = item == formation ? 1.0 : 0.0
+        let delay = item == formation ? Self.decorationDelay : 0
+        let share = min(max((time - start - delay) / MotionDuration.standard, 0), 1)
+        return origin + (target - origin) * share
     }
 
     private func pulled(_ piece: WavePiece, by point: CGPoint, strength: Double) -> WavePiece {
@@ -78,5 +80,6 @@ struct WaveMotion: Equatable, Sendable {
     }
 
     static let stagger = 0.28
+    private static let decorationDelay = 0.3
     private static let settled = 2.0
 }

@@ -1,4 +1,5 @@
 import Foundation
+import Tokens
 
 public enum WaveFormation: CaseIterable, Sendable {
     case colon, wave, covers, sorted, gapless, endless, devices, ring, turning
@@ -65,67 +66,76 @@ public enum WaveFormation: CaseIterable, Sendable {
         let ending = min(max((head - Double(count) - 4) / 6, 0), 1)
         piece.height *= 1 + 0.22 * glow
         piece.strength = 0.26 + 0.74 * played * (1 - ending)
-        piece.tint = WaveTint.covers[0].mixed(with: WaveTint.covers[1], by: min(max((place - half + 3) / 5, 0), 1))
+        piece.tint = WaveTint.first.mixed(with: WaveTint.second, by: min(max((place - half + 3) / 5, 0), 1))
         piece.color = 1
         return piece
     }
 
     // MARK: - Covers
 
-    private static func tile(_ album: Int, x: Double, y: Double, side: Double) -> WavePiece {
+    private static func album(of index: Int) -> Int { index % DemoAlbum.all.count }
+
+    private static func isSpare(_ index: Int) -> Bool { index >= DemoAlbum.all.count }
+
+    private static func tile(_ index: Int, x: Double, y: Double, side: Double, radius: Double) -> WavePiece {
         WavePiece(
-            x: x, y: y, width: side, height: side, radius: side * 0.2,
-            tint: WaveTint.covers[shelf(of: album)], color: 1, print: 1
+            x: x, y: y, width: side, height: side, radius: radius, color: 1, album: album(of: index), artwork: 1
         )
     }
 
     private static func cover(_ index: Int, at time: TimeInterval) -> WavePiece {
-        let columns = 8
-        let side = 44.0
-        let pitch = 52.0
-        let column = Double(index % columns)
-        let row = Double(index / columns)
-        let sweep = (time * 5).truncatingRemainder(dividingBy: 22) - 3
+        let columns = 7
+        let pitch = 60.0
+        let column = Double(album(of: index) % columns)
+        let row = Double(album(of: index) / columns)
+        let sweep = (time * 5).truncatingRemainder(dividingBy: 20) - 3
         let lift = exp(-pow((column + row - sweep) / 1.3, 2))
-        return tile(
-            index,
-            x: center.x + (column - 3.5) * pitch, y: center.y + (row - 2) * pitch - 5 * lift, side: side
-        ).scaled(by: 1 + 0.1 * lift)
+        var piece = tile(
+            index, x: center.x + (column - 3) * pitch, y: center.y + (row - 1.5) * pitch - 4 * lift,
+            side: 52, radius: Radius.tile
+        ).scaled(by: 1 + 0.08 * lift)
+        piece.strength = isSpare(index) ? 0 : 1
+        return piece
     }
 
-    static func shelf(of album: Int) -> Int { album * 3 % WaveTint.covers.count }
+    static let shelfTime = 1.6
+
+    static func shelf(at time: TimeInterval) -> (index: Int, strength: Double) {
+        let turn = (time / shelfTime + 1.5).truncatingRemainder(dividingBy: Double(DemoAlbum.shelves.count))
+        let index = Int(turn)
+        let share = turn - Double(index)
+        return (index, min(1, min(share, 1 - share) / 0.16))
+    }
 
     private static func sorted(_ index: Int, at time: TimeInterval) -> WavePiece {
-        let shelves = WaveTint.covers.count
-        let shelf = shelf(of: index)
-        let row = Double(index / shelves)
-        let turn = (time / 1.5 + 2).truncatingRemainder(dividingBy: Double(shelves))
-        let gap = abs(turn - Double(shelf) - 0.5)
-        let distance = min(gap, Double(shelves) - gap)
-        let chosen = min(max((0.75 - distance) / 0.4, 0), 1)
+        let shelves = DemoAlbum.shelves
+        let album = album(of: index)
+        let shelf = shelves.firstIndex { $0.albums.contains(album) } ?? 0
+        let row = Double(shelves[shelf].albums.firstIndex(of: album) ?? 0)
+        let current = self.shelf(at: time)
+        let chosen = current.index == shelf ? current.strength : 0
         var piece = tile(
-            index, x: center.x + (Double(shelf) - Double(shelves - 1) / 2) * 50, y: 262 - row * 45 - 6 * chosen, side: 38
-        ).scaled(by: 1 + 0.08 * chosen)
-        piece.strength = 0.3 + 0.7 * chosen
+            index, x: center.x + (Double(shelf) - Double(shelves.count - 1) / 2) * 41.5, y: 272 - row * 41.5 - 5 * chosen,
+            side: 37, radius: Radius.thumbnail
+        ).scaled(by: 1 + 0.06 * chosen)
+        piece.strength = isSpare(index) ? 0 : 0.28 + 0.72 * chosen
         return piece
     }
 
     // MARK: - Endless
 
+    private static let loop = DemoAlbum.shelves.flatMap(\.albums)
+
     private static func endless(_ index: Int, at time: TimeInterval) -> WavePiece {
-        let place = Double(index) / Double(count)
-        let turn = 2 * Double.pi * (place + time * 0.035)
-        let beat = (time * 0.35).truncatingRemainder(dividingBy: 1)
+        let place = Double(loop.firstIndex(of: album(of: index)) ?? 0) / Double(loop.count)
+        let turn = 2 * Double.pi * (place + time * 0.03)
+        let beat = (time * 0.3).truncatingRemainder(dividingBy: 1)
         let gap = abs(place - beat)
-        let lift = exp(-pow(min(gap, 1 - gap) / 0.06, 2))
-        let shade = place * Double(WaveTint.covers.count)
-        let near = Int(shade) % WaveTint.covers.count
-        var piece = tile(index, x: center.x + 186 * sin(turn), y: center.y + 88 * sin(2 * turn), side: 19 + 9 * lift)
-        piece.tint = WaveTint.covers[near].mixed(
-            with: WaveTint.covers[(near + 1) % WaveTint.covers.count], by: shade - shade.rounded(.down)
-        )
-        piece.print = 0
-        piece.radius = piece.width * 0.32
+        let lift = exp(-pow(min(gap, 1 - gap) / 0.05, 2))
+        var piece = tile(
+            index, x: center.x + 184 * sin(turn), y: center.y + 92 * sin(2 * turn), side: 27, radius: Radius.thumbnail
+        ).scaled(by: 1 + 0.35 * lift)
+        piece.strength = isSpare(index) ? 0 : 1
         return piece
     }
 
@@ -143,6 +153,7 @@ public enum WaveFormation: CaseIterable, Sendable {
         let side: Double
         let pitch: Double
         let origin: CGPoint
+        let radius: Double
     }
 
     private static let mac = CGRect(x: 18, y: 72, width: 214, height: 144)
@@ -150,9 +161,9 @@ public enum WaveFormation: CaseIterable, Sendable {
     private static let watch = CGRect(x: 352, y: 154, width: 60, height: 74)
 
     private static let screens = [
-        Screen(tiles: 0..<24, columns: 6, side: 26, pitch: 32, origin: CGPoint(x: mac.midX - 80, y: mac.midY - 48)),
-        Screen(tiles: 24..<36, columns: 3, side: 19, pitch: 24, origin: CGPoint(x: phone.midX - 24, y: phone.minY + 38)),
-        Screen(tiles: 36..<40, columns: 2, side: 19, pitch: 23, origin: CGPoint(x: watch.midX - 11.5, y: watch.midY - 11.5)),
+        Screen(tiles: 0..<24, columns: 6, side: 26, pitch: 32, origin: CGPoint(x: mac.midX - 80, y: mac.midY - 48), radius: Radius.thumbnail),
+        Screen(tiles: 28..<40, columns: 3, side: 19, pitch: 24, origin: CGPoint(x: phone.midX - 24, y: phone.minY + 38), radius: Radius.thumbnail * 0.75),
+        Screen(tiles: 24..<28, columns: 2, side: 19, pitch: 23, origin: CGPoint(x: watch.midX - 11.5, y: watch.midY - 11.5), radius: Radius.thumbnail * 0.75),
     ]
 
     static let outlines = [
@@ -167,15 +178,15 @@ public enum WaveFormation: CaseIterable, Sendable {
 
     private static func device(_ index: Int, at time: TimeInterval) -> WavePiece {
         let screen = screens.first { $0.tiles.contains(index) } ?? screens[0]
-        let album = index - screen.tiles.lowerBound
-        let x = screen.origin.x + Double(album % screen.columns) * screen.pitch
+        let place = index - screen.tiles.lowerBound
+        let x = screen.origin.x + Double(place % screen.columns) * screen.pitch
         let sweep = (time * 150).truncatingRemainder(dividingBy: canvas.width + 160) - 60
         let lift = exp(-pow((x - sweep) / 30, 2))
         return tile(
-            album,
+            index,
             x: x,
-            y: screen.origin.y + Double(album / screen.columns) * screen.pitch,
-            side: screen.side
+            y: screen.origin.y + Double(place / screen.columns) * screen.pitch,
+            side: screen.side, radius: screen.radius
         ).scaled(by: 1 + 0.18 * lift)
     }
 

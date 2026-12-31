@@ -47,7 +47,7 @@ let package = Package(
 
         .target(name: "NowPlayingShare"),
 
-        .target(name: "Onboarding", dependencies: ["Tokens"]),
+        .target(name: "Onboarding", dependencies: ["Tokens"], resources: [.process("Resources")]),
 
         .target(name: "WatchLink", dependencies: ["NowPlayingShare"]),
 

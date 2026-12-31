@@ -1,4 +1,5 @@
 import Foundation
+import Tokens
 
 struct OnboardingLayout: Equatable, Sendable {
     let stage: CGRect
@@ -34,8 +35,8 @@ struct OnboardingLayout: Equatable, Sendable {
     static let barHeight = 48.0
     private static let wideMinimum = 540.0
     private static let wideRatio = 1.15
-    private static let gutter = 40.0
-    private static let margin = 24.0
+    private static let gutter = Double(Spacing.xxl)
+    private static let margin = Double(Spacing.xl)
     private static let contentMaximum = 1080.0
     private static let compactMaximum = 520.0
     private static let columnMaximum = 400.0
