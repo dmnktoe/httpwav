@@ -40,7 +40,7 @@ The schemes are `httpwav-mac` (Mac), `httpwav` (iPhone, iPad and widgets, with t
 | `LibraryStore` | the SwiftData mirror, sync, cover cache, downloads, value rows (`TrackRow`, `AlbumRow`), sorting and filtering, edits, scrobble backlog | `NavidromeKit` |
 | `Onboarding` | the welcome on all devices: the wave that changes its shape, the pages and the opening into the app on the Mac and iOS | `Tokens` |
 | `DesignSystem` | views both apps share: cover, album tile, track label, play/shuffle buttons, formats | `Tokens`, `LibraryStore` |
-| `httpwavCore` | app state both apps share: `AppModel`, `LibraryContent`, `Playback`, `PlaylistsModel`, smart lists, navigation values, Now Playing | everything above except `DesignSystem` |
+| `httpwavCore` | app state both apps share: `AppModel`, `LibraryContent`, `Playback`, `PlaylistsModel`, smart lists, navigation values, Now Playing | everything above except `Onboarding` and `DesignSystem` |
 | `WatchLink` | what the iPhone and the watch exchange: snapshots, requests, replies and their wire format | `NowPlayingShare` |
 | `WatchServer` | the watch's own connection to the server, answering in the types of `WatchLink` | `NavidromeKit`, `NowPlayingShare`, `WatchLink` |
 | `RemoteLink` | what the Mac and the iPhone exchange in the local network: player state, commands, replies, their wire format, discovery and the encrypted connection | – |
