@@ -1431,28 +1431,6 @@
         }
       }
     },
-    "Adjust volume" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lautstärke anpassen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajustar volumen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Régler le volume"
-          }
-        }
-      }
-    },
     "After every sync, httpwav downloads the artwork of all albums instead of waiting until you browse. The album grid and Cover Flow are complete right away, even without a connection." : {
       "localizations" : {
         "de" : {
@@ -2113,28 +2091,6 @@
         }
       }
     },
-    "All album artwork" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alle Albumcover"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Todas las portadas de álbumes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toutes les pochettes d’albums"
-          }
-        }
-      }
-    },
     "All Artists" : {
       "localizations" : {
         "de" : {
@@ -2334,28 +2290,6 @@
       }
     },
     "Always Show the Track Time in the Toolbar" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Titelzeit in der Symbolleiste immer anzeigen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar siempre el tiempo de la canción en la barra de herramientas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toujours afficher le temps du morceau dans la barre d’outils"
-          }
-        }
-      }
-    },
-    "Always show the track time in the toolbar" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2615,28 +2549,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Artistes qui pourraient te plaire"
-          }
-        }
-      }
-    },
-    "Artwork Cache" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Artwork-Cache"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Caché de portadas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cache des pochettes"
           }
         }
       }
@@ -2905,28 +2817,6 @@
         }
       }
     },
-    "Collapsed" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eingeklappt"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contraído"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réduit"
-          }
-        }
-      }
-    },
     "Colour" : {
       "localizations" : {
         "de" : {
@@ -2967,28 +2857,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Liste compacte"
-          }
-        }
-      }
-    },
-    "Compare this edition with the tracks in your library." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vergleiche diese Ausgabe mit den Titeln in deiner Mediathek."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compara esta edición con las canciones de tu biblioteca."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compare cette édition avec les morceaux de ta bibliothèque."
           }
         }
       }
@@ -3125,51 +2993,7 @@
         }
       }
     },
-    "Colour album and playlist headers" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopfbereiche von Alben und Playlists einfärben"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Colorear las cabeceras de álbumes y playlists"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Colorer les en-têtes des albums et des playlists"
-          }
-        }
-      }
-    },
     "Colour the Player in the Toolbar" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Player in der Symbolleiste einfärben"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Colorear el reproductor de la barra de herramientas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Colorer le lecteur dans la barre d’outils"
-          }
-        }
-      }
-    },
-    "Colour the player in the toolbar" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3407,28 +3231,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fais glisser les poignées pour modifier l’ordre. Les sections masquées n’apparaissent pas dans l’accueil."
-          }
-        }
-      }
-    },
-    "Drag the handles to change the order. Hidden sections stay out of the Library home." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zieh an den Griffen, um die Reihenfolge zu ändern. Ausgeblendete Bereiche erscheinen nicht auf der Mediathek-Startseite."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrastra los tiradores para cambiar el orden. Las secciones ocultas no aparecen en la página principal de la biblioteca."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fais glisser les poignées pour modifier l’ordre. Les sections masquées n’apparaissent pas dans l’accueil de la bibliothèque."
           }
         }
       }
@@ -4225,50 +4027,6 @@
         }
       }
     },
-    "Library Home" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mediathek-Startseite"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Página principal de la biblioteca"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Accueil de la bibliothèque"
-          }
-        }
-      }
-    },
-    "Library, More and Search always stay. Up to %lld more tabs fit in between." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mediathek, Mehr und Suchen bleiben immer. Dazwischen passen bis zu %lld weitere Tabs."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Biblioteca, Más y Buscar siempre se mantienen. Entre ellas caben hasta %lld pestañas más."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bibliothèque, Plus et Rechercher restent toujours affichés. Jusqu’à %lld autres onglets tiennent entre les deux."
-          }
-        }
-      }
-    },
     "Light" : {
       "localizations" : {
         "de" : {
@@ -4375,28 +4133,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Charger les ambiances pour les filtres"
-          }
-        }
-      }
-    },
-    "Local library" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lokale Mediathek"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Biblioteca local"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bibliothèque locale"
           }
         }
       }
@@ -6183,28 +5919,6 @@
         }
       }
     },
-    "Show a header above playlists" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopfbereich über Playlists zeigen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar una cabecera encima de las playlists"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher un en-tête au-dessus des playlists"
-          }
-        }
-      }
-    },
     "Show Artists with Only Guest Appearances" : {
       "localizations" : {
         "de" : {
@@ -6491,28 +6205,6 @@
         }
       }
     },
-    "Artists, Albums, Songs" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Künstler, Alben, Titel"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Artistas, álbumes, canciones"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Artistes, albums, morceaux"
-          }
-        }
-      }
-    },
     "Artwork" : {
       "localizations" : {
         "de" : {
@@ -6531,50 +6223,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pochette"
-          }
-        }
-      }
-    },
-    "Artwork cache limit" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cover höchstens"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Límite de la caché de portadas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limite du cache des pochettes"
-          }
-        }
-      }
-    },
-    "Artwork for %@ of %@ albums" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ von %@ Albumcovern"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Portadas de %@ de %@ álbumes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pochettes de %@ albums sur %@"
           }
         }
       }
@@ -6645,28 +6293,6 @@
         }
       }
     },
-    "as Album Grid" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Als Albumraster"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "como cuadrícula de álbumes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "en grille d’albums"
-          }
-        }
-      }
-    },
     "as Album List" : {
       "localizations" : {
         "de" : {
@@ -6685,28 +6311,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "en liste d’albums"
-          }
-        }
-      }
-    },
-    "as Cover Flow" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Als Cover Flow"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "como Cover Flow"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "en Cover Flow"
           }
         }
       }
@@ -6773,28 +6377,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Au maximum toutes les cinq minutes. httpwav se synchronise toujours au lancement."
-          }
-        }
-      }
-    },
-    "Automatically check for updates" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Automatisch nach Updates suchen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar actualizaciones automáticamente"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher automatiquement les mises à jour"
           }
         }
       }
@@ -7195,28 +6777,6 @@
         }
       }
     },
-    "Check for changes when switching to httpwav" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beim Wechsel zu httpwav nach Änderungen sehen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buscar cambios al volver a httpwav"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vérifier les changements au retour dans httpwav"
-          }
-        }
-      }
-    },
     "Checking for changes…" : {
       "localizations" : {
         "de" : {
@@ -7279,28 +6839,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Effacer"
-          }
-        }
-      }
-    },
-    "Clear Artwork Cache" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cover-Cache leeren"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Borrar caché de portadas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vider le cache des pochettes"
           }
         }
       }
@@ -7723,28 +7261,6 @@
         }
       }
     },
-    "Consecutive songs from an album are never crossfaded; they play without a gap. Volume adjustment uses the ReplayGain information in the files." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aufeinanderfolgende Titel eines Albums werden nie überblendet, sondern ohne Pause gespielt. Die Lautstärkeanpassung nutzt die ReplayGain-Angaben der Dateien."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las canciones consecutivas de un álbum nunca se funden; suenan sin pausas. El ajuste de volumen usa la información de ReplayGain de los archivos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les morceaux consécutifs d’un album ne sont jamais enchaînés en fondu ; ils sont lus sans blanc. L’ajustement du volume utilise les informations ReplayGain des fichiers."
-          }
-        }
-      }
-    },
     "Consecutive songs from the same album are never crossfaded; they play without a gap." : {
       "localizations" : {
         "de" : {
@@ -8005,28 +7521,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Durée du fondu enchaîné"
-          }
-        }
-      }
-    },
-    "Crossfade songs" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Titel überblenden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fundido encadenado entre canciones"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fondu enchaîné entre les morceaux"
           }
         }
       }
@@ -8537,28 +8031,6 @@
         }
       }
     },
-    "Download album artwork in advance" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Albumcover im Voraus laden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Descargar las portadas de los álbumes por adelantado"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Télécharger les pochettes d’albums à l’avance"
-          }
-        }
-      }
-    },
     "Download Failed" : {
       "localizations" : {
         "de" : {
@@ -8577,28 +8049,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échec du téléchargement"
-          }
-        }
-      }
-    },
-    "Download Now" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jetzt laden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Descargar ahora"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Télécharger maintenant"
           }
         }
       }
@@ -9769,28 +9219,6 @@
         }
       }
     },
-    "Go to the beginning of the song; at the beginning, go to the previous song" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zum Titelanfang, am Anfang zum vorigen Titel"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ir al principio de la canción; si ya está al principio, ir a la canción anterior"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revenir au début du morceau ; au début, passer au morceau précédent"
-          }
-        }
-      }
-    },
     "Grid" : {
       "localizations" : {
         "de" : {
@@ -10539,28 +9967,6 @@
         }
       }
     },
-    "Library database" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mediathek-Datenbank"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Base de datos de la biblioteca"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Base de données de la bibliothèque"
-          }
-        }
-      }
-    },
     "Library Database" : {
       "localizations" : {
         "de" : {
@@ -10848,28 +10254,6 @@
       }
     },
     "Loading Library…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mediathek wird geladen …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cargando biblioteca…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chargement de la bibliothèque…"
-          }
-        }
-      }
-    },
-    "Loading library…" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11947,28 +11331,6 @@
         }
       }
     },
-    "No server is set up. Sign in from the main window." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kein Server eingerichtet. Melde dich im Hauptfenster an."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No hay ningún servidor configurado. Inicia sesión desde la ventana principal."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun serveur n’est configuré. Connecte-toi depuis la fenêtre principale."
-          }
-        }
-      }
-    },
     "No Similar Songs" : {
       "localizations" : {
         "de" : {
@@ -12343,28 +11705,6 @@
         }
       }
     },
-    "Notify me about problems in the background" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Im Hintergrund über Probleme informieren"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avisarme de los problemas en segundo plano"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Me signaler les problèmes en arrière-plan"
-          }
-        }
-      }
-    },
     "Now Playing" : {
       "localizations" : {
         "de" : {
@@ -12647,28 +11987,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir httpwav"
-          }
-        }
-      }
-    },
-    "Opens Now Playing" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öffnet die Wiedergabe"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre «En reproducción»"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvre « À l’écoute »"
           }
         }
       }
@@ -14851,28 +14169,6 @@
         }
       }
     },
-    "Server Details" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Serverdetails"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Detalles del servidor"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Détails du serveur"
-          }
-        }
-      }
-    },
     "Server Options" : {
       "localizations" : {
         "de" : {
@@ -15094,28 +14390,6 @@
       }
     },
     "Show a Notification When the Song Changes" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mitteilung bei Titelwechsel"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar una notificación al cambiar de canción"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher une notification au changement de morceau"
-          }
-        }
-      }
-    },
-    "Show a notification when the song changes" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17579,28 +16853,6 @@
         }
       }
     },
-    "Syncing library…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mediathek wird abgeglichen …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sincronizando biblioteca…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Synchronisation de la bibliothèque…"
-          }
-        }
-      }
-    },
     "Syncing…" : {
       "localizations" : {
         "de" : {
@@ -17707,28 +16959,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taille du texte"
-          }
-        }
-      }
-    },
-    "Thank you for your tip." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Danke für dein Trinkgeld."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gracias por tu propina."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Merci pour ton pourboire."
           }
         }
       }
@@ -18081,28 +17311,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les mots de passe n’ont pas pu être supprimés du trousseau iCloud. Réessaie plus tard."
-          }
-        }
-      }
-    },
-    "The payment couldn’t be started. Try again later." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Zahlung konnte nicht gestartet werden. Versuche es später noch einmal."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No se ha podido iniciar el pago. Vuelve a intentarlo más tarde."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le paiement n’a pas pu être lancé. Réessaie plus tard."
           }
         }
       }
@@ -18855,28 +18063,6 @@
         }
       }
     },
-    "To reorder, drag a column header." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zum Umordnen einen Spaltenkopf ziehen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para reordenar, arrastra la cabecera de una columna."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pour réorganiser, fais glisser un en-tête de colonne."
-          }
-        }
-      }
-    },
     "Top Albums" : {
       "localizations" : {
         "de" : {
@@ -19604,28 +18790,6 @@
       }
     },
     "Use Pure Black in Dark Mode" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reines Schwarz im Dunkelmodus verwenden"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar negro puro en el modo oscuro"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utiliser un noir pur en mode sombre"
-          }
-        }
-      }
-    },
-    "Use pure black in Dark Mode" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
