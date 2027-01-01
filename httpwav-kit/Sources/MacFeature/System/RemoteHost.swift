@@ -310,13 +310,17 @@ final class RemoteHost {
             playback.jump(to: entryID)
         case .play(let handoff):
             guard let kept = handoff.keeping({ session.content.row(for: $0) != nil }) else { return .failed(.notFound) }
-            playback.play(trackIDs: kept.trackIDs, startAt: kept.index, position: kept.seconds)
+            playback.play(
+                trackIDs: kept.trackIDs, startAt: kept.index, position: kept.seconds, keepsOrder: kept.keepsOrder ?? false
+            )
         case .queue:
             return .queue(Self.queue(session))
         case .handoff:
             let order = playback.queue.order.map(\.trackID)
             guard !radio.isActive, playback.track != nil,
-                  let handoff = RemoteHandoff(order: order, index: playback.queue.currentIndex, seconds: playback.position(at: Date()))
+                  let handoff = RemoteHandoff(
+                      order: order, index: playback.queue.currentIndex, seconds: playback.position(at: Date()), keepsOrder: true
+                  )
             else { return .failed(.notFound) }
             return .handoff(handoff)
         }

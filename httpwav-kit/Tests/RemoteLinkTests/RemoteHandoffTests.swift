@@ -43,6 +43,15 @@ struct RemoteHandoffTests {
         #expect(kept == RemoteHandoff(trackIDs: ["b", "c"], index: 1, seconds: 5))
     }
 
+    @Test("A moved queue says that its order stays, also without unknown songs and from an older version")
+    func keepsOrder() throws {
+        let handoff = try #require(RemoteHandoff(order: ["a", "b", "c"], index: 1, seconds: 0, keepsOrder: true))
+        #expect(handoff.keeping { $0 != "c" }?.keepsOrder == true)
+        #expect(try JSONDecoder().decode(RemoteHandoff.self, from: JSONEncoder().encode(handoff)) == handoff)
+        let older = Data(#"{"trackIDs":["a"],"index":0,"seconds":0}"#.utf8)
+        #expect(try JSONDecoder().decode(RemoteHandoff.self, from: older).keepsOrder == nil)
+    }
+
     @Test("A current song the other library doesn't have can't be moved")
     func needsKnownCurrentSong() {
         let handoff = RemoteHandoff(trackIDs: ["a", "b"], index: 1, seconds: 5)

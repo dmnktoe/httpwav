@@ -247,10 +247,14 @@ public final class Playback {
 
     // MARK: - Controls
 
-    public func play(trackIDs: [String], startAt index: Int? = nil, position: TimeInterval = 0) {
+    public func play(trackIDs: [String], startAt index: Int? = nil, position: TimeInterval = 0, keepsOrder: Bool = false) {
         guard !trackIDs.isEmpty else { return }
         endEndlessMix()
-        queue.replace(with: trackIDs, startAt: index)
+        if keepsOrder {
+            queue.restore(order: trackIDs, source: nil, currentIndex: index, shuffled: queue.isShuffled)
+        } else {
+            queue.replace(with: trackIDs, startAt: index)
+        }
         startCount += 1
         consecutiveFailures = 0
         start(queue.current, playing: true, at: position)
