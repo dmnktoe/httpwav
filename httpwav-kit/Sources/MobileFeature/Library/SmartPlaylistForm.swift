@@ -4,28 +4,6 @@ import httpwavCore
 import SwiftUI
 import Tokens
 
-struct SmartPlaylistLink: View {
-    let playlist: SmartPlaylistDefinition
-    let session: AppModel.Session
-
-    private var model: SmartPlaylists { session.smartPlaylists }
-
-    var body: some View {
-        NavigationLink(value: MobileRoute.smartPlaylist(playlist.id)) {
-            Label(playlist.name, systemImage: SmartPlaylists.systemImage)
-                .badge(model.count(playlist.id))
-        }
-        .contextMenu {
-            Button("Edit", systemImage: "slider.horizontal.3") { model.edit(playlist.id) }
-            Button("Duplicate", systemImage: "plus.square.on.square") { _ = model.duplicate(playlist.id) }
-            Button("Delete", systemImage: "trash", role: .destructive) { model.confirmingDeletion = playlist }
-        }
-        .swipeActions {
-            Button("Delete", systemImage: "trash", role: .destructive) { model.confirmingDeletion = playlist }
-        }
-    }
-}
-
 extension View {
     func smartPlaylistSheets(session: AppModel.Session) -> some View {
         modifier(SmartPlaylistSheets(session: session))

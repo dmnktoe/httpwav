@@ -15,6 +15,8 @@ public enum AppProfile {
 
     public static let releasesURL = URL(string: "https://github.com/dmnktoe/httpwav/releases")!
 
+    public static let translationURL = URL(string: "https://crowdin.com/project/yl33ly-music-player")!
+
     public static let supportURL = URL(string: "https://httpwav.yl33ly.dev/#questions")!
 
     public static let name: String? = {

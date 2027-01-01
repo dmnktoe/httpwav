@@ -55,7 +55,7 @@ struct AboutScreen: View {
                 )
                 ExternalLinkRow(
                     title: String(localized: "Help Translate"), systemImage: "character.bubble.fill", color: .green,
-                    value: translated, destination: TranslationProgress.projectURL
+                    value: translated, destination: AppProfile.translationURL
                 )
                 ExternalLinkRow(
                     title: String(localized: "Source Code"), systemImage: "chevron.left.forwardslash.chevron.right",
