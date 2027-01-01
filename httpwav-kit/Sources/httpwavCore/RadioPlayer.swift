@@ -43,6 +43,7 @@ public final class RadioPlayer {
     @ObservationIgnored private var watcher: Task<Void, Never>?
     @ObservationIgnored private var imageTask: Task<Void, Never>?
     @ObservationIgnored private var wantsToPlay = false
+    @ObservationIgnored private var interruption = PlaybackInterruption()
     @ObservationIgnored private var connectingSince: SuspendingClock.Instant?
     @ObservationIgnored private var skipOffset: Int?
     @ObservationIgnored private var skippedIDs: Set<String> = []
@@ -95,6 +96,7 @@ public final class RadioPlayer {
             notices.post(.stationWithoutStream(name: station.name))
             return
         }
+        interruption.forget()
         playback?.pause()
         stopPlayer()
         #if os(iOS)
@@ -141,7 +143,19 @@ public final class RadioPlayer {
         }
     }
 
+    func beginInterruption() {
+        var interruption = interruption
+        interruption.begin(isPlaying: wantsToPlay)
+        pause()
+        self.interruption = interruption
+    }
+
+    func endInterruption(shouldResume: Bool) {
+        if interruption.end(shouldResume: shouldResume, isPaused: status == .paused) { resume() }
+    }
+
     public func pause() {
+        interruption.forget()
         guard let player, station != nil else { return }
         wantsToPlay = false
         player.pause()
@@ -155,6 +169,7 @@ public final class RadioPlayer {
     }
 
     public func stop() {
+        interruption.forget()
         guard station != nil || player != nil else { return }
         stopPlayer()
         station = nil
