@@ -404,12 +404,12 @@ struct SyncTests {
         try await harness.sync()
 
         harness.server.rescan { library in
-            library.tracks.removeAll { $0.id == "t1" }
+            library.tracks.removeAll { $0.id == "t2" }
         }
         harness.server.resetLog()
         harness.server.fail("getPlaylists", onCall: 1)
         await #expect(throws: NavidromeError.self) { try await harness.sync() }
-        #expect(try harness.track("t1") == nil)
+        #expect(try harness.track("t2") == nil)
 
         #expect(try await harness.sync().hasChanges)
         #expect(try await !harness.sync().hasChanges)
