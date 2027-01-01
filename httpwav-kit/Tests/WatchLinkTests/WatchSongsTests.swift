@@ -29,6 +29,17 @@ struct WatchSongsTests {
         #expect(shelf.missing == ["1", "3"])
     }
 
+    @Test("Only a smart list that is cut off is a part that the iPhone and the server choose differently")
+    func partOfSmartList() {
+        var list = Self.list("a", ["1", "2"])
+        list.total = 300
+        #expect(!list.isPartOfSmartList)
+        list.collection = .smartList(.favorites)
+        #expect(list.isPartOfSmartList)
+        list.total = 2
+        #expect(!list.isPartOfSmartList)
+    }
+
     @Test("Progress counts each song once")
     func progress() {
         var shelf = WatchShelf(lists: [Self.list("a", ["1", "2", "1"])])
