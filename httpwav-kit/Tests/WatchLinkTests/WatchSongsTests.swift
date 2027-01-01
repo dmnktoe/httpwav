@@ -29,16 +29,6 @@ struct WatchSongsTests {
         #expect(shelf.missing == ["1", "3"])
     }
 
-    @Test("Progress counts each song once")
-    func progress() {
-        var shelf = WatchShelf(lists: [Self.list("a", ["1", "2", "1"])])
-        shelf.store("1", bytes: 30)
-        #expect(shelf.progress(of: .playlist("a")) == WatchShelf.Progress(stored: 1, total: 2, bytes: 30))
-        shelf.store("2", bytes: 12)
-        #expect(shelf.progress(of: .playlist("a"))?.isComplete == true)
-        #expect(shelf.progress(of: .playlist("b")) == nil)
-    }
-
     @Test("Only a smart list that is cut off is a part that the iPhone and the server choose differently")
     func partOfSmartList() {
         var list = Self.list("a", ["1", "2"])
@@ -48,6 +38,16 @@ struct WatchSongsTests {
         #expect(list.isPartOfSmartList)
         list.total = 2
         #expect(!list.isPartOfSmartList)
+    }
+
+    @Test("Progress counts each song once")
+    func progress() {
+        var shelf = WatchShelf(lists: [Self.list("a", ["1", "2", "1"])])
+        shelf.store("1", bytes: 30)
+        #expect(shelf.progress(of: .playlist("a")) == WatchShelf.Progress(stored: 1, total: 2, bytes: 30))
+        shelf.store("2", bytes: 12)
+        #expect(shelf.progress(of: .playlist("a"))?.isComplete == true)
+        #expect(shelf.progress(of: .playlist("b")) == nil)
     }
 
     @Test("Removing a list drops only the songs no other list uses")
