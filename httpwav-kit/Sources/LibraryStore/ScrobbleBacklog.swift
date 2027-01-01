@@ -19,12 +19,29 @@ public actor ScrobbleBacklog {
     private var isSending = false
 
     public init(location: LibraryLocation) {
-        self.init(fileURL: location.supportDirectory.appending(path: "scrobbles.json"))
+        self.init(fileURL: Self.fileURL(for: location))
+    }
+
+    private static func fileURL(for location: LibraryLocation) -> URL {
+        location.supportDirectory.appending(path: "scrobbles.json")
     }
 
     public init(fileURL: URL) {
         self.fileURL = fileURL
-        entries = (try? Data(contentsOf: fileURL)).flatMap { try? JSONDecoder().decode([Entry].self, from: $0) } ?? []
+        entries = Self.load(fileURL)
+    }
+
+    public static func store(_ entry: Entry, for location: LibraryLocation) {
+        let fileURL = fileURL(for: location)
+        save(adding(entry, to: load(fileURL)), to: fileURL)
+    }
+
+    private static func load(_ fileURL: URL) -> [Entry] {
+        (try? Data(contentsOf: fileURL)).flatMap { try? JSONDecoder().decode([Entry].self, from: $0) } ?? []
+    }
+
+    private static func adding(_ entry: Entry, to entries: [Entry]) -> [Entry] {
+        Array((entries + [entry]).suffix(capacity))
     }
 
     public var pending: [Entry] { entries }
@@ -36,8 +53,7 @@ public actor ScrobbleBacklog {
     }
 
     public func add(trackID: String, playedAt: Date) {
-        entries.append(Entry(trackID: trackID, playedAt: playedAt))
-        if entries.count > Self.capacity { entries.removeFirst(entries.count - Self.capacity) }
+        entries = Self.adding(Entry(trackID: trackID, playedAt: playedAt), to: entries)
         save()
     }
 
@@ -67,6 +83,10 @@ public actor ScrobbleBacklog {
     }
 
     private func save() {
+        Self.save(entries, to: fileURL)
+    }
+
+    private static func save(_ entries: [Entry], to fileURL: URL) {
         do {
             if entries.isEmpty {
                 if FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) {
