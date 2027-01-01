@@ -64,6 +64,19 @@ final class SettingsSyncTests {
         #expect(applied == ["mobileAppearance"])
     }
 
+    @Test("A start takes every newer value from iCloud and sends no old one back")
+    func laterDeviceWithSeveralChanges() {
+        cloud.values = ["appearance": "dark", "showsPodium": true]
+        defaults.set("light", forKey: "mobileAppearance")
+        defaults.set(false, forKey: "showsPodium")
+        makeSync().start()
+        #expect(cloud.writes.isEmpty)
+        #expect(cloud.values["appearance"] as? String == "dark")
+        #expect(cloud.values["showsPodium"] as? Bool == true)
+        #expect(defaults.string(forKey: "mobileAppearance") == "dark")
+        #expect(defaults.bool(forKey: "showsPodium"))
+    }
+
     @Test("A change here goes to iCloud once")
     func localChange() {
         let sync = makeSync()

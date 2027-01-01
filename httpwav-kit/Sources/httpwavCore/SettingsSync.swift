@@ -36,6 +36,7 @@ public final class SettingsSync {
     @ObservationIgnored private let entries: [Entry]
     @ObservationIgnored private var known: [String: NSObject] = [:]
     @ObservationIgnored private var observers: [any NSObjectProtocol] = []
+    @ObservationIgnored private var isApplying = false
 
     init(
         cloud: (any CloudStore)?, defaults: UserDefaults, profile: String? = AppProfile.name,
@@ -87,7 +88,7 @@ public final class SettingsSync {
     }
 
     func localDidChange(except keys: Set<String> = []) {
-        guard !observers.isEmpty else { return }
+        guard !observers.isEmpty, !isApplying else { return }
         for entry in entries where !keys.contains(entry.cloud) {
             guard let value = value(of: entry), value != known[entry.local] else { continue }
             known[entry.local] = value
@@ -111,6 +112,7 @@ public final class SettingsSync {
 
     private func apply(_ entries: [Entry]) {
         var applied: Set<String> = []
+        isApplying = true
         for entry in entries {
             guard let value = cloud?.object(forKey: entry.cloud) as? NSObject else { continue }
             known[entry.local] = value
@@ -118,6 +120,7 @@ public final class SettingsSync {
             defaults.set(value, forKey: entry.local)
             applied.insert(entry.local)
         }
+        isApplying = false
         guard !applied.isEmpty else { return }
         Self.log.info("Took \(applied.count) settings from iCloud")
         didApply(applied)
