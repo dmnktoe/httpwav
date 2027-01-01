@@ -52,7 +52,7 @@ struct KeptDownloadsTests {
         #expect(downloads.keptAlbumIDs == ["other"])
         downloads.libraryDidSync()
         downloads.remove(trackIDs: ["last"])
-        while downloads.isDownloaded("last") { await Task.yield() }
+        while downloads.isDownloaded("last") { try await Task.sleep(for: .milliseconds(5)) }
 
         #expect(downloads.downloadedIDs == ["a2", "a3", "b1"])
         await downloads.shutdown()
