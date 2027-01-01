@@ -109,4 +109,13 @@ struct WatchWireTests {
         #expect(!WatchLibrary(smartLists: [WatchSmartListSummary(list: .favorites, count: 2)]).isEmpty)
         #expect(!WatchLibrary(stations: [WatchItem(id: "s1", title: "Station")]).isEmpty)
     }
+
+    @Test("Signed out is told apart from an older iPhone app that doesn't say")
+    func signedOut() throws {
+        let snapshot = WatchSnapshot(stamp: WatchStamp(epoch: 1, serial: 1), account: nil, isSignedOut: true)
+        let data = try #require(WatchWire.encode(snapshot))
+        #expect(WatchWire.decode(WatchSnapshot.self, from: data)?.isSignedOut == true)
+        let older = try #require(WatchWire.encode(WatchSnapshot(stamp: WatchStamp(epoch: 1, serial: 1), account: nil)))
+        #expect(WatchWire.decode(WatchSnapshot.self, from: older)?.isSignedOut == nil)
+    }
 }
