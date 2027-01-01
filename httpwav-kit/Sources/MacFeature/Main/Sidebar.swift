@@ -55,6 +55,9 @@ struct Sidebar: View {
                 model.selection = .music
             }
         }
+        .onChange(of: ObjectIdentifier(model)) {
+            model.all = summaries
+        }
         .onChange(of: session.playback.startCount) {
             PlayingContext.rememberStart(in: session, smartLists: smartLists)
         }
