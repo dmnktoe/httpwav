@@ -39,6 +39,22 @@ struct WatchSongsTests {
         #expect(shelf.progress(of: .playlist("b")) == nil)
     }
 
+    @Test("The tapped song starts, in the order of the list on screen instead of the older kept one")
+    func startsTappedSong() throws {
+        var generator = SystemRandomNumberGenerator()
+        let shelf = WatchShelf(lists: [Self.list("a", ["1", "2", "3"])], sizes: ["1": 5, "2": 5, "3": 5])
+        let shown = Self.list("a", ["3", "new", "1", "2"])
+        let order = try #require(shelf.order(of: shown, startAt: 2, using: &generator))
+        #expect(order.current.track.id == "1")
+        #expect(order.entries.map(\.track.id) == ["3", "1", "2"])
+    }
+
+    @Test("A list without any stored song gives no order")
+    func nothingStored() {
+        var generator = SystemRandomNumberGenerator()
+        #expect(WatchShelf().order(of: Self.list("a", ["1"]), startAt: 0, using: &generator) == nil)
+    }
+
     @Test("Removing a list drops only the songs no other list uses")
     func removesUnused() {
         var shelf = WatchShelf(
