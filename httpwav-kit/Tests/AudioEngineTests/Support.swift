@@ -158,13 +158,14 @@ final class StubServer: URLProtocol, @unchecked Sendable {
         var brokenRequests = Int.max
         var offline: Range<Int> = 0..<0
         var holdsFailure = false
+        var heldAt: Int?
     }
 
     private static let lock = NSLock()
     nonisolated(unsafe) private static var routes: [String: Route] = [:]
     nonisolated(unsafe) private static var rangeLog: [String: [String?]] = [:]
     nonisolated(unsafe) private static var deliveredLog: [String: Int] = [:]
-    nonisolated(unsafe) private static var releasedFailures: Set<String> = []
+    nonisolated(unsafe) private static var releasedPaths: Set<String> = []
 
     static var configuration: URLSessionConfiguration {
         let configuration = URLSessionConfiguration.ephemeral
@@ -186,8 +187,8 @@ final class StubServer: URLProtocol, @unchecked Sendable {
         lock.withLock { deliveredLog[url.path] ?? 0 }
     }
 
-    static func releaseFailure(for url: URL) {
-        lock.withLock { _ = releasedFailures.insert(url.path) }
+    static func release(_ url: URL) {
+        lock.withLock { _ = releasedPaths.insert(url.path) }
     }
 
     private static let releasePoll: TimeInterval = 0.001
@@ -233,24 +234,28 @@ final class StubServer: URLProtocol, @unchecked Sendable {
             client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
             var offset = 0
             while offset < body.count {
-                if stopLock.withLock({ isStopped }) { return }
+                guard waitForRelease(of: url, if: route.heldAt.map { offset >= $0 } ?? false) else { return }
                 let end = min(offset + route.chunk, body.count)
                 client?.urlProtocol(self, didLoad: body.subdata(in: (body.startIndex + offset)..<(body.startIndex + end)))
                 Self.lock.withLock { Self.deliveredLog[url.path, default: 0] += end - offset }
                 offset = end
                 if delay > 0 { Thread.sleep(forTimeInterval: delay) }
             }
-            if stopLock.withLock({ isStopped }) { return }
+            guard waitForRelease(of: url, if: isBroken && route.holdsFailure) else { return }
             if isBroken, let failure = route.failure {
-                while route.holdsFailure, !Self.lock.withLock({ Self.releasedFailures.contains(url.path) }) {
-                    if stopLock.withLock({ isStopped }) { return }
-                    Thread.sleep(forTimeInterval: Self.releasePoll)
-                }
                 client?.urlProtocol(self, didFailWithError: URLError(failure))
             } else {
                 client?.urlProtocolDidFinishLoading(self)
             }
         }
+    }
+
+    private func waitForRelease(of url: URL, if isHeld: Bool) -> Bool {
+        while isHeld, !Self.lock.withLock({ Self.releasedPaths.contains(url.path) }) {
+            if stopLock.withLock({ isStopped }) { return false }
+            Thread.sleep(forTimeInterval: Self.releasePoll)
+        }
+        return !stopLock.withLock { isStopped }
     }
 
     override func stopLoading() {
