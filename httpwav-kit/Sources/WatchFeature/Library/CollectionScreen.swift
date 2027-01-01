@@ -123,9 +123,10 @@ struct CollectionScreen: View {
 
     private func play(startAt index: Int?, shuffled: Bool) {
         let pauses = isPlayingAlbum && index == nil && !shuffled
+        let shown = list
         WatchHaptics.start()
         Task {
-            let didPlay = await model.play(collection, startAt: index, shuffled: shuffled, onWatch: onWatch)
+            let didPlay = await model.play(collection, shown: shown, startAt: index, shuffled: shuffled, onWatch: onWatch)
             if didPlay, !pauses { navigator.showPlayer() }
         }
     }

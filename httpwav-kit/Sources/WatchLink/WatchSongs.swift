@@ -66,6 +66,14 @@ public struct WatchShelf: Sendable, Equatable {
         return Progress(stored: stored.count, total: trackIDs.count, bytes: stored.reduce(0, +))
     }
 
+    public func order(
+        of list: WatchTrackList, startAt index: Int?, isShuffled: Bool = false, using generator: inout some RandomNumberGenerator
+    ) -> WatchPlayOrder? {
+        let stored = list.tracks.filter { sizes[$0.id] != nil }
+        let start = index.map { list.tracks.prefix($0).count { sizes[$0.id] != nil } }
+        return WatchPlayOrder(tracks: stored, startAt: start, isShuffled: isShuffled, using: &generator)
+    }
+
     public mutating func keep(_ list: WatchTrackList) {
         if let index = lists.firstIndex(where: { $0.collection == list.collection }) {
             lists[index] = list
