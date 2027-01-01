@@ -90,7 +90,9 @@ final class RemoteControl {
     func moveHere(from device: RemoteDevice, session: AppModel.Session) async -> Bool {
         guard case .handoff(let handoff) = await device.perform(.handoff),
               let kept = handoff.keeping({ session.content.row(for: $0) != nil }) else { return false }
-        session.playback.play(trackIDs: kept.trackIDs, startAt: kept.index, position: kept.seconds)
+        session.playback.play(
+            trackIDs: kept.trackIDs, startAt: kept.index, position: kept.seconds, keepsOrder: kept.keepsOrder ?? false
+        )
         selectedID = nil
         await device.perform(.setPlaying(false))
         return true
@@ -100,7 +102,9 @@ final class RemoteControl {
         let playback = session.playback
         let order = playback.queue.order.map(\.trackID)
         guard session.radio.station == nil, playback.track != nil,
-              let handoff = RemoteHandoff(order: order, index: playback.queue.currentIndex, seconds: playback.position(at: Date())),
+              let handoff = RemoteHandoff(
+                  order: order, index: playback.queue.currentIndex, seconds: playback.position(at: Date()), keepsOrder: true
+              ),
               case .player = await device.perform(.play(handoff)) else { return false }
         playback.pause()
         select(device)

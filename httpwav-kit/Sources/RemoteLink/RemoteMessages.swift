@@ -113,18 +113,24 @@ public struct RemoteHandoff: Codable, Sendable, Equatable {
     public var trackIDs: [String]
     public var index: Int
     public var seconds: TimeInterval
+    public var keepsOrder: Bool?
 
-    public init(trackIDs: [String], index: Int, seconds: TimeInterval) {
+    public init(trackIDs: [String], index: Int, seconds: TimeInterval, keepsOrder: Bool? = nil) {
         self.trackIDs = trackIDs
         self.index = index
         self.seconds = seconds
+        self.keepsOrder = keepsOrder
     }
 
-    public init?(order trackIDs: [String], index: Int?, seconds: TimeInterval, limit: Int = RemoteHandoff.limit) {
+    public init?(
+        order trackIDs: [String], index: Int?, seconds: TimeInterval, keepsOrder: Bool? = nil, limit: Int = RemoteHandoff.limit
+    ) {
         guard let index, trackIDs.indices.contains(index), limit > 0 else { return nil }
         let start = max(0, min(index - limit / 10, trackIDs.count - limit))
         let end = min(trackIDs.count, start + limit)
-        self.init(trackIDs: Array(trackIDs[start..<end]), index: index - start, seconds: max(0, seconds))
+        self.init(
+            trackIDs: Array(trackIDs[start..<end]), index: index - start, seconds: max(0, seconds), keepsOrder: keepsOrder
+        )
     }
 
     public init?(shuffling trackIDs: [String], limit: Int = RemoteHandoff.limit) {
@@ -148,7 +154,7 @@ public struct RemoteHandoff: Codable, Sendable, Equatable {
             if offset == index { current = kept.count }
             kept.append(trackID)
         }
-        return RemoteHandoff(trackIDs: kept, index: current, seconds: seconds)
+        return RemoteHandoff(trackIDs: kept, index: current, seconds: seconds, keepsOrder: keepsOrder)
     }
 
     public static let limit = 2000
