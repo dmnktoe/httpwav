@@ -23,9 +23,10 @@ public final class BackgroundTransfers: NSObject, SongTransfers {
     private let finished: URL
     private let state = Mutex(State())
 
-    init(configuration: URLSessionConfiguration, finished: URL) {
+    init(configuration: URLSessionConfiguration, finished: URL, expectsEvents: Bool = false) {
         self.finished = finished
         super.init()
+        state.withLock { $0.hasDeliveredEvents = !expectsEvents }
         let session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
         state.withLock { $0.session = session }
     }
@@ -33,6 +34,7 @@ public final class BackgroundTransfers: NSObject, SongTransfers {
     // MARK: - One Session per Server
 
     private static let known = Mutex<[String: BackgroundTransfers]>([:])
+    private static let expected = Mutex<Set<String>>([])
 
     public static func shared(for location: LibraryLocation) -> BackgroundTransfers {
         let identifier = "\(Bundle.main.bundleIdentifier ?? "httpwav").downloads.\(location.serverID)"
@@ -45,7 +47,8 @@ public final class BackgroundTransfers: NSObject, SongTransfers {
             configuration.urlCache = nil
             let transfers = BackgroundTransfers(
                 configuration: configuration,
-                finished: DownloadStore.directory(for: location).appending(path: ".finished")
+                finished: DownloadStore.directory(for: location).appending(path: ".finished"),
+                expectsEvents: expected.withLock { $0.remove(identifier) != nil }
             )
             known[identifier] = transfers
             return transfers
@@ -55,7 +58,13 @@ public final class BackgroundTransfers: NSObject, SongTransfers {
     // MARK: - Events While the App Is in the Background
 
     public static func expectEvents(for identifier: String) {
-        known.withLock { $0[identifier] }?.state.withLock { $0.hasDeliveredEvents = false }
+        known.withLock { known in
+            if let transfers = known[identifier] {
+                transfers.state.withLock { $0.hasDeliveredEvents = false }
+            } else {
+                expected.withLock { _ = $0.insert(identifier) }
+            }
+        }
     }
 
     public static func waitForEvents(for identifier: String) async {
@@ -66,7 +75,7 @@ public final class BackgroundTransfers: NSObject, SongTransfers {
         try? await Task.sleep(for: interval)
     }
 
-    private var isSettled: Bool {
+    var isSettled: Bool {
         guard state.withLock({ $0.hasDeliveredEvents }) else { return false }
         return ((try? FileManager.default.contentsOfDirectory(atPath: finished.path)) ?? []).isEmpty
     }
