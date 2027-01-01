@@ -10,6 +10,7 @@ final class WatchSongs {
 
     @ObservationIgnored var ask: (WatchRequest) async -> WatchReply = { _ in .failed(.unreachable) }
     @ObservationIgnored var server: () -> WatchServer? = { nil }
+    @ObservationIgnored var replacesPhone: () -> Bool = { false }
     @ObservationIgnored var onSong: (WatchSongDelivery, Int) -> Void = { _, _ in }
     @ObservationIgnored private let link: WatchSessionLink
     @ObservationIgnored private var loading: Task<Void, Never>?
@@ -94,6 +95,7 @@ final class WatchSongs {
             guard case .tracks(let new) = await ask(.tracks(list.collection)) else { continue }
             guard serverID == openedServerID else { return }
             guard !new.tracks.isEmpty, new != list, shelf.list(for: list.collection) != nil else { continue }
+            if replacesPhone(), new.isPartOfSmartList { continue }
             keep(new)
         }
     }
