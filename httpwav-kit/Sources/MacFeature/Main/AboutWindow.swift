@@ -41,7 +41,7 @@ struct AboutWindow: View {
                 .font(.callout.weight(.medium))
                 .foregroundStyle(Palette.accent)
                 .pointerStyle(.link)
-                Link(destination: TranslationProgress.projectURL) {
+                Link(destination: AppProfile.translationURL) {
                     HStack(spacing: Spacing.xs) {
                         Text("Help Translate")
                         if let translated {

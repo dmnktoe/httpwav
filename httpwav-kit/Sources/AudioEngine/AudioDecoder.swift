@@ -156,13 +156,5 @@ final class AudioDecoder {
         if let error = box.error { throw AudioDecoderError.source(error) }
         guard status == noErr else { throw AudioDecoderError.decoding(status) }
     }
-
-    func lengthInFrames() -> Int64? {
-        guard let file else { return nil }
-        var length: Int64 = 0
-        var size = UInt32(MemoryLayout<Int64>.size)
-        let status = ExtAudioFileGetProperty(file, kExtAudioFileProperty_FileLengthFrames, &size, &length)
-        return status == noErr && length > 0 ? length : nil
-    }
 }
 

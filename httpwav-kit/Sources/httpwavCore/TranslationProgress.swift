@@ -1,8 +1,6 @@
 import Foundation
 
 public nonisolated enum TranslationProgress {
-    public static let projectURL = URL(string: "https://crowdin.com/project/yl33ly-music-player")!
-
     private static let badgeURL = URL(string: "https://badges.crowdin.net/yl33ly-music-player/localized.svg")!
 
     public static func load() async -> String? {

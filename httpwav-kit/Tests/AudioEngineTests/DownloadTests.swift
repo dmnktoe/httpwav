@@ -55,13 +55,14 @@ struct DownloadTests {
     @Test("Delivers the beginning while the rest is still loading")
     func deliversWhileLoading() async throws {
         let data = bytes(200_000)
-        let url = StubServer.serve(.init(data: data, delay: 0.01))
+        let url = StubServer.serve(.init(data: data, heldAt: 100_000))
         let source = try ProgressiveDownload(request: URLRequest(url: url), session: session)
 
         #expect(try await read(source, at: 0, count: 4_096) == data.prefix(4_096))
         #expect(try await onThread { try source.size() } == 200_000)
         let fraction = try #require(source.availableFraction)
-        #expect(fraction < 1, "the download takes about half a second")
+        #expect(fraction < 1)
+        StubServer.release(url)
 
         #expect(try await read(source, at: 150_000, count: 50_000) == data.suffix(50_000))
         #expect(await eventually { source.availableFraction == 1 })
@@ -161,7 +162,7 @@ struct DownloadTests {
         let source = try ProgressiveDownload(request: URLRequest(url: url), session: session, retryDelays: [0.3])
         async let waiting = read(source, at: 60_000, count: 1_000)
         #expect(await eventually { source.availableFraction == Double(cut) / Double(data.count) })
-        StubServer.releaseFailure(for: url)
+        StubServer.release(url)
         let middle = try await waiting
         #expect(middle == data[60_000..<61_000])
         #expect(await eventually { source.availableFraction == 1 })
@@ -217,7 +218,7 @@ struct DownloadTests {
         ))
         let source = try ProgressiveDownload(request: URLRequest(url: url), session: session, retryDelays: [0.01])
         let decoder = try await onThread { try OpenDecoder(source: source, fileExtension: "flac") }
-        StubServer.releaseFailure(for: url)
+        StubServer.release(url)
         await #expect(throws: AudioSourceError.self) {
             _ = try await read(source, at: data.count - 100, count: 100)
         }
