@@ -220,11 +220,12 @@ final class FakeNavidrome: HTTPTransport {
     // MARK: - Changes by the client
 
     private static func applyChange(_ endpoint: String, ids: [String], _ parameters: [String: String], to library: inout FakeLibrary) {
-        guard ["star", "unstar", "setRating"].contains(endpoint) else { return }
+        guard ["star", "unstar", "setRating", "scrobble"].contains(endpoint), parameters["submission"] != "false" else { return }
         for index in library.tracks.indices where ids.contains(library.tracks[index].id) {
             switch endpoint {
             case "star": library.tracks[index].starred = library.tracks[index].starred ?? Date(timeIntervalSince1970: 1_795_000_000)
             case "unstar": library.tracks[index].starred = nil
+            case "scrobble": library.tracks[index].playCount += 1
             default: library.tracks[index].rating = Int(parameters["rating"] ?? "") ?? 0
             }
         }
