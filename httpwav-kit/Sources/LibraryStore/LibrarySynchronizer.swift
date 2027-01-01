@@ -17,10 +17,14 @@ actor LibrarySynchronizer {
 
     // MARK: - Process
 
-    func run(client: SubsonicClient, mode: SyncMode, progress: SyncProgressHandler?) async throws -> SyncSummary {
+    func run(
+        client: SubsonicClient, mode: SyncMode, sendingPlays: (@Sendable () async -> Void)?, progress: SyncProgressHandler?
+    ) async throws -> SyncSummary {
         let trackEditsAtStart = trackEditCount
         do {
-            return try await synchronize(client: client, mode: mode, trackEditsAtStart: trackEditsAtStart, progress: progress)
+            return try await synchronize(
+                client: client, mode: mode, trackEditsAtStart: trackEditsAtStart, sendingPlays: sendingPlays, progress: progress
+            )
         } catch {
             try? reapplyTrackEdits(since: trackEditsAtStart)
             throw error
@@ -28,7 +32,8 @@ actor LibrarySynchronizer {
     }
 
     private func synchronize(
-        client: SubsonicClient, mode: SyncMode, trackEditsAtStart: Int, progress: SyncProgressHandler?
+        client: SubsonicClient, mode: SyncMode, trackEditsAtStart: Int, sendingPlays: (@Sendable () async -> Void)?,
+        progress: SyncProgressHandler?
     ) async throws -> SyncSummary {
         let clock = ContinuousClock()
         let started = clock.now
@@ -36,6 +41,7 @@ actor LibrarySynchronizer {
 
         progress?(SyncProgress(phase: .checking))
         let server = try await client.ping()
+        await sendingPlays?()
         let scan = try await client.scanStatus()
         let known = try readState()
 

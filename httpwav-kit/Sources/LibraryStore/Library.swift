@@ -95,12 +95,13 @@ public final class Library: Sendable {
     public func synchronize(
         using client: SubsonicClient,
         mode: SyncMode = .automatic,
-        progress: SyncProgressHandler? = nil
+        progress: SyncProgressHandler? = nil,
+        sendingPlays: (@Sendable () async -> Void)? = nil
     ) async throws -> SyncSummary {
         let task = running.withLock { current -> Task<SyncSummary, any Error> in
             if let current { return current }
             let task = Task { [synchronizer] in
-                try await synchronizer.run(client: client, mode: mode, progress: progress)
+                try await synchronizer.run(client: client, mode: mode, sendingPlays: sendingPlays, progress: progress)
             }
             current = task
             return task

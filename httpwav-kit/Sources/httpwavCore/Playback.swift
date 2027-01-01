@@ -940,10 +940,9 @@ public final class Playback {
         }
     }
 
-    public func flushPendingScrobbles() {
+    func sendPendingScrobbles() async {
         guard AppProfile.demoTrackCount == nil else { return }
-        let (client, scrobbles) = (client, scrobbles)
-        Task { await scrobbles.flush(using: client) }
+        await scrobbles.flush(using: client)
     }
 
     // MARK: - Keeping the Queue

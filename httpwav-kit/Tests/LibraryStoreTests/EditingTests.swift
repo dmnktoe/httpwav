@@ -107,6 +107,23 @@ struct EditingTests {
         #expect(await ScrobbleBacklog(location: harness.location).pending.isEmpty)
     }
 
+    @Test("Plays made offline still count after a sync that loads the library again")
+    func offlinePlaysSurviveSync() async throws {
+        let harness = try Harness()
+        try await harness.sync()
+        let backlog = ScrobbleBacklog(location: harness.location)
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        try await harness.library.recordPlay(trackID: "t1", at: date)
+        await backlog.add(trackID: "t1", playedAt: date)
+
+        harness.server.rescan()
+        let client = harness.client
+        let summary = try await harness.library.synchronize(using: client, sendingPlays: { await backlog.flush(using: client) })
+        #expect(summary.didSyncLibrary)
+        #expect(try harness.track("t1")?.playCount == 1)
+        #expect(await backlog.pending.isEmpty)
+    }
+
     @Test("More than the limit: the oldest are dropped")
     func backlogCapacity() async throws {
         let root = URL.temporaryDirectory.appending(path: "httpwavTests-\(UUID().uuidString)")
