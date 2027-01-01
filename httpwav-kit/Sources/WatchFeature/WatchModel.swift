@@ -117,6 +117,8 @@ public final class WatchModel {
         if !isReachable { unreachableSince = .now }
         if local.hasItem { localPlayerChanged() }
         guard isReachable else { return }
+        hasCurrentSignIn = false
+        updateSignIn()
         if artwork == nil {
             artworkID = nil
             updateArtwork()
