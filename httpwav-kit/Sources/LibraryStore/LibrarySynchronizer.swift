@@ -9,6 +9,7 @@ actor LibrarySynchronizer {
     private var playlistEditCount = 0
     var trackEdits: [String: TrackEdit] = [:]
     var trackEditCount = 0
+    private var wasInterrupted = false
 
     init(container: ModelContainer, pageSize: Int) {
         self.container = container
@@ -43,6 +44,9 @@ actor LibrarySynchronizer {
             || known.lastFullSync == nil
             || scan.lastScan == nil
             || known.lastScan != scan.lastScan
+
+        summary.followsInterruption = wasInterrupted
+        wasInterrupted = true
 
         var totals: LibraryTotals?
         var articles: [String]?
@@ -91,6 +95,7 @@ actor LibrarySynchronizer {
             }
         }
 
+        wasInterrupted = false
         summary.duration = clock.now - started
         return summary
     }
