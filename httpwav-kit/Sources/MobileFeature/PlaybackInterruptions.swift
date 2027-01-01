@@ -78,6 +78,7 @@ final class PlaybackInterruptions {
             playback.endInterruption(shouldResume: shouldResume)
         case .outputLost:
             playback.pause()
+            playback.radio?.pause()
         }
     }
 }
