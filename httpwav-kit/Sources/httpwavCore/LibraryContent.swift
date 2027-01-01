@@ -24,6 +24,7 @@ public final class LibraryContent {
     private let client: SubsonicClient
     private var positions: [String: Int] = [:]
     private var generation = 0
+    private static var lastRevision = 0
 
     private struct Overlay {
         var ids: [String]
@@ -53,6 +54,11 @@ public final class LibraryContent {
         ResumePoint.remove(serverID: location.serverID, from: defaults)
         defaults.removeObject(forKey: Playback.syncedQueueKey(location.serverID))
         defaults.removeObject(forKey: Playback.lastCoverKey(location.serverID))
+    }
+
+    private static func nextRevision() -> Int {
+        lastRevision += 1
+        return lastRevision
     }
 
     private static func historyStartKey(_ serverID: String) -> String {
@@ -100,7 +106,7 @@ public final class LibraryContent {
             totalSize = loaded.totalSize
             isLoaded = true
             loadError = nil
-            revision += 1
+            revision = Self.nextRevision()
             let elapsed = clock.now - started
             let milliseconds = Int(elapsed.components.seconds) * 1000 + Int(elapsed.components.attoseconds / 1_000_000_000_000_000)
             Self.log.info("Library read: \(loaded.tracks.count) tracks, \(loaded.albums.count) albums in \(milliseconds) ms")
@@ -240,7 +246,7 @@ public final class LibraryContent {
     public func clearRecentlyPlayed(at date: Date = Date()) {
         historyStart = date
         defaults.set(date, forKey: Self.historyStartKey(library.location.serverID))
-        revision += 1
+        revision = Self.nextRevision()
     }
 
     public func recordPlay(trackID: String, at date: Date) async {
@@ -261,7 +267,7 @@ public final class LibraryContent {
         for id in ids {
             if let position = positions[id] { apply(&tracks[position]) }
         }
-        revision += 1
+        revision = Self.nextRevision()
         overlaySerial += 1
         overlays[overlaySerial] = Overlay(ids: ids, apply: apply)
         return overlaySerial
