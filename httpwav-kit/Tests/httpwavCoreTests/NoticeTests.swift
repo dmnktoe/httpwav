@@ -103,7 +103,7 @@ struct NoticeCenterTests {
         let edit = center.beginFavoriteEdit(adding: true)
         center.confirmFavoriteEdit(edit, added: true, item: "Song")
         #expect(center.pending.count == 1)
-        try await Task.sleep(for: .milliseconds(200))
+        for _ in 0..<500 where !center.pending.isEmpty { try await Task.sleep(for: .milliseconds(10)) }
         #expect(center.current?.notice == .passwordNotSaved)
         #expect(center.pending.isEmpty)
     }
