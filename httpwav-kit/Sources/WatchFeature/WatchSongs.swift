@@ -68,14 +68,6 @@ final class WatchSongs {
         folder.removeServers(except: [])
     }
 
-    func order(of collection: WatchCollection, startAt index: Int?, shuffled: Bool) -> WatchPlayOrder? {
-        guard let list = shelf.list(for: collection) else { return nil }
-        let stored = list.tracks.filter { shelf.sizes[$0.id] != nil }
-        let start = index.map { list.tracks.prefix($0).count { shelf.sizes[$0.id] != nil } }
-        var generator = SystemRandomNumberGenerator()
-        return WatchPlayOrder(tracks: stored, startAt: start, isShuffled: shuffled, using: &generator)
-    }
-
     func receive(_ delivery: WatchSongDelivery, bytes: Int) {
         guard let serverID, delivery.serverID == serverID else { return }
         shelf.store(delivery.trackID, bytes: bytes)
