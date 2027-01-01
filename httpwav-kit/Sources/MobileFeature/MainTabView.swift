@@ -96,6 +96,9 @@ struct MainTabView: View {
         .onChange(of: summaries, initial: true) { _, new in
             session.playlists.all = new
         }
+        .onChange(of: ObjectIdentifier(session.playlists)) {
+            session.playlists.all = summaries
+        }
         .task(id: session.content.revision) {
             await smartLists.update(from: session.content)
             await session.smartPlaylists.update()
