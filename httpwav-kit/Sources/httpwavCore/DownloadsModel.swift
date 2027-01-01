@@ -114,11 +114,13 @@ public final class DownloadsModel {
         guard !ids.isEmpty else { return }
         let albums = Set(content.rows(for: ids).compactMap(\.albumID))
         let playlists = playlistTrackIDs() ?? [:]
+        let wantedBefore = wantedTrackIDs(playlists: playlists)
         keptAlbumIDs.subtract(albums)
         keptPlaylistIDs = keptPlaylistIDs.filter { ids.isDisjoint(with: playlists[$0] ?? []) }
         keptSmartLists = keptSmartLists.filter { ids.isDisjoint(with: smartListTrackIDs(for: $0)) }
         keptSmartPlaylistIDs = keptSmartPlaylistIDs.filter { ids.isDisjoint(with: smartPlaylistTrackIDs(for: $0)) }
-        listSongs?.forget(ids)
+        let noLongerWanted = wantedBefore.subtracting(wantedTrackIDs(playlists: playlists))
+        listSongs?.forget(ids.union(noLongerWanted))
         saveKept()
         waiting.removeAll { ids.contains($0.trackID) }
         send { await $0.remove(ids) }
