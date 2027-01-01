@@ -19,6 +19,7 @@ final class WatchBridge {
         var account: WatchAccount?
         var player: WatchPlayer
         var source: LibrarySource?
+        var isSignedOut = false
     }
 
     private struct LibrarySource: Equatable {
@@ -33,6 +34,7 @@ final class WatchBridge {
         var account: WatchAccount?
         var player: WatchPlayer
         var library: WatchLibrary
+        var isSignedOut: Bool
         var sharesUsageData = AppProfile.sharesUsageData
     }
 
@@ -97,7 +99,9 @@ final class WatchBridge {
         guard let observed, hasWatchApp, app?.stage != .launching else { return }
         loadStationsIfNeeded()
         guard hasLibrary(for: observed) else { return }
-        let content = Content(account: observed.account, player: observed.player, library: library)
+        let content = Content(
+            account: observed.account, player: observed.player, library: library, isSignedOut: observed.isSignedOut
+        )
         guard force || content != sent else { return }
         let snapshot = stamped(content)
         guard let data = WatchWire.encode(snapshot) else { return }
@@ -123,7 +127,7 @@ final class WatchBridge {
         sent = content
         return WatchSnapshot(
             stamp: WatchStamp(epoch: epoch, serial: serial), account: content.account, player: content.player,
-            library: content.library, sharesUsageData: content.sharesUsageData
+            library: content.library, sharesUsageData: content.sharesUsageData, isSignedOut: content.isSignedOut
         )
     }
 
@@ -138,7 +142,7 @@ final class WatchBridge {
 
     private static func read(_ app: AppModel) -> Observed {
         guard let session = app.session else {
-            return Observed(account: nil, player: .idle, source: nil)
+            return Observed(account: nil, player: .idle, source: nil, isSignedOut: app.accounts.isEmpty)
         }
         let source = session.content.isLoaded
             ? LibrarySource(
@@ -380,7 +384,9 @@ final class WatchBridge {
         }
         self.observed = observed
         publish(force: true)
-        return .snapshot(stamped(Content(account: observed.account, player: observed.player, library: library)))
+        return .snapshot(stamped(Content(
+            account: observed.account, player: observed.player, library: library, isSignedOut: observed.isSignedOut
+        )))
     }
 
     private func play(_ collection: WatchCollection, startAt: Int?, shuffled: Bool, session: AppModel.Session) -> Bool {
