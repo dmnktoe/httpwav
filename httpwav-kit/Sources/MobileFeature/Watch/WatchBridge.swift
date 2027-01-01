@@ -305,7 +305,7 @@ final class WatchBridge {
         if let session = app.session, session.library.location.serverID == play.serverID {
             session.playback.recordPlay(trackID: play.trackID, at: play.playedAt)
         } else if let account = app.accounts.first(where: { $0.location.serverID == play.serverID }) {
-            await ScrobbleBacklog(location: account.location).add(trackID: play.trackID, playedAt: play.playedAt)
+            ScrobbleBacklog.store(.init(trackID: play.trackID, playedAt: play.playedAt), for: account.location)
         }
     }
 

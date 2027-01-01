@@ -107,6 +107,15 @@ struct EditingTests {
         #expect(await ScrobbleBacklog(location: harness.location).pending.isEmpty)
     }
 
+    @Test("Plays stored for an account that isn't open are all there when it opens")
+    func storesPlaysForClosedAccount() async throws {
+        let harness = try Harness()
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        let entries = (0..<10).map { ScrobbleBacklog.Entry(trackID: "t\($0)", playedAt: start.addingTimeInterval(Double($0))) }
+        for entry in entries { ScrobbleBacklog.store(entry, for: harness.location) }
+        #expect(await ScrobbleBacklog(location: harness.location).pending == entries)
+    }
+
     @Test("More than the limit: the oldest are dropped")
     func backlogCapacity() async throws {
         let root = URL.temporaryDirectory.appending(path: "httpwavTests-\(UUID().uuidString)")
