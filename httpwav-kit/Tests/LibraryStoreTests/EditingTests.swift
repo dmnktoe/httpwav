@@ -86,6 +86,15 @@ struct EditingTests {
 
     // MARK: - Queued scrobbles
 
+    @Test("Plays stored for an account that isn't open are all there when it opens")
+    func storesPlaysForClosedAccount() async throws {
+        let harness = try Harness()
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        let entries = (0..<10).map { ScrobbleBacklog.Entry(trackID: "t\($0)", playedAt: start.addingTimeInterval(Double($0))) }
+        for entry in entries { ScrobbleBacklog.store(entry, for: harness.location) }
+        #expect(await ScrobbleBacklog(location: harness.location).pending == entries)
+    }
+
     @Test("Without a connection a play stays queued and goes out later")
     func backlogKeepsOfflinePlays() async throws {
         let harness = try Harness()
@@ -105,15 +114,6 @@ struct EditingTests {
         #expect(harness.server.count(of: "scrobble") == 2)
         #expect(await reopened.pending.isEmpty)
         #expect(await ScrobbleBacklog(location: harness.location).pending.isEmpty)
-    }
-
-    @Test("Plays stored for an account that isn't open are all there when it opens")
-    func storesPlaysForClosedAccount() async throws {
-        let harness = try Harness()
-        let start = Date(timeIntervalSince1970: 1_800_000_000)
-        let entries = (0..<10).map { ScrobbleBacklog.Entry(trackID: "t\($0)", playedAt: start.addingTimeInterval(Double($0))) }
-        for entry in entries { ScrobbleBacklog.store(entry, for: harness.location) }
-        #expect(await ScrobbleBacklog(location: harness.location).pending == entries)
     }
 
     @Test("More than the limit: the oldest are dropped")
