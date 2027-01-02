@@ -86,6 +86,7 @@ public final class WatchModel {
         covers.ask = { [weak self] in await self?.ask($0) ?? .failed(.unreachable) }
         songs.ask = { [weak self] in await self?.ask($0) ?? .failed(.unreachable) }
         songs.server = { [weak self] in self?.isDirect == true ? self?.server : nil }
+        songs.replacesPhone = { [weak self] in self?.isDirect == true && self?.ownAccount == nil }
         songs.onSong = { [weak self] in self?.receiveSong($0, bytes: $1) }
         if let data = defaults.data(forKey: Self.snapshotKey), let stored = WatchWire.decode(WatchSnapshot.self, from: data) {
             snapshot = stored

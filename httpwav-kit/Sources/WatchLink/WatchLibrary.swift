@@ -111,6 +111,11 @@ public struct WatchTrackList: Codable, Sendable, Equatable {
 
     public var hiddenCount: Int { max(0, total - tracks.count) }
 
+    public var isPartOfSmartList: Bool {
+        guard case .smartList = collection else { return false }
+        return hiddenCount > 0
+    }
+
     public static let limit = 100
 }
 
