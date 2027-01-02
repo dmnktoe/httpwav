@@ -126,6 +126,17 @@ struct BackgroundTransfersTests {
         }
     }
 
+    @Test("After a relaunch for finished downloads, they count as settled only when the system has reported all of them")
+    func waitsForEvents() throws {
+        let harness = try Harness()
+        let finished = harness.root.appending(path: "finished")
+        #expect(BackgroundTransfers(configuration: .ephemeral, finished: finished).isSettled)
+        let relaunched = BackgroundTransfers(configuration: .ephemeral, finished: finished, expectsEvents: true)
+        #expect(!relaunched.isSettled)
+        relaunched.urlSessionDidFinishEvents(forBackgroundURLSession: .shared)
+        #expect(relaunched.isSettled)
+    }
+
     @Test("A file that arrived while the app wasn't running is used")
     func arrived() async throws {
         let harness = try Harness()
