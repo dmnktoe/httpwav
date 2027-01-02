@@ -106,8 +106,7 @@ struct AlbumGridScreen: View {
                 .overlay(alignment: .trailing) {
                     if sections.count > 1 {
                         LetterScrubber(letters: sections.map(\.letter)) { letter in
-                            guard let album = sections.first(where: { $0.letter == letter })?.items.first else { return }
-                            proxy.scrollTo(album.id, anchor: .top)
+                            proxy.scrollTo(letter, anchor: .top)
                         }
                         .padding(.trailing, Spacing.xxs)
                     }
@@ -210,12 +209,14 @@ struct AlbumGridScreen: View {
                     LazyVGrid(columns: columns, spacing: Spacing.xl) {
                         ForEach(albums) { album in
                             tile(album)
+                                .id(anchors[album.id] ?? album.id)
                         }
                     }
                 case .list:
                     LazyVStack(spacing: 0) {
                         ForEach(albums) { album in
                             row(album)
+                                .id(anchors[album.id] ?? album.id)
                         }
                     }
                 }
@@ -472,6 +473,12 @@ struct AlbumGridScreen: View {
     private nonisolated static func guests(of key: String, albums: [AlbumRow], tracks: [TrackRow]) async -> [TrackRow] {
         guard let artist = Discography.artist(key: key, albums: albums, tracks: tracks) else { return [] }
         return Discography.guestTracks(of: artist, albums: albums, tracks: tracks)
+    }
+
+    private var anchors: [String: String] {
+        Dictionary(uniqueKeysWithValues: sections.compactMap { section in
+            section.items.first.map { ($0.id, section.letter) }
+        })
     }
 
     private func tile(_ album: AlbumRow) -> some View {
