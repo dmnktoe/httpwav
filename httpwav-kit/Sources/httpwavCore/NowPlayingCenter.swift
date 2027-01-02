@@ -102,6 +102,7 @@ public final class NowPlayingCenter {
             guard let image = try? await covers.image(id: cover, size: .large), shownTrackID == track.id else { return }
             let artwork = Self.makeArtwork(image)
             self.artwork = artwork
+            guard Self.commandMode == .music else { return }
             var info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [:]
             info[MPMediaItemPropertyArtwork] = artwork
             MPNowPlayingInfoCenter.default().nowPlayingInfo = info
