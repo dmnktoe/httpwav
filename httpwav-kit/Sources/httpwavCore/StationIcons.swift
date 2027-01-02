@@ -13,10 +13,18 @@ public final class StationIcons {
     private nonisolated static let maximumSide = 512
     private nonisolated static let attempts = 4
     private nonisolated static let timeout: TimeInterval = 8
+    private static let retryInterval: TimeInterval = 60
+
+    private nonisolated enum Lookup: Sendable {
+        case found(CGImage)
+        case missing
+        case failed
+    }
 
     private var images: [String: CGImage] = [:]
     private var missing: Set<String> = []
-    private var running: [String: Task<CGImage?, Never>] = [:]
+    private var retryDates: [String: Date] = [:]
+    private var running: [String: Task<Lookup, Never>] = [:]
 
     public func cachedImage(for station: InternetRadioStation) -> CGImage? {
         Self.key(for: station).flatMap { images[$0] }
@@ -28,16 +36,21 @@ public final class StationIcons {
               let homePage = Self.secure(station.homePageURL) else { return nil }
         if let image = images[key] { return image }
         if missing.contains(key) || !OutsideService.stationWebsites.isEnabled { return nil }
+        if let date = retryDates[key], date > Date() { return nil }
         let task = running[key] ?? Task { await Self.fetchIcon(homePage: homePage) }
         running[key] = task
-        let image = await task.value
+        let lookup = await task.value
         running[key] = nil
-        if let image {
+        switch lookup {
+        case .found(let image):
             images[key] = image
-        } else if OutsideService.stationWebsites.isEnabled {
-            missing.insert(key)
+            return image
+        case .missing:
+            if OutsideService.stationWebsites.isEnabled { missing.insert(key) }
+        case .failed:
+            if OutsideService.stationWebsites.isEnabled { retryDates[key] = Date(timeIntervalSinceNow: Self.retryInterval) }
         }
-        return image
+        return nil
     }
 
     public nonisolated static func tile(_ image: CGImage) -> CGImage? {
@@ -123,8 +136,14 @@ public final class StationIcons {
     }
 
     @concurrent
-    private nonisolated static func fetchIcon(homePage: URL) async -> CGImage? {
-        var candidates = await declaredIcons(homePage: homePage)
+    private nonisolated static func fetchIcon(homePage: URL) async -> Lookup {
+        var hasFailed = false
+        var candidates: [Candidate] = []
+        do {
+            candidates = try await declaredIcons(homePage: homePage)
+        } catch {
+            hasFailed = true
+        }
         if let root = URL(string: "/", relativeTo: homePage)?.absoluteURL {
             for (path, rank) in [("apple-touch-icon.png", 180), ("favicon.ico", 32)] {
                 if let url = URL(string: path, relativeTo: root)?.absoluteURL {
@@ -138,10 +157,14 @@ public final class StationIcons {
             .filter { seen.insert($0.url).inserted }
             .prefix(attempts)
         for candidate in ordered {
-            if Task.isCancelled { return nil }
-            if let image = await download(candidate.url) { return image }
+            if Task.isCancelled { return .failed }
+            do {
+                if let image = try await download(candidate.url) { return .found(image) }
+            } catch {
+                hasFailed = true
+            }
         }
-        return nil
+        return hasFailed ? .failed : .missing
     }
 
     private nonisolated static func request(_ url: URL) -> URLRequest {
@@ -150,9 +173,9 @@ public final class StationIcons {
         return request
     }
 
-    private nonisolated static func declaredIcons(homePage: URL) async -> [Candidate] {
-        guard let (data, response) = try? await OutsideService.stationWebsites.data(for: request(homePage)),
-              (response as? HTTPURLResponse)?.statusCode == 200,
+    private nonisolated static func declaredIcons(homePage: URL) async throws -> [Candidate] {
+        let (data, response) = try await OutsideService.stationWebsites.data(for: request(homePage))
+        guard (response as? HTTPURLResponse)?.statusCode == 200,
               let html = String(data: data.prefix(256 * 1024), encoding: .utf8)
                 ?? String(data: data.prefix(256 * 1024), encoding: .isoLatin1) else { return [] }
         let base = response.url ?? homePage
@@ -187,9 +210,9 @@ public final class StationIcons {
             .max()
     }
 
-    private nonisolated static func download(_ url: URL) async -> CGImage? {
-        guard let (data, response) = try? await OutsideService.stationWebsites.data(for: request(url)),
-              (response as? HTTPURLResponse)?.statusCode == 200,
+    private nonisolated static func download(_ url: URL) async throws -> CGImage? {
+        let (data, response) = try await OutsideService.stationWebsites.data(for: request(url))
+        guard (response as? HTTPURLResponse)?.statusCode == 200,
               let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
         let count = CGImageSourceGetCount(source)
         guard count > 0 else { return nil }
