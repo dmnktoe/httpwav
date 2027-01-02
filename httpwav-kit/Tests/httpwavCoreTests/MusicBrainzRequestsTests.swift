@@ -43,9 +43,17 @@ struct MusicBrainzRequestsTests {
         #expect(await server.requestCount == MusicBrainzRequests.attempts)
     }
 
+    @Test("An unknown or invalid ID is a clear answer", arguments: [400, 404])
+    func notFound(status: Int) async throws {
+        let server = Server(statuses: [status])
+        let request = try request()
+        await #expect(throws: MusicBrainzError.notFound) { try await requests(to: server).data(for: request) }
+        #expect(await server.requestCount == 1)
+    }
+
     @Test("Other errors are not repeated")
-    func missing() async throws {
-        let server = Server(statuses: [404])
+    func failure() async throws {
+        let server = Server(statuses: [500])
         let request = try request()
         await #expect(throws: URLError.self) { try await requests(to: server).data(for: request) }
         #expect(await server.requestCount == 1)

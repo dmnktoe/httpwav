@@ -2,6 +2,7 @@ import Foundation
 
 nonisolated enum MusicBrainzError: Error {
     case busy
+    case notFound
 }
 
 actor MusicBrainzRequests {
@@ -27,6 +28,7 @@ actor MusicBrainzRequests {
             let (data, response) = try await send(request)
             switch (response as? HTTPURLResponse)?.statusCode {
             case 200: return data
+            case 400, 404: throw MusicBrainzError.notFound
             case 429, 503: nextRequest = max(nextRequest, .now.advanced(by: gap * attempt))
             default: throw URLError(.badServerResponse)
             }
