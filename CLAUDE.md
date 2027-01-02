@@ -25,6 +25,7 @@ The code is public under the MIT license, and anyone can build the apps from it.
 | `scripts/test.sh` | run the kit tests; extra arguments go to `swift test` |
 | `python3 scripts/tokens.py` | write the design tokens from `design-tokens/tokens.json` into Swift, the colour sets and `docs/tokens.css`; `--check` only compares |
 | `python3 scripts/website.py` | collect the texts of `docs/index.html` in `docs/Localizable.xcstrings` and write the translated pages, such as `docs/de/index.html`; `--check` only compares |
+| `python3 scripts/store_notes.py --platform IOS` | show the release notes for TestFlight and the App Store that come from `CHANGELOG.md`; `MAC_OS` shows those for the Mac. `testflight.yml` passes `--build` and writes them to App Store Connect, only where a field is still empty |
 | `node scripts/overview/render.mjs` | draw the README's feature overview (`docs/overview-light.webp`, `docs/overview-dark.webp`) and the name and Cover Flow pictures in `docs/media/bento/` from `scripts/overview/` and the design tokens; needs Node 22 and Google Chrome (`CHROME` sets another path) |
 
 The schemes are `httpwav-mac` (Mac), `httpwav` (iPhone, iPad and widgets, with the watch app embedded) and `httpwav-watch` (the watch app and its complications alone); `.github/workflows/ci.yml` has the full `xcodebuild` calls. Building and testing need a Mac. Without one, leave both to CI and say what you couldn't verify.

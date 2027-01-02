@@ -15,8 +15,19 @@ concurrency:
   group: testflight
 
 jobs:
+  number:
+    name: Build number
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.number.outputs.build }}
+    steps:
+      - name: Count minutes
+        id: number
+        run: echo "build=$(($(date +%s) / 60))" >> "$GITHUB_OUTPUT"
+
   upload:
     name: ${{ matrix.name }}
+    needs: number
     runs-on: xcode-27
     timeout-minutes: 60
     strategy:
@@ -54,7 +65,7 @@ jobs:
         run: |
           xcodebuild -project httpwav.xcodeproj -scheme "${{ matrix.scheme }}" -configuration Release \
             -derivedDataPath build -destination 'generic/platform=${{ matrix.platform }}' -archivePath build/httpwav.xcarchive \
-            CURRENT_PROJECT_VERSION="$(($(date +%s) / 60))" DEVELOPMENT_TEAM="$TEAM_ID" \
+            CURRENT_PROJECT_VERSION="${{ needs.number.outputs.build }}" DEVELOPMENT_TEAM="$TEAM_ID" \
             CODE_SIGNING_ALLOWED=NO archive
 
       - name: Add entitlements
@@ -90,3 +101,36 @@ jobs:
           xcodebuild -exportArchive -archivePath build/httpwav.xcarchive -exportOptionsPlist "$options" \
             -exportPath build/export -allowProvisioningUpdates \
             -authenticationKeyPath "$key" -authenticationKeyID "$API_KEY_ID" -authenticationKeyIssuerID "$API_ISSUER_ID"
+
+  notes:
+    name: Release notes (${{ matrix.name }})
+    needs: [number, upload]
+    if: ${{ !cancelled() && needs.number.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: iPhone, iPad and Apple Watch
+            platform: IOS
+          - name: Mac
+            platform: MAC_OS
+    env:
+      API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        if: env.API_KEY_ID != ''
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Write notes
+        if: env.API_KEY_ID != ''
+        env:
+          API_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+          API_KEY_FILE: ${{ runner.temp }}/api-key.p8
+        run: |
+          trap 'rm -f "$API_KEY_FILE"' EXIT
+          (umask 077 && printf '%s\n' "$API_KEY" > "$API_KEY_FILE")
+          python3 scripts/store_notes.py --platform ${{ matrix.platform }} --build "${{ needs.number.outputs.build }}"
