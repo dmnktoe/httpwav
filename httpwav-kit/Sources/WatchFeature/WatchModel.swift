@@ -197,7 +197,9 @@ public final class WatchModel {
         return true
     }
 
-    func play(_ collection: WatchCollection, startAt index: Int?, shuffled: Bool, onWatch: Bool) async -> Bool {
+    func play(
+        _ collection: WatchCollection, shown: WatchTrackList? = nil, startAt index: Int?, shuffled: Bool, onWatch: Bool
+    ) async -> Bool {
         let isKept = songs.shelf.list(for: collection) != nil
         var playsHere = isKept && onWatch
         if !onWatch, isKept || server != nil {
@@ -212,7 +214,7 @@ public final class WatchModel {
             return true
         }
         let loads = !onWatch && server != nil
-        guard let order = await order(of: collection, startAt: index, shuffled: shuffled, loads: loads) else {
+        guard let order = await order(of: collection, shown: shown, startAt: index, shuffled: shuffled, loads: loads) else {
             WatchHaptics.failure()
             return false
         }
@@ -226,12 +228,14 @@ public final class WatchModel {
         return true
     }
 
-    private func order(of collection: WatchCollection, startAt index: Int?, shuffled: Bool, loads: Bool) async -> WatchPlayOrder? {
-        guard loads else { return songs.order(of: collection, startAt: index, shuffled: shuffled) }
-        var list = songs.shelf.list(for: collection)
-        if list == nil { list = await tracks(of: collection) }
+    private func order(
+        of collection: WatchCollection, shown: WatchTrackList?, startAt index: Int?, shuffled: Bool, loads: Bool
+    ) async -> WatchPlayOrder? {
+        var list = shown ?? songs.shelf.list(for: collection)
+        if list == nil, loads { list = await tracks(of: collection) }
         guard let list else { return nil }
         var generator = SystemRandomNumberGenerator()
+        guard loads else { return songs.shelf.order(of: list, startAt: index, isShuffled: shuffled, using: &generator) }
         return WatchPlayOrder(tracks: list.tracks, startAt: index, isShuffled: shuffled, using: &generator)
     }
 
