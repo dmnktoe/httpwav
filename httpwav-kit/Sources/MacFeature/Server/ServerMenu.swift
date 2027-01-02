@@ -92,12 +92,13 @@ private struct ServerManagementPresenter: ViewModifier {
     let management: ServerManagement
 
     @Environment(AppModel.self) private var app
+    @State private var isConnecting = false
 
     func body(content: Content) -> some View {
         @Bindable var state = management
         content
             .sheet(isPresented: $state.isAdding) {
-                ServerSetupView(onDone: { management.isAdding = false })
+                ServerSetupView(isConnecting: $isConnecting, onDone: { management.isAdding = false })
                     .frame(width: 520)
             }
             .confirmationDialog(

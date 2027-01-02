@@ -4357,6 +4357,7 @@
         }
       }
     },
+    "Music That Moves with You" : {},
     "Music you add to your server appears here after the next sync." : {
       "localizations" : {
         "de" : {
@@ -4797,6 +4798,7 @@
         }
       }
     },
+    "One song is enough. httpwav keeps adding similar ones from your library." : {},
     "Open httpwav and sign in first." : {
       "localizations" : {
         "de" : {
@@ -4885,6 +4887,7 @@
         }
       }
     },
+    "Page %lld of %lld" : {},
     "Party" : {
       "localizations" : {
         "de" : {
@@ -5651,6 +5654,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Séparateurs"
+          }
+        }
+      }
+    },
+    "Several Servers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehrere Server"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varios servidores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plusieurs serveurs"
           }
         }
       }
@@ -14279,28 +14304,6 @@
         }
       }
     },
-    "Several Servers" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mehrere Server"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Varios servidores"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plusieurs serveurs"
-          }
-        }
-      }
-    },
     "Several songs in a row couldn’t be played." : {
       "localizations" : {
         "de" : {
@@ -15071,28 +15074,6 @@
         }
       }
     },
-    "Sign in to more than one server and switch between them at any time." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Melde dich bei mehreren Servern an und wechsle jederzeit zwischen ihnen."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inicia sesión en más de un servidor y cambia de uno a otro en cualquier momento."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connecte-toi à plusieurs serveurs et passe de l’un à l’autre à tout moment."
-          }
-        }
-      }
-    },
     "Sign in to your Navidrome server." : {
       "localizations" : {
         "de" : {
@@ -15445,6 +15426,7 @@
         }
       }
     },
+    "Skip" : {},
     "Skip Back 10 Seconds" : {
       "localizations" : {
         "de" : {
@@ -19273,6 +19255,8 @@
         }
       }
     },
+    "You set the rules, httpwav finds the songs. Down to format and bit rate." : {},
+    "Your iPhone controls the Mac in the same network and picks up the song where it is. The Apple Watch plays without either of them." : {},
     "Your music on the server, by file format." : {
       "localizations" : {
         "de" : {

@@ -169,4 +169,13 @@ Every animation steps aside for Reduce Motion.
 | `SummaryText` | a playlist summary that keeps its space while it loads |
 | `NoticeLabel`, `StorageBar` | status and storage |
 
+`Onboarding` holds the welcome, because the watch app needs it too:
+
+| View | Purpose |
+| --- | --- |
+| `WaveStage` | forty pieces that form the colon of the logo, a wave, the covers of the demo library, its genres, two songs without a gap, an endless loop, three devices or a ring; follows a finger or the pointer |
+| `OnboardingFlow` | the pages and the sign-in on the Mac, iPhone and iPad; at the end the ring opens into the app |
+
+The covers in `DemoCovers.jpg` are those of the demo library, in the order of `scripts/demo/library.json`; `DemoAlbum` lists the same albums, and a test compares the two.
+
 A view that only one platform needs stays in that platform's feature.

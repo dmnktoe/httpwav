@@ -106,9 +106,11 @@ private struct ServerManagementPresenter: ViewModifier {
 private struct AddServerSheet: View {
     let onDone: () -> Void
 
+    @State private var isConnecting = false
+
     var body: some View {
         NavigationStack {
-            SignInView(onDone: onDone)
+            SignInView(isConnecting: $isConnecting, onDone: onDone)
                 .navigationTitle("Add Server")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {

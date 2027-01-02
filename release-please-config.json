@@ -26,6 +26,7 @@
         "httpwav/MusicShortcuts.swift",
         "httpwav/Icons",
         "httpwav/Info.plist",
+        "httpwav/PrivacyInfo.xcprivacy",
         "httpwav/httpwav.entitlements",
         "httpwav/httpwavApp.swift",
         "Config/iOS.xcconfig",
