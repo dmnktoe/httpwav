@@ -27,6 +27,8 @@ The code is public under the MIT license, and anyone can build the apps from it.
 | `python3 scripts/website.py` | collect the texts of `docs/index.html` in `docs/Localizable.xcstrings` and write the translated pages, such as `docs/de/index.html`; `--check` only compares |
 | `node scripts/overview/render.mjs` | draw the README's feature overview (`docs/overview-light.webp`, `docs/overview-dark.webp`) and the name and Cover Flow pictures in `docs/media/bento/` from `scripts/overview/` and the design tokens; needs Node 22 and Google Chrome (`CHROME` sets another path) |
 
+`scripts/screenshots/` takes the README pictures of the apps with the demo library, `.github/workflows/screenshots.yml` runs it after every release and from the Actions tab and opens a pull request with the result. `mac.sh` changes the appearance and the displays of the Mac it runs on and `simulators.sh` its clock, so leave both to the runner. The labels the UI tests in `MobileScreens.swift` and `WatchScreens.swift` look for are those of the English interface; change them along with it.
+
 The schemes are `httpwav-mac` (Mac), `httpwav` (iPhone, iPad and widgets, with the watch app embedded) and `httpwav-watch` (the watch app and its complications alone); `.github/workflows/ci.yml` has the full `xcodebuild` calls. Building and testing need a Mac. Without one, leave both to CI and say what you couldn't verify.
 
 ## Layering
