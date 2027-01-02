@@ -57,10 +57,12 @@ public struct SyncSummary: Sendable, Hashable {
     public var tracks = Changes()
     public var playlists = Changes()
     public var favoritesChanged = 0
+    public var followsInterruption = false
     public var duration: Duration = .zero
 
     public var hasChanges: Bool {
         !artists.isEmpty || !albums.isEmpty || !tracks.isEmpty || !playlists.isEmpty || favoritesChanged > 0
+            || followsInterruption
     }
 }
 
