@@ -56,6 +56,7 @@ final class NowPlayingWidgetPublisher {
         var covers: CoverArtCache?
         var content: LibraryContent?
         var shelfInputs: ShelfInputs?
+        var isSignedOut: Bool
 
         var artworkSource: ArtworkSource? {
             if let station { return .station(station.id, station.image) }
@@ -125,7 +126,8 @@ final class NowPlayingWidgetPublisher {
                     return ShelfInputs(
                         revision: $0.content.revision, resumeAlbumID: $0.playback.resumeAlbumID, playlists: $0.playlists.all
                     )
-                }
+                },
+                isSignedOut: app.stage == .needsSetup && app.accounts.isEmpty
             )
         } onChange: { [weak self] in
             guard let self else { return }
@@ -143,6 +145,7 @@ final class NowPlayingWidgetPublisher {
             weekTrackID = observed.track?.id
             scheduleWeek()
         }
+        if observed.isSignedOut { removeLibrary() }
     }
 
     // MARK: - Now Playing
@@ -270,6 +273,17 @@ final class NowPlayingWidgetPublisher {
             pruneCovers()
             if hasChanged { WidgetCenter.shared.reloadAllTimelines() }
         }
+    }
+
+    private func removeLibrary() {
+        shelfTask?.cancel()
+        shelf = nil
+        weekDate = nil
+        guard NowPlayingShare.readShelf() != nil || NowPlayingShare.readWeek() != nil else { return }
+        NowPlayingShare.write(WidgetShelf?.none)
+        NowPlayingShare.write(ListeningWeek?.none)
+        NowPlayingShare.pruneCovers(keeping: [])
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func buildShelf(albums: [AlbumRow], tracks: [TrackRow], covers: CoverArtCache) async -> WidgetShelf {
