@@ -80,7 +80,7 @@ public final class DownloadsModel {
         isWaitingForWiFi = false
         commands.finish()
         for task in tasks { task.cancel() }
-        await store.cancelAll()
+        await store.suspend()
     }
 
     public static func removeSettings(for location: LibraryLocation, defaults: UserDefaults = AppProfile.defaults) {
