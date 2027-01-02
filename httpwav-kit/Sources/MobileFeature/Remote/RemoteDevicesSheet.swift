@@ -233,15 +233,20 @@ struct RemoteDevicesSheet: View {
         Button {
             move(operation)
         } label: {
-            Label(title, systemImage: systemImage)
-                .lineLimit(1)
-                .frame(maxWidth: .infinity)
+            HStack(spacing: Spacing.s) {
+                Image(systemName: systemImage)
+                    .accessibilityHidden(true)
+                Text(verbatim: title)
+                    .lineLimit(1)
+            }
+            .foregroundStyle(isMoving ? AnyShapeStyle(.secondary) : AnyShapeStyle(.white))
+            .frame(maxWidth: .infinity)
         }
         .buttonStyle(.glassProminent)
         .controlSize(.large)
         .fontWeight(.semibold)
         .disabled(isMoving)
-        .listRowInsets(EdgeInsets(top: Spacing.xs, leading: 0, bottom: Spacing.xs, trailing: 0))
+        .listRowInsets(EdgeInsets(top: Spacing.s, leading: Spacing.s, bottom: Spacing.s, trailing: Spacing.s))
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)
     }
