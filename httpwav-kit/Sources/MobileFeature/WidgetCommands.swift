@@ -35,6 +35,7 @@ enum WidgetCommands {
                 playback.play(trackIDs: recent)
             }
         case .next:
+            if playback.track == nil { await waitForRestoredQueue(playback) }
             playback.next()
         case .playAlbum(let albumID):
             playback.play(trackIDs: playback.albumTrackIDs(albumID))

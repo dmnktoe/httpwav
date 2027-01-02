@@ -101,6 +101,7 @@ public struct PlayArtistShortcut: AudioPlaybackIntent {
         let session = try await ShortcutLibrary.session()
         let trackIDs = session.content.tracks.filter { $0.albumArtistKey == artist.id }.map(\.id)
         guard !trackIDs.isEmpty else { throw ShortcutError.nothingToPlay }
+        if let app = ShortcutLibrary.app { NowPlayingWidgetPublisher.shared.start(app: app) }
         session.playback.playShuffled(trackIDs)
         return .result()
     }
