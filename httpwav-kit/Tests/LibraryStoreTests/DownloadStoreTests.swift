@@ -182,6 +182,31 @@ struct DownloadStoreTests {
         #expect(!FileManager.default.fileExists(atPath: incoming.path))
     }
 
+    @Test("Downloads interrupted by a server switch go on when the server is opened again, but only once")
+    func suspended() async throws {
+        let setup = try makeStore()
+        setup.server.hold()
+        await setup.store.enqueue(["t1", "t2", "t3", "t4"].map { Self.request($0) })
+        #expect(await eventually { setup.server.active == 2 })
+        await setup.store.cancel(["t4"])
+        await setup.store.suspend()
+        #expect(await eventually { setup.server.active == 0 })
+        #expect(await setup.store.transfers().isEmpty)
+        await setup.store.enqueue([Self.request("t9")])
+        #expect(await setup.store.transfers().isEmpty)
+
+        setup.server.release()
+        let reopened = DownloadStore(client: setup.client, location: setup.harness.location)
+        await reopened.resume()
+        #expect(await eventually { reopened.downloadedIDs == ["t1", "t2", "t3"] })
+
+        await reopened.remove(["t1"])
+        let later = DownloadStore(client: setup.client, location: setup.harness.location)
+        await later.resume()
+        #expect(await later.transfers().isEmpty)
+        #expect(later.downloadedIDs == ["t2", "t3"])
+    }
+
     @Test("Cancelling stops the download and leaves no file")
     func cancel() async throws {
         let setup = try makeStore()
