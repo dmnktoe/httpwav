@@ -116,7 +116,7 @@ CI runs the kit tests and builds the apps for every pull request that isn't a dr
 
 - Pull requests are squash-merged, so the title becomes the commit on `main`. It is a Conventional Commit of type `feat`, `fix`, `perf`, `refactor`, `chore`, `docs`, `test` or `ci`, with the scope `macos` or `ios` when only one app is affected; the watch app ships inside the iOS app and uses `ios`.
 - `feat`, `fix` and `perf` titles appear in the changelog and in the release notes inside the apps. Describe what users notice.
-- release-please owns `CHANGELOG.md`, `version.txt` and `.release-please-manifest.json`; never edit them by hand. Paths that belong only to the iOS app or the watch app are listed under `exclude-paths` in `release-please-config.json` and don't start a Mac release. Add new iOS-only paths there.
+- release-please owns `CHANGELOG.md`, `version.txt` and `.release-please-manifest.json`; never edit them by hand. All apps are released together from one tag, so every `feat`, `fix` or `perf` starts a release, also one that touches a single app; the scope decides which app shows it in its notes.
 - Renovate updates the dependencies.
 
 ## When in doubt
