@@ -13,6 +13,7 @@ struct MobileRootView: View {
     @AppStorage(SettingsKey.hasSeenIntroduction) private var hasSeenIntroduction = false
     @State private var isSettingUp = false
     @State private var widgetLink: WidgetLink?
+    @State private var requestedItem: AppModel.LibraryItem?
     @State private var sceneID = UUID()
 
     var body: some View {
@@ -24,7 +25,7 @@ struct MobileRootView: View {
                 Color.clear
             case .ready:
                 if let session = app.session {
-                    MainTabView(session: session, widgetLink: $widgetLink)
+                    MainTabView(session: session, widgetLink: $widgetLink, requestedItem: $requestedItem)
                         .modelContainer(session.library.container)
                         .id(session.library.location.serverID)
                 }
@@ -58,7 +59,7 @@ struct MobileRootView: View {
         }
         .onContinueUserActivity(CSSearchableItemActionType) { activity in
             guard let identifier = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String else { return }
-            Task { await app.openSearchResult(identifier) }
+            Task { requestedItem = await app.openSearchResult(identifier) }
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             RemoteControl.shared.setForeground(phase != .background, scene: sceneID)
