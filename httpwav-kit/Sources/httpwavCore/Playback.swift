@@ -275,6 +275,7 @@ public final class Playback {
     }
 
     public func beginInterruption() {
+        radio?.beginInterruption()
         var interruption = interruption
         interruption.begin(isPlaying: isPlaying)
         pause()
@@ -282,6 +283,7 @@ public final class Playback {
     }
 
     public func endInterruption(shouldResume: Bool) {
+        radio?.endInterruption(shouldResume: shouldResume)
         if interruption.end(shouldResume: shouldResume, isPaused: status == .paused) { resume() }
     }
 
