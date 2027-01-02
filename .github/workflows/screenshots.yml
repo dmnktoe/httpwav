@@ -63,8 +63,6 @@ jobs:
             name: iPhone and Apple Watch
           - part: pad
             name: iPad
-          - part: duo
-            name: iPhone Duo
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     steps:

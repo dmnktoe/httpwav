@@ -1,4 +1,5 @@
 import argparse
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -8,7 +9,6 @@ MAC_CORNER = (96, 62)
 MAC_PICTURE = (2400, 1425)
 MAC_WEB_PICTURE = (3200, 1900)
 SIZES = {"ios": (540, 1174), "ipad": (1600, 1200), "watch": (416, 496)}
-DUO_HEIGHT = 1002
 WEBP_QUALITY = 82
 STORE_MAC_PICTURE = (2880, 1800)
 STORE_MAC_BACKGROUND = {"light": "#f5f5f7", "dark": "#161617"}
@@ -50,13 +50,9 @@ def export_picture(source, docs):
         save(scaled(image, MAC_PICTURE), docs, name)
         image = scaled(image, MAC_WEB_PICTURE)
     else:
-        if kind in {"ipad", "duo"} and image.height > image.width:
+        if kind == "ipad" and image.height > image.width:
             image = image.transpose(Image.Transpose.ROTATE_90)
-        if kind == "duo":
-            size = (round(image.width * DUO_HEIGHT / image.height), DUO_HEIGHT)
-        else:
-            size = SIZES[kind]
-        image = scaled(image, size)
+        image = scaled(image, SIZES[kind])
         if kind == "watch":
             image = image.convert("RGB")
         save(image, docs, name)
@@ -74,6 +70,10 @@ def store_picture(sources, name):
     return canvas
 
 
+def is_empty(source):
+    return all(low == high for low, high in Image.open(source).convert("RGB").getextrema())
+
+
 def export_store(sources, folder):
     for display, names in STORE.items():
         (folder / display).mkdir(parents=True, exist_ok=True)
@@ -88,6 +88,9 @@ def main():
     arguments = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     sources = {source.stem: source for source in sorted(arguments.raw.rglob("*.png"))}
+    empty = [name for name, source in sources.items() if not name.startswith("failed-") and is_empty(source)]
+    if empty:
+        sys.exit(f"Nothing is on these pictures: {', '.join(empty)}")
     for source in sources.values():
         if source.stem.startswith(("failed-", "store-")):
             continue

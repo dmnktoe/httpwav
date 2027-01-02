@@ -24,7 +24,6 @@ statusbar() {
 }
 
 camera() {
-    display=(${3:+--display="$3"})
     while :; do
         for order in "$orders"/*.request; do
             [ -e "$order" ] || continue
@@ -38,8 +37,8 @@ camera() {
                 for mode in light dark; do
                     xcrun simctl ui "$1" appearance "$mode"
                     sleep 3
-                    xcrun simctl io "$1" screenshot --type=png --mask=alpha ${display[@]+"${display[@]}"} "$raw/$name-$mode.png"
-                    xcrun simctl io "$1" screenshot --type=png --mask=ignored ${display[@]+"${display[@]}"} "$raw/store-$name-$mode.png"
+                    xcrun simctl io "$1" screenshot --type=png --mask=alpha "$raw/$name-$mode.png"
+                    xcrun simctl io "$1" screenshot --type=png --mask=ignored "$raw/store-$name-$mode.png"
                 done
                 xcrun simctl ui "$1" appearance light
             fi
@@ -50,13 +49,13 @@ camera() {
 }
 
 run() {
-    camera "$1" "$4" "${5:-}" &
+    camera "$1" "$4" &
     watcher=$!
     status=0
     TEST_RUNNER_SCREENSHOTS="$orders" xcodebuild test-without-building -xctestrun "$2" -destination "id=$1" \
         -only-testing "$3" -collect-test-diagnostics never -resultBundlePath "$build/$(basename "$3").xcresult" || status=$?
     kill "$watcher"
-    [ "$status" = 0 ] || xcrun simctl io "$1" screenshot ${5:+--display="$5"} "$raw/failed-$(basename "$3").png"
+    [ "$status" = 0 ] || xcrun simctl io "$1" screenshot "$raw/failed-$(basename "$3").png"
     return "$status"
 }
 
@@ -64,9 +63,7 @@ mobile=$(ls "$products"/httpwav-screenshots_*.xctestrun)
 failed=0
 runtimes=com.apple.CoreSimulator.SimRuntime
 ios=$runtimes.iOS-27-2
-duo_ios=$runtimes.iOS-27-2-iPhone19-4
 watchos=$runtimes.watchOS-27-2
-duo_inner_display=3
 
 phone_and_watch() {
     phone=$(create "iPhone 18 Pro" "$ios") || return 1
@@ -92,17 +89,7 @@ pad() {
     run "$pad" "$mobile" httpwav-screenshots/MobileScreens/testPad masked
 }
 
-duo() {
-    duo=$(create "iPhone Duo" "$duo_ios") || return 1
-    statusbar "$duo" 9:41
-    xcrun simctl io "$duo" enumerate
-    for display in 1 2 3; do xcrun simctl io "$duo" screenshot --display=$display "$raw/failed-display-$display.png" || true; done
-    run "$duo" "$mobile" httpwav-screenshots/MobileScreens/testDuo masked "$duo_inner_display"; result=$?
-    for display in 1 2 3; do xcrun simctl io "$duo" screenshot --display=$display "$raw/failed-after-$display.png" || true; done
-    return $result
-}
-
-[ $# -gt 0 ] || set -- phone_and_watch pad duo
+[ $# -gt 0 ] || set -- phone_and_watch pad
 for part in "$@"; do
     for attempt in 1 2; do
         succeeded=1

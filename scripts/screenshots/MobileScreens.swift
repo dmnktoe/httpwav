@@ -37,22 +37,12 @@ final class MobileScreens: XCTestCase {
         XCUIDevice.shared.orientation = .landscapeLeft
         try signIn()
         try Camera.take("ipad-home")
-        app.tap("Statistics")
-        Camera.pause(8)
-        try Camera.take("ipad-statistics")
         app.tap("Albums")
         Camera.pause(5)
         try Camera.take("ipad-albums")
-    }
-
-    @MainActor
-    func testDuo() throws {
-        try signIn()
-        try Camera.take("duo-home")
-        app.tap("Library", in: .button)
         app.tap("Statistics")
         Camera.pause(8)
-        try Camera.take("duo-statistics")
+        try Camera.take("ipad-statistics")
     }
 }
 
