@@ -103,7 +103,6 @@ struct ArtistListScreen: View {
                         } header: {
                             LetterHeader(letter: section.letter)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .id(section.letter)
                         }
                     }
                 }
@@ -114,7 +113,8 @@ struct ArtistListScreen: View {
             .overlay(alignment: .trailing) {
                 if visibleSections.count > 1 {
                     LetterScrubber(letters: visibleSections.map(\.letter)) { letter in
-                        proxy.scrollTo(letter, anchor: .top)
+                        guard let artist = visibleSections.first(where: { $0.letter == letter })?.items.first else { return }
+                        proxy.scrollTo(artist.id, anchor: Self.belowHeader)
                     }
                     .padding(.trailing, Spacing.xxs)
                 }
@@ -132,6 +132,7 @@ struct ArtistListScreen: View {
         artist.name.isEmpty ? String(localized: "Unknown Artist") : artist.name
     }
 
+    private static let belowHeader = UnitPoint(x: 0.5, y: 0.08)
     private static let compactColumns = 3
     private static let regularColumns = 5
 
