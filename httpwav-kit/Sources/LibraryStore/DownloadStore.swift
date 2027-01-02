@@ -78,6 +78,7 @@ public actor DownloadStore {
     private var running: [String: Running] = [:]
     private var failures: [String: String] = [:]
     private var nextToken = 0
+    private var isSuspended = false
 
     public init(client: SubsonicClient, directory: URL, transfers: (any SongTransfers)? = nil) {
         let incoming = directory.appending(path: ".incoming")
@@ -137,13 +138,25 @@ public actor DownloadStore {
     // MARK: - Changing
 
     public func resume() async {
-        guard songTransfers.continuesWithoutApp else { return }
+        guard !isSuspended else { return }
         let stored = (try? Data(contentsOf: queueFile)).flatMap { try? JSONDecoder().decode([Request].self, from: $0) } ?? []
+        if !songTransfers.continuesWithoutApp { try? FileManager.default.removeItem(at: queueFile) }
         enqueue(stored)
+        guard songTransfers.continuesWithoutApp else { return }
         await songTransfers.cancelAll(except: Set(pending.map(\.trackID)).union(running.keys))
     }
 
+    public func suspend() {
+        guard !isSuspended else { return }
+        isSuspended = true
+        if !unfinished.isEmpty { write(unfinished) }
+        for download in running.values { download.task.cancel() }
+        running = [:]
+        pending = []
+    }
+
     public func enqueue(_ requests: [Request]) {
+        guard !isSuspended else { return }
         for request in requests {
             let id = request.trackID
             guard !isDownloaded(id), running[id] == nil, !pending.contains(where: { $0.trackID == id }) else { continue }
@@ -276,13 +289,18 @@ public actor DownloadStore {
         directory.appending(path: ".queue.json")
     }
 
+    private var unfinished: [Request] { running.values.map(\.request) + pending }
+
     private func saveQueue() {
-        guard songTransfers.continuesWithoutApp else { return }
-        let queue = running.values.map(\.request) + pending
-        guard !queue.isEmpty else {
+        guard songTransfers.continuesWithoutApp, !isSuspended else { return }
+        guard !unfinished.isEmpty else {
             try? FileManager.default.removeItem(at: queueFile)
             return
         }
+        write(unfinished)
+    }
+
+    private func write(_ queue: [Request]) {
         try? Self.prepare(directory)
         try? JSONEncoder().encode(queue).write(to: queueFile, options: .atomic)
     }
