@@ -374,6 +374,7 @@ public final class WatchModel {
         updateSignIn()
         if account?.serverID != serverID { local.stop() }
         songs.open(account)
+        if account == nil, new.isSignedOut == true { songs.removeAll() }
         if pending == 0 { prediction = nil }
         if let data = WatchWire.encode(new) {
             defaults.set(data, forKey: Self.snapshotKey)

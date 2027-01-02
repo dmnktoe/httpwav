@@ -47,16 +47,18 @@ public struct WatchSnapshot: Codable, Sendable, Equatable {
     public var player: WatchPlayer
     public var library: WatchLibrary
     public var sharesUsageData: Bool?
+    public var isSignedOut: Bool?
 
     public init(
         stamp: WatchStamp, account: WatchAccount?, player: WatchPlayer = .idle, library: WatchLibrary = .empty,
-        sharesUsageData: Bool? = nil
+        sharesUsageData: Bool? = nil, isSignedOut: Bool? = nil
     ) {
         self.stamp = stamp
         self.account = account
         self.player = player
         self.library = library
         self.sharesUsageData = sharesUsageData
+        self.isSignedOut = isSignedOut
     }
 
     public func replaces(_ shown: WatchSnapshot?) -> Bool {
