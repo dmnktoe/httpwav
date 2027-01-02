@@ -525,13 +525,15 @@ public final class AppModel {
         }
 
         do {
+            let playback = session.playback
             let summary = try await session.library.synchronize(using: session.client, mode: mode) { [weak self] progress in
                 Task { @MainActor in
                     if self?.syncProgress != nil { self?.syncProgress = progress }
                 }
+            } sendingPlays: {
+                await playback.sendPendingScrobbles()
             }
             connection = .online
-            session.playback.flushPendingScrobbles()
             if summary.hasChanges || !session.content.isLoaded {
                 await session.content.reload()
             }
