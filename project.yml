@@ -57,6 +57,8 @@ targets:
         NSBonjourServices: [_httpwav-remote._tcp]
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+        INIntentsSupported: [INPlayMediaIntent]
+        INSupportedMediaCategories: [INMediaCategoryMusic]
         UIBackgroundModes: [audio, fetch]
         BGTaskSchedulerPermittedIdentifiers: [dev.yl33ly.Music.refresh]
         CFBundleURLTypes:

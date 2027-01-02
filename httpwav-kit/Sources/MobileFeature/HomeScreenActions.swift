@@ -1,4 +1,5 @@
 #if os(iOS)
+import Intents
 import LibraryStore
 import Observation
 import SwiftUI
@@ -22,6 +23,10 @@ public final class HomeScreenAppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication, handleEventsForBackgroundURLSession identifier: String
     ) async {
         await BackgroundDownloads.handleEvents(for: identifier)
+    }
+
+    public func application(_ application: UIApplication, handlerFor intent: INIntent) -> Any? {
+        intent is INPlayMediaIntent ? PlayMediaHandler() : nil
     }
 }
 

@@ -17,6 +17,7 @@ public struct MobileScene: Scene {
         }
         WidgetCommands.install(app: app)
         BackgroundDownloads.app = app
+        ListeningSuggestions.shared.start(app: app)
         WatchBridge.shared.start(app: app)
         RemoteControl.shared.start(app: app)
         Task { await Telemetry.shared.setEnabled(AppProfile.sharesUsageData) }
