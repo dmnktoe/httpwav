@@ -39,6 +39,7 @@ camera() {
                     xcrun simctl ui "$1" appearance "$mode"
                     sleep 3
                     xcrun simctl io "$1" screenshot --type=png --mask=alpha ${display[@]+"${display[@]}"} "$raw/$name-$mode.png"
+                    xcrun simctl io "$1" screenshot --type=png --mask=ignored ${display[@]+"${display[@]}"} "$raw/store-$name-$mode.png"
                 done
                 xcrun simctl ui "$1" appearance light
             fi

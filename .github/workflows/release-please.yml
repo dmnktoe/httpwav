@@ -34,7 +34,9 @@ jobs:
     secrets: inherit
 
   screenshots:
-    needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
+    needs: [release-please, testflight]
+    if: ${{ !cancelled() && needs.release-please.outputs.release_created == 'true' }}
     uses: ./.github/workflows/screenshots.yml
+    with:
+      store: true
     secrets: inherit
