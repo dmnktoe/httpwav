@@ -23,6 +23,11 @@ statusbar() {
         --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4
 }
 
+restore_clock() {
+    sudo -n date -u "$(date -u -r "$(($1 + 4))" +%m%d%H%M%Y.%S)" > /dev/null || true
+    sudo -n sntp -sS time.apple.com > /dev/null 2>&1 || true
+}
+
 camera() {
     while :; do
         for order in "$orders"/*.request; do
@@ -30,9 +35,12 @@ camera() {
             name=$(basename "$order" .request)
             rm "$order"
             if [ "$2" = plain ]; then
+                before=$(date +%s)
                 sudo -n date 0941 > /dev/null || true
                 sleep 3
-                xcrun simctl io "$1" screenshot --type=png "$raw/$name.png"
+                xcrun simctl io "$1" screenshot --type=png "$raw/$name.png" || true
+                restore_clock "$before"
+                [ -e "$raw/$name.png" ]
             else
                 for mode in light dark; do
                     xcrun simctl ui "$1" appearance "$mode"
