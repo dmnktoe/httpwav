@@ -200,10 +200,12 @@ public enum MusicBrainz {
             let profile = try await fetch(request)
             profiles[id] = profile
             return profile
+        } catch MusicBrainzError.notFound {
+            profiles[id] = .some(nil)
+            return nil
         } catch {
             if !(error is CancellationError), (error as? URLError)?.code != .cancelled, !Task.isCancelled {
                 log.error("Lookup failed: \(error.localizedDescription, privacy: .public)")
-                if !(error is MusicBrainzError) { profiles[id] = .some(nil) }
             }
             return nil
         }

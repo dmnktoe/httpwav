@@ -109,7 +109,7 @@ public final class ArtistSuggestions {
 
     private func check() async {
         do {
-            let library = await libraryArtists()
+            let library = try await loadLibraryArtists()
             var seeds: [String: String] = [:]
             var ids: [String] = []
             for key in await FollowedArtists.pick(from: content.tracks) where ids.count < Self.seedCount {
@@ -142,10 +142,14 @@ public final class ArtistSuggestions {
     }
 
     private func libraryArtists() async -> LibraryArtists {
+        (try? await loadLibraryArtists()) ?? LibraryArtists(knownArtists)
+    }
+
+    private func loadLibraryArtists() async throws -> LibraryArtists {
         let revision = content.revision
         if let library, library.revision == revision { return library.artists }
         let known = knownArtists
-        guard let artists = try? await client.artists().artists else { return LibraryArtists(known) }
+        let artists = try await client.artists().artists
         var ids: [String: String] = [:]
         for artist in artists { ids[artist.id] = artist.musicBrainzID }
         let result = LibraryArtists(known, musicBrainzIDs: ids)

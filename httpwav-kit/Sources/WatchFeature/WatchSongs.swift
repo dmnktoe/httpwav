@@ -117,14 +117,17 @@ final class WatchSongs {
         guard loading == nil else { return }
         loading = Task {
             defer { loading = nil }
-            var failed = Set<String>()
-            while failed.count < Self.failureLimit, let server = server(), server.serverID == serverID,
-                  let trackID = shelf.missing.first(where: { !failed.contains($0) }) {
+            var skipped = Set<String>()
+            var failures = 0
+            while failures < Self.failureLimit, let server = server(), server.serverID == serverID,
+                  let trackID = shelf.missing.first(where: { !skipped.contains($0) }) {
                 let delivery = WatchSongDelivery(serverID: server.serverID, trackID: trackID)
-                if let file = try? await server.loadSong(trackID), let bytes = try? folder.adopt(file, for: delivery) {
-                    onSong(delivery, bytes)
-                } else {
-                    failed.insert(trackID)
+                do {
+                    let file = try await server.loadSong(trackID)
+                    onSong(delivery, try folder.adopt(file, for: delivery))
+                } catch {
+                    skipped.insert(trackID)
+                    if (error as? URLError)?.code != .badServerResponse { failures += 1 }
                 }
             }
         }

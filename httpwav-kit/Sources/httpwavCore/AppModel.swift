@@ -400,22 +400,18 @@ public final class AppModel {
         case playlist(String)
     }
 
-    public var requestedItem: LibraryItem?
-
-    public func openSearchResult(_ identifier: String) async {
-        guard let link = SpotlightLink(identifier: identifier) else { return }
+    public func openSearchResult(_ identifier: String) async -> LibraryItem? {
+        guard let link = SpotlightLink(identifier: identifier) else { return nil }
         await start()
         if let account = accounts.first(where: { $0.location.serverID == link.serverID }), account != session?.account {
             await switchTo(account)
         }
         for _ in 0..<Self.searchResultAttempts {
-            guard let session, session.library.location.serverID == link.serverID else { return }
-            if session.content.isLoaded {
-                requestedItem = item(link, in: session)
-                return
-            }
+            guard let session, session.library.location.serverID == link.serverID else { return nil }
+            if session.content.isLoaded { return item(link, in: session) }
             try? await Task.sleep(for: .milliseconds(100))
         }
+        return nil
     }
 
     private func item(_ link: SpotlightLink, in session: Session) -> LibraryItem? {
