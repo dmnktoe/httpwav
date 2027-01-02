@@ -11,6 +11,7 @@ import UIKit
 struct MainTabView: View {
     let session: AppModel.Session
     @Binding var widgetLink: WidgetLink?
+    @Binding var requestedItem: AppModel.LibraryItem?
 
     @Query(sort: [SortDescriptor(\LibraryPlaylist.sortName), SortDescriptor(\LibraryPlaylist.id)])
     private var playlists: [LibraryPlaylist]
@@ -114,14 +115,14 @@ struct MainTabView: View {
             widgetLink = nil
             open(link)
         }
-        .onChange(of: app.requestedItem, initial: true) { _, item in
+        .onChange(of: requestedItem, initial: true) { _, item in
             switch item {
             case .album(let id): showInLibrary(.album(id))
             case .artist(let key, let name): showInLibrary(.artist(key: key, name: name))
             case .playlist(let id): showInLibrary(.playlist(id))
             case nil: return
             }
-            app.requestedItem = nil
+            requestedItem = nil
         }
         .onChange(of: session.hasPlayer) { _, hasPlayer in
             guard hasPlayer, awaitsPlayer else { return }

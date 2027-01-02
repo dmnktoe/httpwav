@@ -17,6 +17,7 @@ struct RootView: View {
     @Environment(\.openWindow) private var openWindow
     @Environment(\.undoManager) private var undoManager
     @State private var isSettingUp = false
+    @State private var requestedItem: AppModel.LibraryItem?
 
     var body: some View {
         Group {
@@ -27,7 +28,7 @@ struct RootView: View {
                 Color.clear
             case .ready:
                 if let session = app.session {
-                    MainView(session: session)
+                    MainView(session: session, requestedItem: $requestedItem)
                         .modelContainer(session.library.container)
                         .id(session.library.location.serverID)
                 }
@@ -64,7 +65,7 @@ struct RootView: View {
         }
         .onContinueUserActivity(CSSearchableItemActionType) { activity in
             guard let identifier = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String else { return }
-            Task { await app.openSearchResult(identifier) }
+            Task { requestedItem = await app.openSearchResult(identifier) }
         }
         .whatsNewSheet(stage: app.stage)
         .background(WindowVisibility { isOpen, _ in WindowState.shared.mainIsOpen = isOpen })
@@ -95,6 +96,7 @@ struct SearchCommands: Commands {
 
 struct MainView: View {
     let session: AppModel.Session
+    @Binding var requestedItem: AppModel.LibraryItem?
 
     @Environment(AppModel.self) private var app
 
@@ -159,14 +161,14 @@ struct MainView: View {
             app.notices.pendingAction = nil
             select(item)
         }
-        .onChange(of: app.requestedItem, initial: true) { _, item in
+        .onChange(of: requestedItem, initial: true) { _, item in
             switch item {
             case .album(let id): show(.album(id))
             case .artist(let key, _): show(.artist(key))
             case .playlist(let id): select(.playlist(id))
             case nil: return
             }
-            app.requestedItem = nil
+            requestedItem = nil
         }
     }
 
