@@ -32,8 +32,8 @@ struct RemoteDevicesSheet: View {
                 } footer: {
                     Text("Macs in the same network that are signed in with the same account appear here.")
                 }
-                moveSection
             }
+            .safeAreaBar(edge: .bottom) { moveBar }
             .navigationTitle("Devices")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -202,29 +202,38 @@ struct RemoteDevicesSheet: View {
     // MARK: - Moving Playback
 
     @ViewBuilder
-    private var moveSection: some View {
+    private var moveBar: some View {
         if let device = remote.active {
             if device.player.track != nil, !device.player.isLive {
-                Section {
+                moveControls(note: Text("The queue and the position move along, and the Mac pauses.")) {
                     moveButton(
                         Self.isPad ? String(localized: "Continue on This iPad") : String(localized: "Continue on This iPhone"),
                         systemImage: Self.isPad ? "ipad" : "iphone"
                     ) { await remote.moveHere(from: device, session: session) }
-                } footer: {
-                    moveFooter(Text("The queue and the position move along, and the Mac pauses."))
                 }
             }
         } else if session.playback.track != nil, session.radio.station == nil, !remote.devices.isEmpty {
-            Section {
+            moveControls(note: Text("The queue and the position move along, and this device pauses.")) {
                 ForEach(remote.devices) { device in
                     moveButton(
                         String(localized: "Continue on \(device.name)"), systemImage: Self.symbol(for: device.name)
                     ) { await remote.move(to: device, session: session) }
                 }
-            } footer: {
-                moveFooter(Text("The queue and the position move along, and this device pauses."))
             }
         }
+    }
+
+    private func moveControls(note: Text, @ViewBuilder buttons: () -> some View) -> some View {
+        VStack(spacing: Spacing.s) {
+            buttons()
+            moveNote(note)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, Spacing.l)
+        .padding(.vertical, Spacing.s)
     }
 
     private func moveButton(
@@ -246,13 +255,10 @@ struct RemoteDevicesSheet: View {
         .controlSize(.large)
         .fontWeight(.semibold)
         .disabled(isMoving)
-        .listRowInsets(EdgeInsets(top: Spacing.s, leading: Spacing.s, bottom: Spacing.s, trailing: Spacing.s))
-        .listRowBackground(Color.clear)
-        .listRowSeparator(.hidden)
     }
 
     @ViewBuilder
-    private func moveFooter(_ text: Text) -> some View {
+    private func moveNote(_ text: Text) -> some View {
         if failures > 0 {
             Text("Playback couldn’t be moved. The song may be missing from the other library.")
                 .foregroundStyle(Palette.error)
