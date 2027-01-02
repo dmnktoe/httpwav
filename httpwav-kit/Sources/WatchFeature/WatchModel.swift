@@ -185,6 +185,11 @@ public final class WatchModel {
         if pending == 0 { prediction = nil }
         if case .accepted = reply {
             local.perform(request)
+            if case .setFavorite = request, var known = snapshot {
+                known.player = known.player.predicting(request, at: Date())
+                snapshot = known
+                store(known)
+            }
             return true
         }
         guard case .snapshot(let new) = reply else {
@@ -376,12 +381,15 @@ public final class WatchModel {
         songs.open(account)
         if account == nil, new.isSignedOut == true { songs.removeAll() }
         if pending == 0 { prediction = nil }
-        if let data = WatchWire.encode(new) {
-            defaults.set(data, forKey: Self.snapshotKey)
-        }
+        store(new)
         updateArtwork()
         share()
         updateTelemetry()
+    }
+
+    private func store(_ snapshot: WatchSnapshot) {
+        guard let data = WatchWire.encode(snapshot) else { return }
+        defaults.set(data, forKey: Self.snapshotKey)
     }
 
     private func updateTelemetry() {
